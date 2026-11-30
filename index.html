@@ -5551,10 +5551,10 @@ body[data-universe="pdf"] .pdf-empty-state h3 {
 /* Crystal-Clear Transparent Golden-Sapphire Sudarshan Chakra Halo (ZERO hidden letters!) */
 #pdf-pointer-ball {
   position: absolute;
-  width: 54px !important;
-  height: 54px !important;
-  margin-left: -27px !important;
-  margin-top: -27px !important;
+  width: 38px !important;
+  height: 38px !important;
+  margin-left: -19px !important;
+  margin-top: -19px !important;
   border-radius: 50% !important;
   background: transparent !important;
   border: none !important;
@@ -5578,12 +5578,15 @@ body[data-universe="pdf"] .pdf-empty-state h3 {
 }
 .sudarshan-svg {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  left: 50%;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  margin-top: -10px;
   pointer-events: none;
   animation: spotlightSpin 14s linear infinite;
-  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.42));
+  filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.48));
 }
 body.theme-night .sudarshan-svg {
   filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.58));
@@ -5748,8 +5751,8 @@ body[data-universe="pdf"] #pdf-answer-content .guru-rich-h2 {
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%) scale(0.5);
-  width: 26px;
-  height: 26px;
+  width: 16px;
+  height: 16px;
   padding: 0;
   display: inline-flex;
   align-items: center;
@@ -5772,7 +5775,7 @@ body.theme-night #pdf-spotlight-ask-chip {
   background: linear-gradient(145deg, rgba(30, 41, 59, 0.76), rgba(15, 23, 42, 0.46));
   box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.28), 0 4px 14px rgba(0, 0, 0, 0.45);
 }
-#pdf-spotlight-ask-chip svg { width: 11px; height: 11px; margin-left: 1.5px; }
+#pdf-spotlight-ask-chip svg { width: 7.5px; height: 7.5px; margin-left: 1px; }
 body[data-universe="pdf"].doc-live-active #pdf-pointer-ball.is-spot-armed #pdf-spotlight-ask-chip {
   opacity: 1;
   pointer-events: auto;
@@ -16941,24 +16944,32 @@ ${text}` };
     const fctx = fc.getContext('2d');
     fctx.drawImage(canvas, 0, 0, fc.width, fc.height);
     const tx = normX * fc.width, ty = normY * fc.height;
-    const r = Math.max(18, Math.round(fc.width * 0.045));
+    const r = Math.max(8, Math.round(fc.width * 0.014));
     fctx.save();
-    fctx.strokeStyle = '#E11D48'; fctx.lineWidth = 4;
+    fctx.strokeStyle = '#E11D48'; fctx.lineWidth = 2.2;
     fctx.beginPath(); fctx.arc(tx, ty, r, 0, Math.PI * 2); fctx.stroke();
-    fctx.fillStyle = 'rgba(225, 29, 72, 0.20)'; fctx.fill();
-    fctx.fillStyle = '#E11D48'; fctx.beginPath(); fctx.arc(tx, ty, 5, 0, Math.PI * 2); fctx.fill();
+    fctx.fillStyle = 'rgba(225, 29, 72, 0.14)'; fctx.fill();
+    fctx.fillStyle = '#E11D48'; fctx.beginPath(); fctx.arc(tx, ty, 2.5, 0, Math.PI * 2); fctx.fill();
     fctx.restore();
     const fullB64 = fc.toDataURL('image/jpeg', 0.84).split(',')[1];
 
-    const cropW = Math.min(cw, Math.max(120, Math.round(cw * 0.44)));
-    const cropH = Math.min(ch, Math.max(100, Math.round(ch * 0.28)));
+    const cropW = Math.min(cw, Math.max(110, Math.round(cw * 0.26)));
+    const cropH = Math.min(ch, Math.max(76, Math.round(ch * 0.14)));
     const sx = Math.max(0, Math.min(cw - cropW, Math.round(normX * cw - cropW / 2)));
     const sy = Math.max(0, Math.min(ch - cropH, Math.round(normY * ch - cropH / 2)));
     const zc = document.createElement('canvas');
-    const zScale = Math.min(1.4, 780 / Math.max(1, cropW));
+    const zScale = Math.min(1.8, 780 / Math.max(1, cropW));
     zc.width = Math.max(1, Math.round(cropW * zScale));
     zc.height = Math.max(1, Math.round(cropH * zScale));
-    zc.getContext('2d').drawImage(canvas, sx, sy, cropW, cropH, 0, 0, zc.width, zc.height);
+    const zctx = zc.getContext('2d');
+    zctx.drawImage(canvas, sx, sy, cropW, cropH, 0, 0, zc.width, zc.height);
+    const zx = (normX * cw - sx) * zScale, zy = (normY * ch - sy) * zScale;
+    const zr = Math.max(10, Math.round(zc.width * 0.045));
+    zctx.save();
+    zctx.strokeStyle = 'rgba(225, 29, 72, 0.90)'; zctx.lineWidth = 2;
+    zctx.beginPath(); zctx.arc(zx, zy, zr, 0, Math.PI * 2); zctx.stroke();
+    zctx.fillStyle = '#E11D48'; zctx.beginPath(); zctx.arc(zx, zy, 2.5, 0, Math.PI * 2); zctx.fill();
+    zctx.restore();
     const cropB64 = zc.toDataURL('image/jpeg', 0.88).split(',')[1];
     return { fullB64, cropB64 };
   }
