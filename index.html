@@ -7350,6 +7350,58 @@ body.theme-night .dna-insight-banner {
 }
 
 /* "Genius on the Mission" Live Mission Console Loader */
+/* Unified Direct-to-Doc-PYQ-Vault Floating Minimizable Mission Dock + Inline Card Editor */
+.dpyq-float-dock {
+  position: fixed; right: 16px; bottom: 18px; z-index: 9996;
+  width: min(360px, calc(100vw - 24px));
+  display: none; flex-direction: column; gap: 8px;
+  pointer-events: auto;
+}
+.dpyq-float-dock.open { display: flex; }
+.dpyq-float-dock .dpyq-mission-card {
+  margin: 0; box-shadow: 0 18px 46px rgba(15, 23, 42, 0.28);
+  border: 1.5px solid var(--accent, #2563EB);
+  background: var(--card, #FAF8F3) !important;
+}
+.dpyq-float-min-btn {
+  border: 1px solid var(--border); background: var(--bg); color: var(--text);
+  border-radius: 8px; padding: 3px 9px; font-size: 0.72rem; font-weight: 800; cursor: pointer;
+}
+.dpyq-float-min-btn:hover { border-color: var(--accent); color: var(--accent); }
+.dpyq-mini-pill {
+  position: fixed; right: 16px; bottom: 18px; z-index: 9996;
+  display: none; align-items: center; gap: 8px;
+  padding: 9px 14px; border-radius: 999px;
+  background: linear-gradient(135deg, #2563EB, #4F46E5); color: #FFFFFF;
+  font-size: 0.78rem; font-weight: 800; border: none; cursor: pointer;
+  box-shadow: 0 10px 28px rgba(37, 99, 235, 0.38);
+}
+.dpyq-mini-pill.open { display: inline-flex; }
+.dpyq-mini-pill.is-ready { background: linear-gradient(135deg, #059669, #10B981); box-shadow: 0 10px 28px rgba(5, 150, 105, 0.38); }
+.dpyq-set-new-badge {
+  display: inline-flex; align-items: center; padding: 1px 6px; margin-left: 4px;
+  border-radius: 999px; background: #10B981; color: #FFFFFF;
+  font-size: 0.68rem; font-weight: 900; letter-spacing: 0.2px;
+  animation: dpyqPulseBadge 1.8s ease-in-out infinite;
+}
+@keyframes dpyqPulseBadge {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+.docq-inline-editor {
+  margin: 10px 0 6px; padding: 12px; border-radius: 12px;
+  border: 1.5px solid var(--accent, #2563EB); background: var(--bg, #F4F1EA);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.docq-inline-editor textarea, .docq-inline-editor input[type="text"] {
+  width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--card); color: var(--text);
+  font-size: 0.84rem; font-family: inherit;
+}
+.docq-edit-opt-row { display: flex; align-items: center; gap: 8px; }
+.docq-edit-opt-row label { font-weight: 800; font-size: 0.78rem; min-width: 18px; }
+.docq-edit-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 2px; }
+.btn-docq-del.is-armed { background: #EF4444 !important; color: #FFFFFF !important; border-color: #EF4444 !important; }
 .dpyq-mission-card {
   background: var(--card);
   border: 1.5px solid color-mix(in srgb, var(--accent) 38%, var(--border));
@@ -10203,6 +10255,7 @@ function hashCode(str) {
 }
 function safeGetStorage(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
 function safeSetStorage(k, v) { try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+function safeRemoveStorage(k) { try { window.localStorage.removeItem(k); return true; } catch (e) { return false; } }
 function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg;
@@ -14523,7 +14576,7 @@ function renderQuestions(animateCards = true) {
 
     html += `<article class="${cardCls}" id="q-${qid}" data-qid="${qid}" style="${animateCards ? `animation-delay:${Math.min(idx * 22, 200)}ms;` : ''}">
       <div class="q-meta">
-        <span class="q-num">${escapeHtml(qNumLabel)}</span>
+        <span class="q-num">${escapeHtml((typeof DOC_PYQ_VAULT_ID !== 'undefined' && currentVaultId === DOC_PYQ_VAULT_ID && q.pageNum) ? ('Pg ' + q.pageNum + ' · ' + qNumLabel) : qNumLabel)}</span>
         <span class="q-topic">${escapeHtml(q.topic)}</span>
         ${(() => {
           const ex = (q.exam || '').trim();
@@ -14538,6 +14591,7 @@ function renderQuestions(animateCards = true) {
           ${!appState.cbtMode ? `<button type="button" class="mini-act-btn btn-ask-guru-q" id="askguru-${qid}" data-qid="${qid}" title="इस सवाल को Ask Guru में Detail से समझें">💬 Ask Guru</button>` : ''}
           ${!appState.cbtMode ? `<button type="button" class="mini-act-btn btn-lifeline" id="life-${qid}" data-qid="${qid}" ${res || used5050 ? 'disabled' : ''} title="50-50 Lifeline">🛟 50-50</button>` : ''}
           <button type="button" class="mini-act-btn btn-star ${isStarred ? 'starred-active' : ''}" id="star-${qid}" data-qid="${qid}" title="Star for Next Round">${isStarred ? '⭐' : '☆'}</button>
+          ${(typeof DOC_PYQ_VAULT_ID !== 'undefined' && currentVaultId === DOC_PYQ_VAULT_ID && !appState.cbtMode) ? `<button type="button" class="mini-act-btn btn-docq-edit" data-docq-edit="${qid}" title="Edit PYQ">✏️</button><button type="button" class="mini-act-btn btn-docq-del" data-docq-del="${qid}" title="Delete PYQ">🗑️</button>` : ''}
         </div>
       </div>
       <div class="q-en">${renderRichMath(q.en)}</div>
@@ -16898,7 +16952,7 @@ function refreshVaultProfileSelect() {
   if (typeof updateVaultHeroBanner === 'function') updateVaultHeroBanner();
 }
 
-function switchVaultProfile(newVaultId) {
+function switchVaultProfile(newVaultId, preferredPackId) {
   const myGen = ++__vaultSwitchGen;
   viewingPrevBatchIdx = null; prevBatchMode = 'review'; retestHistory = {};
   currentVaultId = newVaultId || 'default';
@@ -16910,8 +16964,9 @@ function switchVaultProfile(newVaultId) {
   loadLibraryFromIDB().then(lib => {
     if (myGen !== __vaultSwitchGen) return;
     if (lib && lib.length > 0) {
-      const savedId = safeGetStorage(ACTIVE_CH_KEY);
+      const savedId = preferredPackId || safeGetStorage(ACTIVE_CH_KEY);
       const target = lib.find(c => c.id === savedId) || lib[0];
+      if (preferredPackId && target) safeSetStorage(ACTIVE_CH_KEY, target.id);
       currentPayload = target.payload;
       QUIZ_DATA = target.payload.questions;
     } else {
@@ -16928,6 +16983,216 @@ function switchVaultProfile(newVaultId) {
     showToast('🏛️ Switched to "' + (pObj ? pObj.name : currentVaultId) + '" (' + (lib ? lib.length : 0) + ' Packs)');
   });
 }
+
+// Native Inline Edit & Double-Confirmed Delete for Self-Created Doc PYQ Vault Packs in Main PYQ Universe
+(function initDocVaultInlineCardActions() {
+  let armedDelQid = null;
+  let armedTimer = null;
+
+  function remapAppStateIds(st, oldToNew) {
+    if (!st || !oldToNew) return;
+    if (st.roundAnswers && typeof st.roundAnswers === 'object') {
+      Object.keys(st.roundAnswers).forEach(rk => {
+        const oldMap = st.roundAnswers[rk];
+        if (!oldMap || typeof oldMap !== 'object') return;
+        const nextMap = {};
+        Object.keys(oldMap).forEach(oid => {
+          const nid = oldToNew.get(Number(oid));
+          if (nid != null) nextMap[nid] = oldMap[oid];
+        });
+        st.roundAnswers[rk] = nextMap;
+      });
+    }
+    ['leitnerMeta', 'optionOrders', 'notes', 'flagged'].forEach(field => {
+      if (st[field] && typeof st[field] === 'object' && !Array.isArray(st[field])) {
+        const nextObj = {};
+        Object.keys(st[field]).forEach(oid => {
+          const nid = oldToNew.get(Number(oid));
+          if (nid != null) nextObj[nid] = st[field][oid];
+        });
+        st[field] = nextObj;
+      }
+    });
+    ['bookmarks', 'activeRoundPool'].forEach(field => {
+      if (Array.isArray(st[field])) {
+        st[field] = st[field].map(oid => oldToNew.get(Number(oid))).filter(nid => nid != null);
+      }
+    });
+  }
+
+  async function persistCurrentDocVaultPack(recomputeIds, oldStorageKey, deletedQid) {
+    if (typeof DOC_PYQ_VAULT_ID === 'undefined' || currentVaultId !== DOC_PYQ_VAULT_ID) return;
+    const activeId = safeGetStorage(ACTIVE_CH_KEY);
+    const entry = chapterLibraryCache.find(c => c.id === activeId) || chapterLibraryCache[0];
+    if (!entry) return;
+
+    if (recomputeIds) {
+      const oldToNew = new Map();
+      QUIZ_DATA.forEach((q, i) => {
+        oldToNew.set(Number(q.id), i + 1);
+        q.id = i + 1;
+      });
+      remapAppStateIds(appState, oldToNew);
+    } else if (deletedQid != null) {
+      const delKey = String(deletedQid);
+      if (appState.roundAnswers) {
+        Object.keys(appState.roundAnswers).forEach(rk => {
+          if (appState.roundAnswers[rk]) delete appState.roundAnswers[rk][delKey];
+        });
+      }
+      if (appState.leitnerMeta) delete appState.leitnerMeta[delKey];
+      if (appState.optionOrders) delete appState.optionOrders[delKey];
+      if (Array.isArray(appState.bookmarks)) appState.bookmarks = appState.bookmarks.filter(id => Number(id) !== Number(deletedQid));
+    }
+
+    currentPayload.questions = QUIZ_DATA;
+    entry.payload = currentPayload;
+    entry.updatedAt = Date.now();
+    await putChapterInIDB(entry);
+
+    // Migrate STORAGE_KEY cleanly so 1-Day Verify / SRS / solved history NEVER gets orphaned
+    computeStorageKey();
+    if (oldStorageKey && oldStorageKey !== STORAGE_KEY) {
+      try { safeRemoveStorage(oldStorageKey); } catch (_) {}
+    }
+    saveState();
+
+    if (typeof window.__titanSyncDocSetFromVaultPack === 'function') {
+      window.__titanSyncDocSetFromVaultPack(entry.title || currentPayload.chapterTitle, QUIZ_DATA);
+    }
+    if (typeof renderChapterLibraryPills === 'function') renderChapterLibraryPills();
+    if (typeof updateVaultHeroBanner === 'function') updateVaultHeroBanner();
+    if (typeof updateSrsUiBadges === 'function') { try { updateSrsUiBadges(); } catch (_) {} }
+    if (typeof scheduleAutoPackSync === 'function') scheduleAutoPackSync();
+  }
+
+  document.addEventListener('click', async (e) => {
+    const editBtn = e.target.closest('[data-docq-edit]');
+    if (editBtn) {
+      const qid = Number(editBtn.getAttribute('data-docq-edit'));
+      const card = document.getElementById('q-' + qid);
+      if (!card) return;
+      const existingEd = card.querySelector('.docq-inline-editor');
+      if (existingEd) { existingEd.remove(); return; }
+      const q = QUIZ_DATA.find(x => Number(x.id) === qid);
+      if (!q) return;
+      const letters = ['A', 'B', 'C', 'D'];
+      const ed = document.createElement('div');
+      ed.className = 'docq-inline-editor';
+      ed.innerHTML = `
+        <textarea rows="2" data-dq-en="1" placeholder="Question stem...">${escapeHtml(q.en || '')}</textarea>
+        ${(q.opts || ['', '', '', '']).slice(0, 4).map((o, i) => `
+          <div class="docq-edit-opt-row">
+            <input type="radio" name="dq-ans-${qid}" value="${i}" ${i === q.ans ? 'checked' : ''}>
+            <label>${letters[i]}</label>
+            <input type="text" data-dq-opt="${i}" value="${escapeHtml(o)}">
+          </div>
+        `).join('')}
+        <input type="text" data-dq-fact="1" value="${escapeHtml(q.ankiFact || '')}" placeholder="1-line exam takeaway (optional)">
+        <div class="docq-edit-actions">
+          <button type="button" class="ctrl-btn" data-dq-cancel="1">Cancel</button>
+          <button type="button" class="ctrl-btn btn-primary" data-dq-save="${qid}">💾 Save</button>
+        </div>`;
+      const enEl = card.querySelector('.q-en');
+      if (enEl) enEl.insertAdjacentElement('beforebegin', ed);
+      else card.appendChild(ed);
+      return;
+    }
+
+    const cancelBtn = e.target.closest('[data-dq-cancel]');
+    if (cancelBtn) {
+      const ed = cancelBtn.closest('.docq-inline-editor');
+      if (ed) ed.remove();
+      return;
+    }
+
+    const saveBtn = e.target.closest('[data-dq-save]');
+    if (saveBtn) {
+      const qid = Number(saveBtn.getAttribute('data-dq-save'));
+      const ed = saveBtn.closest('.docq-inline-editor');
+      const q = QUIZ_DATA.find(x => Number(x.id) === qid);
+      if (!ed || !q) return;
+      const newEn = (ed.querySelector('[data-dq-en]')?.value || '').trim();
+      const newOpts = [0, 1, 2, 3].map(i => (ed.querySelector(`[data-dq-opt="${i}"]`)?.value || '').trim());
+      const checkedAns = ed.querySelector(`input[name="dq-ans-${qid}"]:checked`);
+      const newFact = (ed.querySelector('[data-dq-fact]')?.value || '').trim();
+      if (!newEn || newOpts.some(x => !x)) {
+        showToast('⚠️ Question और चारों Options खाली नहीं हो सकते।');
+        return;
+      }
+      const prevStorageKey = STORAGE_KEY;
+      q.en = newEn;
+      q.opts = newOpts;
+      if (checkedAns) q.ans = Number(checkedAns.value);
+      if (newFact) { q.ankiFact = newFact; q.flowHtml = newFact; q.cloze = newFact; }
+      await persistCurrentDocVaultPack(false, prevStorageKey, null);
+      renderAll(false);
+      showToast('💾 PYQ अपडेट हो गया!');
+      return;
+    }
+
+    const delBtn = e.target.closest('[data-docq-del]');
+    if (delBtn) {
+      const qid = Number(delBtn.getAttribute('data-docq-del'));
+      if (armedDelQid !== qid) {
+        armedDelQid = qid;
+        delBtn.classList.add('is-armed');
+        delBtn.textContent = '✕?';
+        clearTimeout(armedTimer);
+        armedTimer = setTimeout(() => {
+          armedDelQid = null;
+          delBtn.classList.remove('is-armed');
+          delBtn.textContent = '🗑️';
+        }, 3500);
+        return;
+      }
+      clearTimeout(armedTimer);
+      armedDelQid = null;
+      const idx = QUIZ_DATA.findIndex(x => Number(x.id) === qid);
+      if (idx < 0) return;
+      const prevStorageKey = STORAGE_KEY;
+      QUIZ_DATA.splice(idx, 1);
+      if (Array.isArray(appState.activeRoundPool)) {
+        appState.activeRoundPool = appState.activeRoundPool.filter(id => Number(id) !== qid);
+      }
+      if (QUIZ_DATA.length === 0) {
+        const activeId = safeGetStorage(ACTIVE_CH_KEY);
+        const entry = chapterLibraryCache.find(c => c.id === activeId) || chapterLibraryCache[0];
+        if (entry) {
+          const deadTitle = entry.title || currentPayload.chapterTitle;
+          try { if (typeof deleteChapterFromIDB === 'function') await deleteChapterFromIDB(entry.id); } catch (_) {}
+          try { if (typeof recordPackDeletion === 'function') recordPackDeletion(DOC_PYQ_VAULT_ID, entry.id); } catch (_) {}
+          chapterLibraryCache = chapterLibraryCache.filter(c => c.id !== entry.id);
+          if (typeof window.__titanSyncDocSetFromVaultPack === 'function') {
+            window.__titanSyncDocSetFromVaultPack(deadTitle, []);
+          }
+        }
+        try { if (prevStorageKey) safeRemoveStorage(prevStorageKey); } catch (_) {}
+        if (chapterLibraryCache.length > 0) {
+          const nextEntry = chapterLibraryCache[0];
+          safeSetStorage(ACTIVE_CH_KEY, nextEntry.id);
+          currentPayload = nextEntry.payload;
+          QUIZ_DATA = nextEntry.payload.questions;
+        } else {
+          safeRemoveStorage(ACTIVE_CH_KEY);
+          currentPayload = DEFAULT_CHAPTER_PAYLOAD;
+          QUIZ_DATA = DEFAULT_CHAPTER_PAYLOAD.questions;
+        }
+        loadState();
+        renderAll(true);
+        if (typeof renderChapterLibraryPills === 'function') renderChapterLibraryPills();
+        if (typeof renderVaultManagerModal === 'function') renderVaultManagerModal();
+        if (typeof updateVaultHeroBanner === 'function') updateVaultHeroBanner();
+        if (typeof scheduleAutoPackSync === 'function') scheduleAutoPackSync();
+        showToast('🗑️ आखिरी सवाल और खाली PDF पैक हटा दिया गया।');
+        return;
+      }
+      await persistCurrentDocVaultPack(true, prevStorageKey, qid);
+      renderAll(false);
+      showToast('🗑️ सवाल Doc PYQ Vault से हट गया!');
+    }
+  });
+})();
 
 function cloneFreshIsolatedHtml(vaultName) {
   const cleanName = (vaultName || '').trim() || ('Isolated_Vault_' + Date.now().toString(36).slice(-4));
@@ -22797,6 +23062,8 @@ ${chosenLens}
 
 <!-- Dual-Mode Floating Popover for ⚡ PYQ (Only Pointer vs Entire Page) -->
 <div class="dpyq-mode-popover no-print" id="dpyq-mode-popover" role="menu" aria-label="Choose PYQ Capture Scope"></div>
+<div class="dpyq-float-dock no-print" id="dpyq-float-dock" role="status" aria-live="polite"></div>
+<button type="button" class="dpyq-mini-pill no-print" id="dpyq-mini-pill" title="Expand PYQ Mission Status"></button>
 
 
 <script>
@@ -23172,9 +23439,168 @@ ${chosenLens}
     return sets[docKey];
   }
 
+  let dpyqMinimized = false;
+  let dpyqUnreadNewByDoc = {}; // { docKey: newAddedCount }
+  let dpyqReadyNotice = null;  // { docName, packId, added, pageNum }
+
+  function getDocPackIdForName(rawName) {
+    const clean = String(rawName || '').replace(/\.(pdf|png|jpg|jpeg|webp)$/i, '').trim() || 'Document PYQs';
+    return {
+      cleanTitle: clean,
+      packId: 'docpack_' + (typeof hashCode === 'function' ? hashCode(clean) : clean.toLowerCase().replace(/[^a-z0-9]+/g, '_'))
+    };
+  }
+
+  window.__titanSyncDocSetFromVaultPack = function(cleanTitle, vaultQs) {
+    try {
+      const sets = loadDocSets();
+      const targetClean = String(cleanTitle || '').replace(/\.(pdf|png|jpg|jpeg|webp)$/i, '').trim().toLowerCase();
+      const matchKey = Object.keys(sets).find(k => String(k || '').replace(/\.(pdf|png|jpg|jpeg|webp)$/i, '').trim().toLowerCase() === targetClean) || getActiveDocName();
+      if (!Array.isArray(vaultQs) || vaultQs.length === 0) {
+        delete sets[matchKey];
+      } else {
+        sets[matchKey] = vaultQs.map((q, idx) => ({
+          uid: 'dp_sync_' + idx + '_' + (q.createdAt || idx),
+          pageNum: Number(q.pageNum || 1),
+          seq: Number(q.seq || (idx + 1)),
+          createdAt: Number(q.createdAt || (Date.now() + idx)),
+          topic: q.topic || cleanTitle,
+          exam: q.exam || 'Exam PYQ',
+          en: q.en || '',
+          options: Array.isArray(q.opts) ? q.opts.slice(0, 4) : ['A', 'B', 'C', 'D'],
+          ans: Number(q.ans) || 0,
+          ankiFact: q.ankiFact || '',
+          picked: null,
+          inVault: true,
+          srsEnrolled: false
+        }));
+      }
+      saveDocSets(sets);
+    } catch (_) {}
+  };
+
+  function openCurrentDocInPyqUniverse(overrideDocName, overridePackId) {
+    const docName = overrideDocName || getActiveDocName();
+    const info = getDocPackIdForName(docName);
+    const targetPackId = overridePackId || info.packId;
+    delete dpyqUnreadNewByDoc[docName];
+    dpyqReadyNotice = null;
+    renderFloatingMissionDock();
+    refreshDocPyqBadge();
+    const dpyqModalEl = document.getElementById('doc-pyq-modal');
+    if (dpyqModalEl) dpyqModalEl.classList.remove('open');
+    const mcqTab = document.querySelector('.pg-uni-btn[data-uni="mcq"]');
+    if (mcqTab) mcqTab.click();
+    if (typeof switchVaultProfile === 'function') {
+      switchVaultProfile((typeof DOC_PYQ_VAULT_ID !== 'undefined') ? DOC_PYQ_VAULT_ID : 'doc_pyq_vault', targetPackId);
+    }
+  }
+
   function refreshDocPyqBadge() {
+    const btn = document.getElementById('btn-pdf-open-pyq-set');
     const cntEl = document.getElementById('pdf-pyq-set-count');
-    if (cntEl) cntEl.textContent = String(getCurrentDocList().length);
+    const docKey = getActiveDocName();
+    const total = getCurrentDocList().length;
+    if (cntEl) cntEl.textContent = String(total);
+    if (btn) {
+      let nb = btn.querySelector('.dpyq-set-new-badge');
+      const unread = Number(dpyqUnreadNewByDoc[docKey] || 0);
+      if (unread > 0) {
+        if (!nb) {
+          nb = document.createElement('span');
+          nb.className = 'dpyq-set-new-badge';
+          btn.appendChild(nb);
+        }
+        nb.textContent = `+${unread} New`;
+      } else if (nb) {
+        nb.remove();
+      }
+    }
+  }
+
+  function renderFloatingMissionDock() {
+    const dock = document.getElementById('dpyq-float-dock');
+    const pill = document.getElementById('dpyq-mini-pill');
+    if (!dock || !pill) return;
+
+    if (dpyqBusy && dpyqMissionState) {
+      const ms = dpyqMissionState;
+      const elapsedSec = Math.max(0, Math.floor((Date.now() - ms.startedAt) / 1000));
+      const mm = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
+      const ss = String(elapsedSec % 60).padStart(2, '0');
+      if (dpyqMinimized) {
+        dock.classList.remove('open');
+        dock.innerHTML = '';
+        pill.className = 'dpyq-mini-pill no-print open';
+        pill.textContent = `⚡ Genius · Pg ${ms.pageNum} · ${mm}:${ss} ↗`;
+        return;
+      }
+      pill.classList.remove('open');
+      const modePill = ms.mode === 'page'
+        ? `📄 ENTIRE PAGE · PG ${ms.pageNum}`
+        : (ms.mode === 'page_deep' ? `🔬 MISSED TRAPS · PG ${ms.pageNum}` : `🎯 POINTER · PG ${ms.pageNum}`);
+      const steps = [
+        `High-Res Page ${ms.pageNum} Vision Lock`,
+        'Zero-Repeat & Top-to-Bottom Map',
+        'Exam-Appearing Panacea Verification',
+        'Saving Directly to Doc PYQ Vault'
+      ];
+      const stepsHtml = steps.map((st, idx) => {
+        const cls = idx < ms.stepIdx ? 'is-done' : (idx === ms.stepIdx ? 'is-active' : '');
+        const ico = idx < ms.stepIdx ? '✓' : (idx === ms.stepIdx ? '⚡' : String(idx + 1));
+        return `<div class="dpyq-mstep ${cls}" data-mstep="${idx}"><span class="dpyq-mstep-dot">${ico}</span><span>${escHtml(st)}</span></div>`;
+      }).join('');
+      dock.innerHTML = `<div class="dpyq-mission-card" id="dpyq-loader-card">
+        <div class="dpyq-mission-top">
+          <span class="dpyq-mission-pill">${escHtml(modePill)}</span>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span class="dpyq-mission-timer" id="dpyq-mission-timer">⏱️ ${mm}:${ss}</span>
+            <button type="button" class="dpyq-float-min-btn" id="btn-dpyq-minimize" title="Minimize & keep working">— Min</button>
+          </div>
+        </div>
+        <div class="dpyq-mission-hero">
+          <div class="dpyq-mission-orb" aria-hidden="true">⚡</div>
+          <div>
+            <div class="dpyq-mission-title">Genius on the Mission...</div>
+            <div class="dpyq-mission-sub">${escHtml(ms.docName || 'Document')} · Sequential Verified PYQs</div>
+          </div>
+        </div>
+        <div class="dpyq-mission-steps" id="dpyq-mission-steps">${stepsHtml}</div>
+        <div class="dpyq-shimmer-bar"></div>
+      </div>`;
+      dock.classList.add('open');
+      return;
+    }
+
+    if (dpyqReadyNotice) {
+      const rn = dpyqReadyNotice;
+      if (dpyqMinimized) {
+        dock.classList.remove('open');
+        dock.innerHTML = '';
+        pill.className = 'dpyq-mini-pill no-print open is-ready';
+        pill.textContent = `✅ +${rn.added} PYQs Ready · Open Vault ↗`;
+        return;
+      }
+      pill.classList.remove('open');
+      dock.innerHTML = `<div class="dpyq-mission-card" style="border-color:#10B981;">
+        <div class="dpyq-mission-top">
+          <span class="dpyq-mission-pill" style="background:rgba(16,185,129,0.14); color:#059669;">✅ READY · PG ${rn.pageNum}</span>
+          <button type="button" class="dpyq-float-min-btn" id="btn-dpyq-dismiss-float">✕</button>
+        </div>
+        <div style="font-size:0.86rem; font-weight:800; color:var(--text); margin:4px 0 8px;">
+          +${rn.added} Exam-Panacea PYQs saved to <b>📄 Doc PYQ Vault</b> (${escHtml(rn.cleanTitle)})
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="ctrl-btn btn-primary" id="btn-dpyq-open-now" style="flex:1; justify-content:center; font-weight:800;">🚀 Open in PYQ Vault ↗</button>
+        </div>
+      </div>`;
+      dock.classList.add('open');
+      return;
+    }
+
+    dock.classList.remove('open');
+    dock.innerHTML = '';
+    pill.classList.remove('open');
   }
 
   function loadMainDocVault() {
@@ -23260,9 +23686,22 @@ ${chosenLens}
       if (enrollInSrs) item.srsEnrolled = true;
     });
 
+    // Track pre-sort IDs by normalized stem so out-of-order page scans never misalign saved progress
+    const prevStemToOldId = new Map();
+    prevQs.forEach(q => {
+      const k = normStem(q && q.en);
+      if (k && !prevStemToOldId.has(k)) prevStemToOldId.set(k, Number(q.id));
+    });
+
     // Preserve strict top-to-bottom page & sequential reading order
     sortDocQuestionsSequential(mergedQs);
-    mergedQs.forEach((q, idx) => { q.id = idx + 1; });
+    const oldIdToNewId = new Map();
+    mergedQs.forEach((q, idx) => {
+      const newId = idx + 1;
+      const oldId = prevStemToOldId.get(normStem(q && q.en));
+      if (oldId != null) oldIdToNewId.set(oldId, newId);
+      q.id = newId;
+    });
 
     const payload = {
       chapterTitle: cleanDocTitle,
@@ -23301,12 +23740,61 @@ ${chosenLens}
       const newStateKey = 'brahmastra_titan_v10_' + mergedQs.length + '_' + hashCode(cleanDocTitle + '|' + (mergedQs[0]?.en || 'empty'));
       try {
         if (oldStateKey && oldStateKey !== newStateKey) {
-          const oldRaw = localStorage.getItem(oldStateKey);
-          if (oldRaw && !localStorage.getItem(newStateKey)) localStorage.setItem(newStateKey, oldRaw);
+          const oldRaw = (typeof safeGetStorage === 'function') ? safeGetStorage(oldStateKey) : localStorage.getItem(oldStateKey);
+          const existingNewRaw = (typeof safeGetStorage === 'function') ? safeGetStorage(newStateKey) : localStorage.getItem(newStateKey);
+          if (oldRaw && !existingNewRaw) {
+            try {
+              const stObj = JSON.parse(oldRaw);
+              if (stObj && oldIdToNewId.size > 0) {
+                if (stObj.roundAnswers && typeof stObj.roundAnswers === 'object') {
+                  Object.keys(stObj.roundAnswers).forEach(rk => {
+                    const oldMap = stObj.roundAnswers[rk];
+                    if (!oldMap || typeof oldMap !== 'object') return;
+                    const nextMap = {};
+                    Object.keys(oldMap).forEach(oid => {
+                      const nid = oldIdToNewId.get(Number(oid));
+                      if (nid != null) nextMap[nid] = oldMap[oid];
+                    });
+                    stObj.roundAnswers[rk] = nextMap;
+                  });
+                }
+                ['leitnerMeta', 'optionOrders', 'notes', 'flagged'].forEach(field => {
+                  if (stObj[field] && typeof stObj[field] === 'object' && !Array.isArray(stObj[field])) {
+                    const nextObj = {};
+                    Object.keys(stObj[field]).forEach(oid => {
+                      const nid = oldIdToNewId.get(Number(oid));
+                      if (nid != null) nextObj[nid] = stObj[field][oid];
+                    });
+                    stObj[field] = nextObj;
+                  }
+                });
+                if (Array.isArray(stObj.bookmarks)) {
+                  stObj.bookmarks = stObj.bookmarks.map(oid => oldIdToNewId.get(Number(oid))).filter(nid => nid != null);
+                }
+                if (Array.isArray(stObj.activeRoundPool)) {
+                  stObj.activeRoundPool = stObj.activeRoundPool.map(oid => oldIdToNewId.get(Number(oid))).filter(nid => nid != null);
+                }
+              }
+              if (stObj && Array.isArray(stObj.activeRoundPool)) {
+                const poolSet = new Set(stObj.activeRoundPool.map(Number));
+                mergedQs.forEach(q => {
+                  if (!poolSet.has(q.id)) {
+                    stObj.activeRoundPool.push(q.id);
+                    stObj.optionOrders = stObj.optionOrders || {};
+                    stObj.optionOrders[q.id] = [0, 1, 2, 3];
+                  }
+                });
+              }
+              if (typeof safeSetStorage === 'function') safeSetStorage(newStateKey, JSON.stringify(stObj)); else localStorage.setItem(newStateKey, JSON.stringify(stObj));
+              try { if (typeof safeRemoveStorage === 'function') safeRemoveStorage(oldStateKey); else localStorage.removeItem(oldStateKey); } catch (_) {}
+            } catch (_) {
+              if (typeof safeSetStorage === 'function') safeSetStorage(newStateKey, oldRaw); else localStorage.setItem(newStateKey, oldRaw);
+            }
+          }
         }
         if (srsTargetStems.size > 0) {
           const tomorrow = (typeof getLocalDateStr === 'function') ? getLocalDateStr(1) : new Date(Date.now() + 86400000).toISOString().slice(0, 10);
-          const st = JSON.parse(localStorage.getItem(newStateKey) || '{}') || {};
+          const st = JSON.parse(((typeof safeGetStorage === 'function') ? safeGetStorage(newStateKey) : localStorage.getItem(newStateKey)) || '{}') || {};
           st.leitnerMeta = st.leitnerMeta || {};
           mergedQs.forEach(q => {
             if (srsTargetStems.has(normStem(q.en))) {
@@ -23324,7 +23812,7 @@ ${chosenLens}
               };
             }
           });
-          localStorage.setItem(newStateKey, JSON.stringify(st));
+          if (typeof safeSetStorage === 'function') safeSetStorage(newStateKey, JSON.stringify(st)); else localStorage.setItem(newStateKey, JSON.stringify(st));
         }
       } catch (_) {}
       if (srsTargetStems.size > 0 && typeof updateSrsUiBadges === 'function') {
@@ -23625,13 +24113,14 @@ ${chosenLens}
     const isDeepSpot = (captureMode === 'pointer' && pageAlreadyCovered);
 
     dpyqBusy = true;
+    dpyqMinimized = false;
+    dpyqReadyNotice = null;
     clearDpyqBanner();
     dpyqFreshUids = new Set();
     dpyqJustAnsweredUids = new Set();
     dpyqFilter = 'pending';
-    dpyqMissionState = { mode: captureMode, pageNum, isDeepSpot, stepIdx: 0, startedAt: Date.now() };
-    modal.classList.add('open');
-    renderDocPyqStudio();
+    dpyqMissionState = { mode: captureMode, pageNum, isDeepSpot, docName: docKey, stepIdx: 0, startedAt: Date.now() };
+    renderFloatingMissionDock();
 
     if (dpyqMissionTick) clearInterval(dpyqMissionTick);
     dpyqMissionTick = setInterval(() => {
@@ -23642,6 +24131,12 @@ ${chosenLens}
       const ss = String(elapsed % 60).padStart(2, '0');
       const tEl = document.getElementById('dpyq-mission-timer');
       if (tEl) tEl.textContent = `⏱️ ${mm}:${ss}`;
+      if (dpyqMinimized) {
+        const pillEl = document.getElementById('dpyq-mini-pill');
+        if (pillEl && pillEl.classList.contains('open')) {
+          pillEl.textContent = `⚡ Genius · Pg ${dpyqMissionState.pageNum} · ${mm}:${ss} ↗`;
+        }
+      }
       if (nextStep !== dpyqMissionState.stepIdx) {
         dpyqMissionState.stepIdx = nextStep;
         document.querySelectorAll('#dpyq-mission-steps .dpyq-mstep').forEach((el, idx) => {
@@ -23679,6 +24174,9 @@ ${scopeDirective}
 ${coveredBlock}
 STRICT TOP-TO-BOTTOM SEQUENTIAL ORDER LAW (MANDATORY):
 - Output questions in EXACT TOP-TO-BOTTOM READING ORDER as facts appear on Page ${pageNum}: "seq": 1 for the topmost fact/heading, "seq": 2 for the next fact below it, continuing sequentially down to the bottom of the page. NEVER scramble or jump back and forth!
+
+INTERNAL EXAMINER SELF-VERIFICATION GATE (MANDATORY BEFORE OUTPUT):
+- For every candidate MCQ, silently audit: (a) Would a real SSC JE / RRB JE / State AE examiner genuinely ask this in the exam hall? If it is trivial filler, skip it! (b) Is the answer key ("ans") 100% factually verified against the page with zero ambiguity? (c) Are all 4 options equal length (±2 words) with genuine confusing distractors? Only output verified, exam-appearing PANACEA questions.
 
 AUTHENTIC EXAM-PAPER GOLD-MINE CRAFT:
 - Every question must read like a REAL competitive exam PYQ that actually appears in an exam hall — vary formats naturally based on the content (Direct Conceptual, Exact Limit/Value, Formula/Unit Trap, Exception "Which of the following is NOT...", or Statement I & II where a paragraph compares two properties).
@@ -23768,26 +24266,31 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
         added++;
       });
       sortDocQuestionsSequential(sets[docKey]);
+      const newlyAddedItems = sets[docKey].filter(x => dpyqFreshUids.has(x.uid));
       saveDocSets(sets);
       if (captureMode === 'page' || captureMode === 'page_deep') {
         markPageCovered(docKey, pageNum, added);
       }
-      dpyqFilter = 'pending';
-      if (added > 0) {
-        const scopeLbl = (captureMode === 'page' || captureMode === 'page_deep') ? `Page ${pageNum}` : `Pointer · Pg ${pageNum}`;
-        setDpyqBannerAuto(`⚡ ${added} नए Exam-Grade PYQ तैयार (${scopeLbl} · Pending में)`, 'ok', 4500);
+      if (added > 0 && newlyAddedItems.length > 0) {
+        await pushBatchToDocPyqVault(newlyAddedItems, false);
+        dpyqUnreadNewByDoc[docKey] = Number(dpyqUnreadNewByDoc[docKey] || 0) + added;
+        const pInfo = getDocPackIdForName(docKey);
+        dpyqReadyNotice = { docName: docKey, cleanTitle: pInfo.cleanTitle, packId: pInfo.packId, added, pageNum };
         if (typeof playFeedbackSound === 'function') playFeedbackSound('correct');
+        if (typeof showToast === 'function') showToast(`⚡ +${added} Verified PYQs → 📄 Doc PYQ Vault ("${pInfo.cleanTitle}")`);
       } else {
-        setDpyqBannerAuto(`✓ Page ${pageNum} के इस हिस्से के सभी ज़रूरी सवाल पहले से कवर हैं!`, 'info', 4000);
+        if (typeof showToast === 'function') showToast(`✓ Page ${pageNum} के सभी ज़रूरी PYQs पहले से कवर हैं!`);
       }
       dpyqBusy = false;
       dpyqMissionState = null;
-      renderDocPyqStudio();
+      refreshDocPyqBadge();
+      renderFloatingMissionDock();
     } catch (err) {
       dpyqBusy = false;
       dpyqMissionState = null;
-      setDpyqBannerAuto('इस हिस्से से PYQ नहीं बन सका — साफ़ टेक्स्ट या टेबल पर दोबारा ट्राई करें।', 'info', 4500);
-      renderDocPyqStudio();
+      dpyqReadyNotice = null;
+      renderFloatingMissionDock();
+      if (typeof showToast === 'function') showToast('⚠️ इस हिस्से से PYQ नहीं बन सका — साफ़ टेक्स्ट या टेबल पर दोबारा ट्राई करें।', true);
     } finally {
       if (dpyqMissionTick) { clearInterval(dpyqMissionTick); dpyqMissionTick = null; }
       dpyqBusy = false;
@@ -24031,15 +24534,59 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
         closeDpyqModePopover();
       }
     });
-    if (btnOpenSet) btnOpenSet.addEventListener('click', () => {
+    if (btnOpenSet) btnOpenSet.addEventListener('click', async () => {
       closeDpyqModePopover();
-      clearDpyqBanner();
-      dpyqJustAnsweredUids = new Set();
+      const docName = getActiveDocName();
       const list = getCurrentDocList();
-      const hasPending = list.some(x => typeof x.picked !== 'number');
-      dpyqFilter = hasPending ? 'pending' : (list.length ? 'solved' : 'pending');
-      renderDocPyqStudio();
-      dpyqModal.classList.add('open');
+      const unvaulted = list.filter(x => !x.inVault);
+      if (unvaulted.length > 0) {
+        await pushBatchToDocPyqVault(unvaulted, false);
+      }
+      if (!list.length) {
+        // Multi-device Cloud Sync fallback: pack may already exist in Doc PYQ Vault IDB even if local docSets is empty
+        const info = getDocPackIdForName(docName);
+        const docVaultId = (typeof DOC_PYQ_VAULT_ID !== 'undefined') ? DOC_PYQ_VAULT_ID : 'doc_pyq_vault';
+        let syncedPack = null;
+        if (typeof readPacksFromAnyVaultIDB === 'function') {
+          try {
+            const packs = await readPacksFromAnyVaultIDB(docVaultId);
+            syncedPack = (packs || []).find(p => p && p.id === info.packId && p.payload && Array.isArray(p.payload.questions) && p.payload.questions.length > 0);
+          } catch (_) {}
+        }
+        if (syncedPack) {
+          if (typeof window.__titanSyncDocSetFromVaultPack === 'function') {
+            window.__titanSyncDocSetFromVaultPack(info.cleanTitle, syncedPack.payload.questions);
+          }
+          openCurrentDocInPyqUniverse(docName, info.packId);
+          return;
+        }
+        if (typeof showToast === 'function') showToast('पहले ⚡ PYQ दबाकर इस डॉक्यूमेंट के सवाल बनाएँ।');
+        return;
+      }
+      openCurrentDocInPyqUniverse(docName);
+    });
+
+    // Floating Mission Dock Minimize / Expand / Open Now / Dismiss handlers
+    const floatDockEl = document.getElementById('dpyq-float-dock');
+    const miniPillEl = document.getElementById('dpyq-mini-pill');
+    if (floatDockEl) floatDockEl.addEventListener('click', (e) => {
+      if (e.target.closest('#btn-dpyq-minimize')) {
+        dpyqMinimized = true;
+        renderFloatingMissionDock();
+      } else if (e.target.closest('#btn-dpyq-dismiss-float')) {
+        dpyqReadyNotice = null;
+        renderFloatingMissionDock();
+      } else if (e.target.closest('#btn-dpyq-open-now')) {
+        if (dpyqReadyNotice) openCurrentDocInPyqUniverse(dpyqReadyNotice.docName, dpyqReadyNotice.packId);
+      }
+    });
+    if (miniPillEl) miniPillEl.addEventListener('click', () => {
+      if (!dpyqBusy && dpyqReadyNotice) {
+        openCurrentDocInPyqUniverse(dpyqReadyNotice.docName, dpyqReadyNotice.packId);
+      } else {
+        dpyqMinimized = false;
+        renderFloatingMissionDock();
+      }
     });
     if (btnDpyqClose) btnDpyqClose.addEventListener('click', () => {
       clearDpyqBanner();
