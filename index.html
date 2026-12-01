@@ -15764,19 +15764,27 @@ function saveChapterToLibrary(payload, setActive = true) {
   const existingIdx = chapterLibraryCache.findIndex(c => c.id === id);
   const maxOrder = chapterLibraryCache.reduce((m, c) => Math.max(m, typeof c.order === 'number' ? c.order : 0), 0);
   const prev = existingIdx >= 0 ? chapterLibraryCache[existingIdx] : null;
+  const activeVidForSave = (typeof currentVaultId !== 'undefined' && currentVaultId) ? currentVaultId : 'default';
+  let priorDelTs = 0;
+  try {
+    if (typeof getDeletedPacksMap === 'function' && typeof makePackSyncKey === 'function') {
+      priorDelTs = Number(getDeletedPacksMap()[makePackSyncKey(activeVidForSave, id)] || 0);
+    }
+  } catch (e) {}
+  const freshUpdatedAt = Math.max(Date.now(), priorDelTs + 1000);
   const entry = {
     id,
     title: payload.chapterTitle,
     group: payload.targetExam || 'General',
     order: prev && typeof prev.order === 'number' ? prev.order : (maxOrder + 1),
     hidden: prev ? !!prev.hidden : false,
-    updatedAt: Date.now(),
+    updatedAt: freshUpdatedAt,
     payload
   };
   if (existingIdx >= 0) chapterLibraryCache[existingIdx] = entry;
   else chapterLibraryCache.push(entry);
   if (typeof clearDeletedPackTombstone === 'function') {
-    clearDeletedPackTombstone(currentVaultId || 'default', id);
+    clearDeletedPackTombstone(activeVidForSave, id, freshUpdatedAt);
   }
   putChapterInIDB(entry);
   if (setActive) safeSetStorage(ACTIVE_CH_KEY, id);
@@ -19889,10 +19897,24 @@ function writePackToAnyVaultIDB(vaultId, entry) {
 
 const DELETED_VAULTS_TOMBSTONE_KEY = 'brahmastra_deleted_vaults_v1';
 const DELETED_PACKS_TOMBSTONE_KEY = 'brahmastra_deleted_packs_v1';
+const REVIVED_PACKS_KEY = 'brahmastra_revived_packs_v1';
 const PACK_DELETE_PENDING_KEY = 'brahmastra_pack_delete_pending_v1';
 let __memDeletedVaults = {};
 let __memDeletedPacks = {};
+let __memRevivedPacks = {};
 let __csPackSyncQueued = false;
+
+function getRevivedPacksMap() {
+  try {
+    const raw = safeGetStorage(REVIVED_PACKS_KEY);
+    const parsed = raw ? (JSON.parse(raw) || {}) : {};
+    return Object.assign({}, __memRevivedPacks, parsed);
+  } catch (e) { return Object.assign({}, __memRevivedPacks); }
+}
+function saveRevivedPacksMap(map) {
+  __memRevivedPacks = Object.assign({}, map || {});
+  safeSetStorage(REVIVED_PACKS_KEY, JSON.stringify(__memRevivedPacks));
+}
 
 function makePackSyncKey(vaultId, packId) {
   const vid = vaultId || 'default';
@@ -19923,11 +19945,13 @@ function saveDeletedPacksMap(map) {
 function markPackDeletedTombstone(vaultId, packId) {
   if (!packId) return;
   const fKey = makePackSyncKey(vaultId || 'default', packId);
+  const rev = getRevivedPacksMap();
+  if (rev[fKey]) { delete rev[fKey]; saveRevivedPacksMap(rev); }
   const map = getDeletedPacksMap();
   map[fKey] = Date.now();
   saveDeletedPacksMap(map);
 }
-function clearDeletedPackTombstone(vaultId, packId) {
+function clearDeletedPackTombstone(vaultId, packId, revivedTs) {
   if (!packId) return;
   const fKey = makePackSyncKey(vaultId || 'default', packId);
   const map = getDeletedPacksMap();
@@ -19935,6 +19959,9 @@ function clearDeletedPackTombstone(vaultId, packId) {
     delete map[fKey];
     saveDeletedPacksMap(map);
   }
+  const rev = getRevivedPacksMap();
+  rev[fKey] = Number(revivedTs || Date.now());
+  saveRevivedPacksMap(rev);
 }
 function removePackFromAnyVaultIDB(vaultId, packId) {
   const dbName = (!vaultId || vaultId === 'default') ? 'BrahmastraTitanVaultDB' : ('BrahmastraTitanVaultDB__' + vaultId);
@@ -20129,18 +20156,25 @@ async function syncPacksWithCloud(silent) {
     });
     saveDeletedVaultsMap(mergedDelMap);
 
-    // Merge deleted-pack tombstones across devices so deleted subjects/packs NEVER resurrect
+    // Merge deleted-pack tombstones using CRDT max-timestamp (LWW-Element-Set)
     const localDelPacks = getDeletedPacksMap();
     const remoteDelPacks = (remoteManifest && remoteManifest.deletedPacks) ? remoteManifest.deletedPacks : {};
-    const mergedDelPacks = Object.assign({}, remoteDelPacks, localDelPacks);
-    saveDeletedPacksMap(mergedDelPacks);
+    const revivedPacks = getRevivedPacksMap();
+    const mergedDelPacks = {};
+    const allDelPackKeys = new Set([...Object.keys(remoteDelPacks), ...Object.keys(localDelPacks)]);
+    allDelPackKeys.forEach(fk => {
+      const ts = Math.max(Number(remoteDelPacks[fk] || 0), Number(localDelPacks[fk] || 0));
+      if (ts > 0) mergedDelPacks[fk] = ts;
+    });
 
     // Ensure non-deleted remote Vault Profiles exist locally
     (remoteManifest.profiles || []).forEach(pr => {
       if (pr && pr.id && !mergedDelMap[pr.id]) ensureVaultProfileExists(pr);
     });
 
-    // 2. Collect ALL local packs across ALL Vault Profiles (and purge any remotely tombstoned packs locally)
+    // 2. Collect ALL local packs across ALL Vault Profiles
+    //    CRDT Rule: If user re-loaded a JSON pack (updatedAt > deletedAt OR revived), KEEP it & clear stale tombstone!
+    //    Only purge locally if tombstone is strictly newer than the local pack (and not explicitly revived).
     const profiles = (typeof getVaultProfilesList === 'function') ? getVaultProfilesList() : [{ id: 'default', name: 'Main Vault' }];
     const localIndex = {};
     let localCleaned = 0;
@@ -20149,14 +20183,41 @@ async function syncPacksWithCloud(silent) {
       for (const entry of (packs || [])) {
         if (!entry || !entry.id || !entry.payload) continue;
         const fKey = makePackSyncKey(pr.id, entry.id);
-        if (mergedDelPacks[fKey] || mergedDelMap[pr.id]) {
+        if (mergedDelMap[pr.id]) {
           await removePackFromAnyVaultIDB(pr.id, entry.id);
           localCleaned++;
           continue;
         }
+        const delTs = Number(mergedDelPacks[fKey] || 0);
+        const packTs = Number(entry.updatedAt || 0);
+        const revTs = Number(revivedPacks[fKey] || 0);
+        if (delTs > 0) {
+          // Allow 15s clock-skew grace for an unsynced local revive, while ensuring a genuinely newer remote delete ALWAYS wins
+          const effectiveLocalTs = Math.max(packTs, revTs);
+          const revivedRecently = revTs > 0 && (revTs + 15000 >= delTs);
+          if (effectiveLocalTs > delTs || revivedRecently) {
+            // Re-loaded / newer local pack WINS over older tombstone!
+            delete mergedDelPacks[fKey];
+            if (packTs <= delTs) entry.updatedAt = delTs + 1000;
+          } else {
+            // Genuine remote deletion newer than this local copy -> purge locally
+            await removePackFromAnyVaultIDB(pr.id, entry.id);
+            localCleaned++;
+            continue;
+          }
+        }
         localIndex[fKey] = { vaultId: pr.id, vaultName: pr.name, entry, fKey };
       }
     }
+    // Also respect remote packs that were re-loaded on another device AFTER an older local tombstone
+    Object.keys(remoteManifest.packs || {}).forEach(fk => {
+      const rMeta = remoteManifest.packs[fk];
+      const delTs = Number(mergedDelPacks[fk] || 0);
+      if (delTs > 0 && rMeta && Number(rMeta.updatedAt || 0) > delTs && !localDelPacks[fk]) {
+        delete mergedDelPacks[fk];
+      }
+    });
+    saveDeletedPacksMap(mergedDelPacks);
 
     // 3. PULL missing or newer remote packs into local IndexedDB (strictly skipping tombstoned vaults & packs)
     let pulled = 0;
@@ -20288,6 +20349,10 @@ async function syncPacksWithCloud(silent) {
     }
 
     safeSetStorage(PACK_DELETE_PENDING_KEY, '');
+    // Clear synced revive markers once Gist manifest is updated so future remote deletes are never blocked
+    if (Object.keys(revivedPacks).length > 0) {
+      saveRevivedPacksMap({});
+    }
 
     if (pulled > 0 || localCleaned > 0) {
       const refreshedLib = await loadLibraryFromIDB();
