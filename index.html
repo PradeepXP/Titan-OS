@@ -6065,6 +6065,482 @@ body[data-universe="chat"].genie-speaker-open .guru-live-dock.is-dragging-dock {
   font-size: 0.84rem;
   padding: 30px 16px;
 }
+
+/* === BATCH SMART CAPSULE (ZERO-SPOILER WARMUP + AUTO-PACK SMART NOTEBOOK) === */
+.batch-smart-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  flex-wrap: wrap;
+}
+.bsn-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 0.79rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border: 1.3px solid var(--border);
+  background: var(--opt-bg);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  line-height: 1.1;
+}
+.bsn-pill-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+}
+.bsn-pill-btn:active { transform: scale(0.97); }
+.bsn-pill-btn.bsn-warmup-btn {
+  background: linear-gradient(135deg, var(--hook-bg), var(--opt-bg));
+  border-color: var(--hook-bd);
+}
+body.theme-night .bsn-pill-btn.bsn-warmup-btn {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(30, 41, 59, 0.85));
+  border-color: rgba(245, 158, 11, 0.36);
+}
+.bsn-pill-btn.bsn-warmup-btn.is-warmed {
+  border-color: var(--ok-bd);
+}
+.bsn-pill-btn.bsn-notes-btn {
+  background: linear-gradient(135deg, var(--accent-soft), var(--opt-bg));
+  border-color: var(--fc-node-bd);
+}
+body.theme-night .bsn-pill-btn.bsn-notes-btn {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(30, 41, 59, 0.85));
+  border-color: rgba(96, 165, 250, 0.35);
+}
+.bsn-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+.bsn-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #F59E0B;
+  box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65);
+  animation: bsnPulseDot 1.3s infinite;
+  display: none;
+}
+.bsn-pill-btn.is-generating .bsn-live-dot { display: inline-block; }
+@keyframes bsnPulseDot {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65); }
+  70% { transform: scale(1.1); box-shadow: 0 0 0 7px rgba(245, 158, 11, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+
+.bsn-bg-hint {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.bsn-bg-hint.visible { display: flex; }
+.bsn-bg-hint button {
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+  font-size: 0.78rem;
+}
+
+/* Editorial Full-Comfort Overlay Modals (Warmup + Pack Notebook) */
+.bsn-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2400;
+  background: rgba(15, 23, 42, 0.54);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+.bsn-overlay.open { display: flex; animation: bsnFadeIn 0.2s ease; }
+@keyframes bsnFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.bsn-sheet {
+  width: 100%;
+  max-width: 720px;
+  max-height: 88dvh;
+  background: var(--card);
+  color: var(--ink);
+  border: 1.5px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.34);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: bsnSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes bsnSlideUp { from { opacity: 0; transform: translateY(16px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+.bsn-head {
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--bg);
+}
+.bsn-eyebrow {
+  font-size: 0.69rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+.bsn-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.28;
+}
+.bsn-sub {
+  margin: 3px 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.bsn-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--opt-bg);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.bsn-close-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.bsn-body {
+  padding: 18px 20px 22px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  flex: 1;
+  font-size: 0.96rem;
+  line-height: 1.72;
+}
+.bsn-body .guru-rich-card {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.bsn-foot {
+  padding: 12px 18px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.bsn-btn-sec {
+  padding: 8px 13px;
+  border-radius: 10px;
+  border: 1.2px solid var(--border);
+  background: var(--opt-bg);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.bsn-btn-sec:hover { border-color: var(--accent); color: var(--accent); }
+.bsn-btn-pri {
+  padding: 9px 18px;
+  border-radius: 11px;
+  border: none;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+}
+.bsn-btn-pri:hover { filter: brightness(1.06); }
+
+/* Pack Notebook Batch Pill Strip */
+.bsn-batch-strip {
+  display: flex;
+  gap: 7px;
+  padding: 10px 18px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+  scrollbar-width: none;
+}
+.bsn-batch-strip::-webkit-scrollbar { display: none; }
+.bsn-batch-tab {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.3px solid var(--border);
+  background: var(--opt-bg);
+  color: var(--ink);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.bsn-batch-tab.active {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22);
+}
+.bsn-tab-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--border);
+}
+.bsn-batch-tab.has-note .bsn-tab-dot { background: #10B981; }
+.bsn-batch-tab.is-gen .bsn-tab-dot { background: #F59E0B; animation: bsnPulseDot 1.2s infinite; }
+.bsn-batch-tab.active .bsn-tab-dot { background: #FFFFFF; }
+
+.bsn-subtabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+.bsn-subtab-btn {
+  padding: 6px 12px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.bsn-subtab-btn.active {
+  background: var(--opt-bg);
+  color: var(--ink);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+.bsn-loading-box {
+  padding: 28px 14px;
+  text-align: center;
+  color: var(--muted);
+}
+.bsn-spinner {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  animation: spotlightSpin 0.85s linear infinite;
+  margin: 0 auto 12px;
+}
+.bsn-empty-card {
+  padding: 24px 18px;
+  border-radius: 16px;
+  border: 1.5px dashed var(--border);
+  background: var(--bg);
+  text-align: center;
+}
+.bsn-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.bsn-acc-chip {
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+  border: 1px solid var(--ok-bd);
+}
+@media (max-width: 520px) {
+  .bsn-overlay { padding: 8px; align-items: flex-end; }
+  .bsn-sheet { max-height: 90dvh; border-radius: 22px 22px 14px 14px; }
+  .bsn-head { padding: 14px 15px 12px; }
+  .bsn-body { padding: 15px 15px 20px; font-size: 0.94rem; }
+}
+
+/* === 10/10 EXTREME READING COMFORT, AUDIO PILL, SEARCH & VISUAL SVG CARD === */
+.bsn-read-prog {
+  height: 2.5px;
+  width: 100%;
+  background: transparent;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.bsn-read-prog-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), #10B981);
+  transition: width 0.12s ease-out;
+}
+.bsn-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+  flex-wrap: wrap;
+}
+.bsn-tool-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.bsn-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1.2px solid var(--border);
+  background: var(--opt-bg);
+  color: var(--ink);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  line-height: 1.1;
+}
+.bsn-mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+.bsn-mini-btn.is-speaking {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.28);
+}
+.bsn-readtime-chip {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+.bsn-search-wrap {
+  padding: 8px 18px 0;
+  background: var(--card);
+}
+.bsn-search-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 13px;
+  border-radius: 12px;
+  border: 1.3px solid var(--border);
+  background: var(--opt-bg);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.bsn-search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+.bsn-search-results {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.bsn-search-results.visible { display: flex; }
+.bsn-search-hit {
+  text-align: left;
+  padding: 10px 13px;
+  border-radius: 12px;
+  border: 1.2px solid var(--border);
+  background: var(--opt-bg);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+.bsn-search-hit:hover { border-color: var(--accent); transform: translateY(-1px); }
+.bsn-search-hit-title { font-size: 0.78rem; font-weight: 800; color: var(--accent); margin-bottom: 3px; }
+.bsn-search-hit-snip { font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
+.bsn-visual-card {
+  margin: 14px 0;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1.3px solid var(--border);
+  background: var(--opt-bg);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+body.theme-night .bsn-visual-card {
+  background: rgba(15, 23, 42, 0.65);
+  border-color: rgba(148, 163, 184, 0.22);
+}
+.bsn-visual-cap {
+  font-size: 0.71rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.bsn-visual-card svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+}
+
+
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
 </head>
@@ -6296,6 +6772,18 @@ body[data-universe="chat"].genie-speaker-open .guru-live-dock.is-dragging-dock {
     </div>
 
     <div class="batch-stepper" id="batch-stepper"></div>
+    <div class="batch-smart-bar no-print" id="batch-smart-bar">
+      <button type="button" class="bsn-pill-btn bsn-warmup-btn" id="btn-bsn-warmup" title="Quiz से पहले इस Batch का Zero-Spoiler Story Warmup पढ़ें">
+        <span>🌱</span>
+        <span id="bsn-warmup-label">Warmup (Q1–Q10)</span>
+      </button>
+      <button type="button" class="bsn-pill-btn bsn-notes-btn" id="btn-bsn-notebook" title="इस JSON Pack के ऑटो-सेव्ड Batch Smart Notes खोलें">
+        <span class="bsn-live-dot" id="bsn-live-dot"></span>
+        <span>📒</span>
+        <span>Pack Notes</span>
+        <span class="bsn-count-badge" id="bsn-notes-count">0</span>
+      </button>
+    </div>
   </section>
 
   <!-- Zen Water-Glass Sticky Scenic Mini-World (50px Mobile / 66px iPad Cinema Strip) -->
@@ -6410,6 +6898,10 @@ body[data-universe="chat"].genie-speaker-open .guru-live-dock.is-dragging-dock {
     <div class="confetti-layer" id="confetti-layer"></div>
     <h2 style="margin:0 0 6px; font-size:1.15rem;" id="batch-done-title">🎉 Batch 1 Complete!</h2>
     <p style="margin:0 0 12px; font-size:0.9rem; font-weight:600;" id="batch-done-stats"></p>
+    <div class="bsn-bg-hint" id="bsn-complete-hint">
+      <span id="bsn-complete-hint-txt">✨ इस Batch के Smart Notes background में तैयार हो रहे हैं...</span>
+      <button type="button" id="btn-bsn-open-from-complete">📒 खोलें</button>
+    </div>
     <button type="button" class="big-cta" id="btn-unlock-next-batch">🚀 Unlock Next 10 Questions ➔</button>
     <button type="button" class="skip-gate-btn" id="btn-jump-unatt-helper" style="display:none;">⏳ पहले छूटे हुए (Unattempted) सवाल पर जाएँ ↑</button>
   </section>
@@ -12753,6 +13245,7 @@ function updateBatchCompleteCard() {
 
   // STATE 1: STRICTLY ZERO PENDING (Wrong=0, Star=0, Unattempted=0) -> 100% MASTERED!
   if (pendingIds.length === 0) {
+    if (typeof window.__bsnTriggerAutoPostBatchNote === 'function') window.__bsnTriggerAutoPostBatchNote(batchIdx, wrongIds);
     jumpBtn.style.display = 'none';
     if (hasMoreBatches) {
       const nextStart = (batchIdx + 1) * BATCH_SIZE + 1;
@@ -13046,6 +13539,7 @@ function updateSafariAndStats(animateCreature, wasCorrect) {
   document.getElementById('safari-round-label').textContent = `Round: ${answered}/${totalInRound} | 🔥 ${appState.currentStreak} | 💯 ${acc}%`;
 
   document.getElementById('safari-fill').style.width = batchPct + '%';
+  if (typeof window.__bsnRefreshBar === 'function') window.__bsnRefreshBar();
   document.getElementById('goal-trophy').classList.toggle('reached', batchPct >= 100);
 
   const getBiomeForCreature = (cid) => {
@@ -13454,6 +13948,8 @@ function unlockNextBatchWithAnimation() {
   const nextComp = getCurrentCompanion(nextIdx);
   const nextStart = nextIdx * BATCH_SIZE + 1;
   const nextEnd = Math.min(appState.activeRoundPool.length, (nextIdx + 1) * BATCH_SIZE);
+
+  if (typeof window.__bsnTriggerAutoPostBatchNote === 'function') window.__bsnTriggerAutoPostBatchNote(currIdx, []);
 
   // COMMIT NEXT BATCH IMMEDIATELY so in-flight Cloud Sync can NEVER revert currentBatchIndex!
   appState.currentBatchIndex = nextIdx;
@@ -16085,6 +16581,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   let pdfVoiceAutoPlay = true, pdfBusy = false, pdfTutorHistory = [];
   let pdfCurrentDocNotes = [], docAudioState = 'idle', docLastReplyText = '';
   let __pdfMemVault = [];
+
+  window.__titanBatchApi = { callText: callTitanMultimodal, callStream: callTitanMultimodalStream, renderRich: renderColorfulGuruCard, hasKey: () => { try { return !!sanitizeTitanApiKey((getVoiceConfig() || {}).apiKey); } catch (e) { return false; } }, openKeyModal: () => { try { if (typeof openVoiceModal === 'function') openVoiceModal(); } catch (e) {} } };
 
   function openPdfDB() {
     return new Promise((resolve, reject) => {
@@ -19633,5 +20131,930 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 })();
 </script>
+
+<!-- === BATCH ZERO-SPOILER CURIOSITY WARMUP SHEET === -->
+<div class="bsn-overlay no-print" id="bsn-warmup-modal" role="dialog" aria-modal="true" aria-labelledby="bsn-warmup-title">
+  <div class="bsn-sheet">
+    <div class="bsn-head">
+      <div>
+        <div class="bsn-eyebrow" id="bsn-warmup-eyebrow">BATCH 1 · Q1–Q10 · ZERO-SPOILER WARMUP</div>
+        <h3 class="bsn-title" id="bsn-warmup-title">क्यों ज़रूरी है यह Batch समझना?</h3>
+        <p class="bsn-sub" id="bsn-warmup-sub">असली ज़िंदगी से जुड़ी कहानी — बिना एक भी Answer leak किए</p>
+      </div>
+      <button type="button" class="bsn-close-btn" id="btn-bsn-warmup-close" aria-label="Close">✕</button>
+    </div>
+    <div class="bsn-read-prog"><div class="bsn-read-prog-fill" id="bsn-warmup-prog"></div></div>
+    <div class="bsn-toolbar">
+      <div class="bsn-tool-group">
+        <button type="button" class="bsn-mini-btn" id="btn-bsn-warmup-listen">🔊 सुनो</button>
+        <button type="button" class="bsn-mini-btn" id="btn-bsn-warmup-copy">📋 Copy</button>
+        <span class="bsn-readtime-chip" id="bsn-warmup-readtime">~1 min read</span>
+      </div>
+      <div class="bsn-tool-group">
+        <button type="button" class="bsn-mini-btn bsn-font-dec" title="Smaller text">A−</button>
+        <button type="button" class="bsn-mini-btn bsn-font-inc" title="Larger text">A+</button>
+      </div>
+    </div>
+    <div class="bsn-body" id="bsn-warmup-body">
+      <div class="bsn-loading-box">
+        <div class="bsn-spinner"></div>
+        <div>कहानी बुनी जा रही है...</div>
+      </div>
+    </div>
+    <div class="bsn-foot">
+      <button type="button" class="bsn-btn-sec" id="btn-bsn-warmup-regen">↻ नया अंदाज़</button>
+      <button type="button" class="bsn-btn-pri" id="btn-bsn-warmup-start">🚀 अब Quiz खेलो →</button>
+    </div>
+  </div>
+</div>
+
+<!-- === PER-PACK PERMANENT SMART NOTEBOOK MODAL === -->
+<div class="bsn-overlay no-print" id="bsn-notebook-modal" role="dialog" aria-modal="true" aria-labelledby="bsn-nb-title">
+  <div class="bsn-sheet">
+    <div class="bsn-head">
+      <div>
+        <div class="bsn-eyebrow" id="bsn-nb-eyebrow">PACK SMART NOTEBOOK</div>
+        <h3 class="bsn-title" id="bsn-nb-title">Smart Revision Notes</h3>
+        <p class="bsn-sub" id="bsn-nb-sub">हर पूरा किया गया Batch अपने आप यहाँ जुड़ता जाएगा</p>
+      </div>
+      <button type="button" class="bsn-close-btn" id="btn-bsn-nb-close" aria-label="Close">✕</button>
+    </div>
+    <div class="bsn-read-prog"><div class="bsn-read-prog-fill" id="bsn-nb-prog"></div></div>
+    <div class="bsn-search-wrap">
+      <input type="search" class="bsn-search-input" id="bsn-nb-search" placeholder="🔍 इस Pack के सभी Saved Notes में खोजें (जैसे LSF, Article 123, M20)..." autocomplete="off">
+    </div>
+    <div class="bsn-batch-strip" id="bsn-batch-strip"></div>
+    <div class="bsn-toolbar">
+      <div class="bsn-tool-group">
+        <button type="button" class="bsn-mini-btn" id="btn-bsn-nb-listen">🔊 सुनो</button>
+        <button type="button" class="bsn-mini-btn" id="btn-bsn-nb-copy">📋 Copy</button>
+        <span class="bsn-readtime-chip" id="bsn-nb-readtime">~1 min read</span>
+      </div>
+      <div class="bsn-tool-group">
+        <button type="button" class="bsn-mini-btn bsn-font-dec" title="Smaller text">A−</button>
+        <button type="button" class="bsn-mini-btn bsn-font-inc" title="Larger text">A+</button>
+      </div>
+    </div>
+    <div class="bsn-body" id="bsn-nb-body"></div>
+    <div class="bsn-foot">
+      <button type="button" class="bsn-btn-sec" id="btn-bsn-nb-print">🖨️ Print / Save Pack Notes</button>
+      <button type="button" class="bsn-btn-sec" id="btn-bsn-nb-regen">↻ इस Batch को फिर से बनाओ</button>
+    </div>
+  </div>
+</div>
+
+
+<script>
+/* ============================================================================
+   BATCH SMART CAPSULE ENGINE (ZERO-SPOILER WARMUP + AUTO-PACK SMART NOTEBOOK)
+   100% Isolated IndexedDB (BrahmastraBatchNotesDB), Streaming UI, Auto-Bg Gen
+============================================================================ */
+(function initBatchSmartNotebookEngine() {
+  const BSN_DB_NAME = 'BrahmastraBatchNotesDB';
+  const BSN_STORE   = 'packNotes';
+  const inFlightNotes = new Set();
+  const inFlightWarmups = new Set();
+  let dbPromise = null;
+  const memCache = Object.create(null);
+  let activeNotebookBatchIdx = 0;
+  let activeNotebookSubTab = 'note'; // 'note' | 'warmup'
+  let activeWarmupBatchIdx = 0;
+
+  function openBsnDB() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise((resolve, reject) => {
+      try {
+        const req = window.indexedDB.open(BSN_DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(BSN_STORE)) {
+            db.createObjectStore(BSN_STORE, { keyPath: 'packKey' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      } catch (err) { reject(err); }
+    });
+    return dbPromise;
+  }
+
+  function getCurrentPackKey() {
+    try {
+      if (typeof STORAGE_KEY === 'string' && STORAGE_KEY) return STORAGE_KEY;
+    } catch (e) {}
+    const title = (typeof currentPayload !== 'undefined' && currentPayload && currentPayload.chapterTitle) ? currentPayload.chapterTitle : 'default_pack';
+    return 'pack_' + title.slice(0, 80);
+  }
+
+  function getCurrentPackTitle() {
+    try {
+      if (typeof currentPayload !== 'undefined' && currentPayload && currentPayload.chapterTitle) return currentPayload.chapterTitle;
+    } catch (e) {}
+    return 'Current Study Pack';
+  }
+
+  async function loadPackRecord(packKey) {
+    if (memCache[packKey]) return memCache[packKey];
+    try {
+      const db = await openBsnDB();
+      const rec = await new Promise((resolve) => {
+        const tx = db.transaction(BSN_STORE, 'readonly');
+        const req = tx.objectStore(BSN_STORE).get(packKey);
+        req.onsuccess = () => resolve(req.result || { packKey, packTitle: getCurrentPackTitle(), batches: {} });
+        req.onerror = () => resolve({ packKey, packTitle: getCurrentPackTitle(), batches: {} });
+      });
+      memCache[packKey] = rec;
+      return rec;
+    } catch (e) {
+      return { packKey, packTitle: getCurrentPackTitle(), batches: {} };
+    }
+  }
+
+  async function savePackRecord(rec) {
+    try {
+      rec.updatedAt = Date.now();
+      memCache[rec.packKey] = rec;
+      const db = await openBsnDB();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(BSN_STORE, 'readwrite');
+        tx.objectStore(BSN_STORE).put(rec);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch (e) {}
+  }
+
+  function getBatchQuestionsByIdx(batchIdx) {
+    try {
+      const pool = (typeof appState !== 'undefined' && appState && Array.isArray(appState.activeRoundPool) && appState.activeRoundPool.length)
+        ? appState.activeRoundPool
+        : (typeof QUIZ_DATA !== 'undefined' ? QUIZ_DATA.map(q => q.id) : []);
+      const bSize = (typeof BATCH_SIZE === 'number' && BATCH_SIZE > 0) ? BATCH_SIZE : 10;
+      const totalBatches = Math.max(1, Math.ceil(pool.length / bSize));
+      const safeIdx = Math.max(0, Math.min(totalBatches - 1, batchIdx));
+      const start = safeIdx * bSize;
+      const sliceIds = pool.slice(start, start + bSize);
+      const qMap = new Map((typeof QUIZ_DATA !== 'undefined' ? QUIZ_DATA : []).map(q => [q.id, q]));
+      const qs = sliceIds.map((id, i) => ({ num: start + i + 1, q: qMap.get(id) })).filter(x => !!x.q);
+      return {
+        batchIdx: safeIdx,
+        totalBatches,
+        startNum: start + 1,
+        endNum: start + sliceIds.length,
+        sliceIds,
+        qs
+      };
+    } catch (e) {
+      return { batchIdx: 0, totalBatches: 1, startNum: 1, endNum: 0, sliceIds: [], qs: [] };
+    }
+  }
+
+  function hasGeminiKeyConfigured() {
+    try {
+      if (window.__titanBatchApi && typeof window.__titanBatchApi.hasKey === 'function') {
+        return !!window.__titanBatchApi.hasKey();
+      }
+      if (typeof getVoiceConfig === 'function') {
+        const cfg = getVoiceConfig();
+        return !!(cfg && cfg.apiKey && cfg.apiKey.trim().length > 10);
+      }
+      return false;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function buildWarmupSystemPrompt() {
+    return `तुम एक बेहद संवेदनशील, ज़मीन से जुड़े हुए और गजब के किस्सागो (storyteller) बड़े भाई / मेंटर हो जो पहली बार किसी विषय को छूने वाले छात्र के भीतर सच्ची जिज्ञासा (curiosity) और "यह जानना मेरी ज़िंदगी और करियर के लिए क्यों ज़रूरी है" वाली आग जगाते हो।
+
+अटल नियम (कभी मत तोड़ना):
+1. ZERO-SPOILER LOCK (100% सख्त): तुम्हें नीचे दिए गए Batch के सवालों का सिर्फ़ background context दिया जा रहा है। तुम्हें **एक भी सवाल का exact answer, option, सटीक संख्या, सटीक Article/Schedule नंबर, सटीक IS Code मान या सीधा जवाब नहीं बताना है**। जिज्ञासा को ऐसे खुले मोड़ पर छोड़ो कि पढ़ते ही छात्र का मन करे — "अभी quiz खोलकर खुद crack करता हूँ!"
+2. ADAPTIVE SUBJECT FLAVOR: इन सवालों का विषय खुद पहचानो (जैसे Civil site, Polity/संविधान, Science, Reasoning, History, Pharmacy आदि) और उसी के हिसाब से सबसे असरदार, ultra-realistic रोज़मर्रा का भारतीय माहौल / कहानी चुनो — ताकि पढ़ते ही दिमाग़ में फ़िल्म चलने लगे और अंदर से "वाह, इसलिए यह जानना ज़रूरी है!" वाली ऊर्जा आए।
+3. ZERO AI META-NOISE: कोई "नमस्ते छात्र", कोई "इस warmup में हम जानेंगे", कोई AI वाली भारी-भरकम heading, कोई तकिया-कलाम या बनावटी तारीफ़ मत लिखना। सीधी, सजीव, दिल को छूने वाली बातचीत से शुरुआत करो।
+4. SCRIPT RULE: पूरी बातचीत सरल, प्राकृतिक **देवनागरी हिंदी** में लिखो और सभी English/Technical शब्द शुद्ध **English Latin script** में (जैसे \`Concrete\`, \`Article\`, \`Series\`, \`Receptor\`) रखो — किसी भी English शब्द को देवनागरी में मत लिखना।
+5. LENGTH & RHYTHM: न ज़्यादा लंबा बोरिंग निबंध, न अधूरा छोटा। लगभग 220–380 शब्दों में 2–3 छोटे-छोटे crisp पैराग्राफ और 2–3 curiosity सवालों के साथ ऐसा बांध दो कि पढ़ते ही quiz खेलने का जोश आ जाए।`;
+  }
+
+  function buildPostBatchNotesSystemPrompt() {
+    return `तुम एक बेहतरीन, अनुभवी और बेहद साफ़-सुथरे editorial नोट्स लिखने वाले मेंटर हो। छात्र ने अभी-अभी एक Batch के सवाल हल किए हैं। तुम्हें इस Batch का ऐसा **Permanent Pocket Revision Note** बनाना है जिसे Exam से एक रात पहले 2 मिनट में पलटकर सारे concepts, traps और memory hooks सीधे Exam Hall के pressure तक याद रहें।
+
+अटल नियम:
+1. ZERO AI META-NOISE: कोई introduction ("यहाँ आपके नोट्स हैं"), कोई conclusion, कोई बनावटी AI heading या तकिया-कलाम नहीं। सीधा मुद्दे की बात और crystal-clear structure।
+2. WRONG-FIRST DEPTH: जिन सवालों पर छात्र फँसा या गलत हुआ ([FOCUS — WRONG/TRICKY]), उन्हें बिल्कुल ज़ीरो से एक बेहद सटीक रोज़मर्रा के देसी उदाहरण, **Examiner Trap** और **अनोखे Phonetic / Visual / Pattern Memory Hook** के साथ गहराई से पक्का करो। जो सवाल पहले ही सही हुए ([MASTERED]), उनके लिए 1-2 लाइन का crisp high-yield revision bullet रखो।
+3. MIXED-TOPIC CLEAN STRUCTURE: अगर Batch के सवाल अलग-अलग topics के हैं, तो खिचड़ी बिल्कुल मत बनाना — उन्हें साफ़ numbered micro-cards या 2–3 छोटे topic clusters में बाँटकर लिखो। जहाँ तुलना (comparison) या sequence हो, वहाँ छोटा **Markdown Table** या **Arrow Flowchart (\`A → B → C\`)** ज़रूर दो।
+4. SCRIPT RULE: पूरी व्याख्या सरल **देवनागरी हिंदी** में लिखो और हर English/Technical शब्द, कोड, फ़ॉर्मूला, यूनिट और मान शुद्ध **English Latin script** में (key terms को backticks में) रखो — एक भी English शब्द देवनागरी में नहीं।
+5. 1 VISUAL MICRO-DIAGRAM (OPTIONAL HIGH-IMPACT): इस Batch के सबसे महत्वपूर्ण या कठिन concept के लिए — जहाँ चित्र से बात 10x जल्दी समझ आए (जैसे cross-section, flow diagram, curve, Venn या hierarchy) — ठीक ONE clean, self-contained animated \`<svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg">...</svg>\` को \`[[VISUAL_SVG]]\` और \`[[/VISUAL_SVG]]\` tags के बीच रखो (साफ़ 13-15px sans-serif labels, zero overlapping text, light/dark दोनों पर readable colors)। अगर पूरा batch सिर्फ़ एक-लाइन के dates/names का हो तो SVG मत बनाओ।`;
+  }
+
+  const BSN_FONT_KEY = 'brahmastra_bsn_font_px';
+  let bsnFontPx = 15.5;
+  try {
+    const savedF = parseFloat(localStorage.getItem(BSN_FONT_KEY));
+    if (savedF >= 13 && savedF <= 22) bsnFontPx = savedF;
+  } catch (e) {}
+
+  function applyBsnFontSize() {
+    ['bsn-warmup-body', 'bsn-nb-body'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.fontSize = bsnFontPx + 'px';
+    });
+  }
+
+  function estimateReadTimeLabel(rawText) {
+    const clean = String(rawText || '').replace(/\[\[VISUAL_SVG\]\][\s\S]*?\[\[\/VISUAL_SVG\]\]/gi, '').replace(/[#*`>_~|]/g, ' ');
+    const words = clean.trim().split(/\s+/).filter(Boolean).length;
+    if (!words) return '—';
+    const mins = Math.max(1, Math.round(words / 170));
+    return `~${mins} min read`;
+  }
+
+  function stripToSpokenText(rawText) {
+    return String(rawText || '')
+      .replace(/\[\[VISUAL_SVG\]\][\s\S]*?\[\[\/VISUAL_SVG\]\]/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/```[\s\S]*?```/g, ' ')
+      .replace(/[#*`_~|>]/g, ' ')
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  // Single-Voice Storytelling Engine for Warmup & Smart Notes (Pause / Resume / Zero Overlap)
+  let __bsnSpeakGen = 0;
+  let __bsnSpeakState = 'idle'; // 'idle' | 'playing' | 'paused'
+  let __bsnSpeakTargetBtnId = null;
+
+  function syncBsnAudioButtons() {
+    ['btn-bsn-warmup-listen', 'btn-bsn-nb-listen'].forEach(id => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      if (__bsnSpeakTargetBtnId === id && __bsnSpeakState === 'playing') {
+        btn.classList.add('is-speaking');
+        btn.textContent = '⏸ Pause';
+      } else if (__bsnSpeakTargetBtnId === id && __bsnSpeakState === 'paused') {
+        btn.classList.add('is-speaking');
+        btn.textContent = '▶ Resume';
+      } else {
+        btn.classList.remove('is-speaking');
+        btn.textContent = '🔊 सुनो';
+      }
+    });
+  }
+
+  function stopBsnStoryVoice() {
+    __bsnSpeakGen++;
+    __bsnSpeakState = 'idle';
+    __bsnSpeakTargetBtnId = null;
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    syncBsnAudioButtons();
+  }
+
+  function pickIndianStoryVoice() {
+    try {
+      const voices = (window.speechSynthesis && window.speechSynthesis.getVoices) ? window.speechSynthesis.getVoices() : [];
+      return voices.find(v => /hi[-_]?IN/i.test(v.lang) && /google|natural|swara|madhur/i.test(v.name))
+        || voices.find(v => /hi[-_]?IN/i.test(v.lang))
+        || voices.find(v => /en[-_]?IN/i.test(v.lang))
+        || null;
+    } catch (e) { return null; }
+  }
+
+  function toggleBsnStoryVoice(btnId, rawText) {
+    if (!window.speechSynthesis) {
+      if (typeof showToast === 'function') showToast('इस browser में voice playback उपलब्ध नहीं है।');
+      return;
+    }
+    if (__bsnSpeakTargetBtnId === btnId && __bsnSpeakState === 'playing') {
+      try { window.speechSynthesis.pause(); } catch (e) {}
+      __bsnSpeakState = 'paused';
+      syncBsnAudioButtons();
+      return;
+    }
+    if (__bsnSpeakTargetBtnId === btnId && __bsnSpeakState === 'paused') {
+      try { window.speechSynthesis.resume(); } catch (e) {}
+      __bsnSpeakState = 'playing';
+      syncBsnAudioButtons();
+      return;
+    }
+    const spoken = stripToSpokenText(rawText);
+    if (!spoken) {
+      if (typeof showToast === 'function') showToast('सुनने के लिए अभी कोई text नहीं है।');
+      return;
+    }
+    stopBsnStoryVoice();
+    const myGen = ++__bsnSpeakGen;
+    __bsnSpeakTargetBtnId = btnId;
+    __bsnSpeakState = 'playing';
+    syncBsnAudioButtons();
+
+    const chunks = spoken.match(/[^।.!?\n]+[।.!?\n]*/g) || [spoken];
+    const voice = pickIndianStoryVoice();
+    let idx = 0;
+
+    function speakNext() {
+      if (myGen !== __bsnSpeakGen) return;
+      if (idx >= chunks.length) {
+        __bsnSpeakState = 'idle';
+        __bsnSpeakTargetBtnId = null;
+        syncBsnAudioButtons();
+        return;
+      }
+      const part = chunks[idx++].trim();
+      if (!part) { speakNext(); return; }
+      const u = new SpeechSynthesisUtterance(part);
+      u.lang = voice ? voice.lang : 'hi-IN';
+      if (voice) u.voice = voice;
+      u.rate = 0.98;
+      u.pitch = 1.0;
+      u.onend = () => { if (myGen === __bsnSpeakGen) speakNext(); };
+      u.onerror = () => { if (myGen === __bsnSpeakGen) { stopBsnStoryVoice(); } };
+      try { window.speechSynthesis.speak(u); } catch (e) { stopBsnStoryVoice(); }
+    }
+    speakNext();
+  }
+
+  function copyBsnText(rawText) {
+    const clean = stripToSpokenText(rawText);
+    if (!clean) {
+      if (typeof showToast === 'function') showToast('Copy करने के लिए अभी कोई text नहीं है।');
+      return;
+    }
+    const done = () => { if (typeof showToast === 'function') showToast('📋 Notes copy हो गए!'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(clean).then(done).catch(() => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = clean; ta.style.cssText = 'position:fixed;opacity:0;';
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+          document.body.removeChild(ta); done();
+        } catch (e) {}
+      });
+    } else {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = clean; ta.style.cssText = 'position:fixed;opacity:0;';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+        document.body.removeChild(ta); done();
+      } catch (e) {}
+    }
+  }
+
+  function sanitizeVisualSvg(svgStr) {
+    return String(svgStr || '')
+      .replace(/<script[\s\S]*?<\/script>/gi, '')
+      .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+  }
+
+  function renderRichContent(rawText) {
+    const src = String(rawText || '');
+    const svgs = [];
+    const stripped = src.replace(/\[\[VISUAL_SVG\]\]([\s\S]*?)\[\[\/VISUAL_SVG\]\]/gi, (_, inner) => {
+      const m = inner.match(/<svg[\s\S]*?<\/svg>/i);
+      if (!m) return '';
+      const token = `BSN_SVG_SLOT_${svgs.length}_END`;
+      svgs.push(`<div class="bsn-visual-card"><div class="bsn-visual-cap">⚡ Visual Micro-Diagram</div>${sanitizeVisualSvg(m[0])}</div>`);
+      return '\n\n' + token + '\n\n';
+    });
+
+    let rendered = '';
+    if (window.__titanBatchApi && typeof window.__titanBatchApi.renderRich === 'function') {
+      rendered = window.__titanBatchApi.renderRich(stripped);
+    } else {
+      const esc = stripped.replace(/[&<>]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[c]));
+      rendered = '<div style="white-space:pre-wrap;">' + esc + '</div>';
+    }
+    svgs.forEach((cardHtml, i) => {
+      rendered = rendered.replace(new RegExp(`(?:<p>)?BSN_SVG_SLOT_${i}_END(?:</p>)?`, 'g'), cardHtml);
+    });
+    return rendered;
+  }
+
+  let currentWarmupRawText = '';
+  let currentNotebookRawText = '';
+
+  async function refreshSmartBarUi() {
+    const bar = document.getElementById('batch-smart-bar');
+    if (!bar) return;
+    const isBatchMode = (typeof appState !== 'undefined' && appState && appState.viewMode === 'batch' && !appState.cbtMode && (typeof srsReviewActive === 'undefined' || !srsReviewActive));
+    bar.style.display = isBatchMode ? 'flex' : 'none';
+    if (!isBatchMode) return;
+
+    const info = getBatchQuestionsByIdx(typeof appState !== 'undefined' ? appState.currentBatchIndex : 0);
+    const warmupLbl = document.getElementById('bsn-warmup-label');
+    const warmupBtn = document.getElementById('btn-bsn-warmup');
+    const notesBtn = document.getElementById('btn-bsn-notebook');
+    const countEl = document.getElementById('bsn-notes-count');
+
+    if (warmupLbl) warmupLbl.textContent = `Warmup (Q${info.startNum}–Q${info.endNum})`;
+
+    const packKey = getCurrentPackKey();
+    const rec = await loadPackRecord(packKey);
+    const batches = rec.batches || {};
+    const savedCount = Object.values(batches).filter(b => b && b.noteText).length;
+    const curBatchRec = batches['b_' + info.batchIdx];
+
+    if (warmupBtn) warmupBtn.classList.toggle('is-warmed', !!(curBatchRec && curBatchRec.warmupText));
+    if (countEl) countEl.textContent = String(savedCount);
+
+    const anyGenerating = Array.from(inFlightNotes).some(k => k.startsWith(packKey + '::'));
+    if (notesBtn) notesBtn.classList.toggle('is-generating', anyGenerating);
+
+    // Update hint inside batch-complete-card if visible
+    const hintBox = document.getElementById('bsn-complete-hint');
+    const hintTxt = document.getElementById('bsn-complete-hint-txt');
+    if (hintBox && hintTxt) {
+      const bKey = 'b_' + info.batchIdx;
+      const isCurGen = inFlightNotes.has(packKey + '::' + bKey);
+      const hasCurNote = !!(batches[bKey] && batches[bKey].noteText);
+      if (isCurGen) {
+        hintBox.classList.add('visible');
+        hintTxt.textContent = `✨ Batch ${info.batchIdx + 1} (Q${info.startNum}–Q${info.endNum}) के Smart Notes background में बन रहे हैं...`;
+      } else if (hasCurNote) {
+        hintBox.classList.add('visible');
+        hintTxt.textContent = `📒 Batch ${info.batchIdx + 1} (Q${info.startNum}–Q${info.endNum}) Smart Notes Pack Notebook में save हो गए!`;
+      } else {
+        hintBox.classList.remove('visible');
+      }
+    }
+  }
+
+  async function generateWarmupForBatch(batchIdx, forceRegen) {
+    const packKey = getCurrentPackKey();
+    const packTitle = getCurrentPackTitle();
+    const info = getBatchQuestionsByIdx(batchIdx);
+    const bKey = 'b_' + info.batchIdx;
+    const bodyEl = document.getElementById('bsn-warmup-body');
+    const eyeEl = document.getElementById('bsn-warmup-eyebrow');
+    const titleEl = document.getElementById('bsn-warmup-title');
+    if (eyeEl) eyeEl.textContent = `BATCH ${info.batchIdx + 1} · Q${info.startNum}–Q${info.endNum} · ZERO-SPOILER WARMUP`;
+    if (titleEl) titleEl.textContent = packTitle;
+
+    const rec = await loadPackRecord(packKey);
+    rec.packTitle = packTitle;
+    rec.batches = rec.batches || {};
+    if (!forceRegen && rec.batches[bKey] && rec.batches[bKey].warmupText) {
+      currentWarmupRawText = rec.batches[bKey].warmupText;
+      if (bodyEl) { bodyEl.innerHTML = renderRichContent(currentWarmupRawText); bodyEl.scrollTop = 0; }
+      const rt = document.getElementById('bsn-warmup-readtime');
+      if (rt) rt.textContent = estimateReadTimeLabel(currentWarmupRawText);
+      applyBsnFontSize();
+      return;
+    }
+    currentWarmupRawText = '';
+
+    if (!hasGeminiKeyConfigured()) {
+      if (bodyEl) {
+        bodyEl.innerHTML = `<div class="bsn-empty-card">
+          <div style="font-size:1.4rem; margin-bottom:6px;">🔑</div>
+          <div style="font-weight:800; margin-bottom:6px;">Gemini API Key सेट नहीं है</div>
+          <div style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">Zero-Spoiler Warmup और Auto Smart Notes चलाने के लिए अपनी Gemini API Key सेव करें।</div>
+          <button type="button" class="bsn-btn-pri" id="btn-bsn-open-key-modal">🔑 API Key सेट करें</button>
+        </div>`;
+        const kmBtn = document.getElementById('btn-bsn-open-key-modal');
+        if (kmBtn) kmBtn.addEventListener('click', () => {
+          document.getElementById('bsn-warmup-modal').classList.remove('open');
+          if (window.__titanBatchApi && typeof window.__titanBatchApi.openKeyModal === 'function') window.__titanBatchApi.openKeyModal();
+        });
+      }
+      return;
+    }
+
+    const flightId = packKey + '::' + bKey;
+    if (inFlightWarmups.has(flightId)) return;
+    inFlightWarmups.add(flightId);
+
+    if (bodyEl) {
+      bodyEl.innerHTML = `<div class="bsn-loading-box"><div class="bsn-spinner"></div><div>Batch ${info.batchIdx + 1} (Q${info.startNum}–Q${info.endNum}) के लिए आपकी कहानी तैयार हो रही है...</div></div>`;
+    }
+
+    // Build spoiler-free topic/question summary (strictly omitting options & answer!)
+    const topicLines = info.qs.map(item => {
+      const t = item.q.topic ? `[${item.q.topic}] ` : '';
+      const qTxt = (item.q.en || item.q.hi || '').slice(0, 160);
+      return `- ${t}${qTxt}`;
+    }).join('\n');
+
+    const userPrompt = `Pack: ${getCurrentPackTitle()}\nBatch ${info.batchIdx + 1} (Q${info.startNum}–Q${info.endNum})\n\nइन सवालों के पीछे छिपे असली जीवन के सिद्धांत और "क्यों ज़रूरी है जानना" पर एक बेहद दिलचस्प, मानवीय, Zero-Spoiler Warmup लिखो (एक भी answer, number या option leak मत करना):\n${topicLines}`;
+
+    try {
+      let finalText = '';
+      if (window.__titanBatchApi && typeof window.__titanBatchApi.callStream === 'function') {
+        finalText = await window.__titanBatchApi.callStream(
+          [{ text: userPrompt }],
+          buildWarmupSystemPrompt(),
+          [],
+          (chunkSoFar) => {
+            if (bodyEl && document.getElementById('bsn-warmup-modal').classList.contains('open') && activeWarmupBatchIdx === info.batchIdx) {
+              bodyEl.innerHTML = renderRichContent(chunkSoFar);
+            }
+          }
+        );
+      } else if (window.__titanBatchApi && typeof window.__titanBatchApi.callText === 'function') {
+        finalText = await window.__titanBatchApi.callText([{ text: userPrompt }], buildWarmupSystemPrompt(), []);
+      }
+
+      if (finalText) {
+        const freshRec = await loadPackRecord(packKey);
+        freshRec.packTitle = packTitle;
+        freshRec.batches = freshRec.batches || {};
+        freshRec.batches[bKey] = Object.assign({}, freshRec.batches[bKey] || {}, {
+          batchIdx: info.batchIdx,
+          startNum: info.startNum,
+          endNum: info.endNum,
+          warmupText: finalText,
+          warmupAt: Date.now()
+        });
+        await savePackRecord(freshRec);
+        currentWarmupRawText = finalText;
+        if (bodyEl && document.getElementById('bsn-warmup-modal').classList.contains('open') && activeWarmupBatchIdx === info.batchIdx) {
+          bodyEl.innerHTML = renderRichContent(finalText);
+          const rt = document.getElementById('bsn-warmup-readtime');
+          if (rt) rt.textContent = estimateReadTimeLabel(finalText);
+          applyBsnFontSize();
+        }
+        refreshSmartBarUi();
+      }
+    } catch (err) {
+      if (bodyEl) {
+        bodyEl.innerHTML = `<div class="bsn-empty-card"><div style="font-weight:800; color:var(--bad-ink); margin-bottom:6px;">Warmup लोड नहीं हो सका</div><div style="font-size:0.82rem; color:var(--muted);">${String(err && err.message || 'Network/API error')}</div></div>`;
+      }
+    } finally {
+      inFlightWarmups.delete(flightId);
+    }
+  }
+
+  async function generatePostBatchNote(batchIdx, opts) {
+    opts = opts || {};
+    const packKey = getCurrentPackKey();
+    const packTitle = getCurrentPackTitle();
+    const info = getBatchQuestionsByIdx(batchIdx);
+    if (!info.qs.length) return;
+    const bKey = 'b_' + info.batchIdx;
+    const flightId = packKey + '::' + bKey;
+
+    if (inFlightNotes.has(flightId)) return;
+    const existingRec = await loadPackRecord(packKey);
+    if (!opts.force && existingRec.batches && existingRec.batches[bKey] && existingRec.batches[bKey].noteText) {
+      return; // Already saved!
+    }
+    if (!hasGeminiKeyConfigured()) return;
+
+    inFlightNotes.add(flightId);
+    refreshSmartBarUi();
+    if (document.getElementById('bsn-notebook-modal').classList.contains('open')) {
+      renderNotebookModal();
+    }
+
+    // Determine wrong/tricky vs first-try mastered using real appState.everWrongSet + starred + activeHist
+    const activeHist = (typeof getActiveHist === 'function') ? getActiveHist() : {};
+    const wrongSet = new Set(opts.wrongIds || []);
+    const everWrong = new Set(((typeof appState !== 'undefined' && appState && Array.isArray(appState.everWrongSet)) ? appState.everWrongSet : []).map(Number));
+    const starredSet = new Set(((typeof appState !== 'undefined' && appState && Array.isArray(appState.starred)) ? appState.starred : []).map(Number));
+    let rightCount = 0;
+    const qPayload = info.qs.map(item => {
+      const qidNum = Number(item.q.id);
+      const rec = activeHist[item.q.id];
+      const isWrong = wrongSet.has(item.q.id) || everWrong.has(qidNum) || starredSet.has(qidNum) || (rec && rec.status === 'wrong');
+      if (!isWrong && rec && rec.status === 'correct') rightCount++;
+      const tag = isWrong ? '[FOCUS — WRONG/TRICKY]' : '[MASTERED]';
+      const ansTxt = (Array.isArray(item.q.opts) && typeof item.q.ans === 'number') ? item.q.opts[item.q.ans] : '';
+      return `Q${item.num} ${tag} (${item.q.topic || 'General'})\nQuestion: ${item.q.en || item.q.hi || ''}\nCorrect Answer: ${ansTxt}\nKey Fact: ${(item.q.ankiFact || '').slice(0, 200)}`;
+    }).join('\n\n');
+
+    const userPrompt = `Pack: ${getCurrentPackTitle()}\nBatch ${info.batchIdx + 1} (Q${info.startNum}–Q${info.endNum})\n\nइस Batch के सवालों का एक ultra-clean, Zero-Meta, Exam-Ready Smart Revision Note तैयार करो (गलत/tricky सवालों पर गहरा देसी उदाहरण + Flowchart/Table + Memory Hook, और mastered पर 1-line revision bullet):\n\n${qPayload}`;
+
+    try {
+      let noteText = '';
+      if (window.__titanBatchApi && typeof window.__titanBatchApi.callText === 'function') {
+        noteText = await window.__titanBatchApi.callText([{ text: userPrompt }], buildPostBatchNotesSystemPrompt(), []);
+      }
+      if (noteText) {
+        const freshRec = await loadPackRecord(packKey);
+        freshRec.packTitle = packTitle;
+        freshRec.batches = freshRec.batches || {};
+        freshRec.batches[bKey] = Object.assign({}, freshRec.batches[bKey] || {}, {
+          batchIdx: info.batchIdx,
+          startNum: info.startNum,
+          endNum: info.endNum,
+          totalQs: info.qs.length,
+          firstTryRight: rightCount,
+          noteText,
+          noteAt: Date.now()
+        });
+        await savePackRecord(freshRec);
+        if (opts.silent && typeof showToast === 'function') {
+          showToast(`📒 Batch ${info.batchIdx + 1} (Q${info.startNum}–Q${info.endNum}) Smart Notes ready!`);
+        }
+      }
+    } catch (err) {
+      if (!opts.silent && typeof showToast === 'function') {
+        showToast('Smart Notes बनाने में दिक्कत आई: ' + String(err && err.message || 'API error'));
+      }
+    } finally {
+      inFlightNotes.delete(flightId);
+      refreshSmartBarUi();
+      if (document.getElementById('bsn-notebook-modal').classList.contains('open')) {
+        renderNotebookModal();
+      }
+    }
+  }
+
+  async function renderNotebookModal() {
+    const packKey = getCurrentPackKey();
+    const rec = await loadPackRecord(packKey);
+    const batches = rec.batches || {};
+    const curInfo = getBatchQuestionsByIdx(typeof appState !== 'undefined' ? appState.currentBatchIndex : 0);
+    const totalBatches = curInfo.totalBatches;
+    if (activeNotebookBatchIdx >= totalBatches) activeNotebookBatchIdx = 0;
+
+    const savedCount = Object.values(batches).filter(b => b && b.noteText).length;
+    document.getElementById('bsn-nb-eyebrow').textContent = `PACK SMART NOTEBOOK · ${savedCount}/${totalBatches} BATCHES SAVED`;
+    document.getElementById('bsn-nb-title').textContent = getCurrentPackTitle();
+    document.getElementById('bsn-nb-sub').textContent = savedCount > 0
+      ? `हर पूरा किया गया Batch अपने आप यहाँ save होता जाता है`
+      : `जैसे ही आप कोई Batch पूरा करेंगे, उसके Smart Notes यहाँ अपने आप जुड़ जाएँगे`;
+
+    // Render horizontal batch pill strip
+    const strip = document.getElementById('bsn-batch-strip');
+    strip.innerHTML = '';
+    for (let i = 0; i < totalBatches; i++) {
+      const bInfo = getBatchQuestionsByIdx(i);
+      const bKey = 'b_' + i;
+      const bRec = batches[bKey];
+      const isGen = inFlightNotes.has(packKey + '::' + bKey);
+      const hasNote = !!(bRec && bRec.noteText);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'bsn-batch-tab'
+        + (i === activeNotebookBatchIdx ? ' active' : '')
+        + (hasNote ? ' has-note' : '')
+        + (isGen ? ' is-gen' : '');
+      btn.innerHTML = `<span class="bsn-tab-dot"></span><span>B${i + 1} · Q${bInfo.startNum}–${bInfo.endNum}</span>`;
+      btn.addEventListener('click', () => {
+        stopBsnStoryVoice();
+        activeNotebookBatchIdx = i;
+        const nbBody = document.getElementById('bsn-nb-body');
+        if (nbBody) nbBody.scrollTop = 0;
+        const nbProg = document.getElementById('bsn-nb-prog');
+        if (nbProg) nbProg.style.width = '0%';
+        renderNotebookModal();
+      });
+      strip.appendChild(btn);
+    }
+
+    // Render active batch body
+    const body = document.getElementById('bsn-nb-body');
+    const selInfo = getBatchQuestionsByIdx(activeNotebookBatchIdx);
+    const selKey = 'b_' + activeNotebookBatchIdx;
+    const selRec = batches[selKey] || {};
+    const isSelGen = inFlightNotes.has(packKey + '::' + selKey);
+
+    const metaRow = `<div class="bsn-meta-row">
+      <div class="bsn-subtabs">
+        <button type="button" class="bsn-subtab-btn ${activeNotebookSubTab === 'note' ? 'active' : ''}" data-bsn-sub="note">✨ Smart Notes</button>
+        <button type="button" class="bsn-subtab-btn ${activeNotebookSubTab === 'warmup' ? 'active' : ''}" data-bsn-sub="warmup">🌱 Warmup Story</button>
+      </div>
+      <span class="bsn-acc-chip">Batch ${activeNotebookBatchIdx + 1} · Q${selInfo.startNum}–Q${selInfo.endNum}</span>
+    </div>`;
+
+    const searchEl = document.getElementById('bsn-nb-search');
+    const qStr = searchEl ? searchEl.value.trim().toLowerCase() : '';
+    let searchHtml = '';
+    if (qStr.length >= 2) {
+      const hits = [];
+      for (let i = 0; i < totalBatches; i++) {
+        const bRec = batches['b_' + i];
+        if (!bRec) continue;
+        const hay = ((bRec.noteText || '') + ' ' + (bRec.warmupText || ''));
+        const pos = hay.toLowerCase().indexOf(qStr);
+        if (pos !== -1) {
+          const bInfo = getBatchQuestionsByIdx(i);
+          const startSnip = Math.max(0, pos - 42);
+          const snip = stripToSpokenText(hay.slice(startSnip, pos + 115));
+          hits.push(`<button type="button" class="bsn-search-hit" data-hit-batch="${i}">
+            <div class="bsn-search-hit-title">📒 Batch ${i + 1} · Q${bInfo.startNum}–Q${bInfo.endNum}</div>
+            <div class="bsn-search-hit-snip">…${snip.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}…</div>
+          </button>`);
+        }
+      }
+      searchHtml = hits.length
+        ? `<div class="bsn-search-results visible">${hits.join('')}</div>`
+        : `<div class="bsn-search-results visible"><div class="bsn-empty-card" style="padding:14px;">"${qStr.replace(/[&<>]/g, '')}" किसी saved batch note में नहीं मिला।</div></div>`;
+    }
+
+    let inner = '';
+    currentNotebookRawText = '';
+    if (activeNotebookSubTab === 'warmup') {
+      if (selRec.warmupText) {
+        currentNotebookRawText = selRec.warmupText;
+        inner = renderRichContent(selRec.warmupText);
+      } else {
+        inner = `<div class="bsn-empty-card">
+          <div style="font-size:1.5rem; margin-bottom:6px;">🌱</div>
+          <div style="font-weight:800; margin-bottom:6px;">Batch ${activeNotebookBatchIdx + 1} का Warmup अभी नहीं बना है</div>
+          <div style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">बिना कोई answer leak किए इस Batch की असली ज़िंदगी की कहानी पढ़ें।</div>
+          <button type="button" class="bsn-btn-pri" id="btn-bsn-nb-make-warmup">🌱 Warmup Story बनाओ</button>
+        </div>`;
+      }
+    } else {
+      if (isSelGen) {
+        inner = `<div class="bsn-loading-box"><div class="bsn-spinner"></div><div>Batch ${activeNotebookBatchIdx + 1} (Q${selInfo.startNum}–Q${selInfo.endNum}) के Smart Notes background में बन रहे हैं...</div></div>`;
+      } else if (selRec.noteText) {
+        currentNotebookRawText = selRec.noteText;
+        inner = renderRichContent(selRec.noteText);
+      } else {
+        inner = `<div class="bsn-empty-card">
+          <div style="font-size:1.5rem; margin-bottom:6px;">📒</div>
+          <div style="font-weight:800; margin-bottom:6px;">Batch ${activeNotebookBatchIdx + 1} (Q${selInfo.startNum}–Q${selInfo.endNum}) के Smart Notes अभी नहीं बने हैं</div>
+          <div style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">Batch पूरा करते ही ये अपने आप बन जाते हैं — या आप अभी भी एक क्लिक में बनवा सकते हैं।</div>
+          <button type="button" class="bsn-btn-pri" id="btn-bsn-nb-make-note">✨ अभी Smart Notes बनाओ</button>
+        </div>`;
+      }
+    }
+
+    body.innerHTML = searchHtml + metaRow + inner;
+    const nbRt = document.getElementById('bsn-nb-readtime');
+    if (nbRt) nbRt.textContent = estimateReadTimeLabel(currentNotebookRawText);
+    applyBsnFontSize();
+    body.querySelectorAll('[data-hit-batch]').forEach(el => {
+      el.addEventListener('click', () => {
+        activeNotebookBatchIdx = Number(el.getAttribute('data-hit-batch')) || 0;
+        if (searchEl) searchEl.value = '';
+        stopBsnStoryVoice();
+        renderNotebookModal();
+      });
+    });
+    body.querySelectorAll('[data-bsn-sub]').forEach(el => {
+      el.addEventListener('click', () => {
+        stopBsnStoryVoice();
+        activeNotebookSubTab = el.getAttribute('data-bsn-sub');
+        body.scrollTop = 0;
+        const nbProg = document.getElementById('bsn-nb-prog');
+        if (nbProg) nbProg.style.width = '0%';
+        renderNotebookModal();
+      });
+    });
+    const mkNoteBtn = document.getElementById('btn-bsn-nb-make-note');
+    if (mkNoteBtn) {
+      mkNoteBtn.addEventListener('click', () => generatePostBatchNote(activeNotebookBatchIdx, { force: true, silent: false }));
+    }
+    const mkWarmBtn = document.getElementById('btn-bsn-nb-make-warmup');
+    if (mkWarmBtn) {
+      mkWarmBtn.addEventListener('click', () => {
+        document.getElementById('bsn-notebook-modal').classList.remove('open');
+        openWarmupModal(activeNotebookBatchIdx, true);
+      });
+    }
+  }
+
+  function openWarmupModal(batchIdx, forceRegen) {
+    stopBsnStoryVoice();
+    activeWarmupBatchIdx = typeof batchIdx === 'number'
+      ? batchIdx
+      : (typeof appState !== 'undefined' ? appState.currentBatchIndex : 0);
+    const wProg = document.getElementById('bsn-warmup-prog');
+    if (wProg) wProg.style.width = '0%';
+    document.getElementById('bsn-warmup-modal').classList.add('open');
+    generateWarmupForBatch(activeWarmupBatchIdx, !!forceRegen);
+  }
+
+  function openNotebookModal(batchIdx) {
+    if (typeof batchIdx === 'number') activeNotebookBatchIdx = batchIdx;
+    else if (typeof appState !== 'undefined') activeNotebookBatchIdx = appState.currentBatchIndex;
+    activeNotebookSubTab = 'note';
+    document.getElementById('bsn-notebook-modal').classList.add('open');
+    renderNotebookModal();
+  }
+
+  async function printFullPackNotebook() {
+    const packKey = getCurrentPackKey();
+    const rec = await loadPackRecord(packKey);
+    const entries = Object.values(rec.batches || {})
+      .filter(b => b && b.noteText)
+      .sort((a, b) => (a.batchIdx || 0) - (b.batchIdx || 0));
+    if (!entries.length) {
+      if (typeof showToast === 'function') showToast('अभी कोई Smart Note save नहीं है।');
+      return;
+    }
+    const win = window.open('', '_blank');
+    if (!win) {
+      if (typeof showToast === 'function') showToast('Popup allow करें ताकि Print sheet खुल सके।');
+      return;
+    }
+    const sections = entries.map(b => `
+      <section style="margin-bottom:28px; padding-bottom:18px; border-bottom:1px solid #cbd5e1; page-break-inside:avoid;">
+        <h2 style="margin:0 0 10px; font-size:18px; color:#1d4ed8;">Batch ${b.batchIdx + 1} (Q${b.startNum}–Q${b.endNum})</h2>
+        <div>${renderRichContent(b.noteText)}</div>
+      </section>
+    `).join('');
+    win.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${getCurrentPackTitle()} — Smart Notes</title>
+      <style>body{font-family:system-ui,-apple-system,sans-serif;max-width:800px;margin:24px auto;padding:0 18px;color:#0f172a;line-height:1.68;} table{border-collapse:collapse;width:100%;margin:10px 0;} th,td{border:1px solid #cbd5e1;padding:6px 9px;text-align:left;font-size:13px;} blockquote{margin:10px 0;padding:8px 12px;border-left:3px solid #2563eb;background:#f8fafc;}</style>
+      </head><body><h1 style="margin:0 0 6px;font-size:22px;">📒 ${getCurrentPackTitle()}</h1>
+      <p style="margin:0 0 22px;color:#475569;font-size:13px;">Smart Revision Notebook · ${entries.length} Batches Saved</p>${sections}</body></html>`);
+    win.document.close();
+    setTimeout(() => { try { win.print(); } catch (e) {} }, 350);
+  }
+
+  // Expose clean hooks for main PYQ engine
+  window.__bsnRefreshBar = refreshSmartBarUi;
+  window.__bsnTriggerAutoPostBatchNote = function(batchIdx, wrongIds) {
+    generatePostBatchNote(batchIdx, { force: false, silent: true, wrongIds: wrongIds || [] });
+  };
+  window.__bsnOpenNotebook = openNotebookModal;
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const btnWarmup = document.getElementById('btn-bsn-warmup');
+    const btnNotes  = document.getElementById('btn-bsn-notebook');
+    const btnOpenFromComp = document.getElementById('btn-bsn-open-from-complete');
+    const warmupModal = document.getElementById('bsn-warmup-modal');
+    const nbModal     = document.getElementById('bsn-notebook-modal');
+
+    if (btnWarmup) btnWarmup.addEventListener('click', () => openWarmupModal());
+    if (btnNotes) btnNotes.addEventListener('click', () => openNotebookModal());
+    if (btnOpenFromComp) btnOpenFromComp.addEventListener('click', () => openNotebookModal());
+
+    const wClose = document.getElementById('btn-bsn-warmup-close');
+    const wStart = document.getElementById('btn-bsn-warmup-start');
+    const wRegen = document.getElementById('btn-bsn-warmup-regen');
+    if (wClose) wClose.addEventListener('click', () => warmupModal.classList.remove('open'));
+    if (wStart) wStart.addEventListener('click', () => {
+      warmupModal.classList.remove('open');
+      const firstCard = document.querySelector('.q-card');
+      if (firstCard) firstCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    if (wRegen) wRegen.addEventListener('click', () => generateWarmupForBatch(activeWarmupBatchIdx, true));
+
+    const nbClose = document.getElementById('btn-bsn-nb-close');
+    const nbRegen = document.getElementById('btn-bsn-nb-regen');
+    const nbPrint = document.getElementById('btn-bsn-nb-print');
+    if (nbClose) nbClose.addEventListener('click', () => nbModal.classList.remove('open'));
+    if (nbRegen) nbRegen.addEventListener('click', () => {
+      if (activeNotebookSubTab === 'warmup') {
+        nbModal.classList.remove('open');
+        openWarmupModal(activeNotebookBatchIdx, true);
+      } else {
+        generatePostBatchNote(activeNotebookBatchIdx, { force: true, silent: false });
+      }
+    });
+    if (nbPrint) nbPrint.addEventListener('click', printFullPackNotebook);
+
+    const wListen = document.getElementById('btn-bsn-warmup-listen');
+    const wCopy   = document.getElementById('btn-bsn-warmup-copy');
+    const nbListen = document.getElementById('btn-bsn-nb-listen');
+    const nbCopy   = document.getElementById('btn-bsn-nb-copy');
+    const nbSearch = document.getElementById('bsn-nb-search');
+    if (wListen) wListen.addEventListener('click', () => toggleBsnStoryVoice('btn-bsn-warmup-listen', currentWarmupRawText));
+    if (wCopy) wCopy.addEventListener('click', () => copyBsnText(currentWarmupRawText));
+    if (nbListen) nbListen.addEventListener('click', () => toggleBsnStoryVoice('btn-bsn-nb-listen', currentNotebookRawText));
+    if (nbCopy) nbCopy.addEventListener('click', () => copyBsnText(currentNotebookRawText));
+    if (nbSearch) nbSearch.addEventListener('input', () => renderNotebookModal());
+
+    document.querySelectorAll('.bsn-font-dec').forEach(b => b.addEventListener('click', () => {
+      bsnFontPx = Math.max(13, +(bsnFontPx - 1).toFixed(1));
+      try { localStorage.setItem(BSN_FONT_KEY, String(bsnFontPx)); } catch (e) {}
+      applyBsnFontSize();
+    }));
+    document.querySelectorAll('.bsn-font-inc').forEach(b => b.addEventListener('click', () => {
+      bsnFontPx = Math.min(22, +(bsnFontPx + 1).toFixed(1));
+      try { localStorage.setItem(BSN_FONT_KEY, String(bsnFontPx)); } catch (e) {}
+      applyBsnFontSize();
+    }));
+
+    function wireReadProg(bodyId, fillId) {
+      const bEl = document.getElementById(bodyId);
+      const fEl = document.getElementById(fillId);
+      if (!bEl || !fEl) return;
+      bEl.addEventListener('scroll', () => {
+        const max = Math.max(1, bEl.scrollHeight - bEl.clientHeight);
+        fEl.style.width = Math.min(100, Math.round((bEl.scrollTop / max) * 100)) + '%';
+      }, { passive: true });
+    }
+    wireReadProg('bsn-warmup-body', 'bsn-warmup-prog');
+    wireReadProg('bsn-nb-body', 'bsn-nb-prog');
+
+    const closeAllBsn = () => {
+      stopBsnStoryVoice();
+      if (warmupModal) warmupModal.classList.remove('open');
+      if (nbModal) nbModal.classList.remove('open');
+    };
+    if (wClose) wClose.addEventListener('click', stopBsnStoryVoice);
+    if (wStart) wStart.addEventListener('click', stopBsnStoryVoice);
+    if (nbClose) nbClose.addEventListener('click', stopBsnStoryVoice);
+
+    [warmupModal, nbModal].forEach(ov => {
+      if (ov) ov.addEventListener('click', (e) => { if (e.target === ov) closeAllBsn(); });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if ((warmupModal && warmupModal.classList.contains('open')) || (nbModal && nbModal.classList.contains('open'))) closeAllBsn();
+      }
+    });
+
+    applyBsnFontSize();
+    setTimeout(refreshSmartBarUi, 400);
+  });
+})();
+</script>
+
 </body>
 </html>
