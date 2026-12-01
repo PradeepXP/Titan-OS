@@ -6822,6 +6822,36 @@ body.theme-night .dna-insight-banner {
   }
 }
 
+
+/* === 3D-FEEL VISIBLE SPINNING SUDARSHAN CHAKRA (36px PRECISION WHEEL) === */
+@keyframes sudarshanWheel3D {
+  0%   { transform: perspective(150px) rotateX(18deg) rotateY(-10deg) rotateZ(0deg); }
+  25%  { transform: perspective(150px) rotateX(10deg) rotateY(14deg) rotateZ(90deg); }
+  50%  { transform: perspective(150px) rotateX(-16deg) rotateY(10deg) rotateZ(180deg); }
+  75%  { transform: perspective(150px) rotateX(-10deg) rotateY(-14deg) rotateZ(270deg); }
+  100% { transform: perspective(150px) rotateX(18deg) rotateY(-10deg) rotateZ(360deg); }
+}
+#pdf-pointer-ball {
+  width: 44px !important;
+  height: 44px !important;
+  margin-left: -22px !important;
+  margin-top: -22px !important;
+  perspective: 220px;
+}
+.sudarshan-svg {
+  width: 36px !important;
+  height: 36px !important;
+  margin-left: -18px !important;
+  margin-top: -18px !important;
+  animation: sudarshanWheel3D 4.2s linear infinite !important;
+  filter: drop-shadow(0 2px 5px rgba(120, 53, 15, 0.55)) drop-shadow(0 0 8px rgba(245, 158, 11, 0.55)) !important;
+  will-change: transform;
+}
+#pdf-pointer-ball.dragging .sudarshan-svg {
+  animation-duration: 1.2s !important;
+  filter: drop-shadow(0 3px 8px rgba(225, 29, 72, 0.65)) drop-shadow(0 0 12px rgba(245, 158, 11, 0.78)) !important;
+}
+
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
 </head>
@@ -7309,30 +7339,47 @@ body.theme-night .dna-insight-banner {
           <div id="pdf-pointer-ball" class="visible" style="left:50%; top:24%;" title="Drag Sudarshan Halo">
             <svg class="sudarshan-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <defs>
-                <linearGradient id="sdGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#FDE047"/>
+                <linearGradient id="sdGold3D" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FEF08A"/>
+                  <stop offset="35%" stop-color="#F59E0B"/>
+                  <stop offset="72%" stop-color="#D97706"/>
+                  <stop offset="100%" stop-color="#B91C1C"/>
+                </linearGradient>
+                <linearGradient id="sdRimDark" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#78350F"/>
                   <stop offset="50%" stop-color="#F59E0B"/>
-                  <stop offset="100%" stop-color="#38BDF8"/>
+                  <stop offset="100%" stop-color="#991B1B"/>
                 </linearGradient>
               </defs>
-              <!-- Delicate Crystal-Clear Hollow Outer Ring (Interior r=21 is 100% open & transparent!) -->
-              <circle cx="32" cy="32" r="22.5" stroke="url(#sdGold)" stroke-width="1.4" stroke-opacity="0.9"/>
-              <circle cx="32" cy="32" r="25.5" stroke="url(#sdGold)" stroke-width="0.9" stroke-dasharray="3 4" stroke-opacity="0.72"/>
-              <!-- 12 Fine Sudarshan Chakra Flame-Tipped Outer Petals (Strictly outside r=22.5, never touching center text!) -->
-              <g fill="url(#sdGold)" opacity="0.92">
-                <path d="M32 2.5 L34.2 8.2 L32 6.8 L29.8 8.2 Z"/>
-                <path d="M32 2.5 L34.2 8.2 L32 6.8 L29.8 8.2 Z" transform="rotate(30 32 32)"/>
-                <path d="M32 2.5 L34.2 8.2 L32 6.8 L29.8 8.2 Z" transform="rotate(60 32 32)"/>
-                <path d="M32 2.5 L34.2 8.2 L32 6.8 L29.8 8.2 Z" transform="rotate(90 32 32)"/>
-                <path d="M32 2.5 L34.2 8.2 L32 6.8 L29.8 8.2 Z" transform="rotate(120 32 32)"/>
-                <path d="M32 2.5 L34.2 8.2 L32 6.8 L29.8 8.2 Z" transform="rotate(150 32 32)"/>
-                <path d="M32 2.5 L34.2 8.2 L32 6.8 L29.8 8.2 Z" transform="rotate(180 32 32)"/>
-                <path d="M32 2.5 L34.2 8.2 L32 6.8 L29.8 8.2 Z" transform="rotate(210 32 32)"/>
-                <path d="M32 2.5 L34.2 8.2 L32 6.8 L29.8 8.2 Z" transform="rotate(240 32 32)"/>
-                <path d="M32 2.5 L34.2 8.2 L32 6.8 L29.8 8.2 Z" transform="rotate(270 32 32)"/>
-                <path d="M32 2.5 L34.2 8.2 L32 6.8 L29.8 8.2 Z" transform="rotate(300 32 32)"/>
-                <path d="M32 2.5 L34.2 8.2 L32 6.8 L29.8 8.2 Z" transform="rotate(330 32 32)"/>
+              <!-- Outer 3D Spinning Sawtooth Blades (12 Curved Sudarshan Fins, High Contrast on White & Dark) -->
+              <g class="sd-blades" fill="url(#sdGold3D)" stroke="#78350F" stroke-width="0.9" stroke-linejoin="round">
+                <path d="M32 2 C34.8 4.8 36.2 8.2 35.2 11.4 L32 9.4 L29.2 11.2 C29.4 7.8 30.4 4.6 32 2 Z"/>
+                <path d="M32 2 C34.8 4.8 36.2 8.2 35.2 11.4 L32 9.4 L29.2 11.2 C29.4 7.8 30.4 4.6 32 2 Z" transform="rotate(30 32 32)"/>
+                <path d="M32 2 C34.8 4.8 36.2 8.2 35.2 11.4 L32 9.4 L29.2 11.2 C29.4 7.8 30.4 4.6 32 2 Z" transform="rotate(60 32 32)"/>
+                <path d="M32 2 C34.8 4.8 36.2 8.2 35.2 11.4 L32 9.4 L29.2 11.2 C29.4 7.8 30.4 4.6 32 2 Z" transform="rotate(90 32 32)"/>
+                <path d="M32 2 C34.8 4.8 36.2 8.2 35.2 11.4 L32 9.4 L29.2 11.2 C29.4 7.8 30.4 4.6 32 2 Z" transform="rotate(120 32 32)"/>
+                <path d="M32 2 C34.8 4.8 36.2 8.2 35.2 11.4 L32 9.4 L29.2 11.2 C29.4 7.8 30.4 4.6 32 2 Z" transform="rotate(150 32 32)"/>
+                <path d="M32 2 C34.8 4.8 36.2 8.2 35.2 11.4 L32 9.4 L29.2 11.2 C29.4 7.8 30.4 4.6 32 2 Z" transform="rotate(180 32 32)"/>
+                <path d="M32 2 C34.8 4.8 36.2 8.2 35.2 11.4 L32 9.4 L29.2 11.2 C29.4 7.8 30.4 4.6 32 2 Z" transform="rotate(210 32 32)"/>
+                <path d="M32 2 C34.8 4.8 36.2 8.2 35.2 11.4 L32 9.4 L29.2 11.2 C29.4 7.8 30.4 4.6 32 2 Z" transform="rotate(240 32 32)"/>
+                <path d="M32 2 C34.8 4.8 36.2 8.2 35.2 11.4 L32 9.4 L29.2 11.2 C29.4 7.8 30.4 4.6 32 2 Z" transform="rotate(270 32 32)"/>
+                <path d="M32 2 C34.8 4.8 36.2 8.2 35.2 11.4 L32 9.4 L29.2 11.2 C29.4 7.8 30.4 4.6 32 2 Z" transform="rotate(300 32 32)"/>
+                <path d="M32 2 C34.8 4.8 36.2 8.2 35.2 11.4 L32 9.4 L29.2 11.2 C29.4 7.8 30.4 4.6 32 2 Z" transform="rotate(330 32 32)"/>
               </g>
+              <!-- Crisp Double Metallic Wheel Rim (Hollow interior so text stays readable) -->
+              <circle cx="32" cy="32" r="21.5" stroke="#78350F" stroke-width="3.6" stroke-opacity="0.88"/>
+              <circle cx="32" cy="32" r="21.5" stroke="url(#sdGold3D)" stroke-width="2.1"/>
+              <circle cx="32" cy="32" r="16.5" stroke="url(#sdRimDark)" stroke-width="1.2" stroke-dasharray="4 3.5" stroke-opacity="0.85"/>
+              <!-- 4 Subtle Wheel Spokes -->
+              <g stroke="url(#sdRimDark)" stroke-width="1.15" stroke-opacity="0.65">
+                <line x1="32" y1="11" x2="32" y2="23"/>
+                <line x1="32" y1="41" x2="32" y2="53"/>
+                <line x1="11" y1="32" x2="23" y2="32"/>
+                <line x1="41" y1="32" x2="53" y2="32"/>
+              </g>
+              <!-- Razor-Sharp Pinpoint Target Gem at Exact Center -->
+              <circle cx="32" cy="32" r="4.2" fill="#FFFFFF" fill-opacity="0.92"/>
+              <circle cx="32" cy="32" r="2.7" fill="#E11D48"/>
             </svg>
             <button type="button" id="pdf-spotlight-ask-chip" aria-label="Ask Genie" title="Ask Genie">
               <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
@@ -17734,8 +17781,9 @@ ${text}` };
 
   window.__titanDocCaptureCurrentSpot = function() {
     const canvas = document.getElementById('pdf-render-canvas');
-    if (!canvas || !canvas.width || !canvas.height) return null;
-    if (!pdfDoc && !pdfLoadedImg) return null;
+    if (!canvas || canvas.width < 10 || canvas.height < 10) return null;
+    const stageVisible = canvas.offsetWidth > 10 && canvas.offsetHeight > 10;
+    if (!pdfDoc && !pdfLoadedImg && !stageVisible) return null;
     return capturePdfPointerSnapshots(canvas, pdfPointerNorm.x, pdfPointerNorm.y);
   };
 
@@ -21937,8 +21985,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const snap = (typeof window.__titanDocCaptureCurrentSpot === 'function') ? window.__titanDocCaptureCurrentSpot() : null;
-    if (!snap || !snap.cropDataUrl) {
-      if (typeof showToast === 'function') showToast('पहले Doc Reader में कोई PDF या Image खोलें और 20px चक्र टॉपिक पर रखें।');
+    const cropB64Val = snap ? (snap.cropB64 || (snap.cropDataUrl ? snap.cropDataUrl.split(',')[1] : '')) : '';
+    const fullB64Val = snap ? (snap.fullB64 || (snap.fullDataUrl ? snap.fullDataUrl.split(',')[1] : '')) : '';
+    if (!snap || (!cropB64Val && !fullB64Val)) {
+      if (typeof showToast === 'function') showToast('पहले Doc Reader में कोई PDF या Image खोलें और चक्र टॉपिक पर रखें।');
       return;
     }
 
@@ -21963,27 +22013,18 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
   }
 ]`;
 
-    const cropB64 = snap.cropDataUrl.split(',')[1] || '';
-    const fullB64 = snap.fullDataUrl ? (snap.fullDataUrl.split(',')[1] || '') : '';
-    const parts = [{ text: prompt }];
-    if (cropB64) parts.push({ inline_data: { mime_type: 'image/jpeg', data: cropB64 } });
-    if (fullB64) parts.push({ inline_data: { mime_type: 'image/jpeg', data: fullB64 } });
+    const cropB64 = cropB64Val;
+    const fullB64 = fullB64Val;
+    const parts = [];
+    if (fullB64) parts.push({ inlineData: { mimeType: 'image/jpeg', data: fullB64 } });
+    if (cropB64) parts.push({ inlineData: { mimeType: 'image/jpeg', data: cropB64 } });
+    parts.push({ text: prompt });
 
     try {
-      const apiKey = (typeof getGeminiApiKey === 'function') ? getGeminiApiKey() : (localStorage.getItem('brahmastra_gemini_api_key_v1') || '');
-      const model = (typeof getSelectedGeminiModel === 'function') ? getSelectedGeminiModel() : 'gemini-2.5-flash';
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const resp = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts }],
-          generationConfig: { temperature: 0.3, maxOutputTokens: 2048 }
-        })
-      });
-      if (!resp.ok) throw new Error('API ' + resp.status);
-      const data = await resp.json();
-      const rawTxt = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
+      const rawTxt = await api.callText(
+        parts,
+        'You are a strict SSC JE / RRB JE / State AE examiner. Return ONLY a valid JSON array of clean English MCQs. Zero markdown fences, zero prose, zero explanations.'
+      );
       const jsonMatch = rawTxt.match(/\[[\s\S]*\]/);
       if (!jsonMatch) throw new Error('Invalid JSON');
       const parsed = JSON.parse(jsonMatch[0]);
