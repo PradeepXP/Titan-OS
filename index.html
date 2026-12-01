@@ -17273,6 +17273,9 @@ function initCloudSyncUI() {
     cfg.autoSync = !!autoChk.checked;
     saveCloudSyncConfig(cfg);
     await runCloudSyncNow(false);
+    if (typeof syncPacksWithCloud === 'function' && isAutoPackSyncOn()) {
+      syncPacksWithCloud(true);
+    }
   });
 
   document.getElementById('btn-cs-copy-pair').addEventListener('click', async () => {
@@ -20572,13 +20575,29 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.getElementById('btn-cs-wipe-confirm')?.addEventListener('click', handleGuestDeviceWipe);
 
-  // Silent background pack delta sync on startup when connected & online
-  setTimeout(() => {
+  let __lastAutoPullAt = 0;
+  function triggerThrottledCloudPull() {
+    const now = Date.now();
+    if (now - __lastAutoPullAt < 8000) return;
     const cfg = (typeof getCloudSyncConfig === 'function') ? getCloudSyncConfig() : {};
     if (cfg.token && cfg.gistId && isAutoPackSyncOn() && navigator.onLine !== false) {
+      __lastAutoPullAt = now;
       syncPacksWithCloud(true);
     }
-  }, 2200);
+  }
+
+  // Silent background pack delta sync on startup when connected & online
+  setTimeout(triggerThrottledCloudPull, 2200);
+
+  // Auto-pull new Vaults & JSON Packs when switching back to Tablet / 2nd device tab
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) triggerThrottledCloudPull();
+  });
+
+  // Also check cloud silently when opening Study Vault Manager so new mobile Vaults/Packs appear immediately
+  document.getElementById('btn-open-vault')?.addEventListener('click', () => {
+    triggerThrottledCloudPull();
+  });
 });
 </script>
 
