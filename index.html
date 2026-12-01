@@ -8704,9 +8704,10 @@ body.theme-night .dna-insight-banner {
     </div>
     <div style="background:rgba(128,128,128,0.08); border:1px solid var(--border); border-radius:12px; padding:11px 12px; margin-bottom:12px; display:flex; flex-direction:column; gap:8px;">
       <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-        <span style="font-size:0.8rem; font-weight:800;">🏛️ Independent Vault Workspace (Zero Mixing!)</span>
+        <span style="font-size:0.8rem; font-weight:800;">🏛️ Vault Workspace</span>
         <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-          <select id="vault-profile-select" class="search-input" style="max-width:230px; padding:5px 8px; font-weight:700;"></select>
+          <select id="vault-profile-select" class="search-input" style="max-width:205px; padding:5px 8px; font-weight:700;"></select>
+          <button type="button" class="ctrl-btn" id="btn-switch-doc-pyq-vault" title="Open Dedicated Doc PYQ Vault" style="padding:5px 10px; font-weight:800;">📄 Doc PYQ Vault</button>
           <button type="button" class="ctrl-btn" id="btn-rename-vault-profile" title="Rename selected Vault" style="display:none; padding:5px 9px;">✏️</button>
           <button type="button" class="ctrl-btn" id="btn-delete-vault-profile" title="Delete selected Vault" style="display:none; padding:5px 9px; color:#EF4444; border-color:rgba(239,68,68,0.42);">🗑️</button>
         </div>
@@ -16829,9 +16830,15 @@ function initPrevBatchUI() {
 /* =====================================================================
    SELF-SERVICE MULTI-VAULT WORKSPACES & FRESH ISOLATED HTML CLONER
    ===================================================================== */
+const DOC_PYQ_VAULT_ID = 'doc_pyq_vault';
+const DOC_PYQ_VAULT_NAME = '📄 Doc PYQ Vault';
+
 function getVaultProfilesList() {
   const delMap = (typeof getDeletedVaultsMap === 'function') ? getDeletedVaultsMap() : {};
-  const base = [{ id: 'default', name: 'Main Vault (Default)' }];
+  const base = [
+    { id: 'default', name: 'Main Vault (Default)' },
+    { id: DOC_PYQ_VAULT_ID, name: DOC_PYQ_VAULT_NAME }
+  ];
   if (DEFAULT_VAULT_PROFILE && DEFAULT_VAULT_PROFILE.id && DEFAULT_VAULT_PROFILE.id !== 'default' && !delMap[DEFAULT_VAULT_PROFILE.id]) {
     base.push({ id: DEFAULT_VAULT_PROFILE.id, name: DEFAULT_VAULT_PROFILE.name || DEFAULT_VAULT_PROFILE.id });
   }
@@ -16879,7 +16886,9 @@ function refreshVaultProfileSelect() {
   sel.innerHTML = profiles.map(pr =>
     `<option value="${escapeHtml(pr.id)}" ${pr.id === currentVaultId ? 'selected' : ''}>${escapeHtml(pr.name)}</option>`
   ).join('');
-  const isCustom = !!(currentVaultId && currentVaultId !== 'default');
+  const isCustom = !!(currentVaultId && currentVaultId !== 'default' && currentVaultId !== DOC_PYQ_VAULT_ID);
+  const docVBtn = document.getElementById('btn-switch-doc-pyq-vault');
+  if (docVBtn) docVBtn.classList.toggle('btn-primary', currentVaultId === DOC_PYQ_VAULT_ID);
   const renBtn = document.getElementById('btn-rename-vault-profile');
   const delBtn = document.getElementById('btn-delete-vault-profile');
   const bar = document.getElementById('vault-action-inline-bar');
@@ -16956,6 +16965,8 @@ function initVaultProfileUI() {
 
   refreshVaultProfileSelect();
   sel.addEventListener('change', () => switchVaultProfile(sel.value));
+  const docVBtn = document.getElementById('btn-switch-doc-pyq-vault');
+  if (docVBtn) docVBtn.addEventListener('click', () => switchVaultProfile(DOC_PYQ_VAULT_ID));
 
   createBtn.addEventListener('click', () => {
     const rawName = (nameIn.value || '').trim();
@@ -17504,7 +17515,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   }
 
   // --- Shared Multimodal Vision/Audio/Text Helper ---
-  async function callTitanMultimodal(parts, systemInstruction, historyTurns) {
+  async function callTitanMultimodal(parts, systemInstruction, historyTurns, genOpts) {
     const cfg = getVoiceConfig();
     const cleanKey = sanitizeTitanApiKey(cfg.apiKey);
     if (!cleanKey) {
@@ -17533,7 +17544,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: systemInstruction }] },
             contents: contents,
-            generationConfig: Object.assign({ temperature: 0.45, maxOutputTokens: 8192 }, /^gemini-4/i.test(m) ? { thinkingConfig: { thinkingLevel: 'low' } } : {})
+            generationConfig: Object.assign({ temperature: (genOpts && typeof genOpts.temperature === 'number') ? genOpts.temperature : 0.45, maxOutputTokens: (genOpts && genOpts.maxOutputTokens) ? genOpts.maxOutputTokens : 8192 }, /^gemini-4/i.test(m) ? { thinkingConfig: { thinkingLevel: (genOpts && genOpts.thinkingLevel) ? genOpts.thinkingLevel : 'low' } } : {})
           })
         });
         if (!resp.ok) {
@@ -20043,7 +20054,7 @@ function removePackFromAnyVaultIDB(vaultId, packId) {
   });
 }
 function clearAnyVaultIDB(vid) {
-  if (!vid || vid === 'default') return Promise.resolve(false);
+  if (!vid || vid === 'default' || vid === DOC_PYQ_VAULT_ID) return Promise.resolve(false);
   const dbName = 'BrahmastraTitanVaultDB__' + vid;
   return new Promise((resolve) => {
     try {
@@ -20081,7 +20092,7 @@ function clearAnyVaultIDB(vid) {
   });
 }
 function purgeVaultLocallyOnly(vid) {
-  if (!vid || vid === 'default') return;
+  if (!vid || vid === 'default' || vid === DOC_PYQ_VAULT_ID) return;
   // Tombstone all packs inside this vault too so older devices can never resurrect them
   try {
     if (typeof currentVaultId !== 'undefined' && currentVaultId === vid && Array.isArray(chapterLibraryCache)) {
@@ -20205,7 +20216,7 @@ async function syncPacksWithCloud(silent) {
     const remoteDelMap = (remoteManifest && remoteManifest.deletedVaults) ? remoteManifest.deletedVaults : {};
     const mergedDelMap = Object.assign({}, remoteDelMap, localDelMap);
     Object.keys(mergedDelMap).forEach(vid => {
-      if (vid && vid !== 'default') {
+      if (vid && vid !== 'default' && vid !== DOC_PYQ_VAULT_ID) {
         const curList = (typeof getVaultProfilesList === 'function') ? getVaultProfilesList() : [];
         if (curList.some(x => x.id === vid) || (typeof currentVaultId !== 'undefined' && currentVaultId === vid)) {
           purgeVaultLocallyOnly(vid);
@@ -22768,16 +22779,17 @@ ${chosenLens}
         <button type="button" class="bsn-mini-btn dpyq-flt-btn" data-dpyq-flt="all">All (0)</button>
       </div>
       <div class="dpyq-actions-row">
-        <button type="button" class="dpyq-master-vault-btn" id="btn-dpyq-add-category">🏛️ Add Pending to Vault</button>
+        <button type="button" class="dpyq-master-vault-btn" id="btn-dpyq-add-category">📄 Save to Doc Vault</button>
         <div class="dpyq-capture-split">
-          <button type="button" class="dpyq-capture-btn" id="btn-dpyq-capture-more" title="Only Pointer Spot (Deep Microscope)">🎯 Pointer</button>
-          <button type="button" class="dpyq-capture-btn" id="btn-dpyq-capture-page" title="Scan Entire Current Page">📄 Page</button>
+          <button type="button" class="dpyq-capture-btn" id="btn-dpyq-capture-more">🎯 Pointer</button>
+          <button type="button" class="dpyq-capture-btn" id="btn-dpyq-capture-page">📄 Page</button>
         </div>
       </div>
     </div>
     <div class="bsn-body" id="dpyq-body"></div>
     <div class="bsn-foot">
-      <button type="button" class="bsn-btn-sec" id="btn-dpyq-clear">Clear Set</button>
+      <button type="button" class="bsn-btn-sec" id="btn-dpyq-clear">Clear</button>
+      <button type="button" class="bsn-btn-sec" id="btn-dpyq-open-doc-vault" style="font-weight:800;">📄 Doc PYQ Vault ↗</button>
       <span class="dpyq-done-pill" id="dpyq-progress-pill">0 Solved</span>
     </div>
   </div>
@@ -23182,83 +23194,151 @@ ${chosenLens}
     try { localStorage.setItem(MAIN_VAULT_DOC_KEY, JSON.stringify(memMainDocVault)); } catch (_) {}
   }
 
-  function pushQuestionToMainVault(item, enrollInSrs) {
-    const vaultTitle = '📄 Doc-Captured PYQs';
-    const existing = loadMainDocVault();
-    const oldLen = existing.length;
-    const oldFirstEn = existing[0] ? existing[0].en : 'empty';
-    const oldStateKey = oldLen ? ('brahmastra_titan_v10_' + oldLen + '_' + (typeof hashCode === 'function' ? hashCode(vaultTitle + '|' + oldFirstEn) : '0')) : null;
+  function sortDocQuestionsSequential(arr) {
+    return (arr || []).sort((a, b) => {
+      const pa = Number(a.pageNum || 1), pb = Number(b.pageNum || 1);
+      if (pa !== pb) return pa - pb;
+      const sa = Number(a.seq || 99999), sb = Number(b.seq || 99999);
+      if (sa !== sb) return sa - sb;
+      return Number(a.createdAt || a.id || 0) - Number(b.createdAt || b.id || 0);
+    });
+  }
 
-    let targetQ = existing.find(x => normStem(x.en) === normStem(item.en));
-    if (!targetQ) {
-      const nextId = existing.length ? Math.max(...existing.map(x => Number(x.id) || 0)) + 1 : 1;
-      targetQ = {
-        id: nextId,
-        topic: item.topic || getActiveDocName(),
-        exam: item.exam || 'SSC JE / RRB JE PYQ',
-        en: item.en,
-        hi: '',
-        options: Array.isArray(item.options) ? item.options.slice(0, 4) : [],
-        ans: Number(item.ans) || 0,
-        exp: '',
-        ankiFact: '',
-        cloze: '',
-        flowHtml: ''
-      };
-      existing.push(targetQ);
-      saveMainDocVault(existing);
+  async function pushBatchToDocPyqVault(items, enrollInSrs) {
+    const arr = Array.isArray(items) ? items.filter(Boolean) : [];
+    if (!arr.length) return 0;
+    arr.forEach(item => { item.inVault = true; if (enrollInSrs) item.srsEnrolled = true; });
+    saveDocSets(loadDocSets());
+    const rawDocName = getActiveDocName();
+    const cleanDocTitle = rawDocName.replace(/\.(pdf|png|jpg|jpeg|webp)$/i, '').trim() || 'Document PYQs';
+    const docVaultId = (typeof DOC_PYQ_VAULT_ID !== 'undefined') ? DOC_PYQ_VAULT_ID : 'doc_pyq_vault';
+    const packId = 'docpack_' + (typeof hashCode === 'function' ? hashCode(cleanDocTitle) : cleanDocTitle.toLowerCase().replace(/[^a-z0-9]+/g, '_'));
 
-      const payload = {
-        chapterTitle: vaultTitle,
-        targetExam: 'Doc Reader PYQs • SRS Enabled',
-        questions: existing
-      };
-      if (typeof saveChapterToLibrary === 'function') {
-        saveChapterToLibrary(payload, false);
+    let existingPacks = [];
+    if (typeof readPacksFromAnyVaultIDB === 'function') {
+      try { existingPacks = await readPacksFromAnyVaultIDB(docVaultId); } catch (_) { existingPacks = []; }
+    }
+    const prevEntry = (existingPacks || []).find(p => p && p.id === packId);
+    const prevQs = (prevEntry && prevEntry.payload && Array.isArray(prevEntry.payload.questions)) ? prevEntry.payload.questions.slice() : [];
+    const oldLen = prevQs.length;
+    const oldFirstEn = prevQs[0] ? prevQs[0].en : 'empty';
+    const oldStateKey = (oldLen && typeof hashCode === 'function')
+      ? ('brahmastra_titan_v10_' + oldLen + '_' + hashCode(cleanDocTitle + '|' + oldFirstEn))
+      : null;
+
+    const mergedQs = prevQs.slice();
+    const srsTargetStems = new Set();
+    let addedCount = 0;
+
+    arr.forEach(item => {
+      const nk = normStem(item.en);
+      let existingQ = mergedQs.find(x => normStem(x.en) === nk);
+      if (!existingQ) {
+        existingQ = {
+          id: mergedQs.length + 1,
+          topic: item.topic || cleanDocTitle,
+          exam: item.exam || 'Exam PYQ',
+          en: String(item.en || '').trim(),
+          hi: item.hi || '',
+          opts: Array.isArray(item.options) ? item.options.slice(0, 4) : (Array.isArray(item.opts) ? item.opts.slice(0, 4) : ['Option A', 'Option B', 'Option C', 'Option D']),
+          ans: Math.max(0, Math.min(3, Number(item.ans) || 0)),
+          flowHtml: item.ankiFact || item.flowHtml || '',
+          ankiFact: item.ankiFact || item.en || '',
+          cloze: item.ankiFact || item.en || '',
+          hook: item.hook || '',
+          svg: '',
+          optNotes: null,
+          pageNum: Number(item.pageNum || 1),
+          seq: Number(item.seq || 9999),
+          createdAt: Number(item.createdAt || Date.now())
+        };
+        mergedQs.push(existingQ);
+        addedCount++;
       }
+      if (enrollInSrs) srsTargetStems.add(nk);
+      item.inVault = true;
+      if (enrollInSrs) item.srsEnrolled = true;
+    });
 
-      if (typeof hashCode === 'function') {
-        const newStateKey = 'brahmastra_titan_v10_' + existing.length + '_' + hashCode(vaultTitle + '|' + (existing[0]?.en || 'empty'));
-        try {
-          if (oldStateKey && oldStateKey !== newStateKey) {
-            const oldRaw = localStorage.getItem(oldStateKey);
-            if (oldRaw && !localStorage.getItem(newStateKey)) {
-              localStorage.setItem(newStateKey, oldRaw);
-            }
-          }
-        } catch (_) {}
-      }
+    // Preserve strict top-to-bottom page & sequential reading order
+    sortDocQuestionsSequential(mergedQs);
+    mergedQs.forEach((q, idx) => { q.id = idx + 1; });
+
+    const payload = {
+      chapterTitle: cleanDocTitle,
+      targetExam: 'Doc PYQ Vault',
+      questions: mergedQs
+    };
+
+    const maxOrder = (existingPacks || []).reduce((m, c) => Math.max(m, typeof c.order === 'number' ? c.order : 0), 0);
+    const freshTs = Date.now();
+    const entry = {
+      id: packId,
+      title: cleanDocTitle,
+      group: 'Doc PYQ Vault',
+      order: prevEntry && typeof prevEntry.order === 'number' ? prevEntry.order : (maxOrder + 1),
+      hidden: prevEntry ? !!prevEntry.hidden : false,
+      updatedAt: freshTs,
+      payload
+    };
+
+    if (typeof clearDeletedPackTombstone === 'function') {
+      clearDeletedPackTombstone(docVaultId, packId, freshTs);
+    }
+    if (typeof writePackToAnyVaultIDB === 'function') {
+      await writePackToAnyVaultIDB(docVaultId, entry);
+    }
+    if (typeof currentVaultId !== 'undefined' && currentVaultId === docVaultId && Array.isArray(chapterLibraryCache)) {
+      const idx = chapterLibraryCache.findIndex(c => c.id === packId);
+      if (idx >= 0) chapterLibraryCache[idx] = entry;
+      else chapterLibraryCache.push(entry);
+      if (typeof renderChapterLibraryPills === 'function') renderChapterLibraryPills();
+      if (typeof renderVaultManagerModal === 'function') renderVaultManagerModal();
+      if (typeof updateVaultHeroBanner === 'function') updateVaultHeroBanner();
     }
 
-    if (enrollInSrs && typeof hashCode === 'function') {
-      const stateKey = 'brahmastra_titan_v10_' + existing.length + '_' + hashCode(vaultTitle + '|' + (existing[0]?.en || 'empty'));
-      const tomorrow = (typeof getLocalDateStr === 'function') ? getLocalDateStr(1) : new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+    if (typeof hashCode === 'function' && mergedQs.length > 0) {
+      const newStateKey = 'brahmastra_titan_v10_' + mergedQs.length + '_' + hashCode(cleanDocTitle + '|' + (mergedQs[0]?.en || 'empty'));
       try {
-        const st = JSON.parse(localStorage.getItem(stateKey) || '{}') || {};
-        st.leitnerMeta = st.leitnerMeta || {};
-        st.leitnerMeta[targetQ.id] = {
-          stage: 1,
-          dueDate: tomorrow,
-          dueAtMs: null,
-          lastReviewed: Date.now(),
-          reviews: (st.leitnerMeta[targetQ.id]?.reviews || 0) + 1,
-          lapses: (st.leitnerMeta[targetQ.id]?.lapses || 0) + 1,
-          mastered: false,
-          verifyOnly: false,
-          verifyStep: null,
-          exportedToAnki: false
-        };
-        localStorage.setItem(stateKey, JSON.stringify(st));
+        if (oldStateKey && oldStateKey !== newStateKey) {
+          const oldRaw = localStorage.getItem(oldStateKey);
+          if (oldRaw && !localStorage.getItem(newStateKey)) localStorage.setItem(newStateKey, oldRaw);
+        }
+        if (srsTargetStems.size > 0) {
+          const tomorrow = (typeof getLocalDateStr === 'function') ? getLocalDateStr(1) : new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+          const st = JSON.parse(localStorage.getItem(newStateKey) || '{}') || {};
+          st.leitnerMeta = st.leitnerMeta || {};
+          mergedQs.forEach(q => {
+            if (srsTargetStems.has(normStem(q.en))) {
+              st.leitnerMeta[q.id] = {
+                stage: 1,
+                dueDate: tomorrow,
+                dueAtMs: null,
+                lastReviewed: Date.now(),
+                reviews: (st.leitnerMeta[q.id]?.reviews || 0) + 1,
+                lapses: (st.leitnerMeta[q.id]?.lapses || 0) + 1,
+                mastered: false,
+                verifyOnly: false,
+                verifyStep: null,
+                exportedToAnki: false
+              };
+            }
+          });
+          localStorage.setItem(newStateKey, JSON.stringify(st));
+        }
       } catch (_) {}
-      if (typeof updateSrsUiBadges === 'function') {
+      if (srsTargetStems.size > 0 && typeof updateSrsUiBadges === 'function') {
         try { updateSrsUiBadges(); } catch (_) {}
       }
     }
 
-    item.inVault = true;
-    if (enrollInSrs) item.srsEnrolled = true;
     saveDocSets(loadDocSets());
-    return targetQ;
+    if (typeof scheduleAutoPackSync === 'function') scheduleAutoPackSync();
+    return addedCount || arr.length;
+  }
+
+  function pushQuestionToMainVault(item, enrollInSrs) {
+    return pushBatchToDocPyqVault([item], enrollInSrs);
   }
 
   function renderDocPyqStudio(loaderStepText) {
@@ -23301,11 +23381,11 @@ ${chosenLens}
       if (dpyqFilter === 'vault' || unvaulted.length === 0) {
         addCatBtn.classList.add('is-done');
         addCatBtn.disabled = true;
-        addCatBtn.textContent = catItems.length ? `✓ All ${catLbl} in Main Vault` : `🏛️ Add ${catLbl} to Vault`;
+        addCatBtn.textContent = catItems.length ? `✓ ${catLbl} Saved` : `📄 Save to Doc Vault`;
       } else {
         addCatBtn.classList.remove('is-done');
         addCatBtn.disabled = false;
-        addCatBtn.textContent = `🏛️ Add ${catLbl} (${unvaulted.length}) to Main Vault`;
+        addCatBtn.textContent = `📄 Save ${catLbl} (${unvaulted.length}) to Doc Vault`;
       }
     }
 
@@ -23340,8 +23420,8 @@ ${chosenLens}
         ? `📄 ENTIRE PAGE SCAN · PG ${ms.pageNum}`
         : (ms.mode === 'page_deep' ? `🔬 MISSED-TRAP HUNT · PG ${ms.pageNum}` : (ms.isDeepSpot ? `🔬 POINTER MICROSCOPE · PG ${ms.pageNum}` : `🎯 POINTER SPOT · PG ${ms.pageNum}`));
       const subLine = ms.mode === 'page'
-        ? 'पूरे पेज के हर टेबल, फॉर्मूला और IS-Code से High-Yield PYQs निकाले जा रहे हैं — थोड़ा धैर्य रखें'
-        : 'चक्र वाले स्पॉट से सटीक, कंफ्यूज़िंग Exam-Grade MCQs तैयार हो रहे हैं — बस कुछ सेकंड';
+        ? `Page ${ms.pageNum} · Top-to-Bottom Exhaustive Scan`
+        : `Page ${ms.pageNum} · Focused Pointer Scan`;
       const missionSteps = ms.mode === 'page'
         ? [
             `Full High-Res Page ${ms.pageNum} Vision Lock`,
@@ -23383,7 +23463,7 @@ ${chosenLens}
       </div>`;
     }
 
-    const filtered = getFilteredDocItems(list, dpyqFilter);
+    const filtered = sortDocQuestionsSequential(getFilteredDocItems(list, dpyqFilter).slice());
 
     if (!filtered.length) {
       let emptyMsg = 'PDF पर किसी भी टॉपिक या टेबल पर 3D चक्र रखें और <b>⚡ PYQ</b> दबाएँ।';
@@ -23402,7 +23482,7 @@ ${chosenLens}
       const isFresh = dpyqFreshUids.has(q.uid);
       const isArmedDel = dpyqArmedDelUid === q.uid;
       const vaultBtnCls = q.inVault ? 'dpyq-vault-btn in-vault' : 'dpyq-vault-btn';
-      const vaultBtnTxt = q.inVault ? '✓ In Vault' : '+ Vault';
+      const vaultBtnTxt = q.inVault ? '✓ Doc Vault' : '+ Doc Vault';
 
       if (isEditing) {
         const optInputs = (q.options || ['', '', '', '']).slice(0, 4).map((opt, oi) => `
@@ -23442,13 +23522,13 @@ ${chosenLens}
 
       const statusHtml = answered
         ? (q.picked === q.ans
-            ? `<div class="dpyq-status-line"><span style="color:var(--ok-ink);font-weight:700;">✓ Correct</span><span>${q.inVault ? 'Saved in Main Vault' : 'Tap + Vault to save'}</span></div>`
-            : `<div class="dpyq-status-line"><span style="color:var(--bad-ink);font-weight:700;">✗ Wrong</span><span class="dpyq-srs-tag">📌 Added to Main Vault &amp; SRS</span></div>`)
+            ? `<div class="dpyq-status-line"><span style="color:var(--ok-ink);font-weight:700;">✓ Correct</span><span>${q.inVault ? 'In Doc PYQ Vault' : ''}</span></div>`
+            : `<div class="dpyq-status-line"><span style="color:var(--bad-ink);font-weight:700;">✗ Wrong</span><span class="dpyq-srs-tag">📌 Doc PYQ Vault &amp; SRS</span></div>`)
         : '';
 
       return `<div class="dpyq-card ${isFresh ? 'is-fresh' : ''}" data-dpyq-card="${escHtml(q.uid)}">
         <div class="dpyq-card-head">
-          <span class="dpyq-topic">Q${idx + 1} · ${escHtml(q.topic || 'Exam PYQ')}</span>
+          <span class="dpyq-topic">Pg ${Number(q.pageNum || 1)} · Q${idx + 1} · ${escHtml(q.topic || 'Exam PYQ')}</span>
           <div class="dpyq-head-actions">
             <button type="button" class="dpyq-ico-btn" data-dpyq-edit="${escHtml(q.uid)}" title="Edit question">✏️</button>
             <button type="button" class="dpyq-ico-btn ${isArmedDel ? 'is-armed' : ''}" data-dpyq-del="${escHtml(q.uid)}" title="Delete question">${isArmedDel ? '✕?' : '🗑️'}</button>
@@ -23478,36 +23558,23 @@ ${chosenLens}
 
     if (showAlreadyDoneWarn && covInfo) {
       pop.innerHTML = `
-        <div class="dpyq-pop-head"><span>📄 Page ${pgNum} Already Covered</span><button type="button" class="dpyq-ico-btn" data-pop-close="1" aria-label="Close">✕</button></div>
+        <div class="dpyq-pop-head"><span>Page ${pgNum} · ${covInfo.count || 0} PYQs</span><button type="button" class="dpyq-ico-btn" data-pop-close="1" aria-label="Close">✕</button></div>
         <div class="dpyq-pop-warn">
-          <div class="dpyq-pop-warn-txt">Page ${pgNum} के ${covInfo.count || 'सभी ज़रूरी'} PYQs पहले ही बन चुके हैं। दोबारा पूरा पेज स्कैन करने के बजाय Set खोलें, या सिर्फ़ छूटे हुए ट्रिकी सवाल खोजें:</div>
           <div class="dpyq-pop-warn-btns">
             <button type="button" class="primary" data-pop-action="open_set">📝 Open Set</button>
             <button type="button" data-pop-action="page_deep">🔬 Missed Traps</button>
           </div>
         </div>`;
     } else {
-      const ptrSub = covInfo
-        ? 'Page covered — Deep Microscope: छूटे हुए derived/twisted traps निकालेगा'
-        : 'सिर्फ़ जहाँ लाल चक्र रखा है, उस exact टॉपिक/फ़ॉर्मूले के PYQs';
-      const pageSub = covInfo
-        ? `Page ${pgNum} पहले से कवर है (${covInfo.count} PYQs) — टैप करें विकल्प देखने के लिए`
-        : `Page ${pgNum} के ऊपर से नीचे तक हर टेबल, क्लॉज़ और फ़ॉर्मूले के PYQs`;
       pop.innerHTML = `
-        <div class="dpyq-pop-head"><span>⚡ Choose PYQ Scope · Page ${pgNum}</span><button type="button" class="dpyq-ico-btn" data-pop-close="1" aria-label="Close">✕</button></div>
+        <div class="dpyq-pop-head"><span>⚡ Page ${pgNum}</span><button type="button" class="dpyq-ico-btn" data-pop-close="1" aria-label="Close">✕</button></div>
         <button type="button" class="dpyq-pop-opt" data-pop-action="pointer">
-          <div class="dpyq-pop-opt-left">
-            <span class="dpyq-pop-opt-title">🎯 Only Pointer</span>
-            <span class="dpyq-pop-opt-sub">${ptrSub}</span>
-          </div>
-          <span class="dpyq-pop-badge">${covInfo ? 'Microscope' : 'Focused'}</span>
+          <span class="dpyq-pop-opt-title">🎯 Only Pointer</span>
+          ${covInfo ? '<span class="dpyq-pop-badge">Microscope</span>' : ''}
         </button>
         <button type="button" class="dpyq-pop-opt" data-pop-action="${covInfo ? 'page_warn' : 'page'}">
-          <div class="dpyq-pop-opt-left">
-            <span class="dpyq-pop-opt-title">📄 Entire Page (Pg ${pgNum})</span>
-            <span class="dpyq-pop-opt-sub">${pageSub}</span>
-          </div>
-          <span class="dpyq-pop-badge ${covInfo ? 'is-done' : ''}">${covInfo ? '✓ Done' : 'Full Scan'}</span>
+          <span class="dpyq-pop-opt-title">📄 Entire Page</span>
+          ${covInfo ? `<span class="dpyq-pop-badge is-done">✓ ${covInfo.count}</span>` : ''}
         </button>`;
     }
 
@@ -23595,35 +23662,43 @@ ${chosenLens}
 
     let scopeDirective = '';
     if (captureMode === 'page') {
-      scopeDirective = `SCOPE: ENTIRE PAGE DEEP SCAN (Page ${pageNum}). Systematically scan this ENTIRE page from TOP to BOTTOM — every heading, paragraph, bullet list, formula, IS-Code clause, exception, and table row. Extract EVERY genuine, distinct, high-probability, exam-appearing MCQ that naturally comes from ALL UNCOVERED concrete facts across the whole page. Do NOT skip lower tables or footnotes.`;
+      scopeDirective = `SCOPE: EXHAUSTIVE ENTIRE-PAGE TOP-TO-BOTTOM EXTRACTION (Page ${pageNum}).
+Read this page STRICTLY from the VERY FIRST line at the TOP down to the VERY LAST line, table row, diagram label, and footnote at the BOTTOM (left column first if two-column).
+Extract EVERY SINGLE distinct, genuinely exam-worthy fact, numerical limit, IS code clause, formula, exception, definition, classification, and comparison on the entire page.
+DO NOT stop early at an arbitrary count like 10 or 15 — if a dense page or multi-row table genuinely contains 20, 28, or 35+ distinct testable facts, extract ALL of them completely without skipping the bottom half of the page. Conversely, if a sparse page only has 4 genuine facts, return only those 4 with ZERO padding.`;
     } else if (captureMode === 'page_deep') {
-      scopeDirective = `SCOPE: MISSED-TRAP DEEP AUDIT (Page ${pageNum}). This page was already scanned once. Hunt ONLY for genuinely missed high-yield exam facts, subtle IS-code footnotes, derived formula mutations, or confusing-twin statement traps that are NOT covered by the list below. NEVER invent filler or low-value trivia — if nothing genuine was missed, return [].`;
+      scopeDirective = `SCOPE: MISSED-TRAP DEEP AUDIT (Page ${pageNum}). This page was already scanned once. Scan top-to-bottom and hunt ONLY for genuinely missed high-yield exam facts, footnotes, derived formula mutations, or statement traps NOT in the covered list below. If nothing genuine was missed, return [].`;
     } else if (isDeepSpot) {
-      scopeDirective = `SCOPE: POINTER DEEP MICROSCOPE (Page ${pageNum}). This page was already scanned at overview level, and the student intentionally placed the RED TARGET DOT on ONE specific spot to go DEEPER. Focus STRICTLY on that exact red-dot spot and extract ONLY deeper 2nd-order exam twists (derived/mutated formula, unit/sign trap, boundary condition, or Assertion-Reason / Confusing-Twin trap) that are NOT in the covered list below. If every genuine exam angle at this spot is already covered, return [].`;
+      scopeDirective = `SCOPE: POINTER DEEP MICROSCOPE (Page ${pageNum}). Focus STRICTLY on the RED TARGET DOT spot and extract deeper 2nd-order exam twists (formula mutation, unit/sign trap, boundary condition, or Statement I/II trap) NOT in the covered list below. If already fully covered, return [].`;
     } else {
-      scopeDirective = `SCOPE: ONLY POINTER SPOT (Page ${pageNum}). Focus STRICTLY on the highlighted/cropped study material inside the RED TARGET DOT (ignore unrelated distant sections). Extract EVERY genuine, distinct, high-probability exam-appearing MCQ from the UNCOVERED concrete facts, IS-code values, formulas, or table rows at this exact spot.`;
+      scopeDirective = `SCOPE: ONLY POINTER SPOT (Page ${pageNum}). Focus STRICTLY on the material inside the RED TARGET DOT (ignore distant sections). Extract EVERY distinct, high-yield exam MCQ from that exact spot in strict top-to-bottom reading order.`;
     }
 
-    const prompt = `You are a senior SSC JE / RRB JE / Eduquity 2027 Civil Engineering & Competitive Exam Paper Setter.
+    const prompt = `You are a Chief Question Paper Setter for SSC JE, RRB JE, GATE, UPSC & State AE Exams.
 ${scopeDirective}
 ${coveredBlock}
-CORE EXAM-GRADE RULES:
-- NO artificial count limit: if 1 genuine uncovered question exists, return 1; if a full dense page or rich table yields 8, 12, or 18 distinct testable facts, return ALL of them.
-- If EVERY genuine exam fact in scope is already covered by the list above, return an empty JSON array [].
-- 100% SELF-CONTAINED SIMPLEST EXAM-SCREEN ENGLISH: Always name the exact IS code, test, material, or condition inside the question stem itself (never say "in the above table" or "in this test").
-- STRICT CONFUSING DISTRACTOR & EQUAL-LENGTH OPTION LAW (CRITICAL):
-  1. All 4 options MUST have nearly identical word length (±2 words) and identical grammatical/unit structure. NEVER make the correct answer longer, more detailed, or more explanatory than the 3 wrong options!
-  2. Every wrong option MUST be a genuine, tempting exam trap — use Confusing Twins (swapped definitions/properties), adjacent realistic IS-code values/limits, or real unit/sign/formula-mutation traps (e.g., 2x vs 4x, 10x unit slip, n vs e). ZERO absurd, silly, or obvious giveaway options.
-  3. Distribute the correct answer index ("ans": 0, 1, 2, or 3) randomly across questions so it is never predictable.
-- NO explanations, NO meta headings, NO meta labels, NO filler text.
+STRICT TOP-TO-BOTTOM SEQUENTIAL ORDER LAW (MANDATORY):
+- Output questions in EXACT TOP-TO-BOTTOM READING ORDER as facts appear on Page ${pageNum}: "seq": 1 for the topmost fact/heading, "seq": 2 for the next fact below it, continuing sequentially down to the bottom of the page. NEVER scramble or jump back and forth!
+
+AUTHENTIC EXAM-PAPER GOLD-MINE CRAFT:
+- Every question must read like a REAL competitive exam PYQ that actually appears in an exam hall — vary formats naturally based on the content (Direct Conceptual, Exact Limit/Value, Formula/Unit Trap, Exception "Which of the following is NOT...", or Statement I & II where a paragraph compares two properties).
+- 100% SELF-CONTAINED EXAM-SCREEN ENGLISH: Always name the exact IS code, test, material, or condition inside the stem (never say "in the above table" or "in this paragraph").
+- STRICT CONFUSING DISTRACTOR & EQUAL-LENGTH OPTION LAW:
+  1. All 4 options MUST have nearly identical word length (±2 words) and identical grammatical/unit format. NEVER make the right answer longer or more detailed than the 3 wrong options!
+  2. Every wrong option MUST be a realistic exam trap (Confusing Twin swapped property, adjacent IS-code value, 2x/4x or 10x unit slip). ZERO silly or obvious giveaways.
+  3. Distribute "ans" (0, 1, 2, 3) unpredictably across questions.
+- Include a crisp 1-line "ankiFact" (pure exam takeaway for revision, max 18 words).
 
 Return STRICT JSON array ONLY (no markdown fences, no prose):
 [
   {
-    "topic": "Short 2-4 word topic name",
+    "seq": 1,
+    "topic": "Short 2-4 word topic",
+    "exam": "Exam PYQ",
     "en": "Clean self-contained exam-grade English question?",
     "options": ["Option A", "Option B", "Option C", "Option D"],
-    "ans": 2
+    "ans": 2,
+    "ankiFact": "One crisp 1-line exam revision takeaway."
   }
 ]`;
 
@@ -23637,32 +23712,54 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
     parts.push({ text: prompt });
 
     try {
+      const genOpts = (captureMode === 'page' || captureMode === 'page_deep')
+        ? { maxOutputTokens: 16384, temperature: 0.35, thinkingLevel: 'medium' }
+        : { maxOutputTokens: 8192, temperature: 0.35, thinkingLevel: 'low' };
       const rawTxt = await api.callText(
         parts,
-        'You are a strict SSC JE / RRB JE / State AE examiner. Return ONLY a valid JSON array of clean English MCQs. Zero markdown fences, zero prose, zero explanations.'
+        'You are a Chief SSC JE / RRB JE / State AE Exam Paper Setter. Return ONLY a valid JSON array of sequential top-to-bottom MCQs. Zero markdown fences, zero prose.',
+        null,
+        genOpts
       );
-      const jsonMatch = String(rawTxt || '').match(/\[[\s\S]*\]/);
-      if (!jsonMatch) throw new Error('Invalid JSON');
-      const parsed = JSON.parse(jsonMatch[0]);
+      let cleanedTxt = String(rawTxt || '').replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+      let parsed = null;
+      const jsonMatch = cleanedTxt.match(/\[[\s\S]*\]/);
+      if (jsonMatch) {
+        try { parsed = JSON.parse(jsonMatch[0]); } catch (_) { parsed = null; }
+      }
+      if (!Array.isArray(parsed)) {
+        const startIdx = cleanedTxt.indexOf('[');
+        const lastObjEnd = cleanedTxt.lastIndexOf('}');
+        if (startIdx >= 0 && lastObjEnd > startIdx) {
+          try { parsed = JSON.parse(cleanedTxt.slice(startIdx, lastObjEnd + 1) + ']'); } catch (_) { parsed = null; }
+        }
+      }
+      if (!Array.isArray(parsed)) throw new Error('Invalid JSON');
       const valid = (Array.isArray(parsed) ? parsed : []).filter(q => q && q.en && Array.isArray(q.options) && q.options.length === 4);
 
       const sets = loadDocSets();
       if (!Array.isArray(sets[docKey])) sets[docKey] = [];
       const existingNorms = new Set(sets[docKey].map(x => normStem(x.en)));
+      const baseSeq = sets[docKey].filter(x => Number(x.pageNum || 1) === Number(pageNum)).reduce((m, x) => Math.max(m, Number(x.seq || 0)), 0);
       let added = 0;
-      valid.forEach(q => {
+      valid.forEach((q, idx) => {
         const cleanEn = String(q.en).trim();
         const nk = normStem(cleanEn);
         if (!nk || existingNorms.has(nk)) return;
         existingNorms.add(nk);
-        const uid = 'dp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
-        sets[docKey].unshift({
+        const uid = 'dp_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2, 6);
+        const parsedSeq = Number(q.seq);
+        sets[docKey].push({
           uid,
-          pageNum,
+          pageNum: Number(pageNum || 1),
+          seq: (Number.isFinite(parsedSeq) && parsedSeq > 0) ? (baseSeq + parsedSeq) : (baseSeq + idx + 1),
+          createdAt: Date.now() + idx,
           topic: String(q.topic || docKey).trim(),
+          exam: String(q.exam || 'Exam PYQ').trim(),
           en: cleanEn,
           options: q.options.slice(0, 4).map(o => String(o).trim()),
           ans: Math.max(0, Math.min(3, Number(q.ans) || 0)),
+          ankiFact: String(q.ankiFact || '').trim(),
           picked: null,
           inVault: false,
           srsEnrolled: false
@@ -23670,6 +23767,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
         dpyqFreshUids.add(uid);
         added++;
       });
+      sortDocQuestionsSequential(sets[docKey]);
       saveDocSets(sets);
       if (captureMode === 'page' || captureMode === 'page_deep') {
         markPageCovered(docKey, pageNum, added);
@@ -23720,7 +23818,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
           if (oi !== item.ans) {
             if (typeof playFeedbackSound === 'function') playFeedbackSound('wrong');
             pushQuestionToMainVault(item, true);
-            if (typeof showToast === 'function') showToast('📌 गलत सवाल Main PYQ Vault और SRS में जुड़ गया!');
+            if (typeof showToast === 'function') showToast('📌 गलत सवाल Doc PYQ Vault और SRS में जुड़ गया!');
           } else {
             if (typeof playFeedbackSound === 'function') playFeedbackSound('correct');
             saveDocSets(loadDocSets());
@@ -23806,11 +23904,11 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
         const item = list.find(x => x.uid === uid);
         if (item) {
           if (item.inVault) {
-            if (typeof showToast === 'function') showToast('यह सवाल पहले से Main PYQ Vault में है।');
+            if (typeof showToast === 'function') showToast('यह सवाल पहले से Doc PYQ Vault में है।');
           } else {
-            pushQuestionToMainVault(item, false);
+            pushQuestionToMainVault(item, false).then(() => renderDocPyqStudio());
             renderDocPyqStudio();
-            if (typeof showToast === 'function') showToast('💾 सवाल Main PYQ Vault में जुड़ गया!');
+            if (typeof showToast === 'function') showToast('📄 सवाल Doc PYQ Vault में सेव हो गया!');
           }
         }
         return;
@@ -23958,7 +24056,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
         runDocToPyqCapture('page');
       }
     });
-    if (btnDpyqAddCat) btnDpyqAddCat.addEventListener('click', () => {
+    if (btnDpyqAddCat) btnDpyqAddCat.addEventListener('click', async () => {
       const list = getCurrentDocList();
       const targets = list.filter(x => {
         if (x.inVault) return false;
@@ -23968,13 +24066,22 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
         if (dpyqFilter === 'vault') return false;
         return true;
       });
-      let cnt = 0;
-      targets.forEach(item => { pushQuestionToMainVault(item, false); cnt++; });
+      if (!targets.length) return;
+      await pushBatchToDocPyqVault(targets, false);
       renderDocPyqStudio();
-      if (cnt > 0) {
-        if (typeof playFeedbackSound === 'function') playFeedbackSound('correct');
-        const lbl = dpyqFilter === 'pending' ? 'Pending' : (dpyqFilter === 'solved' ? 'Solved' : 'All');
-        if (typeof showToast === 'function') showToast(`🏛️ ${cnt} ${lbl} सवाल एक साथ Main PYQ Vault में जुड़ गए!`);
+      if (typeof playFeedbackSound === 'function') playFeedbackSound('correct');
+      const lbl = dpyqFilter === 'pending' ? 'Pending' : (dpyqFilter === 'solved' ? 'Solved' : 'All');
+      if (typeof showToast === 'function') showToast(`📄 ${targets.length} ${lbl} PYQs → Doc PYQ Vault ("${getActiveDocName()}") में सेव हो गए!`);
+    });
+    const btnOpenDocVault = document.getElementById('btn-dpyq-open-doc-vault');
+    if (btnOpenDocVault) btnOpenDocVault.addEventListener('click', () => {
+      clearDpyqBanner();
+      dpyqJustAnsweredUids = new Set();
+      if (dpyqModal) dpyqModal.classList.remove('open');
+      const mcqTab = document.querySelector('.pg-uni-btn[data-uni="mcq"]');
+      if (mcqTab) mcqTab.click();
+      if (typeof switchVaultProfile === 'function') {
+        switchVaultProfile((typeof DOC_PYQ_VAULT_ID !== 'undefined') ? DOC_PYQ_VAULT_ID : 'doc_pyq_vault');
       }
     });
     if (btnDpyqClear) {
