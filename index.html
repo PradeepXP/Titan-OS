@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -6850,6 +6850,144 @@ body.theme-night .dna-insight-banner {
 #pdf-pointer-ball.dragging .sudarshan-svg {
   animation-duration: 1.2s !important;
   filter: drop-shadow(0 3px 8px rgba(225, 29, 72, 0.65)) drop-shadow(0 0 12px rgba(245, 158, 11, 0.78)) !important;
+}
+
+
+/* === DOC PYQ STUDIO V2: ANIMATED LOADER, FRESH BANNER, EDIT/DELETE, DONE PILL === */
+@keyframes dpyqSpin { to { transform: rotate(360deg); } }
+@keyframes dpyqShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.dpyq-loader-card {
+  background: var(--card); border: 1px solid var(--accent); border-radius: 14px;
+  padding: 16px 14px; margin-bottom: 12px; text-align: center;
+}
+.dpyq-spinner {
+  width: 28px; height: 28px; margin: 0 auto 10px;
+  border-radius: 50%; border: 3px solid var(--border); border-top-color: var(--accent);
+  animation: dpyqSpin 0.8s linear infinite;
+}
+.dpyq-loader-title { font-size: 0.88rem; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.dpyq-loader-step { font-size: 0.76rem; color: var(--muted); margin-bottom: 10px; min-height: 18px; }
+.dpyq-shimmer-bar {
+  height: 5px; border-radius: 999px; overflow: hidden;
+  background: linear-gradient(90deg, var(--opt-bg) 25%, var(--accent) 50%, var(--opt-bg) 75%);
+  background-size: 200% 100%; animation: dpyqShimmer 1.4s ease-in-out infinite;
+}
+.dpyq-result-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 12px; border-radius: 11px; margin-bottom: 11px;
+  background: var(--ok-bg); border: 1px solid var(--ok-bd); color: var(--ok-ink);
+  font-size: 0.8rem; font-weight: 700;
+}
+.dpyq-result-banner.is-info {
+  background: var(--accent-soft); border-color: var(--accent); color: var(--ink);
+}
+.dpyq-card.is-fresh { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.dpyq-head-actions { display: inline-flex; align-items: center; gap: 5px; }
+.dpyq-ico-btn {
+  border: 1px solid var(--border); background: var(--opt-bg); color: var(--muted);
+  border-radius: 8px; padding: 3px 7px; font-size: 0.72rem; font-weight: 700;
+  cursor: pointer; transition: all .14s ease;
+}
+.dpyq-ico-btn:hover { border-color: var(--accent); color: var(--ink); }
+.dpyq-ico-btn.is-armed {
+  background: var(--bad-bg); color: var(--bad-ink); border-color: var(--bad-bd);
+}
+.dpyq-edit-box { display: flex; flex-direction: column; gap: 7px; margin-top: 4px; }
+.dpyq-edit-input, .dpyq-edit-ta {
+  width: 100%; box-sizing: border-box; border: 1px solid var(--border); border-radius: 9px;
+  background: var(--opt-bg); color: var(--ink); padding: 8px 10px; font-size: 0.83rem;
+  font-family: inherit;
+}
+.dpyq-edit-opt-row { display: flex; align-items: center; gap: 7px; }
+.dpyq-edit-opt-row input[type="radio"] { accent-color: var(--accent); cursor: pointer; }
+.dpyq-edit-actions { display: flex; justify-content: flex-end; gap: 7px; margin-top: 4px; }
+.dpyq-done-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+  background: var(--opt-bg); color: var(--muted); border: 1px solid var(--border);
+}
+.dpyq-done-pill.all-done {
+  background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-bd);
+}
+
+
+/* === IMMERSIVE FULL-SCREEN EDITORIAL READER (WARMUP + SMART NOTEBOOK) === */
+#bsn-warmup-modal, #bsn-notebook-modal {
+  padding: 18px;
+}
+#bsn-warmup-modal .bsn-sheet, #bsn-notebook-modal .bsn-sheet {
+  width: 100%;
+  max-width: 900px;
+  height: 94dvh;
+  max-height: 94dvh;
+  border-radius: 22px;
+}
+@media (max-width: 768px) {
+  #bsn-warmup-modal, #bsn-notebook-modal {
+    padding: 0 !important;
+  }
+  #bsn-warmup-modal .bsn-sheet, #bsn-notebook-modal .bsn-sheet {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+    border: none !important;
+  }
+}
+#bsn-warmup-body, #bsn-nb-body {
+  padding: 22px 24px 44px !important;
+  font-family: var(--font-reading, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Devanagari", sans-serif) !important;
+  font-size: var(--bsn-font-px, 18px) !important;
+  line-height: 1.84 !important;
+  letter-spacing: 0.005em;
+}
+@media (max-width: 600px) {
+  #bsn-warmup-body, #bsn-nb-body {
+    padding: 18px 18px 42px !important;
+  }
+}
+/* CRITICAL FIX: Override .guru-rich-card !important so A- / A+ actually scales ALL text! */
+#bsn-warmup-body .guru-rich-card,
+#bsn-nb-body .guru-rich-card,
+#bsn-warmup-body .guru-rich-card p,
+#bsn-nb-body .guru-rich-card p,
+#bsn-warmup-body .guru-rich-card li,
+#bsn-nb-body .guru-rich-card li,
+#bsn-warmup-body .guru-rich-card div:not(.bsn-diagram-wrap):not(.bsn-diagram-cap),
+#bsn-nb-body .guru-rich-card div:not(.bsn-diagram-wrap):not(.bsn-diagram-cap) {
+  font-size: inherit !important;
+  line-height: inherit !important;
+  font-family: inherit !important;
+}
+#bsn-warmup-body .guru-rich-card p,
+#bsn-nb-body .guru-rich-card p {
+  margin: 0 0 1.05em 0 !important;
+}
+#bsn-warmup-body .guru-rich-card h3,
+#bsn-nb-body .guru-rich-card h3 {
+  font-size: 1.18em !important;
+  line-height: 1.38 !important;
+  margin: 1.25em 0 0.55em !important;
+}
+#bsn-warmup-body .guru-rich-card h4,
+#bsn-nb-body .guru-rich-card h4 {
+  font-size: 1.06em !important;
+  line-height: 1.42 !important;
+  margin: 1.1em 0 0.45em !important;
+}
+
+
+@media (max-width: 768px) {
+  #bsn-warmup-modal .bsn-head, #bsn-notebook-modal .bsn-head {
+    padding-top: max(14px, env(safe-area-inset-top)) !important;
+  }
+  #bsn-warmup-modal .bsn-foot, #bsn-notebook-modal .bsn-foot {
+    padding-bottom: max(12px, env(safe-area-inset-bottom)) !important;
+  }
 }
 
 </style>
@@ -20500,7 +20638,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="bsn-read-prog"><div class="bsn-read-prog-fill" id="bsn-warmup-prog"></div></div>
     <div class="bsn-toolbar">
       <div class="bsn-tool-group">
-        <button type="button" class="bsn-mini-btn" id="btn-bsn-warmup-listen">🔊 सुनो</button>
+        <button type="button" class="bsn-mini-btn" id="btn-bsn-warmup-listen">🎙️ सुनो (Titan)</button>
         <button type="button" class="bsn-mini-btn" id="btn-bsn-warmup-copy">📋 Copy</button>
         <span class="bsn-readtime-chip" id="bsn-warmup-readtime">~1 min read</span>
       </div>
@@ -20540,7 +20678,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="bsn-batch-strip" id="bsn-batch-strip"></div>
     <div class="bsn-toolbar">
       <div class="bsn-tool-group">
-        <button type="button" class="bsn-mini-btn" id="btn-bsn-nb-listen">🔊 सुनो</button>
+        <button type="button" class="bsn-mini-btn" id="btn-bsn-nb-listen">🎙️ सुनो (Titan)</button>
         <button type="button" class="bsn-mini-btn" id="btn-bsn-nb-copy">📋 Copy</button>
         <span class="bsn-readtime-chip" id="bsn-nb-readtime">~1 min read</span>
       </div>
@@ -20678,15 +20816,28 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function buildWarmupSystemPrompt() {
-    return `तुम एक बेहद संवेदनशील, ज़मीन से जुड़े हुए और गजब के किस्सागो (storyteller) बड़े भाई / मेंटर हो जो पहली बार किसी विषय को छूने वाले छात्र के भीतर सच्ची जिज्ञासा (curiosity) और "यह जानना मेरी ज़िंदगी और करियर के लिए क्यों ज़रूरी है" वाली आग जगाते हो।
+  const WARMUP_LENSES = [
+    'एक असली भारतीय फील्ड/साइट या रोज़मर्रा की अचानक आई चुनौती के बीचो-बीच से सीन खोलो (in media res), जहाँ एक छोटी-सी समझ पूरा नतीजा बदल देती है।',
+    'किसी आम भारतीय घर, सड़क, पुल, कोर्ट या दफ़्तर में छिपी उस अनदेखी सच्चाई से कहानी शुरू करो जिसे सब रोज़ देखते हैं पर असल वजह कोई नहीं जानता।',
+    'एक "अगर यह नियम या सिद्धांत न होता तो क्या बिगड़ जाता?" वाले बेहद यथार्थवादी और चौंकाने वाले मंज़र से बात शुरू करो।',
+    'एक अनुभवी सीनियर या क़रीबी बड़े भाई की शांत, गहरी और आँख खोल देने वाली असल ज़िंदगी की बातचीत के लहजे में विषय की आत्मा खोलो।',
+    'किसी दिलचस्प उलझन या विरोधाभास (paradox) से शुरुआत करो जो पहली नज़र में अजीब लगे, पर असली तर्क समझते ही दिमाग़ में बत्ती जल जाए।',
+    'बिल्कुल ज़मीनी, देसी और सिनेमाई उदाहरणों की एक कड़ी बनाओ जो इस विषय के सारे बिखरे हुए धागों को एक साफ़ तस्वीर में पिरो दे।'
+  ];
 
-अटल नियम (कभी मत तोड़ना):
-1. ZERO-SPOILER LOCK (100% सख्त): तुम्हें नीचे दिए गए Batch के सवालों का सिर्फ़ background context दिया जा रहा है। तुम्हें **एक भी सवाल का exact answer, option, सटीक संख्या, सटीक Article/Schedule नंबर, सटीक IS Code मान या सीधा जवाब नहीं बताना है**। जिज्ञासा को ऐसे खुले मोड़ पर छोड़ो कि पढ़ते ही छात्र का मन करे — "अभी quiz खोलकर खुद crack करता हूँ!"
-2. ADAPTIVE SUBJECT FLAVOR: इन सवालों का विषय खुद पहचानो (जैसे Civil site, Polity/संविधान, Science, Reasoning, History, Pharmacy आदि) और उसी के हिसाब से सबसे असरदार, ultra-realistic रोज़मर्रा का भारतीय माहौल / कहानी चुनो — ताकि पढ़ते ही दिमाग़ में फ़िल्म चलने लगे और अंदर से "वाह, इसलिए यह जानना ज़रूरी है!" वाली ऊर्जा आए।
-3. ZERO AI META-NOISE: कोई "नमस्ते छात्र", कोई "इस warmup में हम जानेंगे", कोई AI वाली भारी-भरकम heading, कोई तकिया-कलाम या बनावटी तारीफ़ मत लिखना। सीधी, सजीव, दिल को छूने वाली बातचीत से शुरुआत करो।
-4. SCRIPT RULE: पूरी बातचीत सरल, प्राकृतिक **देवनागरी हिंदी** में लिखो और सभी English/Technical शब्द शुद्ध **English Latin script** में (जैसे \`Concrete\`, \`Article\`, \`Series\`, \`Receptor\`) रखो — किसी भी English शब्द को देवनागरी में मत लिखना।
-5. LENGTH & RHYTHM: न ज़्यादा लंबा बोरिंग निबंध, न अधूरा छोटा। लगभग 220–380 शब्दों में 2–3 छोटे-छोटे crisp पैराग्राफ और 2–3 curiosity सवालों के साथ ऐसा बांध दो कि पढ़ते ही quiz खेलने का जोश आ जाए।`;
+  function buildWarmupSystemPrompt(batchIdx) {
+    const pick = (Number(batchIdx || 0) + Math.floor(Math.random() * WARMUP_LENSES.length)) % WARMUP_LENSES.length;
+    const chosenLens = WARMUP_LENSES[pick];
+    return `तुम एक असाधारण, ज़मीन से जुड़े और बेहद मानवीय किस्सागो हो — जो किसी भी जटिल विषय को इतनी सहज, सजीव और सम्मोहक भाषा में खोल देता है कि पहली बार पढ़ने वाले के दिमाग़ में पूरी फ़िल्म चल पड़े और उसे भीतर से महसूस हो कि यह बात उसकी असल ज़िंदगी में इतनी गहरी क्यों है।
+
+कहानी का आज का अनोखा अंदाज़:
+${chosenLens}
+
+अटल नियम (एक भी मत तोड़ना):
+1. ZERO-SPOILER LOCK (100% सख्त): तुम्हें नीचे दिए गए Batch के सवालों का सिर्फ़ background context दिया जा रहा है। तुम्हें एक भी सवाल का सटीक उत्तर, option, exact number, exact IS Code value, exact Article/Amendment नंबर या सीधा जवाब नहीं खोलना है। सिर्फ़ असली संदर्भ, गहरी वजह, और अनसुलझी जिज्ञासा जगाओ।
+2. ZERO QUIZ PITCH & ZERO TAKIYA-KALAAM (कठोर पाबंदी): कभी भी "अब क्विज़ सॉल्व करो", "टेस्ट लगाओ", "खुद crack करो", "तैयार हो जाओ", "आइए जानते हैं", "चलिए शुरू करते हैं", "नमस्ते", "दोस्तो", "इस बैच में हम सीखेंगे", या कोई बनावटी AI heading/tag मत लिखना। पाठक को कुछ बेचो या उपदेश मत दो — बस एक सच्ची, असरदार दुनिया दिखाओ।
+3. EXTREME CLARITY & HUMAN DEPTH (480–650 शब्द): बहुत छोटा या अधूरा पैराग्राफ मत लिखना। 4 से 5 सुकून भरे, साफ़-सुथरे पैराग्राफ में पूरी तस्वीर गहराई और सादगी से बुनो — ताकि विषय की असल आत्मा, रोज़मर्रा की ज़िंदगी से उसका रिश्ता, और इसके पीछे की असली सोच बिल्कुल पानी की तरह साफ़ हो जाए। हर नया बैच बिल्कुल ताज़ा और अलग महसूस होना चाहिए।
+4. SCRIPT & READING COMFORT: पूरी बातचीत स्वाभाविक **देवनागरी हिंदी** में लिखो और सभी English/Technical शब्द शुद्ध **English Latin script** में (जैसे \`Concrete\`, \`Article\`, \`Series\`, \`Receptor\`) रखो — किसी भी English शब्द को देवनागरी में मत लिखना। अंत किसी शांत, गहरे विचार या अनकहे सवाल पर छोड़ो जो दिमाग़ में देर तक गूँजता रहे।`;
   }
 
   function buildPostBatchNotesSystemPrompt() {
@@ -20701,16 +20852,19 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const BSN_FONT_KEY = 'brahmastra_bsn_font_px';
-  let bsnFontPx = 15.5;
+  let bsnFontPx = 18;
   try {
     const savedF = parseFloat(localStorage.getItem(BSN_FONT_KEY));
-    if (savedF >= 13 && savedF <= 22) bsnFontPx = savedF;
+    if (savedF >= 14 && savedF <= 26) bsnFontPx = savedF;
   } catch (e) {}
 
   function applyBsnFontSize() {
     ['bsn-warmup-body', 'bsn-nb-body'].forEach(id => {
       const el = document.getElementById(id);
-      if (el) el.style.fontSize = bsnFontPx + 'px';
+      if (el) {
+        el.style.setProperty('--bsn-font-px', bsnFontPx + 'px');
+        el.style.fontSize = bsnFontPx + 'px';
+      }
     });
   }
 
@@ -20735,14 +20889,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Single-Voice Storytelling Engine for Warmup & Smart Notes (Pause / Resume / Zero Overlap)
   let __bsnSpeakGen = 0;
-  let __bsnSpeakState = 'idle'; // 'idle' | 'playing' | 'paused'
+  let __bsnSpeakState = 'idle'; // 'idle' | 'loading' | 'playing' | 'paused'
   let __bsnSpeakTargetBtnId = null;
+  let __bsnUsingStudioVoice = false;
 
   function syncBsnAudioButtons() {
     ['btn-bsn-warmup-listen', 'btn-bsn-nb-listen'].forEach(id => {
       const btn = document.getElementById(id);
       if (!btn) return;
-      if (__bsnSpeakTargetBtnId === id && __bsnSpeakState === 'playing') {
+      if (__bsnSpeakTargetBtnId === id && __bsnSpeakState === 'loading') {
+        btn.classList.add('is-speaking');
+        btn.textContent = '⏳ Titan Voice...';
+      } else if (__bsnSpeakTargetBtnId === id && __bsnSpeakState === 'playing') {
         btn.classList.add('is-speaking');
         btn.textContent = '⏸ Pause';
       } else if (__bsnSpeakTargetBtnId === id && __bsnSpeakState === 'paused') {
@@ -20750,7 +20908,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.textContent = '▶ Resume';
       } else {
         btn.classList.remove('is-speaking');
-        btn.textContent = '🔊 सुनो';
+        btn.textContent = '🎙️ सुनो (Titan)';
       }
     });
   }
@@ -20759,7 +20917,15 @@ document.addEventListener('DOMContentLoaded', () => {
     __bsnSpeakGen++;
     __bsnSpeakState = 'idle';
     __bsnSpeakTargetBtnId = null;
+    if (__bsnUsingStudioVoice) {
+      __bsnUsingStudioVoice = false;
+      try { if (typeof stopActiveVoicePlayback === 'function') stopActiveVoicePlayback(); } catch (e) {}
+      try { if (typeof guruAudioEl !== 'undefined' && guruAudioEl) { guruAudioEl.pause(); guruAudioEl.currentTime = 0; } } catch (e) {}
+    }
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    if (typeof window.resumeFocusMusicAfterGenie === 'function') {
+      try { window.resumeFocusMusicAfterGenie(); } catch (e) {}
+    }
     syncBsnAudioButtons();
   }
 
@@ -20773,55 +20939,114 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (e) { return null; }
   }
 
-  function toggleBsnStoryVoice(btnId, rawText) {
-    if (!window.speechSynthesis) {
-      if (typeof showToast === 'function') showToast('इस browser में voice playback उपलब्ध नहीं है।');
-      return;
-    }
+  async function toggleBsnStoryVoice(btnId, rawText) {
     if (__bsnSpeakTargetBtnId === btnId && __bsnSpeakState === 'playing') {
-      try { window.speechSynthesis.pause(); } catch (e) {}
+      if (__bsnUsingStudioVoice && typeof guruAudioEl !== 'undefined' && guruAudioEl) {
+        try { guruAudioEl.pause(); } catch (e) {}
+      } else {
+        try { if (window.speechSynthesis) window.speechSynthesis.pause(); } catch (e) {}
+      }
       __bsnSpeakState = 'paused';
       syncBsnAudioButtons();
       return;
     }
     if (__bsnSpeakTargetBtnId === btnId && __bsnSpeakState === 'paused') {
-      try { window.speechSynthesis.resume(); } catch (e) {}
+      if (__bsnUsingStudioVoice && typeof guruAudioEl !== 'undefined' && guruAudioEl) {
+        try { guruAudioEl.play(); } catch (e) {}
+      } else {
+        try { if (window.speechSynthesis) window.speechSynthesis.resume(); } catch (e) {}
+      }
       __bsnSpeakState = 'playing';
       syncBsnAudioButtons();
       return;
     }
+    if (__bsnSpeakTargetBtnId === btnId && __bsnSpeakState === 'loading') {
+      stopBsnStoryVoice();
+      return;
+    }
+
     const spoken = stripToSpokenText(rawText);
     if (!spoken) {
       if (typeof showToast === 'function') showToast('सुनने के लिए अभी कोई text नहीं है।');
       return;
     }
+
     stopBsnStoryVoice();
     const myGen = ++__bsnSpeakGen;
     __bsnSpeakTargetBtnId = btnId;
+
+    if (typeof window.pauseFocusMusicForGenie === 'function') {
+      try { window.pauseFocusMusicForGenie(); } catch (e) {}
+    }
+
+    // PRIMARY: Real Titan Guru Studio Voice (Gemini Natural Indian Voice — ZERO robotic TTS!)
+    const cfg = (typeof getVoiceConfig === 'function') ? getVoiceConfig() : null;
+    const hasTitanKey = !!(cfg && cfg.apiKey && (typeof sanitizeTitanApiKey === 'function' ? sanitizeTitanApiKey(cfg.apiKey) : cfg.apiKey));
+    if (hasTitanKey && typeof speakWithStudioVoice === 'function') {
+      __bsnUsingStudioVoice = true;
+      __bsnSpeakState = 'loading';
+      syncBsnAudioButtons();
+      try { if (typeof unlockGuruAudioSync === 'function') unlockGuruAudioSync(); } catch (e) {}
+
+      const rawParas = spoken.split(/\n+/).map(p => p.trim()).filter(Boolean);
+      const segments = [];
+      let buf = '';
+      rawParas.forEach(p => {
+        if ((buf + ' ' + p).length > 520 && buf) {
+          segments.push(buf.trim());
+          buf = p;
+        } else {
+          buf = buf ? (buf + ' ' + p) : p;
+        }
+      });
+      if (buf.trim()) segments.push(buf.trim());
+
+      let segIdx = 0;
+      const playNextStudioSeg = async () => {
+        if (myGen !== __bsnSpeakGen) return;
+        if (segIdx >= segments.length) {
+          stopBsnStoryVoice();
+          return;
+        }
+        const chunk = segments[segIdx++];
+        __bsnSpeakState = 'playing';
+        syncBsnAudioButtons();
+        try {
+          await speakWithStudioVoice(chunk, cfg, () => {
+            if (myGen === __bsnSpeakGen) playNextStudioSeg();
+          });
+        } catch (err) {
+          if (myGen === __bsnSpeakGen) stopBsnStoryVoice();
+        }
+      };
+      playNextStudioSeg();
+      return;
+    }
+
+    // FALLBACK ONLY when no Gemini API key is configured
+    if (!window.speechSynthesis) {
+      if (typeof showToast === 'function') showToast('Titan Guru Voice के लिए API Key सेट करें।');
+      stopBsnStoryVoice();
+      return;
+    }
+    __bsnUsingStudioVoice = false;
     __bsnSpeakState = 'playing';
     syncBsnAudioButtons();
-
     const chunks = spoken.match(/[^।.!?\n]+[।.!?\n]*/g) || [spoken];
     const voice = pickIndianStoryVoice();
     let idx = 0;
-
     function speakNext() {
       if (myGen !== __bsnSpeakGen) return;
-      if (idx >= chunks.length) {
-        __bsnSpeakState = 'idle';
-        __bsnSpeakTargetBtnId = null;
-        syncBsnAudioButtons();
-        return;
-      }
+      if (idx >= chunks.length) { stopBsnStoryVoice(); return; }
       const part = chunks[idx++].trim();
       if (!part) { speakNext(); return; }
       const u = new SpeechSynthesisUtterance(part);
       u.lang = voice ? voice.lang : 'hi-IN';
       if (voice) u.voice = voice;
-      u.rate = 0.98;
+      u.rate = 0.96;
       u.pitch = 1.0;
       u.onend = () => { if (myGen === __bsnSpeakGen) speakNext(); };
-      u.onerror = () => { if (myGen === __bsnSpeakGen) { stopBsnStoryVoice(); } };
+      u.onerror = () => { if (myGen === __bsnSpeakGen) stopBsnStoryVoice(); };
       try { window.speechSynthesis.speak(u); } catch (e) { stopBsnStoryVoice(); }
     }
     speakNext();
@@ -20995,7 +21220,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (window.__titanBatchApi && typeof window.__titanBatchApi.callStream === 'function') {
         finalText = await window.__titanBatchApi.callStream(
           [{ text: userPrompt }],
-          buildWarmupSystemPrompt(),
+          buildWarmupSystemPrompt(batchIdx),
           [],
           (chunkSoFar) => {
             if (bodyEl && document.getElementById('bsn-warmup-modal').classList.contains('open') && activeWarmupBatchIdx === info.batchIdx) {
@@ -21004,7 +21229,7 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         );
       } else if (window.__titanBatchApi && typeof window.__titanBatchApi.callText === 'function') {
-        finalText = await window.__titanBatchApi.callText([{ text: userPrompt }], buildWarmupSystemPrompt(), []);
+        finalText = await window.__titanBatchApi.callText([{ text: userPrompt }], buildWarmupSystemPrompt(batchIdx), []);
       }
 
       if (finalText) {
@@ -21357,19 +21582,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const nbListen = document.getElementById('btn-bsn-nb-listen');
     const nbCopy   = document.getElementById('btn-bsn-nb-copy');
     const nbSearch = document.getElementById('bsn-nb-search');
-    if (wListen) wListen.addEventListener('click', () => toggleBsnStoryVoice('btn-bsn-warmup-listen', currentWarmupRawText));
-    if (wCopy) wCopy.addEventListener('click', () => copyBsnText(currentWarmupRawText));
-    if (nbListen) nbListen.addEventListener('click', () => toggleBsnStoryVoice('btn-bsn-nb-listen', currentNotebookRawText));
-    if (nbCopy) nbCopy.addEventListener('click', () => copyBsnText(currentNotebookRawText));
+    if (wListen) wListen.addEventListener('click', () => toggleBsnStoryVoice('btn-bsn-warmup-listen', currentWarmupRawText || document.getElementById('bsn-warmup-body')?.innerText || ''));
+    if (wCopy) wCopy.addEventListener('click', () => copyBsnText(currentWarmupRawText || document.getElementById('bsn-warmup-body')?.innerText || ''));
+    if (nbListen) nbListen.addEventListener('click', () => toggleBsnStoryVoice('btn-bsn-nb-listen', currentNotebookRawText || document.getElementById('bsn-nb-body')?.innerText || ''));
+    if (nbCopy) nbCopy.addEventListener('click', () => copyBsnText(currentNotebookRawText || document.getElementById('bsn-nb-body')?.innerText || ''));
     if (nbSearch) nbSearch.addEventListener('input', () => renderNotebookModal());
 
     document.querySelectorAll('.bsn-font-dec').forEach(b => b.addEventListener('click', () => {
-      bsnFontPx = Math.max(13, +(bsnFontPx - 1).toFixed(1));
+      bsnFontPx = Math.max(14, +(bsnFontPx - 1.5).toFixed(1));
       try { localStorage.setItem(BSN_FONT_KEY, String(bsnFontPx)); } catch (e) {}
       applyBsnFontSize();
     }));
     document.querySelectorAll('.bsn-font-inc').forEach(b => b.addEventListener('click', () => {
-      bsnFontPx = Math.min(22, +(bsnFontPx + 1).toFixed(1));
+      bsnFontPx = Math.min(26, +(bsnFontPx + 1.5).toFixed(1));
       try { localStorage.setItem(BSN_FONT_KEY, String(bsnFontPx)); } catch (e) {}
       applyBsnFontSize();
     }));
@@ -21494,7 +21719,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="bsn-body" id="dpyq-body"></div>
     <div class="bsn-foot">
       <button type="button" class="bsn-btn-sec" id="btn-dpyq-clear">Clear Set</button>
-      <button type="button" class="bsn-btn-pri" id="btn-dpyq-add-all" style="display:none;">+ Add All to Main Vault</button>
+      <span class="dpyq-done-pill" id="dpyq-progress-pill">0 Solved</span>
     </div>
   </div>
 </div>
@@ -21739,7 +21964,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ============================================================================
-  // SUPERPOWER 3: IN-DOC PYQ STUDIO & STAGING VAULT (AUTO-SRS ON WRONG)
+  // SUPERPOWER 3: IN-DOC PYQ STUDIO & STAGING VAULT (AI MEMORY + EDIT/DELETE + AUTO-SRS)
   // ============================================================================
   function escHtml(s) {
     return String(s == null ? '' : s)
@@ -21752,6 +21977,10 @@ document.addEventListener('DOMContentLoaded', () => {
   let memMainDocVault = null;
   let dpyqFilter = 'all';
   let dpyqBusy = false;
+  let dpyqEditingUid = null;
+  let dpyqArmedDelUid = null;
+  let dpyqBanner = null; // { text, type: 'ok' | 'info' }
+  let dpyqFreshUids = new Set();
 
   function getActiveDocName() {
     const sel = document.getElementById('pdf-library-select');
@@ -21764,6 +21993,10 @@ document.addEventListener('DOMContentLoaded', () => {
     raw = raw.replace(/^Saved Explanations\s*[—:-]?\s*/i, '').replace(/\s*\(\d+\)\s*$/, '').trim();
     if (!raw || /^Document Notes$/i.test(raw)) return 'Current Document';
     return raw;
+  }
+
+  function normStem(s) {
+    return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   }
 
   function loadDocSets() {
@@ -21782,12 +22015,6 @@ document.addEventListener('DOMContentLoaded', () => {
     memDocSets = (obj && typeof obj === 'object') ? obj : {};
     try { localStorage.setItem(DOC_SET_KEY, JSON.stringify(memDocSets)); } catch (_) {}
     refreshDocPyqBadge();
-    const pdfLibSel = document.getElementById('pdf-library-select');
-    if (pdfLibSel) pdfLibSel.addEventListener('change', () => setTimeout(refreshDocPyqBadge, 50));
-    const pdfTitleObsTarget = document.getElementById('pdf-hist-title');
-    if (pdfTitleObsTarget && typeof MutationObserver === 'function') {
-      new MutationObserver(() => { refreshDocPyqBadge(); }).observe(pdfTitleObsTarget, { childList: true, characterData: true, subtree: true });
-    }
   }
 
   function getCurrentDocList() {
@@ -21826,7 +22053,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const oldFirstEn = existing[0] ? existing[0].en : 'empty';
     const oldStateKey = oldLen ? ('brahmastra_titan_v10_' + oldLen + '_' + (typeof hashCode === 'function' ? hashCode(vaultTitle + '|' + oldFirstEn) : '0')) : null;
 
-    let targetQ = existing.find(x => (x.en || '').trim().toLowerCase() === (item.en || '').trim().toLowerCase());
+    let targetQ = existing.find(x => normStem(x.en) === normStem(item.en));
     if (!targetQ) {
       const nextId = existing.length ? Math.max(...existing.map(x => Number(x.id) || 0)) + 1 : 1;
       targetQ = {
@@ -21898,10 +22125,10 @@ document.addEventListener('DOMContentLoaded', () => {
     return targetQ;
   }
 
-  function renderDocPyqStudio() {
+  function renderDocPyqStudio(loaderStepText) {
     const body = document.getElementById('dpyq-body');
     const titleEl = document.getElementById('dpyq-title');
-    const addAllBtn = document.getElementById('btn-dpyq-add-all');
+    const progPill = document.getElementById('dpyq-progress-pill');
     if (!body) return;
 
     const docName = getActiveDocName();
@@ -21909,18 +22136,43 @@ document.addEventListener('DOMContentLoaded', () => {
     if (titleEl) titleEl.textContent = docName;
     refreshDocPyqBadge();
 
+    const solvedCount = list.filter(x => typeof x.picked === 'number').length;
+    const pendingCount = list.length - solvedCount;
+
     document.querySelectorAll('.dpyq-flt-btn').forEach(btn => {
       const f = btn.getAttribute('data-dpyq-flt');
       btn.classList.toggle('is-speaking', f === dpyqFilter);
       if (f === 'all') btn.textContent = `All (${list.length})`;
-      if (f === 'pending') btn.textContent = `Pending (${list.filter(x => typeof x.picked !== 'number').length})`;
+      if (f === 'pending') btn.textContent = `Pending (${pendingCount})`;
       if (f === 'vault') btn.textContent = `In Main Vault (${list.filter(x => x.inVault).length})`;
     });
 
-    const notInVaultCount = list.filter(x => !x.inVault).length;
-    if (addAllBtn) {
-      addAllBtn.style.display = notInVaultCount > 0 ? 'inline-flex' : 'none';
-      addAllBtn.textContent = `+ Add ${notInVaultCount} to Main Vault`;
+    if (progPill) {
+      if (!list.length) {
+        progPill.className = 'dpyq-done-pill';
+        progPill.textContent = '0 Questions';
+      } else if (pendingCount === 0) {
+        progPill.className = 'dpyq-done-pill all-done';
+        progPill.textContent = `✓ All ${list.length} Done`;
+      } else {
+        progPill.className = 'dpyq-done-pill';
+        progPill.textContent = `${solvedCount} / ${list.length} Solved`;
+      }
+    }
+
+    let topHtml = '';
+    if (dpyqBusy) {
+      topHtml += `<div class="dpyq-loader-card" id="dpyq-loader-card">
+        <div class="dpyq-spinner" aria-hidden="true"></div>
+        <div class="dpyq-loader-title">Creating Exam-Grade PYQs...</div>
+        <div class="dpyq-loader-step" id="dpyq-loader-step">${escHtml(loaderStepText || 'चक्र वाले स्पॉट को स्कैन किया जा रहा है...')}</div>
+        <div class="dpyq-shimmer-bar"></div>
+      </div>`;
+    } else if (dpyqBanner && dpyqBanner.text) {
+      topHtml += `<div class="dpyq-result-banner ${dpyqBanner.type === 'info' ? 'is-info' : ''}" id="dpyq-result-banner">
+        <span>${escHtml(dpyqBanner.text)}</span>
+        <button type="button" class="dpyq-ico-btn" id="btn-dpyq-dismiss-banner" aria-label="Dismiss">✕</button>
+      </div>`;
     }
 
     const filtered = list.filter(x => {
@@ -21930,15 +22182,44 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (!filtered.length) {
-      body.innerHTML = `<div class="dpyq-empty">${list.length
+      body.innerHTML = topHtml + (dpyqBusy ? '' : `<div class="dpyq-empty">${list.length
         ? 'इस फ़िल्टर में अभी कोई सवाल नहीं है।'
-        : 'PDF पर किसी भी टॉपिक या टेबल पर 20px चक्र रखें और <b>⚡ PYQ</b> दबाएँ — जितने असली exam-grade सवाल बनेंगे, वे यहीं प्रैक्टिस के लिए जुड़ते जाएँगे।'
-      }</div>`;
+        : 'PDF पर किसी भी टॉपिक या टेबल पर 3D चक्र रखें और <b>⚡ PYQ</b> दबाएँ — जितने असली exam-grade सवाल बनेंगे, वे यहीं प्रैक्टिस के लिए जुड़ते जाएँगे।'
+      }</div>`);
       return;
     }
 
     const letters = ['A', 'B', 'C', 'D'];
-    body.innerHTML = filtered.map((q, idx) => {
+    const cardsHtml = filtered.map((q, idx) => {
+      const isEditing = dpyqEditingUid === q.uid;
+      const isFresh = dpyqFreshUids.has(q.uid);
+      const isArmedDel = dpyqArmedDelUid === q.uid;
+      const vaultBtnCls = q.inVault ? 'dpyq-vault-btn in-vault' : 'dpyq-vault-btn';
+      const vaultBtnTxt = q.inVault ? '✓ In Vault' : '+ Vault';
+
+      if (isEditing) {
+        const optInputs = (q.options || ['', '', '', '']).slice(0, 4).map((opt, oi) => `
+          <div class="dpyq-edit-opt-row">
+            <input type="radio" name="dpyq-edit-ans-${escHtml(q.uid)}" value="${oi}" ${oi === q.ans ? 'checked' : ''} title="Mark correct answer">
+            <span class="dpyq-opt-key">${letters[oi]}</span>
+            <input type="text" class="dpyq-edit-input" data-edit-opt="${oi}" value="${escHtml(opt)}">
+          </div>
+        `).join('');
+        return `<div class="dpyq-card" data-dpyq-card="${escHtml(q.uid)}">
+          <div class="dpyq-card-head">
+            <span class="dpyq-topic">Editing Q${idx + 1}</span>
+          </div>
+          <div class="dpyq-edit-box">
+            <textarea class="dpyq-edit-ta" rows="2" data-edit-q="1">${escHtml(q.en)}</textarea>
+            ${optInputs}
+            <div class="dpyq-edit-actions">
+              <button type="button" class="dpyq-ico-btn" data-dpyq-edit-cancel="1">Cancel</button>
+              <button type="button" class="dpyq-vault-btn in-vault" data-dpyq-edit-save="${escHtml(q.uid)}">Save</button>
+            </div>
+          </div>
+        </div>`;
+      }
+
       const answered = typeof q.picked === 'number';
       const optsHtml = (q.options || []).slice(0, 4).map((opt, oi) => {
         let cls = 'dpyq-opt-btn';
@@ -21952,24 +22233,28 @@ document.addEventListener('DOMContentLoaded', () => {
         </button>`;
       }).join('');
 
-      const vaultBtnCls = q.inVault ? 'dpyq-vault-btn in-vault' : 'dpyq-vault-btn';
-      const vaultBtnTxt = q.inVault ? '✓ In Vault' : '+ Vault';
       const statusHtml = answered
         ? (q.picked === q.ans
-            ? `<div class="dpyq-status-line"><span style="color:var(--ok-ink);font-weight:700;">✓ Correct</span><span>${q.inVault ? 'Saved in Main Vault' : 'Tap + Vault to save in Main Vault'}</span></div>`
+            ? `<div class="dpyq-status-line"><span style="color:var(--ok-ink);font-weight:700;">✓ Correct</span><span>${q.inVault ? 'Saved in Main Vault' : 'Tap + Vault to save'}</span></div>`
             : `<div class="dpyq-status-line"><span style="color:var(--bad-ink);font-weight:700;">✗ Wrong</span><span class="dpyq-srs-tag">📌 Added to Main Vault &amp; SRS</span></div>`)
         : '';
 
-      return `<div class="dpyq-card">
+      return `<div class="dpyq-card ${isFresh ? 'is-fresh' : ''}" data-dpyq-card="${escHtml(q.uid)}">
         <div class="dpyq-card-head">
           <span class="dpyq-topic">Q${idx + 1} · ${escHtml(q.topic || 'Exam PYQ')}</span>
-          <button type="button" class="${vaultBtnCls}" data-dpyq-vault="${escHtml(q.uid)}">${vaultBtnTxt}</button>
+          <div class="dpyq-head-actions">
+            <button type="button" class="dpyq-ico-btn" data-dpyq-edit="${escHtml(q.uid)}" title="Edit question">✏️</button>
+            <button type="button" class="dpyq-ico-btn ${isArmedDel ? 'is-armed' : ''}" data-dpyq-del="${escHtml(q.uid)}" title="Delete question">${isArmedDel ? '✕?' : '🗑️'}</button>
+            <button type="button" class="${vaultBtnCls}" data-dpyq-vault="${escHtml(q.uid)}">${vaultBtnTxt}</button>
+          </div>
         </div>
         <div class="dpyq-q-text">${escHtml(q.en)}</div>
         <div class="dpyq-opts">${optsHtml}</div>
         ${statusHtml}
       </div>`;
     }).join('');
+
+    body.innerHTML = topHtml + cardsHtml;
   }
 
   async function runDocToPyqCapture() {
@@ -21993,13 +22278,36 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     dpyqBusy = true;
+    dpyqBanner = null;
+    dpyqFreshUids = new Set();
     modal.classList.add('open');
-    body.innerHTML = `<div class="dpyq-empty">⚡ इस स्पॉट से संभावित Exam-Grade PYQs निकाले जा रहे हैं...</div>`;
+
+    const existingList = getCurrentDocList();
+    const steps = [
+      'चक्र वाले स्पॉट को स्कैन किया जा रहा है...',
+      existingList.length ? `पहले से बने ${existingList.length} सवालों को चेक किया जा रहा है (no repeats)...` : 'स्पॉट से संभावित exam concepts छाँटे जा रहे हैं...',
+      'Exam-grade English PYQs तैयार हो रहे हैं...'
+    ];
+    let stepIdx = 0;
+    renderDocPyqStudio(steps[0]);
+    const stepTimer = setInterval(() => {
+      if (!dpyqBusy) return;
+      stepIdx = Math.min(steps.length - 1, stepIdx + 1);
+      const stEl = document.getElementById('dpyq-loader-step');
+      if (stEl) stEl.textContent = steps[stepIdx];
+    }, 1800);
+
+    // AI Memory: pass already-covered questions in this document so Gemini NEVER repeats them!
+    const coveredBlock = existingList.length
+      ? `\nALREADY COVERED QUESTIONS IN THIS DOCUMENT (DO NOT repeat, reword, or test the same exact fact again — ONLY extract NEW, UNCOVERED facts from this spot):\n` +
+        existingList.slice(0, 45).map((q, i) => `${i + 1}. ${q.en}`).join('\n') + '\n'
+      : '';
 
     const prompt = `You are a senior SSC JE / RRB JE / State AE examiner. Look closely at the highlighted/cropped study material (focus on the red target dot).
-
-Extract EVERY genuine, high-probability, exam-appearing MCQ that naturally comes from the concrete facts, IS-code values, formulas, properties, or concepts visible in this exact spot.
-- Do NOT force a fixed count: if only 1 genuine exam question can be framed, return 1; if a rich table or multi-fact section yields 3 to 6 genuine questions, return all of them (maximum 7).
+${coveredBlock}
+Extract EVERY genuine, distinct, high-probability, exam-appearing MCQ that naturally comes from the UNCOVERED concrete facts, IS-code values, formulas, properties, or table rows visible in this exact spot.
+- NO artificial count limit: if 1 genuine uncovered question exists, return 1; if a rich table yields 8, 10, or 12 distinct testable facts, return ALL of them.
+- If EVERY fact at this spot is already covered by the list above, return an empty JSON array [].
 - Pure clean English question and 4 balanced English options (no length giveaways, realistic distractors).
 - NO explanations, NO meta headings, NO meta labels, NO filler text.
 
@@ -22013,11 +22321,9 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
   }
 ]`;
 
-    const cropB64 = cropB64Val;
-    const fullB64 = fullB64Val;
     const parts = [];
-    if (fullB64) parts.push({ inlineData: { mimeType: 'image/jpeg', data: fullB64 } });
-    if (cropB64) parts.push({ inlineData: { mimeType: 'image/jpeg', data: cropB64 } });
+    if (fullB64Val) parts.push({ inlineData: { mimeType: 'image/jpeg', data: fullB64Val } });
+    if (cropB64Val) parts.push({ inlineData: { mimeType: 'image/jpeg', data: cropB64Val } });
     parts.push({ text: prompt });
 
     try {
@@ -22025,23 +22331,24 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
         parts,
         'You are a strict SSC JE / RRB JE / State AE examiner. Return ONLY a valid JSON array of clean English MCQs. Zero markdown fences, zero prose, zero explanations.'
       );
-      const jsonMatch = rawTxt.match(/\[[\s\S]*\]/);
+      const jsonMatch = String(rawTxt || '').match(/\[[\s\S]*\]/);
       if (!jsonMatch) throw new Error('Invalid JSON');
       const parsed = JSON.parse(jsonMatch[0]);
       const valid = (Array.isArray(parsed) ? parsed : []).filter(q => q && q.en && Array.isArray(q.options) && q.options.length === 4);
-      if (!valid.length) throw new Error('No genuine MCQs found at this spot');
 
       const sets = loadDocSets();
       const docKey = getActiveDocName();
       if (!Array.isArray(sets[docKey])) sets[docKey] = [];
-      const existingLower = new Set(sets[docKey].map(x => (x.en || '').trim().toLowerCase()));
+      const existingNorms = new Set(sets[docKey].map(x => normStem(x.en)));
       let added = 0;
       valid.forEach(q => {
         const cleanEn = String(q.en).trim();
-        if (existingLower.has(cleanEn.toLowerCase())) return;
-        existingLower.add(cleanEn.toLowerCase());
+        const nk = normStem(cleanEn);
+        if (!nk || existingNorms.has(nk)) return;
+        existingNorms.add(nk);
+        const uid = 'dp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
         sets[docKey].unshift({
-          uid: 'dp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          uid,
           topic: String(q.topic || docKey).trim(),
           en: cleanEn,
           options: q.options.slice(0, 4).map(o => String(o).trim()),
@@ -22050,16 +22357,24 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
           inVault: false,
           srsEnrolled: false
         });
+        dpyqFreshUids.add(uid);
         added++;
       });
       saveDocSets(sets);
       dpyqFilter = 'all';
+      if (added > 0) {
+        dpyqBanner = { text: `⚡ ${added} नए Exam-Grade PYQ बने (कुल ${sets[docKey].length} सवाल इस सेट में)`, type: 'ok' };
+      } else {
+        dpyqBanner = { text: `✓ इस स्पॉट के सभी ज़रूरी सवाल पहले से आपके सेट में कवर हैं!`, type: 'info' };
+      }
+      dpyqBusy = false;
       renderDocPyqStudio();
-      if (typeof showToast === 'function') showToast(`⚡ ${added} नए Exam-Grade PYQs इस डॉक्यूमेंट सेट में जुड़ गए!`);
     } catch (err) {
+      dpyqBusy = false;
+      dpyqBanner = { text: 'इस स्पॉट से PYQ नहीं बन सका — चक्र साफ़ टेक्स्ट या टेबल पर रखें।', type: 'info' };
       renderDocPyqStudio();
-      if (typeof showToast === 'function') showToast('इस स्पॉट से PYQ नहीं बन सका — चक्र साफ़ टेक्स्ट या टेबल पर रखें।');
     } finally {
+      clearInterval(stepTimer);
       dpyqBusy = false;
     }
   }
@@ -22090,6 +22405,73 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
           }
           renderDocPyqStudio();
         }
+        return;
+      }
+
+      if (e.target.closest('#btn-dpyq-dismiss-banner')) {
+        dpyqBanner = null;
+        dpyqFreshUids = new Set();
+        renderDocPyqStudio();
+        return;
+      }
+
+      const editBtn = e.target.closest('[data-dpyq-edit]');
+      if (editBtn) {
+        dpyqEditingUid = editBtn.getAttribute('data-dpyq-edit');
+        dpyqArmedDelUid = null;
+        renderDocPyqStudio();
+        return;
+      }
+
+      if (e.target.closest('[data-dpyq-edit-cancel]')) {
+        dpyqEditingUid = null;
+        renderDocPyqStudio();
+        return;
+      }
+
+      const saveEditBtn = e.target.closest('[data-dpyq-edit-save]');
+      if (saveEditBtn) {
+        const uid = saveEditBtn.getAttribute('data-dpyq-edit-save');
+        const card = saveEditBtn.closest('.dpyq-card');
+        const list = getCurrentDocList();
+        const item = list.find(x => x.uid === uid);
+        if (item && card) {
+          const qTa = card.querySelector('[data-edit-q]');
+          const newEn = qTa ? qTa.value.trim() : item.en;
+          const newOpts = [0, 1, 2, 3].map(i => {
+            const inp = card.querySelector(`[data-edit-opt="${i}"]`);
+            return inp ? inp.value.trim() : (item.options[i] || '');
+          });
+          const checkedRadio = card.querySelector(`input[name="dpyq-edit-ans-${uid}"]:checked`);
+          const newAns = checkedRadio ? Number(checkedRadio.value) : item.ans;
+          if (newEn && newOpts.every(Boolean)) {
+            item.en = newEn;
+            item.options = newOpts;
+            item.ans = newAns;
+            saveDocSets(loadDocSets());
+          }
+        }
+        dpyqEditingUid = null;
+        renderDocPyqStudio();
+        return;
+      }
+
+      const delBtn = e.target.closest('[data-dpyq-del]');
+      if (delBtn) {
+        const uid = delBtn.getAttribute('data-dpyq-del');
+        if (dpyqArmedDelUid !== uid) {
+          dpyqArmedDelUid = uid;
+          renderDocPyqStudio();
+          return;
+        }
+        const sets = loadDocSets();
+        const docKey = getActiveDocName();
+        if (Array.isArray(sets[docKey])) {
+          sets[docKey] = sets[docKey].filter(x => x.uid !== uid);
+          saveDocSets(sets);
+        }
+        dpyqArmedDelUid = null;
+        renderDocPyqStudio();
         return;
       }
 
