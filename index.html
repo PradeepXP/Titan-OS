@@ -15697,34 +15697,44 @@ function openVaultDB() {
   });
 }
 
+let __lastIdbWritePromise = Promise.resolve();
+let __vaultSwitchGen = 0;
+
 function loadLibraryFromIDB() {
+  const targetDb = IDB_NAME;
+  const targetLibKey = LIBRARY_KEY;
   return openVaultDB().then(db => new Promise((resolve, reject) => {
     const tx = db.transaction(IDB_STORE, 'readonly');
     const req = tx.objectStore(IDB_STORE).getAll();
     req.onsuccess = () => {
       const items = (req.result || []).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-      chapterLibraryCache = items;
+      if (targetDb === IDB_NAME) chapterLibraryCache = items;
       try { db.close(); } catch (e) {}
       resolve(items);
     };
     req.onerror = () => { try { db.close(); } catch (e) {} reject(req.error); };
   })).catch(() => {
-    const raw = safeGetStorage(LIBRARY_KEY);
-    try { chapterLibraryCache = raw ? JSON.parse(raw) : []; } catch (e) { chapterLibraryCache = []; }
-    return chapterLibraryCache;
+    const raw = safeGetStorage(targetLibKey);
+    let fallback = [];
+    try { fallback = raw ? JSON.parse(raw) : []; } catch (e) { fallback = []; }
+    if (targetDb === IDB_NAME) chapterLibraryCache = fallback;
+    return fallback;
   });
 }
 
 function putChapterInIDB(entry) {
-  return openVaultDB().then(db => new Promise((resolve, reject) => {
+  const targetLibKey = LIBRARY_KEY;
+  const p = openVaultDB().then(db => new Promise((resolve, reject) => {
     const tx = db.transaction(IDB_STORE, 'readwrite');
     tx.objectStore(IDB_STORE).put(entry);
     tx.oncomplete = () => { try { db.close(); } catch (e) {} resolve(true); };
     tx.onerror = () => { try { db.close(); } catch (e) {} reject(tx.error); };
   })).catch(() => {
-    safeSetStorage(LIBRARY_KEY, JSON.stringify(chapterLibraryCache.slice(0, 15)));
+    safeSetStorage(targetLibKey, JSON.stringify(chapterLibraryCache.slice(0, 15)));
     return false;
   });
+  __lastIdbWritePromise = p.catch(() => false);
+  return p;
 }
 
 function removeChapterFromIDB(id) {
@@ -15786,6 +15796,7 @@ function saveChapterToLibrary(payload, setActive = true) {
   if (typeof clearDeletedPackTombstone === 'function') {
     clearDeletedPackTombstone(activeVidForSave, id, freshUpdatedAt);
   }
+  if (setActive && typeof __vaultSwitchGen === 'number') __vaultSwitchGen++;
   putChapterInIDB(entry);
   if (setActive) safeSetStorage(ACTIVE_CH_KEY, id);
   if (typeof scheduleAutoPackSync === 'function') scheduleAutoPackSync();
@@ -15793,6 +15804,7 @@ function saveChapterToLibrary(payload, setActive = true) {
 }
 
 function switchActivePackById(id) {
+  if (typeof __vaultSwitchGen === 'number') __vaultSwitchGen++;
   stopActiveVoicePlayback();
   exitSrsReviewMode(true);
   closeSrsModal();
@@ -16004,50 +16016,73 @@ function renderChapterLibraryPills() {
   row.innerHTML = html;
 }
 function extractPayloadObject(rawText, fallbackName) {
-  let cleaned = rawText.trim();
+  let cleaned = String(rawText || '').replace(/^\uFEFF/, '').trim();
   const htmlMarker = cleaned.match(/\/\*BRAHMASTRA_PAYLOAD_START\*\/([\s\S]*?)\/\*BRAHMASTRA_PAYLOAD_END\*\//);
   if (htmlMarker) cleaned = htmlMarker[1].trim();
   else cleaned = cleaned.replace(/^```(?:json|javascript|js)?\s*/i, '').replace(/\s*```$/i, '').trim();
   const obj = JSON.parse(cleaned);
-  const arr = Array.isArray(obj) ? obj : obj.questions;
+  let arr = Array.isArray(obj) ? obj : (obj.questions || obj.mcqs || obj.items || (Array.isArray(obj.data) ? obj.data : null));
+  if ((!Array.isArray(arr) || arr.length === 0) && obj && Array.isArray(obj.chapters)) {
+    const flat = [];
+    obj.chapters.forEach(ch => {
+      const chQs = ch && (ch.questions || ch.mcqs || ch.items);
+      if (Array.isArray(chQs)) chQs.forEach(q => flat.push(Object.assign({ topic: ch.chapterTitle || ch.title || 'General' }, q)));
+    });
+    if (flat.length > 0) arr = flat;
+  }
   if (!Array.isArray(arr) || arr.length === 0) throw new Error('फाइल में "questions" array खाली या गायब है।');
-  const normalized = arr.map((q, i) => ({
-    id: typeof q.id === 'number' ? q.id : (i + 1),
-    topic: q.topic || 'General',
-    exam: q.exam || 'Expected',
-    optNotes: Array.isArray(q.optNotes) ? q.optNotes : null,
-    en: q.en || q.question || '',
-    hi: q.hi || '',
-    opts: Array.isArray(q.opts) && q.opts.length === 4 ? q.opts : ['Option A', 'Option B', 'Option C', 'Option D'],
-    ans: typeof q.ans === 'number' ? q.ans : 0,
-    flowHtml: q.flowHtml || q.ankiFact || '',
-    svg: q.svg || '',
-    ankiFact: q.ankiFact || q.en || '',
-    cloze: q.cloze || q.ankiFact || '',
-    hook: q.hook || ''
-  }));
+  const normalized = arr.map((q, i) => {
+    const rawOpts = Array.isArray(q.opts) ? q.opts : (Array.isArray(q.options) ? q.options : null);
+    let ansIdx = 0;
+    if (typeof q.ans === 'number') ansIdx = q.ans;
+    else if (typeof q.answer === 'number') ansIdx = q.answer;
+    else if (typeof q.correct === 'number') ansIdx = q.correct;
+    return {
+      id: typeof q.id === 'number' ? q.id : (i + 1),
+      topic: q.topic || 'General',
+      exam: q.exam || 'Expected',
+      optNotes: Array.isArray(q.optNotes) ? q.optNotes : null,
+      en: q.en || q.question || '',
+      hi: q.hi || '',
+      opts: rawOpts && rawOpts.length === 4 ? rawOpts : ['Option A', 'Option B', 'Option C', 'Option D'],
+      ans: ansIdx,
+      flowHtml: q.flowHtml || q.explanation || q.ankiFact || '',
+      svg: q.svg || '',
+      ankiFact: q.ankiFact || q.en || q.question || '',
+      cloze: q.cloze || q.ankiFact || '',
+      hook: q.hook || ''
+    };
+  });
   return {
-    chapterTitle: (!Array.isArray(obj) && obj.chapterTitle) ? obj.chapterTitle : (fallbackName || `Custom Chapter (${normalized.length} Qs)`),
+    chapterTitle: (!Array.isArray(obj) && (obj.chapterTitle || obj.title)) ? (obj.chapterTitle || obj.title) : (fallbackName || `Custom Chapter (${normalized.length} Qs)`),
     targetExam: (!Array.isArray(obj) && obj.targetExam) ? obj.targetExam : 'Competitive Exam PYQ',
     questions: normalized
   };
 }
-function parseAndLoadJSON(rawText) {
+function parseAndLoadJSON(rawText, fallbackName) {
   const errEl = document.getElementById('loader-error');
-  errEl.textContent = '';
+  if (errEl) errEl.textContent = '';
   try {
-    const payload = extractPayloadObject(rawText);
+    const payload = extractPayloadObject(rawText, fallbackName);
     currentPayload = payload;
     QUIZ_DATA = payload.questions;
     saveChapterToLibrary(payload, true);
     loadState();
     forceShowDock = false;
     activeFilter = 'all'; activeTopicFilter = 'all'; searchQuery = '';
-    document.getElementById('loader-modal').classList.remove('open');
+    const lm = document.getElementById('loader-modal');
+    if (lm) lm.classList.remove('open');
     renderAll(true);
+    if (typeof renderVaultManagerModal === 'function') renderVaultManagerModal();
+    if (typeof updateVaultHeroBanner === 'function') updateVaultHeroBanner();
     window.scrollTo({ top: 0, behavior: 'smooth' });
     showToast(`🚀 "${payload.chapterTitle}" (${QUIZ_DATA.length} Qs) लोड हो गया!`);
-  } catch (e) { errEl.textContent = '❌ Invalid JSON/HTML: ' + e.message; }
+    return true;
+  } catch (e) {
+    if (errEl) errEl.textContent = '❌ Invalid JSON/HTML: ' + e.message;
+    showToast('❌ JSON Load Error: ' + e.message, true);
+    return false;
+  }
 }
 function mergeIntoCurrentChapter(rawText) {
   const errEl = document.getElementById('loader-error');
@@ -16523,16 +16558,28 @@ function bindEvents() {
   document.getElementById('json-file-upload').addEventListener('change', e => {
     const files = Array.from(e.target.files || []);
     if (files.length === 0) return;
+    const errEl = document.getElementById('loader-error');
+    if (errEl) errEl.textContent = '';
     if (files.length === 1) {
+      const f = files[0];
+      const fallbackName = f.name.replace(/\.(json|txt|html)$/i, '');
       const reader = new FileReader();
-      reader.onload = ev => { document.getElementById('json-paste-area').value = ev.target.result; };
-      reader.readAsText(files[0]);
+      reader.onload = ev => {
+        const text = ev.target.result;
+        e.target.value = '';
+        parseAndLoadJSON(text, fallbackName);
+      };
+      reader.onerror = () => {
+        e.target.value = '';
+        if (errEl) errEl.textContent = '❌ फाइल पढ़ने में त्रुटि हुई।';
+        showToast('❌ File read error', true);
+      };
+      reader.readAsText(f);
       return;
     }
-    const errEl = document.getElementById('loader-error');
-    errEl.textContent = '';
     let loadedCount = 0;
     let lastPayload = null;
+    let firstErr = '';
     Promise.all(files.map(f => new Promise(resolve => {
       const r = new FileReader();
       r.onload = ev => {
@@ -16541,9 +16588,12 @@ function bindEvents() {
           saveChapterToLibrary(p, false);
           lastPayload = p;
           loadedCount++;
-        } catch (err) {}
+        } catch (err) {
+          if (!firstErr) firstErr = f.name + ': ' + (err && err.message ? err.message : 'Invalid JSON');
+        }
         resolve();
       };
+      r.onerror = () => resolve();
       r.readAsText(f);
     }))).then(() => {
       if (loadedCount > 0 && lastPayload) {
@@ -16554,10 +16604,12 @@ function bindEvents() {
         forceShowDock = false; activeFilter = 'all'; activeTopicFilter = 'all'; searchQuery = '';
         document.getElementById('loader-modal').classList.remove('open');
         renderAll(true);
+        if (typeof renderVaultManagerModal === 'function') renderVaultManagerModal();
+        if (typeof updateVaultHeroBanner === 'function') updateVaultHeroBanner();
         window.scrollTo({ top: 0, behavior: 'smooth' });
         showToast(`📚 एक साथ ${loadedCount} Chapters Library में Organize होकर लोड हो गए!`);
       } else {
-        errEl.textContent = '❌ चुनी गई फ़ाइलों में सही Chapter JSON नहीं मिला।';
+        errEl.textContent = '❌ ' + (firstErr || 'चुनी गई फ़ाइलों में सही Chapter JSON नहीं मिला।');
       }
       e.target.value = '';
     });
@@ -16838,6 +16890,7 @@ function refreshVaultProfileSelect() {
 }
 
 function switchVaultProfile(newVaultId) {
+  const myGen = ++__vaultSwitchGen;
   viewingPrevBatchIdx = null; prevBatchMode = 'review'; retestHistory = {};
   currentVaultId = newVaultId || 'default';
   safeSetStorage(VAULT_ACTIVE_PROFILE_KEY, currentVaultId);
@@ -16846,6 +16899,7 @@ function switchVaultProfile(newVaultId) {
   ACTIVE_CH_KEY = currentVaultId === 'default' ? 'brahmastra_titan_os_active_ch_v1' : ('brahmastra_titan_os_active_ch_v1__' + currentVaultId);
   chapterLibraryCache = [];
   loadLibraryFromIDB().then(lib => {
+    if (myGen !== __vaultSwitchGen) return;
     if (lib && lib.length > 0) {
       const savedId = safeGetStorage(ACTIVE_CH_KEY);
       const target = lib.find(c => c.id === savedId) || lib[0];
@@ -20122,6 +20176,10 @@ async function syncPacksWithCloud(silent) {
   };
 
   try {
+    // Wait for any in-flight local IDB save to complete before scanning packs
+    if (typeof __lastIdbWritePromise !== 'undefined' && __lastIdbWritePromise) {
+      try { await __lastIdbWritePromise; } catch (e) {}
+    }
     // 1. Fetch Gist metadata & manifest
     const gRes = await fetch('https://api.github.com/gists/' + encodeURIComponent(cfg.gistId), { headers });
     if (!gRes.ok) throw new Error('Gist read failed (HTTP ' + gRes.status + ')');
@@ -20224,6 +20282,7 @@ async function syncPacksWithCloud(silent) {
 
     // 3. PULL missing or newer remote packs into local IndexedDB (strictly skipping tombstoned vaults & packs)
     let pulled = 0;
+    let pullErrors = [];
     const remoteKeys = Object.keys(remoteManifest.packs || {});
     for (const fKey of remoteKeys) {
       const rMeta = remoteManifest.packs[fKey];
@@ -20237,8 +20296,17 @@ async function syncPacksWithCloud(silent) {
       setPackSyncStatus(`⬇️ Downloading pack: ${rMeta.title || fKey}...`);
       let contentStr = gFile.content || '';
       if (gFile.truncated && gFile.raw_url) {
-        const rawRes = await fetch(gFile.raw_url);
-        if (rawRes.ok) contentStr = await rawRes.text();
+        try {
+          const rawRes = await fetch(gFile.raw_url);
+          if (!rawRes.ok) {
+            pullErrors.push((rMeta.title || fKey) + ' (raw HTTP ' + rawRes.status + ')');
+            continue;
+          }
+          contentStr = await rawRes.text();
+        } catch (rawErr) {
+          pullErrors.push((rMeta.title || fKey) + ' (raw fetch failed)');
+          continue;
+        }
       }
       if (!contentStr) continue;
       try {
@@ -20249,7 +20317,9 @@ async function syncPacksWithCloud(silent) {
           localIndex[fKey] = { vaultId: rMeta.vaultId || 'default', vaultName: rMeta.vaultName || 'Main Vault', entry: entryObj, fKey };
           pulled++;
         }
-      } catch (e) {}
+      } catch (e) {
+        pullErrors.push((rMeta.title || fKey) + ' (' + (e && e.message ? e.message : 'decode error') + ')');
+      }
     }
 
     // 4. PUSH missing or newer local packs in safe batches of 5 packs per PATCH
@@ -20300,14 +20370,21 @@ async function syncPacksWithCloud(silent) {
       }
     });
 
-    const BATCH = 5;
+    const MAX_PACKS_PER_PATCH = 5;
+    const MAX_BYTES_PER_PATCH = 1400000; // ~1.4 MB safe budget per GitHub Gist PATCH
     let deletesIncluded = false;
-    for (let i = 0; i < toPush.length; i += BATCH) {
-      const chunk = toPush.slice(i, i + BATCH);
+    let idxPush = 0;
+    while (idxPush < toPush.length) {
       const filesPayload = {};
-      for (const item of chunk) {
+      let patchBytes = 0;
+      let patchCount = 0;
+      while (idxPush < toPush.length && patchCount < MAX_PACKS_PER_PATCH) {
+        const item = toPush[idxPush];
         setPackSyncStatus(`⬆️ Compressing & uploading (${pushed + 1}/${toPush.length}): ${item.entry.title || item.entry.id}...`);
         const gzStr = await compressJsonToGzipB64(item.entry);
+        if (patchCount > 0 && (patchBytes + gzStr.length > MAX_BYTES_PER_PATCH)) {
+          break; // Flush current PATCH before adding another large pack
+        }
         filesPayload[item.fKey] = { content: gzStr };
         mergedPacksMeta[item.fKey] = {
           vaultId: item.vaultId,
@@ -20316,7 +20393,10 @@ async function syncPacksWithCloud(silent) {
           title: item.entry.title || item.entry.payload.chapterTitle || item.entry.id,
           updatedAt: Number(item.entry.updatedAt || Date.now())
         };
+        patchBytes += gzStr.length;
+        patchCount++;
         pushed++;
+        idxPush++;
       }
       if (!deletesIncluded) {
         Object.assign(filesPayload, filesToDeleteInGist);
@@ -20357,9 +20437,14 @@ async function syncPacksWithCloud(silent) {
       saveRevivedPacksMap({});
     }
 
-    if (pulled > 0 || localCleaned > 0) {
-      const refreshedLib = await loadLibraryFromIDB();
-      if (localCleaned > 0 && typeof ACTIVE_CH_KEY !== 'undefined') {
+    if (pulled > 0 || localCleaned > 0 || pushed > 0) {
+      const refreshedLib = (pulled > 0 || localCleaned > 0) ? await loadLibraryFromIDB() : chapterLibraryCache;
+      if (pulled > 0 && typeof DEFAULT_CHAPTER_PAYLOAD !== 'undefined' && currentPayload === DEFAULT_CHAPTER_PAYLOAD && Array.isArray(refreshedLib) && refreshedLib.length > 0) {
+        const firstActive = refreshedLib.find(c => !c.hidden) || refreshedLib[0];
+        if (firstActive && typeof switchActivePackById === 'function') {
+          switchActivePackById(firstActive.id);
+        }
+      } else if (localCleaned > 0 && typeof ACTIVE_CH_KEY !== 'undefined') {
         const curActiveId = safeGetStorage(ACTIVE_CH_KEY);
         if (curActiveId && !(refreshedLib || []).some(c => c.id === curActiveId)) {
           const rem = (typeof getChapterLibrary === 'function') ? getChapterLibrary().filter(c => !c.hidden) : [];
@@ -20381,9 +20466,12 @@ async function syncPacksWithCloud(silent) {
     }
 
     const totalSynced = Object.keys(mergedPacksMeta).length;
-    setPackSyncStatus(`✅ ${totalSynced} Packs Synced (⬆️ Uploaded: ${pushed} · ⬇️ Downloaded: ${pulled})`);
-    if (!silent || pulled > 0) {
-      showToast(`📦 Pack Sync Complete! ⬆️ ${pushed} Uploaded · ⬇️ ${pulled} Downloaded`);
+    const errSuffix = pullErrors.length > 0 ? ` · ⚠️ ${pullErrors.length} Failed: ${pullErrors[0]}` : '';
+    setPackSyncStatus(`✅ ${totalSynced} Packs Synced (⬆️ Uploaded: ${pushed} · ⬇️ Downloaded: ${pulled})${errSuffix}`);
+    if (!silent || pulled > 0 || pullErrors.length > 0) {
+      showToast(pullErrors.length > 0
+        ? `⚠️ Sync Partial: ⬆️ ${pushed} · ⬇️ ${pulled} · Failed: ${pullErrors[0]}`
+        : `📦 Pack Sync Complete! ⬆️ ${pushed} Uploaded · ⬇️ ${pulled} Downloaded`, pullErrors.length > 0);
     }
     return true;
   } catch (err) {
@@ -20594,10 +20682,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!document.hidden) triggerThrottledCloudPull();
   });
 
-  // Also check cloud silently when opening Study Vault Manager so new mobile Vaults/Packs appear immediately
-  document.getElementById('btn-open-vault')?.addEventListener('click', () => {
-    triggerThrottledCloudPull();
-  });
+  // Note: Opening Study Vault Manager intentionally does NOT trigger a background pull so Create/Switch/Upload never races.
 });
 </script>
 
