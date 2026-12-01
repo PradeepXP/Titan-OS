@@ -7661,6 +7661,171 @@ body.theme-night .dna-insight-banner {
 
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
+
+<style id="titan-liquid-glass-v5">
+/* === 2026 SELECTIVE LIQUID GLASS CHROME (Matte Study Cards + Glossy Floating Surfaces) === */
+:root {
+  --lg-bg: rgba(255, 255, 255, 0.62);
+  --lg-bg-strong: rgba(255, 255, 255, 0.78);
+  --lg-border: rgba(255, 255, 255, 0.72);
+  --lg-stroke: rgba(15, 23, 42, 0.08);
+  --lg-rim: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(15, 23, 42, 0.04);
+  --lg-shadow: 0 8px 26px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+body.theme-night {
+  --lg-bg: rgba(23, 34, 54, 0.64);
+  --lg-bg-strong: rgba(21, 31, 49, 0.82);
+  --lg-border: rgba(255, 255, 255, 0.14);
+  --lg-stroke: rgba(148, 163, 184, 0.16);
+  --lg-rim: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+  --lg-shadow: 0 10px 30px rgba(0, 0, 0, 0.42), 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* 1. Universe Switcher Pill — Frosted Liquid Glass */
+.pg-universe-bar {
+  background: var(--lg-bg) !important;
+  backdrop-filter: blur(18px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(170%) !important;
+  border: 1px solid var(--lg-stroke) !important;
+  box-shadow: var(--lg-rim), var(--lg-shadow) !important;
+  border-radius: 16px !important;
+  padding: 5px !important;
+}
+.pg-uni-btn {
+  border-radius: 12px !important;
+  transition: transform 0.16s ease, background 0.2s ease, box-shadow 0.2s ease !important;
+}
+.pg-uni-btn:active { transform: scale(0.96); }
+.pg-uni-btn.active {
+  background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 4px 14px rgba(37, 99, 235, 0.34) !important;
+}
+body.theme-sage .pg-uni-btn.active {
+  background: linear-gradient(135deg, #15803D 0%, #22C55E 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 14px rgba(21, 128, 61, 0.3) !important;
+}
+body.theme-stage .pg-uni-btn.active {
+  background: linear-gradient(135deg, #6B8226 0%, #84CC16 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 14px rgba(107, 130, 38, 0.3) !important;
+}
+
+/* 2. Vault Hero Command Card — Specular Frosted Glass */
+.vault-hero-card {
+  background: linear-gradient(135deg, var(--lg-bg-strong) 0%, var(--lg-bg) 100%) !important;
+  backdrop-filter: blur(18px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
+  border: 1px solid var(--lg-stroke) !important;
+  box-shadow: var(--lg-rim), var(--lg-shadow) !important;
+  border-radius: 18px !important;
+  transition: transform 0.16s ease, box-shadow 0.2s ease !important;
+}
+.vault-hero-card:active { transform: scale(0.985); }
+.vault-hero-icon {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 4px 12px rgba(37, 99, 235, 0.24) !important;
+}
+.vault-hero-cta {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 3px 10px rgba(37, 99, 235, 0.26) !important;
+}
+
+/* 3. Refined Tactile Glass Buttons */
+.ctrl-btn {
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 1px 3px rgba(15,23,42,0.05) !important;
+  transition: transform 0.14s ease, box-shadow 0.18s ease, background 0.18s ease !important;
+}
+body.theme-night .ctrl-btn {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), 0 2px 6px rgba(0,0,0,0.28) !important;
+}
+.ctrl-btn:active { transform: scale(0.96); }
+.ctrl-btn.btn-primary {
+  background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.34), 0 4px 12px rgba(37,99,235,0.28) !important;
+}
+.ctrl-btn.btn-success {
+  background: linear-gradient(135deg, #16A34A 0%, #22C55E 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.32), 0 4px 12px rgba(22,163,74,0.26) !important;
+}
+
+/* 4. Collapsible Studio Modes & Themes Drawer (Clean Above-the-Fold Mobile) */
+.studio-drawer-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 13px;
+  margin-top: 2px;
+  border-radius: 13px;
+  background: var(--lg-bg);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid var(--lg-stroke);
+  box-shadow: var(--lg-rim), 0 2px 10px rgba(15,23,42,0.05);
+  color: var(--ink-hi);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.18s ease;
+}
+.studio-drawer-toggle:active { transform: scale(0.985); }
+.studio-drawer-toggle .sd-chev {
+  font-size: 0.78rem;
+  opacity: 0.75;
+  transition: transform 0.22s ease;
+}
+.studio-drawer-toggle.is-open .sd-chev { transform: rotate(180deg); }
+.studio-drawer-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+.studio-drawer-body.is-collapsed {
+  display: none !important;
+}
+
+/* 5. Floating Modals, Popovers, Mission Dock & Mini Pill — Liquid Glass */
+.modal-box {
+  background: var(--lg-bg-strong) !important;
+  backdrop-filter: blur(22px) saturate(175%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(175%) !important;
+  border: 1px solid var(--lg-border) !important;
+  box-shadow: var(--lg-rim), 0 20px 50px rgba(15, 23, 42, 0.24) !important;
+  border-radius: 22px !important;
+}
+.modal-head {
+  gap: 10px !important;
+  align-items: center !important;
+}
+#btn-vault-add-new {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  padding: 7px 13px !important;
+}
+.dpyq-mode-popover,
+.dpyq-mission-card {
+  background: var(--lg-bg-strong) !important;
+  backdrop-filter: blur(20px) saturate(175%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(175%) !important;
+  border: 1px solid var(--lg-border) !important;
+  box-shadow: var(--lg-rim), 0 14px 36px rgba(15, 23, 42, 0.2) !important;
+}
+.dpyq-mini-pill {
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 10px 26px rgba(37, 99, 235, 0.34) !important;
+}
+
+/* 6. Study Question Cards — Crisp Matte High-Contrast Paper (Zero Eye Fatigue) */
+.q-card {
+  border-radius: 18px !important;
+  box-shadow: 0 3px 16px rgba(15, 23, 42, 0.05) !important;
+}
+body.theme-night .q-card {
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.32) !important;
+}
+</style>
+
 </head>
 <body data-universe="mcq">
 <div id="top-progress-bar"></div>
@@ -7723,28 +7888,34 @@ body.theme-night .dna-insight-banner {
           <button type="button" class="ctrl-btn" id="btn-open-srs" title="Titan SRS Spaced Repetition (1→3→7→15→30 Days · Midnight Auto-Unlock)">🧠 SRS: 0</button>
           <button type="button" class="ctrl-btn" id="btn-open-heatmap" title="Daily Study Streak & 90-Day Activity Heatmap">🔥 0d</button>
         </div>
+      </div>
+      <button type="button" class="studio-drawer-toggle" id="btn-studio-drawer-toggle" aria-expanded="false">
+        <span id="studio-drawer-label">🎛️ Studio Modes, Voice &amp; Themes</span>
+        <span class="sd-chev">▾</span>
+      </button>
+      <div class="studio-drawer-body is-collapsed" id="studio-drawer-body">
         <div class="ctrl-row-secondary">
           <button type="button" class="ctrl-btn" id="btn-open-voice" title="Titan Guru — Live Interactive Voice Tutor Settings">🎙️ Titan Guru</button>
           <button type="button" class="ctrl-btn" id="btn-start-voice-quiz" title="Hands-Free Voice Quiz Mode — Reads Q &amp; Options, Confirms &amp; Locks by Voice, Auto-Advances Batch">🎯 Voice Quiz</button>
           <button type="button" class="ctrl-btn btn-success" id="btn-export-html" title="Download standalone HTML file with current chapter baked in for sharing">📦 Share HTML</button>
         </div>
-      </div>
-      <div class="ctrl-row-utility">
-        <div class="ctrl-toggles-row">
-          <button type="button" class="ctrl-btn" id="btn-toggle-recall" title="Hide 4 options first for Active Recall">👁️ Recall: OFF</button>
-          <button type="button" class="ctrl-btn" id="btn-toggle-cbt" title="Switch to Real Timed CBT Mock Mode">🔥 CBT: OFF</button>
-          <button type="button" class="ctrl-btn" id="btn-toggle-autonext">⚡ Auto: OFF</button>
-        </div>
-        <div class="ctrl-audio-theme-row">
-          <div class="ctrl-group">
-            <button type="button" class="ctrl-btn" id="btn-toggle-sound">🔊 ON</button>
-            <button type="button" class="ctrl-btn" id="btn-focus-music" title="Background Focus Music (Auto-pauses when Genie speaks)">🎵</button>
+        <div class="ctrl-row-utility">
+          <div class="ctrl-toggles-row">
+            <button type="button" class="ctrl-btn" id="btn-toggle-recall" title="Hide 4 options first for Active Recall">👁️ Recall: OFF</button>
+            <button type="button" class="ctrl-btn" id="btn-toggle-cbt" title="Switch to Real Timed CBT Mock Mode">🔥 CBT: OFF</button>
+            <button type="button" class="ctrl-btn" id="btn-toggle-autonext">⚡ Auto: OFF</button>
           </div>
-          <div class="theme-pill-dock" role="group" aria-label="Color Themes">
-            <button type="button" class="ctrl-btn" id="btn-theme-paper" title="Warm Paper Theme">📜</button>
-            <button type="button" class="ctrl-btn" id="btn-theme-sage" title="Sage Comfort Theme">🌿</button>
-            <button type="button" class="ctrl-btn" id="btn-theme-stage" title="Stage Green-Yellow Theme">🌾</button>
-            <button type="button" class="ctrl-btn" id="btn-theme-night" title="Slate Night Theme">🌙</button>
+          <div class="ctrl-audio-theme-row">
+            <div class="ctrl-group">
+              <button type="button" class="ctrl-btn" id="btn-toggle-sound">🔊 ON</button>
+              <button type="button" class="ctrl-btn" id="btn-focus-music" title="Background Focus Music (Auto-pauses when Genie speaks)">🎵</button>
+            </div>
+            <div class="theme-pill-dock" role="group" aria-label="Color Themes">
+              <button type="button" class="ctrl-btn" id="btn-theme-paper" title="Warm Paper Theme">📜</button>
+              <button type="button" class="ctrl-btn" id="btn-theme-sage" title="Sage Comfort Theme">🌿</button>
+              <button type="button" class="ctrl-btn" id="btn-theme-stage" title="Stage Green-Yellow Theme">🌾</button>
+              <button type="button" class="ctrl-btn" id="btn-theme-night" title="Slate Night Theme">🌙</button>
+            </div>
           </div>
         </div>
       </div>
@@ -15930,11 +16101,17 @@ function renamePackInVault(id, newTitle, newGroup) {
 function deleteChapterFromLibrary(id) {
   const wasActive = safeGetStorage(ACTIVE_CH_KEY) === id;
   const activeVid = (typeof currentVaultId !== 'undefined' && currentVaultId) ? currentVaultId : 'default';
+  const doomedEntry = chapterLibraryCache.find(c => c.id === id);
   if (typeof markPackDeletedTombstone === 'function') {
     markPackDeletedTombstone(activeVid, id);
   }
   chapterLibraryCache = chapterLibraryCache.filter(c => c.id !== id);
   removeChapterFromIDB(id);
+  if ((typeof DOC_PYQ_VAULT_ID !== 'undefined' && activeVid === DOC_PYQ_VAULT_ID) || String(id || '').startsWith('docpack_')) {
+    if (typeof window.__titanPurgeDocMemoryForPack === 'function') {
+      window.__titanPurgeDocMemoryForPack(id, doomedEntry ? (doomedEntry.title || doomedEntry.payload?.chapterTitle || '') : '');
+    }
+  }
   if (wasActive) {
     const remaining = getChapterLibrary().filter(c => !c.hidden);
     if (remaining.length > 0) {
@@ -17160,11 +17337,11 @@ function switchVaultProfile(newVaultId, preferredPackId) {
         const entry = chapterLibraryCache.find(c => c.id === activeId) || chapterLibraryCache[0];
         if (entry) {
           const deadTitle = entry.title || currentPayload.chapterTitle;
-          try { if (typeof deleteChapterFromIDB === 'function') await deleteChapterFromIDB(entry.id); } catch (_) {}
-          try { if (typeof recordPackDeletion === 'function') recordPackDeletion(DOC_PYQ_VAULT_ID, entry.id); } catch (_) {}
+          try { if (typeof removeChapterFromIDB === 'function') await removeChapterFromIDB(entry.id); } catch (_) {}
+          try { if (typeof markPackDeletedTombstone === 'function') markPackDeletedTombstone(DOC_PYQ_VAULT_ID, entry.id); } catch (_) {}
           chapterLibraryCache = chapterLibraryCache.filter(c => c.id !== entry.id);
-          if (typeof window.__titanSyncDocSetFromVaultPack === 'function') {
-            window.__titanSyncDocSetFromVaultPack(deadTitle, []);
+          if (typeof window.__titanPurgeDocMemoryForPack === 'function') {
+            window.__titanPurgeDocMemoryForPack(entry.id, deadTitle);
           }
         }
         try { if (prevStorageKey) safeRemoveStorage(prevStorageKey); } catch (_) {}
@@ -17183,8 +17360,9 @@ function switchVaultProfile(newVaultId, preferredPackId) {
         if (typeof renderChapterLibraryPills === 'function') renderChapterLibraryPills();
         if (typeof renderVaultManagerModal === 'function') renderVaultManagerModal();
         if (typeof updateVaultHeroBanner === 'function') updateVaultHeroBanner();
-        if (typeof scheduleAutoPackSync === 'function') scheduleAutoPackSync();
-        showToast('🗑️ आखिरी सवाल और खाली PDF पैक हटा दिया गया।');
+        if (typeof triggerImmediateDeleteSync === 'function') triggerImmediateDeleteSync();
+        else if (typeof scheduleAutoPackSync === 'function') scheduleAutoPackSync();
+        showToast('🗑️ आखिरी सवाल और खाली PDF पैक हटा दिया गया (Doc Reader मेमोरी भी साफ़)।');
         return;
       }
       await persistCurrentDocVaultPack(true, prevStorageKey, qid);
@@ -20539,6 +20717,11 @@ async function syncPacksWithCloud(silent) {
           } else {
             // Genuine remote deletion newer than this local copy -> purge locally
             await removePackFromAnyVaultIDB(pr.id, entry.id);
+            if ((typeof DOC_PYQ_VAULT_ID !== 'undefined' && pr.id === DOC_PYQ_VAULT_ID) || String(entry.id || '').startsWith('docpack_')) {
+              if (typeof window.__titanPurgeDocMemoryForPack === 'function') {
+                window.__titanPurgeDocMemoryForPack(entry.id, entry.title || entry.payload?.chapterTitle || '');
+              }
+            }
             localCleaned++;
             continue;
           }
@@ -20590,6 +20773,11 @@ async function syncPacksWithCloud(silent) {
         if (entryObj && entryObj.id && entryObj.payload) {
           ensureVaultProfileExists({ id: rMeta.vaultId, name: rMeta.vaultName || rMeta.vaultId });
           await writePackToAnyVaultIDB(rMeta.vaultId || 'default', entryObj);
+          if ((typeof DOC_PYQ_VAULT_ID !== 'undefined' && rMeta.vaultId === DOC_PYQ_VAULT_ID) || String(entryObj.id || '').startsWith('docpack_')) {
+            if (typeof window.__titanSyncDocSetFromVaultPack === 'function') {
+              window.__titanSyncDocSetFromVaultPack(entryObj.title || entryObj.payload?.chapterTitle || '', entryObj.payload.questions || []);
+            }
+          }
           localIndex[fKey] = { vaultId: rMeta.vaultId || 'default', vaultName: rMeta.vaultName || 'Main Vault', entry: entryObj, fKey };
           pulled++;
         }
@@ -22860,7 +23048,8 @@ ${chosenLens}
     win.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${getCurrentPackTitle()} — Smart Notes</title>
       <style>body{font-family:system-ui,-apple-system,sans-serif;max-width:800px;margin:24px auto;padding:0 18px;color:#0f172a;line-height:1.68;} table{border-collapse:collapse;width:100%;margin:10px 0;} th,td{border:1px solid #cbd5e1;padding:6px 9px;text-align:left;font-size:13px;} blockquote{margin:10px 0;padding:8px 12px;border-left:3px solid #2563eb;background:#f8fafc;}</style>
       </head><body><h1 style="margin:0 0 6px;font-size:22px;">📒 ${getCurrentPackTitle()}</h1>
-      <p style="margin:0 0 22px;color:#475569;font-size:13px;">Smart Revision Notebook · ${entries.length} Batches Saved</p>${sections}</body></html>`);
+      <p style="margin:0 0 22px;color:#475569;font-size:13px;">Smart Revision Notebook · ${entries.length} Batches Saved</p>${sections}
+</body></html>`);
     win.document.close();
     setTimeout(() => { try { win.print(); } catch (e) {} }, 350);
   }
@@ -23451,30 +23640,95 @@ ${chosenLens}
     };
   }
 
+  function findMatchingDocKeys(packId, rawTitle) {
+    const cleanTarget = String(rawTitle || '').replace(/\.(pdf|png|jpg|jpeg|webp)$/i, '').trim().toLowerCase();
+    const matched = new Set();
+    const checkKey = (k) => {
+      if (!k) return;
+      const kc = String(k).replace(/\.(pdf|png|jpg|jpeg|webp)$/i, '').trim().toLowerCase();
+      if (cleanTarget && kc === cleanTarget) { matched.add(k); return; }
+      if (packId && getDocPackIdForName(k).packId === packId) { matched.add(k); }
+    };
+    Object.keys(loadDocSets() || {}).forEach(checkKey);
+    Object.keys(loadCoveredPages() || {}).forEach(checkKey);
+    Object.keys(dpyqUnreadNewByDoc || {}).forEach(checkKey);
+    const activeK = getActiveDocName();
+    checkKey(activeK);
+    return Array.from(matched);
+  }
+
+  window.__titanPurgeDocMemoryForPack = function(packId, rawTitle) {
+    try {
+      const keys = findMatchingDocKeys(packId, rawTitle);
+      const sets = loadDocSets();
+      const cov = loadCoveredPages();
+      let setsChanged = false, covChanged = false;
+      keys.forEach(k => {
+        if (k in sets) { delete sets[k]; setsChanged = true; }
+        if (k in cov) { delete cov[k]; covChanged = true; }
+        if (k in dpyqUnreadNewByDoc) delete dpyqUnreadNewByDoc[k];
+      });
+      if (dpyqReadyNotice && ((packId && dpyqReadyNotice.packId === packId) || keys.includes(dpyqReadyNotice.docName))) {
+        dpyqReadyNotice = null;
+      }
+      if (covChanged) saveCoveredPages(cov);
+      if (setsChanged) saveDocSets(sets);
+      else refreshDocPyqBadge();
+      renderFloatingMissionDock();
+    } catch (_) {}
+  };
+
   window.__titanSyncDocSetFromVaultPack = function(cleanTitle, vaultQs) {
     try {
-      const sets = loadDocSets();
-      const targetClean = String(cleanTitle || '').replace(/\.(pdf|png|jpg|jpeg|webp)$/i, '').trim().toLowerCase();
-      const matchKey = Object.keys(sets).find(k => String(k || '').replace(/\.(pdf|png|jpg|jpeg|webp)$/i, '').trim().toLowerCase() === targetClean) || getActiveDocName();
+      const targetPackId = getDocPackIdForName(cleanTitle).packId;
       if (!Array.isArray(vaultQs) || vaultQs.length === 0) {
-        delete sets[matchKey];
-      } else {
-        sets[matchKey] = vaultQs.map((q, idx) => ({
-          uid: 'dp_sync_' + idx + '_' + (q.createdAt || idx),
-          pageNum: Number(q.pageNum || 1),
-          seq: Number(q.seq || (idx + 1)),
-          createdAt: Number(q.createdAt || (Date.now() + idx)),
-          topic: q.topic || cleanTitle,
-          exam: q.exam || 'Exam PYQ',
-          en: q.en || '',
-          options: Array.isArray(q.opts) ? q.opts.slice(0, 4) : ['A', 'B', 'C', 'D'],
-          ans: Number(q.ans) || 0,
-          ankiFact: q.ankiFact || '',
-          picked: null,
-          inVault: true,
-          srsEnrolled: false
-        }));
+        window.__titanPurgeDocMemoryForPack(targetPackId, cleanTitle);
+        return;
       }
+      const sets = loadDocSets();
+      const keys = findMatchingDocKeys(targetPackId, cleanTitle);
+      const matchKey = keys[0] || cleanTitle || getActiveDocName();
+      sets[matchKey] = vaultQs.map((q, idx) => ({
+        uid: 'dp_sync_' + idx + '_' + (q.createdAt || idx),
+        pageNum: Number(q.pageNum || 1),
+        seq: Number(q.seq || (idx + 1)),
+        createdAt: Number(q.createdAt || (Date.now() + idx)),
+        topic: q.topic || cleanTitle,
+        exam: q.exam || 'Exam PYQ',
+        en: q.en || '',
+        options: Array.isArray(q.opts) ? q.opts.slice(0, 4) : ['A', 'B', 'C', 'D'],
+        ans: Number(q.ans) || 0,
+        ankiFact: q.ankiFact || '',
+        picked: null,
+        inVault: true,
+        srsEnrolled: false
+      }));
+
+      // Reconcile per-page coverage so deleting all questions from a page makes that page freshly scannable again
+      const cov = loadCoveredPages();
+      if (cov[matchKey] && typeof cov[matchKey] === 'object') {
+        const pageCounts = {};
+        vaultQs.forEach(q => {
+          const p = String(Number(q.pageNum || 1));
+          pageCounts[p] = (pageCounts[p] || 0) + 1;
+        });
+        let covDirty = false;
+        Object.keys(cov[matchKey]).forEach(pg => {
+          if (!pageCounts[pg]) {
+            delete cov[matchKey][pg];
+            covDirty = true;
+          } else if (Number(cov[matchKey][pg].count || 0) !== pageCounts[pg]) {
+            cov[matchKey][pg].count = pageCounts[pg];
+            covDirty = true;
+          }
+        });
+        if (Object.keys(cov[matchKey]).length === 0) {
+          delete cov[matchKey];
+          covDirty = true;
+        }
+        if (covDirty) saveCoveredPages(cov);
+      }
+
       saveDocSets(sets);
     } catch (_) {}
   };
@@ -24682,6 +24936,14 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
       }
     };
     refreshDocPyqBadge();
+    const pdfLibSel = document.getElementById('pdf-library-select');
+    if (pdfLibSel) {
+      pdfLibSel.addEventListener('change', () => setTimeout(refreshDocPyqBadge, 120));
+    }
+    const pdfTitleObsTarget = document.getElementById('pdf-hist-title') || document.getElementById('pdf-doc-title');
+    if (pdfTitleObsTarget && typeof MutationObserver !== 'undefined') {
+      new MutationObserver(() => refreshDocPyqBadge()).observe(pdfTitleObsTarget, { childList: true, characterData: true, subtree: true });
+    }
 
     // Backdrop & Escape close for all 3 modals
     [dnaModal, podModal, dpyqModal].forEach(ov => {
@@ -24703,5 +24965,44 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
   });
 })();</script>
 
+
+<script id="titan-studio-drawer-js">
+(function initStudioControlsDrawer() {
+  const btn = document.getElementById('btn-studio-drawer-toggle');
+  const body = document.getElementById('studio-drawer-body');
+  const lbl = document.getElementById('studio-drawer-label');
+  if (!btn || !body) return;
+  const KEY = 'brahmastra_studio_drawer_open_v1';
+  const setOpen = (open) => {
+    body.classList.toggle('is-collapsed', !open);
+    btn.classList.toggle('is-open', !!open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    try { localStorage.setItem(KEY, open ? '1' : '0'); } catch (_) {}
+  };
+  let saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (_) {}
+  setOpen(saved === '1');
+  btn.addEventListener('click', () => setOpen(body.classList.contains('is-collapsed')));
+
+  function refreshModeSummary() {
+    if (!lbl) return;
+    const active = [];
+    const r = document.getElementById('btn-toggle-recall')?.textContent || '';
+    const c = document.getElementById('btn-toggle-cbt')?.textContent || '';
+    const a = document.getElementById('btn-toggle-autonext')?.textContent || '';
+    if (/\bON\b/i.test(r)) active.push('Recall');
+    if (/\bON\b/i.test(c)) active.push('CBT');
+    if (/\bON\b/i.test(a)) active.push('Auto');
+    lbl.textContent = active.length
+      ? ('🎛️ Studio Modes · ' + active.join(' · ') + ' ON')
+      : '🎛️ Studio Modes, Voice & Themes';
+  }
+  ['btn-toggle-recall', 'btn-toggle-cbt', 'btn-toggle-autonext'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', () => setTimeout(refreshModeSummary, 60));
+  });
+  setTimeout(refreshModeSummary, 350);
+})();
+</script>
 </body>
 </html>
