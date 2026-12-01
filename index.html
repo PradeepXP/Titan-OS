@@ -6540,6 +6540,287 @@ body.theme-night .bsn-visual-card {
   border-radius: 10px;
 }
 
+/* === 4-SUPERPOWER SUITE: Studio + MISTAKE DNA + ACTIVE RECALL PODCAST + DOC-TO-PYQ === */
+.bsn-bar-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.bsn-pill-btn.bsn-compact-btn {
+  padding: 6px 11px;
+  font-size: 0.76rem;
+}
+.fb-super-strip {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dna-tag-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.dna-tag-label {
+  font-size: 0.73rem;
+  font-weight: 800;
+  color: var(--muted);
+  margin-right: 2px;
+}
+.dna-chip-btn {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1.2px solid var(--border);
+  background: var(--opt-bg);
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.dna-chip-btn:hover { border-color: var(--accent); color: var(--accent); }
+.dna-chip-btn.active {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.24);
+}
+body.theme-night /* Studio Teach-Back UI */
+/* Mistake DNA Radar Bars */
+.dna-insight-banner {
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: var(--hook-bg);
+  border: 1.3px solid var(--hook-bd);
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.55;
+  margin-bottom: 16px;
+}
+body.theme-night .dna-insight-banner {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.34);
+}
+.dna-bar-item { margin-bottom: 12px; }
+.dna-bar-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+.dna-bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.dna-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hands-Free Active Recall Podcast Player */
+.pod-stage {
+  padding: 18px 16px;
+  border-radius: 18px;
+  border: 1.3px solid var(--border);
+  background: var(--bg);
+  text-align: center;
+  margin-bottom: 14px;
+}
+.pod-waves {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 26px;
+  margin-bottom: 10px;
+}
+.pod-waves span {
+  width: 4px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--accent);
+  transition: height 0.2s ease;
+}
+.pod-stage.is-playing .pod-waves span {
+  animation: podWave 0.9s ease-in-out infinite alternate;
+}
+.pod-stage.is-playing .pod-waves span:nth-child(2) { animation-delay: 0.15s; }
+.pod-stage.is-playing .pod-waves span:nth-child(3) { animation-delay: 0.3s; }
+.pod-stage.is-playing .pod-waves span:nth-child(4) { animation-delay: 0.45s; }
+.pod-stage.is-playing .pod-waves span:nth-child(5) { animation-delay: 0.2s; }
+@keyframes podWave { from { height: 6px; opacity: 0.5; } to { height: 26px; opacity: 1; } }
+.pod-phase-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.pod-q-text {
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.pod-ans-box {
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+  border: 1px solid var(--ok-bd);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.5;
+  display: none;
+  text-align: left;
+}
+.pod-ans-box.visible { display: block; }
+.pod-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+.pod-ctrl-btn {
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1.3px solid var(--border);
+  background: var(--opt-bg);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.pod-ctrl-btn.primary {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+  padding: 10px 22px;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+}
+
+/* Doc-to-PYQ Captured Card Preview */
+.dpyq-card {
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1.3px solid var(--border);
+  background: var(--bg);
+  margin-bottom: 12px;
+}
+.dpyq-opt {
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--opt-bg);
+  font-size: 0.82rem;
+  margin-top: 6px;
+}
+.dpyq-opt.is-ans {
+  border-color: var(--ok-bd);
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+  font-weight: 800;
+}
+
+
+
+
+/* === IN-DOC INTERACTIVE PYQ STUDIO === */
+.dpyq-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 13px 14px; margin-bottom: 12px; transition: border-color .18s ease;
+}
+.dpyq-card-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 8px; flex-wrap: wrap;
+}
+.dpyq-topic {
+  font-size: 0.72rem; font-weight: 700; color: var(--muted);
+  letter-spacing: 0.02em; text-transform: uppercase;
+}
+.dpyq-vault-btn {
+  border: 1px solid var(--border); background: var(--opt-bg); color: var(--ink);
+  border-radius: 999px; padding: 4px 10px; font-size: 0.72rem; font-weight: 700;
+  cursor: pointer; transition: all .15s ease;
+}
+.dpyq-vault-btn:hover { border-color: var(--accent); color: var(--accent); }
+.dpyq-vault-btn.in-vault {
+  background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-bd);
+}
+.dpyq-q-text {
+  font-size: 0.92rem; line-height: 1.5; font-weight: 600; color: var(--ink);
+  margin-bottom: 10px;
+}
+.dpyq-opts { display: flex; flex-direction: column; gap: 6px; }
+.dpyq-opt-btn {
+  width: 100%; text-align: left; display: flex; align-items: flex-start; gap: 9px;
+  padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--opt-bg); color: var(--ink); font-size: 0.85rem; line-height: 1.4;
+  cursor: pointer; transition: all .14s ease;
+}
+.dpyq-opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--opt-hover); }
+.dpyq-opt-btn:disabled { cursor: default; }
+.dpyq-opt-btn.is-correct {
+  background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-ink); font-weight: 700;
+}
+.dpyq-opt-btn.is-wrong {
+  background: var(--bad-bg); border-color: var(--bad-bd); color: var(--bad-ink); font-weight: 700;
+}
+.dpyq-opt-key {
+  flex-shrink: 0; width: 20px; height: 20px; border-radius: 6px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0.72rem; font-weight: 800; background: var(--card); border: 1px solid var(--border);
+}
+.dpyq-status-line {
+  margin-top: 8px; font-size: 0.74rem; color: var(--muted);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.dpyq-srs-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700;
+  background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-bd);
+}
+.dpyq-empty {
+  text-align: center; padding: 28px 16px; color: var(--muted); font-size: 0.86rem; line-height: 1.6;
+}
+
+
+/* === RESPONSIVE 360px-390px DOC ACTION DOCK (ZERO OVERFLOW) === */
+#pdf-action-dock {
+  max-width: calc(100vw - 16px);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+#pdf-action-dock .doc-pill-btn {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+@media (max-width: 480px) {
+  #pdf-action-dock {
+    gap: 5px !important;
+    padding: 5px 7px !important;
+  }
+  #pdf-action-dock .doc-pill-btn {
+    padding: 7px 10px !important;
+    font-size: 0.78rem !important;
+  }
+}
 
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
@@ -6773,16 +7054,28 @@ body.theme-night .bsn-visual-card {
 
     <div class="batch-stepper" id="batch-stepper"></div>
     <div class="batch-smart-bar no-print" id="batch-smart-bar">
-      <button type="button" class="bsn-pill-btn bsn-warmup-btn" id="btn-bsn-warmup" title="Quiz से पहले इस Batch का Zero-Spoiler Story Warmup पढ़ें">
-        <span>🌱</span>
-        <span id="bsn-warmup-label">Warmup (Q1–Q10)</span>
-      </button>
-      <button type="button" class="bsn-pill-btn bsn-notes-btn" id="btn-bsn-notebook" title="इस JSON Pack के ऑटो-सेव्ड Batch Smart Notes खोलें">
-        <span class="bsn-live-dot" id="bsn-live-dot"></span>
-        <span>📒</span>
-        <span>Pack Notes</span>
-        <span class="bsn-count-badge" id="bsn-notes-count">0</span>
-      </button>
+      <div class="bsn-bar-group">
+        <button type="button" class="bsn-pill-btn bsn-warmup-btn bsn-compact-btn" id="btn-bsn-warmup" title="Quiz से पहले इस Batch का Zero-Spoiler Story Warmup पढ़ें">
+          <span>🌱</span>
+          <span id="bsn-warmup-label">Warmup (Q1–Q10)</span>
+        </button>
+        <button type="button" class="bsn-pill-btn bsn-notes-btn bsn-compact-btn" id="btn-bsn-notebook" title="इस JSON Pack के ऑटो-सेव्ड Batch Smart Notes खोलें">
+          <span class="bsn-live-dot" id="bsn-live-dot"></span>
+          <span>📒</span>
+          <span>Notes</span>
+          <span class="bsn-count-badge" id="bsn-notes-count">0</span>
+        </button>
+      </div>
+      <div class="bsn-bar-group">
+        <button type="button" class="bsn-pill-btn bsn-compact-btn" id="btn-open-podcast" title="Hands-Free Active Recall Audio Podcast सुनें">
+          <span>🎧</span>
+          <span>Podcast</span>
+        </button>
+        <button type="button" class="bsn-pill-btn bsn-compact-btn" id="btn-open-dna" title="Mistake DNA Radar — जानें नंबर क्यों कट रहे हैं">
+          <span>🧬</span>
+          <span>DNA</span>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -7058,6 +7351,12 @@ body.theme-night .bsn-visual-card {
         <button type="button" class="doc-pill-btn secondary" id="btn-pdf-next-explain">
           <span>Next</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/></svg>
+        </button>
+        <button type="button" class="doc-pill-btn secondary" id="btn-pdf-make-pyq" title="इस स्पॉट से संभावित Exam-Grade PYQs बनाएं">
+          <span>⚡ PYQ</span>
+        </button>
+        <button type="button" class="doc-pill-btn secondary" id="btn-pdf-open-pyq-set" title="इस डॉक्यूमेंट का PYQ सेट खोलें">
+          <span>📝 Set</span><span id="pdf-pyq-set-count" style="margin-left:4px;font-weight:800;opacity:0.85;">0</span>
         </button>
         <button type="button" class="doc-pill-btn secondary" id="btn-pdf-pause-audio" style="display:none;">⏸ Pause</button>
         <button type="button" class="doc-pill-btn danger" id="btn-pdf-stop-audio" style="display:none;">⏹</button>
@@ -13152,7 +13451,7 @@ function buildFeedbackInnerHtml(q, res, order) {
     ${rlHtml}
     <div class="one-liner-fact">📌 ${renderRichFlowHtml(q.flowHtml || escapeHtml(q.ankiFact))}${q.svg ? `<div class="svg-wrap">${q.svg}</div>` : ''}</div>
     <div class="memory-hook">💡 ${renderRichMath(q.hook)}</div>
-    ${buildPinnedMcqVisualHtml(q)}`;
+    ${buildPinnedMcqVisualHtml(q)}${typeof window.__bsnBuildCardExtrasHtml === 'function' ? window.__bsnBuildCardExtrasHtml(q, res) : ''}`;
 }
 
 function renderAll(animateCards = true) {
@@ -17433,6 +17732,13 @@ ${text}` };
     if (loupe) loupe.classList.remove('active');
   }
 
+  window.__titanDocCaptureCurrentSpot = function() {
+    const canvas = document.getElementById('pdf-render-canvas');
+    if (!canvas || !canvas.width || !canvas.height) return null;
+    if (!pdfDoc && !pdfLoadedImg) return null;
+    return capturePdfPointerSnapshots(canvas, pdfPointerNorm.x, pdfPointerNorm.y);
+  };
+
   function capturePdfPointerSnapshots(canvas, normX, normY) {
     const cw = canvas.width, ch = canvas.height;
     const fullScale = Math.min(1, 1024 / Math.max(1, cw));
@@ -21055,6 +21361,868 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 })();
 </script>
+
+
+<!-- === 1. MISTAKE DNA RADAR MODAL === -->
+<div class="bsn-overlay no-print" id="dna-modal" role="dialog" aria-modal="true" aria-labelledby="dna-title">
+  <div class="bsn-sheet">
+    <div class="bsn-head">
+      <div>
+        <div class="bsn-eyebrow">MISTAKE DNA RADAR</div>
+        <h3 class="bsn-title" id="dna-title">आपके नंबर असल में क्यों कट रहे हैं?</h3>
+        <p class="bsn-sub">हर गलत सवाल पर 1-Tap tag से आपका असली exam pattern पकड़ में आता है</p>
+      </div>
+      <button type="button" class="bsn-close-btn" id="btn-dna-close" aria-label="Close">✕</button>
+    </div>
+    <div class="bsn-body" id="dna-body"></div>
+    <div class="bsn-foot">
+      <span style="font-size:0.76rem; color:var(--muted);" id="dna-total-lbl">0 Tagged Mistakes</span>
+      <button type="button" class="bsn-btn-sec" id="btn-dna-reset">🗑️ Reset DNA Stats</button>
+    </div>
+  </div>
+</div>
+
+<!-- === 3. HANDS-FREE ACTIVE RECALL PODCAST MODAL === -->
+<div class="bsn-overlay no-print" id="podcast-modal" role="dialog" aria-modal="true" aria-labelledby="pod-title">
+  <div class="bsn-sheet">
+    <div class="bsn-head">
+      <div>
+        <div class="bsn-eyebrow">HANDS-FREE ACTIVE RECALL</div>
+        <h3 class="bsn-title" id="pod-title">🎧 5-Min Revision Podcast</h3>
+        <p class="bsn-sub">सवाल सुनो → Pause में मन में जवाब सोचो → फिर सही उत्तर और Desi Hook सुनो</p>
+      </div>
+      <button type="button" class="bsn-close-btn" id="btn-pod-close" aria-label="Close">✕</button>
+    </div>
+    <div class="bsn-toolbar">
+      <div class="bsn-tool-group">
+        <button type="button" class="bsn-mini-btn pod-src-btn is-speaking" data-pod-src="wrong">❌ Wrong &amp; Star</button>
+        <button type="button" class="bsn-mini-btn pod-src-btn" data-pod-src="batch">📦 Current Batch</button>
+        <button type="button" class="bsn-mini-btn pod-src-btn" data-pod-src="all">📚 Full Pack</button>
+      </div>
+      <div class="bsn-tool-group">
+        <button type="button" class="bsn-mini-btn pod-gap-btn is-speaking" data-pod-gap="3">3s Pause</button>
+        <button type="button" class="bsn-mini-btn pod-gap-btn" data-pod-gap="5">5s Pause</button>
+      </div>
+    </div>
+    <div class="bsn-body">
+      <div class="pod-stage" id="pod-stage">
+        <div class="pod-waves" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        <div><span class="pod-phase-pill" id="pod-phase-pill">Ready to Play</span></div>
+        <div class="pod-q-text" id="pod-q-text">ऊपर से source चुनें और ▶ Play दबाएँ!</div>
+        <div class="pod-ans-box" id="pod-ans-box"></div>
+        <div class="pod-controls">
+          <button type="button" class="pod-ctrl-btn" id="btn-pod-prev">⏮ Prev</button>
+          <button type="button" class="pod-ctrl-btn primary" id="btn-pod-play">▶ Play Podcast</button>
+          <button type="button" class="pod-ctrl-btn" id="btn-pod-next">⏭ Next</button>
+          <button type="button" class="pod-ctrl-btn" id="btn-pod-stop">⏹</button>
+        </div>
+      </div>
+      <div style="text-align:center; font-size:0.78rem; color:var(--muted);" id="pod-counter-lbl">0 / 0 Questions in Queue</div>
+    </div>
+  </div>
+</div>
+
+<!-- === 3. IN-DOC PYQ STUDIO & STAGING VAULT MODAL === -->
+<div class="bsn-overlay no-print" id="doc-pyq-modal" role="dialog" aria-modal="true" aria-labelledby="dpyq-title">
+  <div class="bsn-sheet">
+    <div class="bsn-head">
+      <div>
+        <div class="bsn-eyebrow">DOC PYQ STUDIO</div>
+        <h3 class="bsn-title" id="dpyq-title">Document PYQ Set</h3>
+        <p class="bsn-sub" id="dpyq-doc-sub">यहाँ प्रैक्टिस करें — गलत सवाल अपने-आप Main Vault &amp; SRS में जुड़ जाएगा</p>
+      </div>
+      <button type="button" class="bsn-close-btn" id="btn-dpyq-close" aria-label="Close">✕</button>
+    </div>
+    <div class="bsn-toolbar">
+      <div class="bsn-tool-group">
+        <button type="button" class="bsn-mini-btn dpyq-flt-btn is-speaking" data-dpyq-flt="all">All</button>
+        <button type="button" class="bsn-mini-btn dpyq-flt-btn" data-dpyq-flt="pending">Pending</button>
+        <button type="button" class="bsn-mini-btn dpyq-flt-btn" data-dpyq-flt="vault">In Main Vault</button>
+      </div>
+      <div class="bsn-tool-group">
+        <button type="button" class="bsn-mini-btn" id="btn-dpyq-capture-more">⚡ Capture Spot</button>
+      </div>
+    </div>
+    <div class="bsn-body" id="dpyq-body"></div>
+    <div class="bsn-foot">
+      <button type="button" class="bsn-btn-sec" id="btn-dpyq-clear">Clear Set</button>
+      <button type="button" class="bsn-btn-pri" id="btn-dpyq-add-all" style="display:none;">+ Add All to Main Vault</button>
+    </div>
+  </div>
+</div>
+
+
+<script>
+/* ============================================================================
+   4-SUPERPOWER SUITE: Studio TEACH-BACK · MISTAKE DNA · PODCAST · DOC-TO-PYQ
+============================================================================ */
+(function initFourSuperpowersSuite() {
+  const DNA_KEY = 'brahmastra_mistake_dna_v1';
+  const DNA_CATS = [
+    { id: 'silly',    icon: '⚡', label: 'Silly (NOT/Read)', color: '#F59E0B' },
+    { id: 'confused', icon: '😵', label: 'Confused 2 Opts',  color: '#8B5CF6' },
+    { id: 'unknown',  icon: '📖', label: 'Concept Gap',      color: '#EF4444' },
+    { id: 'calc',     icon: '⏱️', label: 'Speed/Calc Slip',  color: '#3B82F6' }
+  ];
+
+  let memDnaMap = null;
+  function loadDnaMap() {
+    if (memDnaMap && typeof memDnaMap === 'object') return memDnaMap;
+    try {
+      const raw = localStorage.getItem(DNA_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      memDnaMap = (parsed && typeof parsed === 'object') ? parsed : {};
+      return memDnaMap;
+    } catch (_) {
+      memDnaMap = memDnaMap || {};
+      return memDnaMap;
+    }
+  }
+  function saveDnaMap(map) {
+    memDnaMap = (map && typeof map === 'object') ? map : {};
+    try { localStorage.setItem(DNA_KEY, JSON.stringify(memDnaMap)); } catch (_) {}
+  }
+  function getPackSig() {
+    try { return (typeof STORAGE_KEY === 'string' && STORAGE_KEY) ? STORAGE_KEY : 'default'; } catch (e) { return 'default'; }
+  }
+  function getDnaEntryKey(qid) { return getPackSig() + '::' + qid; }
+
+  // 1. Inject Mistake DNA 1-Tap Chips (only on Wrong) + Studio Pill (on every answered card)
+  window.__bsnBuildCardExtrasHtml = function(q, res) {
+    if (!q || !res) return '';
+    const map = loadDnaMap();
+    const curTag = (map[getDnaEntryKey(q.id)] || {}).tag || '';
+    let dnaHtml = '';
+    if (res.status === 'wrong') {
+      const chips = DNA_CATS.map(c =>
+        `<button type="button" class="dna-chip-btn ${curTag === c.id ? 'active' : ''}" data-dna-qid="${q.id}" data-dna-tag="${c.id}">${c.icon} ${c.label}</button>`
+      ).join('');
+      dnaHtml = `<div class="dna-tag-row"><span class="dna-tag-label">🧬 क्यों गलत हुआ?</span>${chips}</div>`;
+    }
+    if (!dnaHtml) return '';
+    return `<div class="fb-super-strip">${dnaHtml}</div>`;
+  };
+
+  // Delegated click handler for DNA chips & Studio trigger inside PYQ container
+  document.addEventListener('click', (e) => {
+    const dnaBtn = e.target.closest('[data-dna-qid]');
+    if (dnaBtn) {
+      const qid = dnaBtn.getAttribute('data-dna-qid');
+      const tag = dnaBtn.getAttribute('data-dna-tag');
+      const map = loadDnaMap();
+      const qObj = (typeof QUIZ_DATA !== 'undefined' ? QUIZ_DATA : []).find(x => String(x.id) === String(qid));
+      map[getDnaEntryKey(qid)] = {
+        qid: Number(qid),
+        tag,
+        topic: qObj ? (qObj.topic || 'General') : 'General',
+        qText: qObj ? (qObj.en || qObj.hi || '').slice(0, 120) : '',
+        at: Date.now()
+      };
+      saveDnaMap(map);
+      const row = dnaBtn.closest('.dna-tag-row');
+      if (row) row.querySelectorAll('.dna-chip-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-dna-tag') === tag));
+      if (typeof showToast === 'function') showToast('🧬 Mistake DNA tag सेव हो गया!');
+      return;
+    }
+  });
+
+  // ============================================================================
+  // SUPERPOWER 2: MISTAKE DNA RADAR MODAL
+  // ============================================================================
+  function renderDnaModal() {
+    const map = loadDnaMap();
+    const entries = Object.values(map);
+    const total = entries.length;
+    const body = document.getElementById('dna-body');
+    const lbl = document.getElementById('dna-total-lbl');
+    if (lbl) lbl.textContent = `${total} Tagged Mistakes`;
+    if (!body) return;
+
+    if (!total) {
+      body.innerHTML = `<div class="bsn-empty-card">
+        <div style="font-size:1.6rem; margin-bottom:6px;">🧬</div>
+        <div style="font-weight:800; margin-bottom:6px;">अभी कोई Mistake DNA tag नहीं है</div>
+        <div style="font-size:0.84rem; color:var(--muted);">जब भी कोई MCQ गलत हो, नीचे दिखने वाले <strong>⚡ Silly · 😵 Confused · 📖 Concept · ⏱️ Calc</strong> chips में से एक पर tap करें — आपका असली pattern यहाँ दिखेगा!</div>
+      </div>`;
+      return;
+    }
+
+    const counts = { silly: 0, confused: 0, unknown: 0, calc: 0 };
+    entries.forEach(e => { if (counts[e.tag] !== undefined) counts[e.tag]++; });
+    const sorted = [...DNA_CATS].sort((a, b) => counts[b.id] - counts[a.id]);
+    const top = sorted[0];
+    const topPct = Math.round((counts[top.id] / total) * 100);
+
+    const adviceMap = {
+      silly:    `भाई, तुम्हारे <strong>${topPct}% नंबर</strong> knowledge की वजह से नहीं, सिर्फ़ <strong>Silly / 'NOT' miss करने</strong> से कटे हैं! सवाल पढ़ते समय बस 2 सेकंड ज़्यादा दो — सीधे +10 marks बचेंगे।`,
+      confused: `तुम्हारे <strong>${topPct}% गलत सवाल</strong> आखिरी 2 करीबी options में confusion से हुए हैं — इनके comparison tables को 📒 Pack Notes में 1 बार ज़रूर revise करो।`,
+      unknown:  `तुम्हारे <strong>${topPct}% गलत सवाल</strong> नए concepts (Concept Gap) के हैं — हर नए Batch से पहले <strong>🌱 Warmup</strong> और बाद में <strong>📒 Pack Notes</strong> तुम्हारी सबसे बड़ी दवा हैं।`,
+      calc:     `तुम्हारे <strong>${topPct}% गलत सवाल</strong> जल्दबाज़ी / calculation slip से हुए हैं — आखिरी step दोबारा check करने की आदत डालो।`
+    };
+
+    const barsHtml = DNA_CATS.map(c => {
+      const pct = Math.round((counts[c.id] / total) * 100);
+      return `<div class="dna-bar-item">
+        <div class="dna-bar-head"><span>${c.icon} ${c.label}</span><span>${counts[c.id]} (${pct}%)</span></div>
+        <div class="dna-bar-track"><div class="dna-bar-fill" style="width:${pct}%; background:${c.color};"></div></div>
+      </div>`;
+    }).join('');
+
+    body.innerHTML = `<div class="dna-insight-banner">🎯 ${adviceMap[top.id]}</div>${barsHtml}`;
+  }
+
+  // ============================================================================
+  // SUPERPOWER 3: HANDS-FREE ACTIVE RECALL PODCAST (3s / 5s THINKING PAUSE)
+  // ============================================================================
+  let podSource = 'wrong';
+  let podGapSec = 3;
+  let podQueue = [];
+  let podIdx = 0;
+  let podPlaying = false;
+  let podGen = 0;
+  let podTimer = null;
+
+  function buildPodcastQueue() {
+    const allQs = (typeof QUIZ_DATA !== 'undefined' && Array.isArray(QUIZ_DATA)) ? QUIZ_DATA : [];
+    const hist = (typeof getActiveHist === 'function') ? getActiveHist() : {};
+    const everW = new Set(((typeof appState !== 'undefined' && appState && Array.isArray(appState.everWrongSet)) ? appState.everWrongSet : []).map(Number));
+    const starS = new Set(Object.keys((typeof appState !== 'undefined' && appState && appState.starredInCurrentRound) ? appState.starredInCurrentRound : {}).filter(k => appState.starredInCurrentRound[k]).map(Number));
+
+    if (podSource === 'wrong') {
+      podQueue = allQs.filter(q => everW.has(Number(q.id)) || starS.has(Number(q.id)) || (hist[q.id] && hist[q.id].status === 'wrong'));
+      if (!podQueue.length) podQueue = allQs.slice(0, 10); // graceful fallback
+    } else if (podSource === 'batch') {
+      const bSize = (typeof BATCH_SIZE === 'number' && BATCH_SIZE > 0) ? BATCH_SIZE : 10;
+      const bIdx = (typeof appState !== 'undefined' && appState) ? (appState.currentBatchIndex || 0) : 0;
+      const pool = (typeof appState !== 'undefined' && appState && Array.isArray(appState.activeRoundPool) && appState.activeRoundPool.length) ? appState.activeRoundPool : allQs.map(q => q.id);
+      const ids = new Set(pool.slice(bIdx * bSize, (bIdx + 1) * bSize));
+      podQueue = allQs.filter(q => ids.has(q.id));
+    } else {
+      podQueue = allQs.slice();
+    }
+    if (podIdx >= podQueue.length) podIdx = 0;
+    const cnt = document.getElementById('pod-counter-lbl');
+    if (cnt) cnt.textContent = podQueue.length ? `${podIdx + 1} / ${podQueue.length} Questions in Queue` : '0 Questions';
+  }
+
+  function stopPodcast() {
+    podGen++;
+    podPlaying = false;
+    if (podTimer) { clearTimeout(podTimer); podTimer = null; }
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    const st = document.getElementById('pod-stage');
+    const btn = document.getElementById('btn-pod-play');
+    if (st) st.classList.remove('is-playing');
+    if (btn) btn.textContent = '▶ Play Podcast';
+    if (typeof window.resumeFocusMusicAfterGenie === 'function') window.resumeFocusMusicAfterGenie();
+  }
+
+  function speakPodLine(text, myGen, onDone) {
+    if (myGen !== podGen) return;
+    const clean = String(text || '').replace(/<[^>]+>/g, ' ').replace(/[#*`_~]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!clean || !window.speechSynthesis) {
+      podTimer = setTimeout(() => { if (myGen === podGen && onDone) onDone(); }, 900);
+      return;
+    }
+    const u = new SpeechSynthesisUtterance(clean);
+    const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+    const v = voices.find(x => /hi[-_]?IN/i.test(x.lang) && /google|natural|swara/i.test(x.name))
+      || voices.find(x => /hi[-_]?IN/i.test(x.lang))
+      || voices.find(x => /en[-_]?IN/i.test(x.lang));
+    u.lang = v ? v.lang : 'hi-IN';
+    if (v) u.voice = v;
+    u.rate = 0.98;
+    u.onend = () => { if (myGen === podGen && onDone) onDone(); };
+    u.onerror = () => { if (myGen === podGen && onDone) onDone(); };
+    try { window.speechSynthesis.speak(u); } catch (e) { if (myGen === podGen && onDone) onDone(); }
+  }
+
+  function playCurrentPodcastItem() {
+    if (!podQueue.length) { stopPodcast(); return; }
+    const myGen = ++podGen;
+    podPlaying = true;
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    if (typeof window.pauseFocusMusicForGenie === 'function') window.pauseFocusMusicForGenie();
+
+    const q = podQueue[podIdx];
+    const st = document.getElementById('pod-stage');
+    const pill = document.getElementById('pod-phase-pill');
+    const qEl = document.getElementById('pod-q-text');
+    const aEl = document.getElementById('pod-ans-box');
+    const cnt = document.getElementById('pod-counter-lbl');
+    const btn = document.getElementById('btn-pod-play');
+
+    if (st) st.classList.add('is-playing');
+    if (btn) btn.textContent = '⏸ Pause';
+    if (cnt) cnt.textContent = `${podIdx + 1} / ${podQueue.length} Questions in Queue`;
+    if (pill) pill.textContent = `🎙️ Question ${podIdx + 1}`;
+    if (qEl) qEl.textContent = q.hi || q.en || '';
+    if (aEl) { aEl.classList.remove('visible'); aEl.textContent = ''; }
+
+    speakPodLine(`सवाल नंबर ${podIdx + 1}। ${q.hi || q.en}`, myGen, () => {
+      if (myGen !== podGen) return;
+      let rem = podGapSec;
+      function tickCountdown() {
+        if (myGen !== podGen) return;
+        if (rem > 0) {
+          if (pill) pill.textContent = `🤔 दिमाग़ में जवाब सोचो... ${rem}s`;
+          rem--;
+          podTimer = setTimeout(tickCountdown, 1000);
+        } else {
+          const ansTxt = (Array.isArray(q.opts) && typeof q.ans === 'number') ? q.opts[q.ans] : '';
+          const hookTxt = q.hook || q.ankiFact || '';
+          if (pill) pill.textContent = '✅ सही जवाब & Memory Hook';
+          if (aEl) {
+            aEl.innerHTML = `<strong>सही उत्तर:</strong> ${ansTxt}<br><span style="opacity:0.9;">💡 ${hookTxt}</span>`;
+            aEl.classList.add('visible');
+          }
+          speakPodLine(`सही जवाब है — ${ansTxt}। याद रखने का ट्रिक — ${hookTxt}`, myGen, () => {
+            if (myGen !== podGen) return;
+            podTimer = setTimeout(() => {
+              if (myGen !== podGen) return;
+              podIdx = (podIdx + 1) % podQueue.length;
+              playCurrentPodcastItem();
+            }, 950);
+          });
+        }
+      }
+      tickCountdown();
+    });
+  }
+
+  // ============================================================================
+  // SUPERPOWER 3: IN-DOC PYQ STUDIO & STAGING VAULT (AUTO-SRS ON WRONG)
+  // ============================================================================
+  function escHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  const DOC_SET_KEY = 'brahmastra_doc_pyq_sets_v1';
+  const MAIN_VAULT_DOC_KEY = 'brahmastra_doc_captured_pyqs_v1';
+  let memDocSets = null;
+  let memMainDocVault = null;
+  let dpyqFilter = 'all';
+  let dpyqBusy = false;
+
+  function getActiveDocName() {
+    const sel = document.getElementById('pdf-library-select');
+    if (sel && sel.selectedOptions && sel.selectedOptions[0] && sel.value) {
+      const lbl = (sel.selectedOptions[0].textContent || '').trim();
+      if (lbl && !/^choose|^select|^--/i.test(lbl)) return lbl;
+    }
+    const tEl = document.getElementById('pdf-hist-title') || document.getElementById('pdf-doc-title');
+    let raw = tEl ? (tEl.textContent || '').trim() : '';
+    raw = raw.replace(/^Saved Explanations\s*[—:-]?\s*/i, '').replace(/\s*\(\d+\)\s*$/, '').trim();
+    if (!raw || /^Document Notes$/i.test(raw)) return 'Current Document';
+    return raw;
+  }
+
+  function loadDocSets() {
+    if (memDocSets && typeof memDocSets === 'object') return memDocSets;
+    try {
+      const parsed = JSON.parse(localStorage.getItem(DOC_SET_KEY) || '{}');
+      memDocSets = (parsed && typeof parsed === 'object') ? parsed : {};
+      return memDocSets;
+    } catch (_) {
+      memDocSets = memDocSets || {};
+      return memDocSets;
+    }
+  }
+
+  function saveDocSets(obj) {
+    memDocSets = (obj && typeof obj === 'object') ? obj : {};
+    try { localStorage.setItem(DOC_SET_KEY, JSON.stringify(memDocSets)); } catch (_) {}
+    refreshDocPyqBadge();
+    const pdfLibSel = document.getElementById('pdf-library-select');
+    if (pdfLibSel) pdfLibSel.addEventListener('change', () => setTimeout(refreshDocPyqBadge, 50));
+    const pdfTitleObsTarget = document.getElementById('pdf-hist-title');
+    if (pdfTitleObsTarget && typeof MutationObserver === 'function') {
+      new MutationObserver(() => { refreshDocPyqBadge(); }).observe(pdfTitleObsTarget, { childList: true, characterData: true, subtree: true });
+    }
+  }
+
+  function getCurrentDocList() {
+    const sets = loadDocSets();
+    const docKey = getActiveDocName();
+    if (!Array.isArray(sets[docKey])) sets[docKey] = [];
+    return sets[docKey];
+  }
+
+  function refreshDocPyqBadge() {
+    const cntEl = document.getElementById('pdf-pyq-set-count');
+    if (cntEl) cntEl.textContent = String(getCurrentDocList().length);
+  }
+
+  function loadMainDocVault() {
+    if (Array.isArray(memMainDocVault)) return memMainDocVault;
+    try {
+      const parsed = JSON.parse(localStorage.getItem(MAIN_VAULT_DOC_KEY) || '[]');
+      memMainDocVault = Array.isArray(parsed) ? parsed : [];
+      return memMainDocVault;
+    } catch (_) {
+      memMainDocVault = memMainDocVault || [];
+      return memMainDocVault;
+    }
+  }
+
+  function saveMainDocVault(arr) {
+    memMainDocVault = Array.isArray(arr) ? arr : [];
+    try { localStorage.setItem(MAIN_VAULT_DOC_KEY, JSON.stringify(memMainDocVault)); } catch (_) {}
+  }
+
+  function pushQuestionToMainVault(item, enrollInSrs) {
+    const vaultTitle = '📄 Doc-Captured PYQs';
+    const existing = loadMainDocVault();
+    const oldLen = existing.length;
+    const oldFirstEn = existing[0] ? existing[0].en : 'empty';
+    const oldStateKey = oldLen ? ('brahmastra_titan_v10_' + oldLen + '_' + (typeof hashCode === 'function' ? hashCode(vaultTitle + '|' + oldFirstEn) : '0')) : null;
+
+    let targetQ = existing.find(x => (x.en || '').trim().toLowerCase() === (item.en || '').trim().toLowerCase());
+    if (!targetQ) {
+      const nextId = existing.length ? Math.max(...existing.map(x => Number(x.id) || 0)) + 1 : 1;
+      targetQ = {
+        id: nextId,
+        topic: item.topic || getActiveDocName(),
+        exam: item.exam || 'SSC JE / RRB JE PYQ',
+        en: item.en,
+        hi: '',
+        options: Array.isArray(item.options) ? item.options.slice(0, 4) : [],
+        ans: Number(item.ans) || 0,
+        exp: '',
+        ankiFact: '',
+        cloze: '',
+        flowHtml: ''
+      };
+      existing.push(targetQ);
+      saveMainDocVault(existing);
+
+      const payload = {
+        chapterTitle: vaultTitle,
+        targetExam: 'Doc Reader PYQs • SRS Enabled',
+        questions: existing
+      };
+      if (typeof saveChapterToLibrary === 'function') {
+        saveChapterToLibrary(payload, false);
+      }
+
+      if (typeof hashCode === 'function') {
+        const newStateKey = 'brahmastra_titan_v10_' + existing.length + '_' + hashCode(vaultTitle + '|' + (existing[0]?.en || 'empty'));
+        try {
+          if (oldStateKey && oldStateKey !== newStateKey) {
+            const oldRaw = localStorage.getItem(oldStateKey);
+            if (oldRaw && !localStorage.getItem(newStateKey)) {
+              localStorage.setItem(newStateKey, oldRaw);
+            }
+          }
+        } catch (_) {}
+      }
+    }
+
+    if (enrollInSrs && typeof hashCode === 'function') {
+      const stateKey = 'brahmastra_titan_v10_' + existing.length + '_' + hashCode(vaultTitle + '|' + (existing[0]?.en || 'empty'));
+      const tomorrow = (typeof getLocalDateStr === 'function') ? getLocalDateStr(1) : new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+      try {
+        const st = JSON.parse(localStorage.getItem(stateKey) || '{}') || {};
+        st.leitnerMeta = st.leitnerMeta || {};
+        st.leitnerMeta[targetQ.id] = {
+          stage: 1,
+          dueDate: tomorrow,
+          dueAtMs: null,
+          lastReviewed: Date.now(),
+          reviews: (st.leitnerMeta[targetQ.id]?.reviews || 0) + 1,
+          lapses: (st.leitnerMeta[targetQ.id]?.lapses || 0) + 1,
+          mastered: false,
+          verifyOnly: false,
+          verifyStep: null,
+          exportedToAnki: false
+        };
+        localStorage.setItem(stateKey, JSON.stringify(st));
+      } catch (_) {}
+      if (typeof updateSrsUiBadges === 'function') {
+        try { updateSrsUiBadges(); } catch (_) {}
+      }
+    }
+
+    item.inVault = true;
+    if (enrollInSrs) item.srsEnrolled = true;
+    saveDocSets(loadDocSets());
+    return targetQ;
+  }
+
+  function renderDocPyqStudio() {
+    const body = document.getElementById('dpyq-body');
+    const titleEl = document.getElementById('dpyq-title');
+    const addAllBtn = document.getElementById('btn-dpyq-add-all');
+    if (!body) return;
+
+    const docName = getActiveDocName();
+    const list = getCurrentDocList();
+    if (titleEl) titleEl.textContent = docName;
+    refreshDocPyqBadge();
+
+    document.querySelectorAll('.dpyq-flt-btn').forEach(btn => {
+      const f = btn.getAttribute('data-dpyq-flt');
+      btn.classList.toggle('is-speaking', f === dpyqFilter);
+      if (f === 'all') btn.textContent = `All (${list.length})`;
+      if (f === 'pending') btn.textContent = `Pending (${list.filter(x => typeof x.picked !== 'number').length})`;
+      if (f === 'vault') btn.textContent = `In Main Vault (${list.filter(x => x.inVault).length})`;
+    });
+
+    const notInVaultCount = list.filter(x => !x.inVault).length;
+    if (addAllBtn) {
+      addAllBtn.style.display = notInVaultCount > 0 ? 'inline-flex' : 'none';
+      addAllBtn.textContent = `+ Add ${notInVaultCount} to Main Vault`;
+    }
+
+    const filtered = list.filter(x => {
+      if (dpyqFilter === 'pending') return typeof x.picked !== 'number';
+      if (dpyqFilter === 'vault') return !!x.inVault;
+      return true;
+    });
+
+    if (!filtered.length) {
+      body.innerHTML = `<div class="dpyq-empty">${list.length
+        ? 'इस फ़िल्टर में अभी कोई सवाल नहीं है।'
+        : 'PDF पर किसी भी टॉपिक या टेबल पर 20px चक्र रखें और <b>⚡ PYQ</b> दबाएँ — जितने असली exam-grade सवाल बनेंगे, वे यहीं प्रैक्टिस के लिए जुड़ते जाएँगे।'
+      }</div>`;
+      return;
+    }
+
+    const letters = ['A', 'B', 'C', 'D'];
+    body.innerHTML = filtered.map((q, idx) => {
+      const answered = typeof q.picked === 'number';
+      const optsHtml = (q.options || []).slice(0, 4).map((opt, oi) => {
+        let cls = 'dpyq-opt-btn';
+        if (answered) {
+          if (oi === q.ans) cls += ' is-correct';
+          else if (oi === q.picked && q.picked !== q.ans) cls += ' is-wrong';
+        }
+        return `<button type="button" class="${cls}" data-dpyq-id="${escHtml(q.uid)}" data-dpyq-opt="${oi}" ${answered ? 'disabled' : ''}>
+          <span class="dpyq-opt-key">${letters[oi]}</span>
+          <span>${escHtml(opt)}</span>
+        </button>`;
+      }).join('');
+
+      const vaultBtnCls = q.inVault ? 'dpyq-vault-btn in-vault' : 'dpyq-vault-btn';
+      const vaultBtnTxt = q.inVault ? '✓ In Vault' : '+ Vault';
+      const statusHtml = answered
+        ? (q.picked === q.ans
+            ? `<div class="dpyq-status-line"><span style="color:var(--ok-ink);font-weight:700;">✓ Correct</span><span>${q.inVault ? 'Saved in Main Vault' : 'Tap + Vault to save in Main Vault'}</span></div>`
+            : `<div class="dpyq-status-line"><span style="color:var(--bad-ink);font-weight:700;">✗ Wrong</span><span class="dpyq-srs-tag">📌 Added to Main Vault &amp; SRS</span></div>`)
+        : '';
+
+      return `<div class="dpyq-card">
+        <div class="dpyq-card-head">
+          <span class="dpyq-topic">Q${idx + 1} · ${escHtml(q.topic || 'Exam PYQ')}</span>
+          <button type="button" class="${vaultBtnCls}" data-dpyq-vault="${escHtml(q.uid)}">${vaultBtnTxt}</button>
+        </div>
+        <div class="dpyq-q-text">${escHtml(q.en)}</div>
+        <div class="dpyq-opts">${optsHtml}</div>
+        ${statusHtml}
+      </div>`;
+    }).join('');
+  }
+
+  async function runDocToPyqCapture() {
+    if (dpyqBusy) return;
+    const modal = document.getElementById('doc-pyq-modal');
+    const body = document.getElementById('dpyq-body');
+    if (!modal || !body) return;
+
+    const api = window.__titanBatchApi;
+    if (!api || !api.hasKey || !api.hasKey()) {
+      if (api && api.openKeyModal) api.openKeyModal();
+      return;
+    }
+
+    const snap = (typeof window.__titanDocCaptureCurrentSpot === 'function') ? window.__titanDocCaptureCurrentSpot() : null;
+    if (!snap || !snap.cropDataUrl) {
+      if (typeof showToast === 'function') showToast('पहले Doc Reader में कोई PDF या Image खोलें और 20px चक्र टॉपिक पर रखें।');
+      return;
+    }
+
+    dpyqBusy = true;
+    modal.classList.add('open');
+    body.innerHTML = `<div class="dpyq-empty">⚡ इस स्पॉट से संभावित Exam-Grade PYQs निकाले जा रहे हैं...</div>`;
+
+    const prompt = `You are a senior SSC JE / RRB JE / State AE examiner. Look closely at the highlighted/cropped study material (focus on the red target dot).
+
+Extract EVERY genuine, high-probability, exam-appearing MCQ that naturally comes from the concrete facts, IS-code values, formulas, properties, or concepts visible in this exact spot.
+- Do NOT force a fixed count: if only 1 genuine exam question can be framed, return 1; if a rich table or multi-fact section yields 3 to 6 genuine questions, return all of them (maximum 7).
+- Pure clean English question and 4 balanced English options (no length giveaways, realistic distractors).
+- NO explanations, NO meta headings, NO meta labels, NO filler text.
+
+Return STRICT JSON array ONLY (no markdown fences, no prose):
+[
+  {
+    "topic": "Short 2-4 word topic name",
+    "en": "Clean exam-grade English question?",
+    "options": ["Option A", "Option B", "Option C", "Option D"],
+    "ans": 0
+  }
+]`;
+
+    const cropB64 = snap.cropDataUrl.split(',')[1] || '';
+    const fullB64 = snap.fullDataUrl ? (snap.fullDataUrl.split(',')[1] || '') : '';
+    const parts = [{ text: prompt }];
+    if (cropB64) parts.push({ inline_data: { mime_type: 'image/jpeg', data: cropB64 } });
+    if (fullB64) parts.push({ inline_data: { mime_type: 'image/jpeg', data: fullB64 } });
+
+    try {
+      const apiKey = (typeof getGeminiApiKey === 'function') ? getGeminiApiKey() : (localStorage.getItem('brahmastra_gemini_api_key_v1') || '');
+      const model = (typeof getSelectedGeminiModel === 'function') ? getSelectedGeminiModel() : 'gemini-2.5-flash';
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const resp = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts }],
+          generationConfig: { temperature: 0.3, maxOutputTokens: 2048 }
+        })
+      });
+      if (!resp.ok) throw new Error('API ' + resp.status);
+      const data = await resp.json();
+      const rawTxt = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
+      const jsonMatch = rawTxt.match(/\[[\s\S]*\]/);
+      if (!jsonMatch) throw new Error('Invalid JSON');
+      const parsed = JSON.parse(jsonMatch[0]);
+      const valid = (Array.isArray(parsed) ? parsed : []).filter(q => q && q.en && Array.isArray(q.options) && q.options.length === 4);
+      if (!valid.length) throw new Error('No genuine MCQs found at this spot');
+
+      const sets = loadDocSets();
+      const docKey = getActiveDocName();
+      if (!Array.isArray(sets[docKey])) sets[docKey] = [];
+      const existingLower = new Set(sets[docKey].map(x => (x.en || '').trim().toLowerCase()));
+      let added = 0;
+      valid.forEach(q => {
+        const cleanEn = String(q.en).trim();
+        if (existingLower.has(cleanEn.toLowerCase())) return;
+        existingLower.add(cleanEn.toLowerCase());
+        sets[docKey].unshift({
+          uid: 'dp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          topic: String(q.topic || docKey).trim(),
+          en: cleanEn,
+          options: q.options.slice(0, 4).map(o => String(o).trim()),
+          ans: Math.max(0, Math.min(3, Number(q.ans) || 0)),
+          picked: null,
+          inVault: false,
+          srsEnrolled: false
+        });
+        added++;
+      });
+      saveDocSets(sets);
+      dpyqFilter = 'all';
+      renderDocPyqStudio();
+      if (typeof showToast === 'function') showToast(`⚡ ${added} नए Exam-Grade PYQs इस डॉक्यूमेंट सेट में जुड़ गए!`);
+    } catch (err) {
+      renderDocPyqStudio();
+      if (typeof showToast === 'function') showToast('इस स्पॉट से PYQ नहीं बन सका — चक्र साफ़ टेक्स्ट या टेबल पर रखें।');
+    } finally {
+      dpyqBusy = false;
+    }
+  }
+
+  // ============================================================================
+  // WIRE ALL LISTENERS CLEANLY ON DOMContentLoaded
+  // ============================================================================
+  window.addEventListener('DOMContentLoaded', () => {
+    const dnaModal  = document.getElementById('dna-modal');
+    const podModal  = document.getElementById('podcast-modal');
+    const dpyqModal = document.getElementById('doc-pyq-modal');
+
+    // Interactive option click & selective + Vault inside Doc PYQ Studio
+    document.addEventListener('click', (e) => {
+      const optBtn = e.target.closest('[data-dpyq-id][data-dpyq-opt]');
+      if (optBtn) {
+        const uid = optBtn.getAttribute('data-dpyq-id');
+        const oi = Number(optBtn.getAttribute('data-dpyq-opt'));
+        const list = getCurrentDocList();
+        const item = list.find(x => x.uid === uid);
+        if (item && typeof item.picked !== 'number') {
+          item.picked = oi;
+          if (oi !== item.ans) {
+            pushQuestionToMainVault(item, true);
+            if (typeof showToast === 'function') showToast('📌 गलत सवाल Main PYQ Vault और SRS में जुड़ गया!');
+          } else {
+            saveDocSets(loadDocSets());
+          }
+          renderDocPyqStudio();
+        }
+        return;
+      }
+
+      const vBtn = e.target.closest('[data-dpyq-vault]');
+      if (vBtn) {
+        const uid = vBtn.getAttribute('data-dpyq-vault');
+        const list = getCurrentDocList();
+        const item = list.find(x => x.uid === uid);
+        if (item) {
+          if (item.inVault) {
+            if (typeof showToast === 'function') showToast('यह सवाल पहले से Main PYQ Vault में है।');
+          } else {
+            pushQuestionToMainVault(item, false);
+            renderDocPyqStudio();
+            if (typeof showToast === 'function') showToast('💾 सवाल Main PYQ Vault में जुड़ गया!');
+          }
+        }
+        return;
+      }
+    });
+
+    // Mistake DNA Modal
+    const btnOpenDna  = document.getElementById('btn-open-dna');
+    const btnDnaClose = document.getElementById('btn-dna-close');
+    const btnDnaReset = document.getElementById('btn-dna-reset');
+    if (btnOpenDna) btnOpenDna.addEventListener('click', () => { renderDnaModal(); dnaModal.classList.add('open'); });
+    if (btnDnaClose) btnDnaClose.addEventListener('click', () => dnaModal.classList.remove('open'));
+    if (btnDnaReset) {
+      let resetArmed = false;
+      btnDnaReset.addEventListener('click', () => {
+        if (!resetArmed) {
+          resetArmed = true;
+          btnDnaReset.textContent = '⚠️ Confirm Reset?';
+          setTimeout(() => { resetArmed = false; btnDnaReset.textContent = '🗑️ Reset DNA Stats'; }, 3500);
+          return;
+        }
+        resetArmed = false;
+        saveDnaMap({});
+        renderDnaModal();
+        btnDnaReset.textContent = '🗑️ Reset DNA Stats';
+        if (typeof showToast === 'function') showToast('Mistake DNA stats रीसेट हो गए।');
+      });
+    }
+
+    // Podcast Modal
+    const btnOpenPod  = document.getElementById('btn-open-podcast');
+    const btnPodClose = document.getElementById('btn-pod-close');
+    const btnPodPlay  = document.getElementById('btn-pod-play');
+    const btnPodPrev  = document.getElementById('btn-pod-prev');
+    const btnPodNext  = document.getElementById('btn-pod-next');
+    const btnPodStop  = document.getElementById('btn-pod-stop');
+    if (btnOpenPod) btnOpenPod.addEventListener('click', () => {
+      stopPodcast();
+      buildPodcastQueue();
+      podModal.classList.add('open');
+    });
+    if (btnPodClose) btnPodClose.addEventListener('click', () => { stopPodcast(); podModal.classList.remove('open'); });
+    if (btnPodPlay) btnPodPlay.addEventListener('click', () => {
+      if (podPlaying) { stopPodcast(); return; }
+      if (!podQueue.length) buildPodcastQueue();
+      if (!podQueue.length) {
+        if (typeof showToast === 'function') showToast('Podcast के लिए कोई सवाल उपलब्ध नहीं है।');
+        return;
+      }
+      podPlaying = true;
+      if (typeof window.pauseFocusMusicForGenie === 'function') window.pauseFocusMusicForGenie();
+      playPodAt(podIdx);
+    });
+    if (btnPodPrev) btnPodPrev.addEventListener('click', () => {
+      if (!podQueue.length) return;
+      podIdx = (podIdx - 1 + podQueue.length) % podQueue.length;
+      if (podPlaying) playPodAt(podIdx);
+      else updatePodCounter();
+    });
+    if (btnPodNext) btnPodNext.addEventListener('click', () => {
+      if (!podQueue.length) return;
+      podIdx = (podIdx + 1) % podQueue.length;
+      if (podPlaying) playPodAt(podIdx);
+      else updatePodCounter();
+    });
+    if (btnPodStop) btnPodStop.addEventListener('click', stopPodcast);
+
+    document.querySelectorAll('.pod-src-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        podSource = btn.getAttribute('data-pod-src') || 'wrong';
+        document.querySelectorAll('.pod-src-btn').forEach(b => b.classList.toggle('is-speaking', b === btn));
+        stopPodcast();
+        buildPodcastQueue();
+      });
+    });
+    document.querySelectorAll('.pod-gap-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        podGapSec = Number(btn.getAttribute('data-pod-gap')) || 3;
+        document.querySelectorAll('.pod-gap-btn').forEach(b => b.classList.toggle('is-speaking', b === btn));
+      });
+    });
+
+    // In-Doc PYQ Studio Modal
+    const btnMakePyq   = document.getElementById('btn-pdf-make-pyq');
+    const btnOpenSet   = document.getElementById('btn-pdf-open-pyq-set');
+    const btnDpyqClose = document.getElementById('btn-dpyq-close');
+    const btnDpyqMore  = document.getElementById('btn-dpyq-capture-more');
+    const btnDpyqAddAll= document.getElementById('btn-dpyq-add-all');
+    const btnDpyqClear = document.getElementById('btn-dpyq-clear');
+
+    if (btnMakePyq) btnMakePyq.addEventListener('click', runDocToPyqCapture);
+    if (btnOpenSet) btnOpenSet.addEventListener('click', () => {
+      renderDocPyqStudio();
+      dpyqModal.classList.add('open');
+    });
+    if (btnDpyqClose) btnDpyqClose.addEventListener('click', () => dpyqModal.classList.remove('open'));
+    if (btnDpyqMore) btnDpyqMore.addEventListener('click', runDocToPyqCapture);
+    if (btnDpyqAddAll) btnDpyqAddAll.addEventListener('click', () => {
+      const list = getCurrentDocList();
+      let cnt = 0;
+      list.forEach(item => {
+        if (!item.inVault) { pushQuestionToMainVault(item, false); cnt++; }
+      });
+      renderDocPyqStudio();
+      if (typeof showToast === 'function' && cnt > 0) showToast(`💾 ${cnt} सवाल Main PYQ Vault में जुड़ गए!`);
+    });
+    if (btnDpyqClear) {
+      let clearArmed = false;
+      btnDpyqClear.addEventListener('click', () => {
+        if (!clearArmed) {
+          clearArmed = true;
+          btnDpyqClear.textContent = '⚠️ Confirm Clear?';
+          setTimeout(() => { clearArmed = false; btnDpyqClear.textContent = 'Clear Set'; }, 3500);
+          return;
+        }
+        clearArmed = false;
+        const sets = loadDocSets();
+        sets[getActiveDocName()] = [];
+        saveDocSets(sets);
+        renderDocPyqStudio();
+        btnDpyqClear.textContent = 'Clear Set';
+      });
+    }
+    document.querySelectorAll('.dpyq-flt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        dpyqFilter = btn.getAttribute('data-dpyq-flt') || 'all';
+        renderDocPyqStudio();
+      });
+    });
+
+    window.__titanDocPyqStudio = {
+      render: renderDocPyqStudio,
+      getList: getCurrentDocList,
+      seedDemoForTest: function(items) {
+        const sets = loadDocSets();
+        sets[getActiveDocName()] = items;
+        saveDocSets(sets);
+        renderDocPyqStudio();
+      }
+    };
+    refreshDocPyqBadge();
+
+    // Backdrop & Escape close for all 3 modals
+    [dnaModal, podModal, dpyqModal].forEach(ov => {
+      if (ov) ov.addEventListener('click', (e) => {
+        if (e.target === ov) {
+          if (podPlaying) stopPodcast();
+          ov.classList.remove('open');
+        }
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (podPlaying) stopPodcast();
+        [dnaModal, podModal, dpyqModal].forEach(ov => { if (ov) ov.classList.remove('open'); });
+      }
+    });
+  });
+})();</script>
 
 </body>
 </html>
