@@ -7826,6 +7826,198 @@ body.theme-night .q-card {
 }
 </style>
 
+
+<style id="titan-topic-sniper-v13">
+.studio-quick-bar {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 8px;
+  margin-top: 2px;
+}
+.ts-launch-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 11px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.92) 0%, rgba(37, 99, 235, 0.92) 100%);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.38), 0 4px 14px rgba(99, 102, 241, 0.28);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+.ts-launch-btn:active { transform: scale(0.97); }
+.ts-launch-btn .ts-live-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #34D399; box-shadow: 0 0 8px #34D399;
+  display: none;
+}
+.ts-launch-btn.has-session .ts-live-dot { display: inline-block; }
+
+.ts-form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ts-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ts-field label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--ink-hi);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ts-req-tag { color: #EF4444; font-weight: 800; }
+.ts-opt-tag { font-size: 0.68rem; font-weight: 600; color: var(--muted); }
+.ts-input, .ts-select {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--opt-bg);
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-family: inherit;
+  outline: none;
+}
+.ts-input:focus, .ts-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.ts-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+@media (max-width: 440px) {
+  .ts-row-2 { grid-template-columns: 1fr; }
+}
+.ts-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+.ts-chip {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--opt-bg);
+  color: var(--ink-hi);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ts-chip.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.ts-seg-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+.ts-seg-btn {
+  padding: 7px 6px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--opt-bg);
+  color: var(--ink-hi);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+.ts-seg-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.28);
+}
+
+/* Visual Coverage Scale Bar */
+.ts-scale-box {
+  background: color-mix(in srgb, var(--accent) 7%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border));
+  border-radius: 14px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ts-scale-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.ts-scale-pct {
+  color: var(--accent);
+  font-weight: 900;
+}
+.ts-scale-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--border) 70%, transparent);
+  overflow: hidden;
+  position: relative;
+}
+.ts-scale-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563EB 0%, #8B5CF6 55%, #10B981 100%);
+  transition: width 0.35s ease;
+}
+.ts-node-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.ts-node-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--opt-bg);
+  color: var(--muted);
+}
+.ts-node-pill.is-done {
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+  border-color: var(--ok-bd);
+}
+.ts-node-pill.is-next {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+}
+#dpyq-mini-pill.open ~ #ts-mini-pill.open { bottom: 64px !important; }
+.ts-note-strip {
+  font-size: 0.73rem;
+  color: var(--muted);
+  line-height: 1.4;
+  background: color-mix(in srgb, var(--border) 28%, transparent);
+  padding: 7px 10px;
+  border-radius: 10px;
+}
+</style>
+
 </head>
 <body data-universe="mcq">
 <div id="top-progress-bar"></div>
@@ -7889,10 +8081,16 @@ body.theme-night .q-card {
           <button type="button" class="ctrl-btn" id="btn-open-heatmap" title="Daily Study Streak & 90-Day Activity Heatmap">🔥 0d</button>
         </div>
       </div>
-      <button type="button" class="studio-drawer-toggle" id="btn-studio-drawer-toggle" aria-expanded="false">
-        <span id="studio-drawer-label">🎛️ Studio Modes, Voice &amp; Themes</span>
-        <span class="sd-chev">▾</span>
-      </button>
+      <div class="studio-quick-bar">
+        <button type="button" class="ts-launch-btn" id="btn-open-topic-sniper" title="Standalone v13.0 Agentic PYQ Sniper (No PDF Needed)">
+          <span>🎯 Topic Sniper</span>
+          <span class="ts-live-dot" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="studio-drawer-toggle" id="btn-studio-drawer-toggle" aria-expanded="false" style="margin-top:0;">
+          <span id="studio-drawer-label">🎛️ Modes &amp; Themes</span>
+          <span class="sd-chev">▾</span>
+        </button>
+      </div>
       <div class="studio-drawer-body is-collapsed" id="studio-drawer-body">
         <div class="ctrl-row-secondary">
           <button type="button" class="ctrl-btn" id="btn-open-voice" title="Titan Guru — Live Interactive Voice Tutor Settings">🎙️ Titan Guru</button>
@@ -16112,6 +16310,9 @@ function deleteChapterFromLibrary(id) {
       window.__titanPurgeDocMemoryForPack(id, doomedEntry ? (doomedEntry.title || doomedEntry.payload?.chapterTitle || '') : '');
     }
   }
+  if (typeof window.__titanOnPackDeletedForSniper === 'function') {
+    window.__titanOnPackDeletedForSniper(id);
+  }
   if (wasActive) {
     const remaining = getChapterLibrary().filter(c => !c.hidden);
     if (remaining.length > 0) {
@@ -23254,6 +23455,97 @@ ${chosenLens}
 <div class="dpyq-float-dock no-print" id="dpyq-float-dock" role="status" aria-live="polite"></div>
 <button type="button" class="dpyq-mini-pill no-print" id="dpyq-mini-pill" title="Expand PYQ Mission Status"></button>
 
+<!-- Standalone v13.0 Agentic Topic Sniper Modal -->
+<div class="modal-backdrop" id="topic-sniper-modal">
+  <div class="modal-box" style="max-width:560px; max-height:90vh; overflow-y:auto;">
+    <div class="modal-head">
+      <h3 style="margin:0; font-size:1.02rem;">🎯 Topic Sniper · v13.0 Agentic Engine</h3>
+      <button type="button" class="ctrl-btn" id="btn-close-topic-sniper">✕</button>
+    </div>
+
+    <div id="ts-active-session-box" style="display:none; margin-bottom:12px;"></div>
+
+    <div class="ts-form-grid" id="ts-form-wrap">
+      <div class="ts-field">
+        <label for="ts-subject"><span>Subject <span class="ts-req-tag">*</span></span><span class="ts-opt-tag">Required</span></label>
+        <input type="text" class="ts-input" id="ts-subject" placeholder="e.g., Civil Engineering, RCC Design, Indian Polity, Reasoning">
+      </div>
+
+      <div class="ts-field">
+        <label for="ts-topic"><span>Chapter / Topic</span><span class="ts-opt-tag">Optional · Smart Syllabus if blank</span></label>
+        <input type="text" class="ts-input" id="ts-topic" placeholder="e.g., IS 456:2000 Concrete Tech, Shear &amp; Bond, Parliament">
+      </div>
+
+      <div class="ts-row-2">
+        <div class="ts-field">
+          <label for="ts-category"><span>Exam Category</span><span class="ts-opt-tag">Optional</span></label>
+          <select class="ts-select" id="ts-category">
+            <option value="Auto-Detect">✨ Auto-Detect (Smart)</option>
+            <option value="Recruitment Competitive Exam">🏛️ Recruitment / Govt Exam</option>
+            <option value="Academic Semester Exam">🎓 Academic / Semester Exam</option>
+            <option value="Entrance Exam">🚀 Entrance Exam (GATE / JEE / GPAT)</option>
+          </select>
+        </div>
+        <div class="ts-field">
+          <label for="ts-stage"><span>Stage / Tier</span><span class="ts-opt-tag">Optional</span></label>
+          <select class="ts-select" id="ts-stage">
+            <option value="Auto">✨ Auto / All Stages</option>
+            <option value="CBT-1">CBT-1</option>
+            <option value="CBT-2">CBT-2</option>
+            <option value="Both CBT-1 & CBT-2">Both CBT-1 &amp; CBT-2</option>
+            <option value="Prelims">Prelims</option>
+            <option value="Mains">Mains</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="ts-field">
+        <label for="ts-exam"><span>Target Exam Name</span><span class="ts-opt-tag">Optional · Latest 2026–27 Trends</span></label>
+        <input type="text" class="ts-input" id="ts-exam" placeholder="e.g., SSC JE, RRB JE, UPPCL JE, DDA JE, UPPSC AE">
+        <div class="ts-chip-row" id="ts-exam-chips">
+          <button type="button" class="ts-chip" data-ts-exam="SSC JE / RRB JE">SSC JE / RRB JE</button>
+          <button type="button" class="ts-chip" data-ts-exam="UPPCL JE / DDA JE">UPPCL / DDA JE</button>
+          <button type="button" class="ts-chip" data-ts-exam="UPPSC AE / State AE">State AE</button>
+          <button type="button" class="ts-chip" data-ts-exam="SSC CGL / NTPC">SSC CGL / NTPC</button>
+          <button type="button" class="ts-chip" data-ts-exam="GATE / ESE">GATE / ESE</button>
+        </div>
+      </div>
+
+      <div class="ts-row-2">
+        <div class="ts-field">
+          <label><span>Question Language</span><span class="ts-opt-tag">Optional</span></label>
+          <div class="ts-seg-row" data-ts-seg="qLang">
+            <button type="button" class="ts-seg-btn" data-val="English">English</button>
+            <button type="button" class="ts-seg-btn" data-val="Hindi">Hindi</button>
+            <button type="button" class="ts-seg-btn active" data-val="Bilingual">Mix (EN+HI)</button>
+          </div>
+        </div>
+        <div class="ts-field">
+          <label><span>Option Language</span><span class="ts-opt-tag">Optional</span></label>
+          <div class="ts-seg-row" data-ts-seg="optLang">
+            <button type="button" class="ts-seg-btn active" data-val="English">English</button>
+            <button type="button" class="ts-seg-btn" data-val="Hindi">Hindi</button>
+            <button type="button" class="ts-seg-btn" data-val="Bilingual">Mix (EN+HI)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ts-note-strip">
+        ⚡ <b>Default Brain-Weld Mode:</b> Visual Micro-Flowchart + ⚡ Trap Diff + Khan Sir/Gorakhpuri Desi Hindi Memory Hook + Textbook <code>$LaTeX$</code> ऑटो-इनेबल्ड रहेंगे। सटीक टोकन-इकोनॉमी के लिए ऐप <b>Progressive Sprints</b> में पूरा सिलेबस निचोड़ेगा — आप इसे Minimize करके बैकग्राउंड में भी चला सकते हैं।
+      </div>
+
+      <div style="display:flex; gap:8px; margin-top:4px;">
+        <button type="button" class="ctrl-btn btn-primary" id="btn-ts-start" style="flex:1; justify-content:center; padding:11px; font-weight:800;">
+          🚀 Launch Agentic Sniper (Sprint 1)
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="dpyq-float-dock no-print" id="ts-float-dock" role="status" aria-live="polite"></div>
+<button type="button" class="dpyq-mini-pill no-print" id="ts-mini-pill" title="Expand Topic Sniper Mission"></button>
+
+
 
 <script>
 /* ============================================================================
@@ -23922,9 +24214,9 @@ ${chosenLens}
           hi: item.hi || '',
           opts: Array.isArray(item.options) ? item.options.slice(0, 4) : (Array.isArray(item.opts) ? item.opts.slice(0, 4) : ['Option A', 'Option B', 'Option C', 'Option D']),
           ans: Math.max(0, Math.min(3, Number(item.ans) || 0)),
-          flowHtml: item.ankiFact || item.flowHtml || '',
+          flowHtml: item.flowHtml || item.ankiFact || '',
           ankiFact: item.ankiFact || item.en || '',
-          cloze: item.ankiFact || item.en || '',
+          cloze: item.cloze || item.ankiFact || item.en || '',
           hook: item.hook || '',
           svg: '',
           optNotes: null,
@@ -24423,34 +24715,39 @@ DO NOT stop early at an arbitrary count like 10 or 15 — if a dense page or mul
       scopeDirective = `SCOPE: ONLY POINTER SPOT (Page ${pageNum}). Focus STRICTLY on the material inside the RED TARGET DOT (ignore distant sections). Extract EVERY distinct, high-yield exam MCQ from that exact spot in strict top-to-bottom reading order.`;
     }
 
-    const prompt = `You are a Chief Question Paper Setter for SSC JE, RRB JE, GATE, UPSC & State AE Exams.
+    const curYear = new Date().getFullYear();
+    const prompt = `You are the Elite Council of Indian Competitive Exam Grandmasters (v13.0 Agentic PYQ-Sniper Engine for SSC JE, RRB JE, UPPCL, DDA JE, DSSSB, NHPC, DFCCIL, GATE, ESE & State AE — prioritizing latest ${curYear - 1}–${curYear} exam trends).
 ${scopeDirective}
 ${coveredBlock}
 STRICT TOP-TO-BOTTOM SEQUENTIAL ORDER LAW (MANDATORY):
-- Output questions in EXACT TOP-TO-BOTTOM READING ORDER as facts appear on Page ${pageNum}: "seq": 1 for the topmost fact/heading, "seq": 2 for the next fact below it, continuing sequentially down to the bottom of the page. NEVER scramble or jump back and forth!
+- Output questions in EXACT TOP-TO-BOTTOM READING ORDER as facts appear on Page ${pageNum}: "seq": 1 for the topmost fact, "seq": 2 for the next fact below it, continuing sequentially to the bottom. NEVER scramble!
 
-INTERNAL EXAMINER SELF-VERIFICATION GATE (MANDATORY BEFORE OUTPUT):
-- For every candidate MCQ, silently audit: (a) Would a real SSC JE / RRB JE / State AE examiner genuinely ask this in the exam hall? If it is trivial filler, skip it! (b) Is the answer key ("ans") 100% factually verified against the page with zero ambiguity? (c) Are all 4 options equal length (±2 words) with genuine confusing distractors? Only output verified, exam-appearing PANACEA questions.
+INTERNAL 5-AGENT RED-TEAM SELF-VERIFICATION GATE (MANDATORY BEFORE OUTPUT):
+1. Exam-Appearing Filter: Only output genuine exam-hall PYQ facts that real SSC JE / RRB JE / State AE examiners ask. Skip trivial filler.
+2. 6-Point Adversarial Equal-Length Distractors (±15% max length variance): All 4 options MUST have nearly identical word length, identical unit/format, zero lexical echo, zero extreme-word tells, and tempting sister-concept traps. Distribute "ans" (0,1,2,3) unpredictably.
+3. 100% Fact-Key Alignment: Verify "ans" matches "flowHtml", "ankiFact", and "hook" with ZERO contradictions.
+4. Textbook LaTeX Lock: Wrap ALL math formulas, fractions, roots, exponents & chemical notations in clean $...$ LaTeX with double-escaped backslashes (e.g., "$\\frac{wL^2}{8}$", "$0.7\\sqrt{f_{ck}}$", "$H_2O$", "$C_3A$").
+5. Clean Bilingual + Latin Technical Term Lock: Write "hi" in natural Devanagari Hindi, keeping English technical terms, IS codes & test names strictly in English Latin script (ZERO ugly Devanagari transliteration of English words, ZERO flag emojis, ZERO meta-labels like "Explanation:" or "Memory Hook:").
 
-AUTHENTIC EXAM-PAPER GOLD-MINE CRAFT:
-- Every question must read like a REAL competitive exam PYQ that actually appears in an exam hall — vary formats naturally based on the content (Direct Conceptual, Exact Limit/Value, Formula/Unit Trap, Exception "Which of the following is NOT...", or Statement I & II where a paragraph compares two properties).
-- 100% SELF-CONTAINED EXAM-SCREEN ENGLISH: Always name the exact IS code, test, material, or condition inside the stem (never say "in the above table" or "in this paragraph").
-- STRICT CONFUSING DISTRACTOR & EQUAL-LENGTH OPTION LAW:
-  1. All 4 options MUST have nearly identical word length (±2 words) and identical grammatical/unit format. NEVER make the right answer longer or more detailed than the 3 wrong options!
-  2. Every wrong option MUST be a realistic exam trap (Confusing Twin swapped property, adjacent IS-code value, 2x/4x or 10x unit slip). ZERO silly or obvious giveaways.
-  3. Distribute "ans" (0, 1, 2, 3) unpredictably across questions.
-- Include a crisp 1-line "ankiFact" (pure exam takeaway for revision, max 18 words).
+VISUAL MICRO-FLOWCHART ("flowHtml") & KHAN SIR + GORAKHPURI DESI MEMORY HOOK ("hook"):
+- "flowHtml": Ultra-scannable 0.5-sec pill-chain using exact classes:
+  <span class=\"fc-node\">[Clause/Topic]</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-ans\">🎯 [Exact Answer]</span> <span class=\"fc-sub\">⚡ Trap Diff: [Close Distractor 1 ➔ Real Fact] | [Close Distractor 2 ➔ Real Fact]</span>
+- "hook": 2 punchy, vivid sentences in natural Devanagari Hindi (Khan Sir Patna + Gorakhpuri desi warmth, keeping English technical terms in Latin script) rotating phonetic, number-code, visual-scene, confusion-killer & street-smart desi logic — NEVER repeating the same cliché opener!
 
 Return STRICT JSON array ONLY (no markdown fences, no prose):
 [
   {
     "seq": 1,
     "topic": "Short 2-4 word topic",
-    "exam": "Exam PYQ",
-    "en": "Clean self-contained exam-grade English question?",
+    "exam": "SSC JE 2023 / RRB JE PYQ / Expected",
+    "en": "Crisp 1-2 line self-contained exam-hall English question?",
+    "hi": "Clean Devanagari Hindi translation keeping technical terms in English?",
     "options": ["Option A", "Option B", "Option C", "Option D"],
     "ans": 2,
-    "ankiFact": "One crisp 1-line exam revision takeaway."
+    "flowHtml": "<span class=\"fc-node\">IS 456</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-ans\">🎯 Exact Answer</span> <span class=\"fc-sub\">⚡ Trap Diff: Sister Trap ➔ Fact</span>",
+    "ankiFact": "One crisp 1-line arrow exam takeaway.",
+    "cloze": "Self-contained sentence with {{c1::Exact Answer}}.",
+    "hook": "2 vivid Desi Hindi memory-weld sentences with English technical terms in Latin script."
   }
 ]`;
 
@@ -24469,7 +24766,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
         : { maxOutputTokens: 8192, temperature: 0.35, thinkingLevel: 'low' };
       const rawTxt = await api.callText(
         parts,
-        'You are a Chief SSC JE / RRB JE / State AE Exam Paper Setter. Return ONLY a valid JSON array of sequential top-to-bottom MCQs. Zero markdown fences, zero prose.',
+        'You are the v13.0 Indian Competitive Exam Grandmaster Council. Return ONLY a valid JSON array of sequential top-to-bottom MCQs with flowHtml, Trap Diff, Desi Hindi hook, and double-escaped LaTeX. Zero markdown fences, zero prose.',
         null,
         genOpts
       );
@@ -24487,7 +24784,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
         }
       }
       if (!Array.isArray(parsed)) throw new Error('Invalid JSON');
-      const valid = (Array.isArray(parsed) ? parsed : []).filter(q => q && q.en && Array.isArray(q.options) && q.options.length === 4);
+      const valid = (Array.isArray(parsed) ? parsed : []).filter(q => q && q.en && (Array.isArray(q.options) || Array.isArray(q.opts)) && (q.options || q.opts).length === 4);
 
       const sets = loadDocSets();
       if (!Array.isArray(sets[docKey])) sets[docKey] = [];
@@ -24509,9 +24806,13 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
           topic: String(q.topic || docKey).trim(),
           exam: String(q.exam || 'Exam PYQ').trim(),
           en: cleanEn,
-          options: q.options.slice(0, 4).map(o => String(o).trim()),
+          hi: String(q.hi || '').trim(),
+          options: (q.options || q.opts).slice(0, 4).map(o => String(o).trim()),
           ans: Math.max(0, Math.min(3, Number(q.ans) || 0)),
+          flowHtml: String(q.flowHtml || q.ankiFact || '').trim(),
           ankiFact: String(q.ankiFact || '').trim(),
+          cloze: String(q.cloze || q.ankiFact || '').trim(),
+          hook: String(q.hook || '').trim(),
           picked: null,
           inVault: false,
           srsEnrolled: false
@@ -24995,7 +25296,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
     if (/\bON\b/i.test(a)) active.push('Auto');
     lbl.textContent = active.length
       ? ('🎛️ Studio Modes · ' + active.join(' · ') + ' ON')
-      : '🎛️ Studio Modes, Voice & Themes';
+      : '🎛️ Modes & Themes';
   }
   ['btn-toggle-recall', 'btn-toggle-cbt', 'btn-toggle-autonext'].forEach(id => {
     const el = document.getElementById(id);
@@ -25004,5 +25305,609 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
   setTimeout(refreshModeSummary, 350);
 })();
 </script>
+
+
+<script id="titan-topic-sniper-engine-js">
+(function initStandaloneTopicSniperEngine() {
+  const SESSION_KEY = 'brahmastra_topic_sniper_session_v13';
+  const modal = document.getElementById('topic-sniper-modal');
+  const openBtn = document.getElementById('btn-open-topic-sniper');
+  const closeBtn = document.getElementById('btn-close-topic-sniper');
+  const startBtn = document.getElementById('btn-ts-start');
+  const sessionBox = document.getElementById('ts-active-session-box');
+  const floatDock = document.getElementById('ts-float-dock');
+  const miniPill = document.getElementById('ts-mini-pill');
+  if (!modal || !openBtn) return;
+
+  let tsBusy = false;
+  let tsMinimized = false;
+  let tsTick = null;
+  let tsMissionState = null; // { phase, sprintIdx, totalSprints, title, startedAt }
+  let tsMemSession = null;
+
+  const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const normStem = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+  function loadSession() {
+    if (tsMemSession) return tsMemSession;
+    try {
+      const raw = (typeof safeGetStorage === 'function') ? safeGetStorage(SESSION_KEY) : localStorage.getItem(SESSION_KEY);
+      tsMemSession = raw ? JSON.parse(raw) : null;
+      return tsMemSession;
+    } catch (_) { return tsMemSession; }
+  }
+  function saveSession(obj) {
+    tsMemSession = obj || null;
+    try {
+      if (obj) {
+        if (typeof safeSetStorage === 'function') safeSetStorage(SESSION_KEY, JSON.stringify(obj));
+        else localStorage.setItem(SESSION_KEY, JSON.stringify(obj));
+      } else {
+        if (typeof safeRemoveStorage === 'function') safeRemoveStorage(SESSION_KEY);
+        else localStorage.removeItem(SESSION_KEY);
+      }
+    } catch (_) {}
+    updateLaunchDot();
+  }
+  function updateLaunchDot() {
+    const s = loadSession();
+    openBtn.classList.toggle('has-session', !!(s && s.sprints && s.completedSprints < s.sprints.length));
+  }
+
+  function getSegVal(name) {
+    const active = modal.querySelector(`[data-ts-seg="${name}"] .ts-seg-btn.active`);
+    return active ? active.getAttribute('data-val') : 'English';
+  }
+
+  // Segmented pills & quick exam chips
+  modal.addEventListener('click', (e) => {
+    const seg = e.target.closest('.ts-seg-btn');
+    if (seg) {
+      const row = seg.closest('.ts-seg-row');
+      if (row) {
+        row.querySelectorAll('.ts-seg-btn').forEach(b => b.classList.remove('active'));
+        seg.classList.add('active');
+      }
+      return;
+    }
+    const chip = e.target.closest('[data-ts-exam]');
+    if (chip) {
+      const inp = document.getElementById('ts-exam');
+      if (inp) inp.value = chip.getAttribute('data-ts-exam');
+      modal.querySelectorAll('[data-ts-exam]').forEach(c => c.classList.toggle('active', c === chip));
+      return;
+    }
+    if (e.target.closest('#btn-ts-next-sprint')) {
+      modal.classList.remove('open');
+      runNextSniperSprint();
+      return;
+    }
+    if (e.target.closest('#btn-ts-open-pack')) {
+      const s = loadSession();
+      modal.classList.remove('open');
+      if (s && s.packId) openSniperPackInVault(s);
+      return;
+    }
+    if (e.target.closest('#btn-ts-reset-session')) {
+      saveSession(null);
+      renderSessionCard();
+      renderTsFloatingDock();
+      if (typeof showToast === 'function') showToast('✨ Ready for a fresh Topic Sniper mission!');
+    }
+  });
+
+  function buildCoverageScaleHtml(s, compact) {
+    if (!s || !Array.isArray(s.sprints) || !s.sprints.length) return '';
+    const done = Math.min(s.completedSprints || 0, s.sprints.length);
+    const total = s.sprints.length;
+    const pct = Math.round((done / total) * 100);
+    const estTotal = Number(s.estimatedTotal || (total * 10));
+    const genCount = Number(s.generatedCount || 0);
+    const isComplete = done >= total;
+    const remaining = total - done;
+    const nextNode = !isComplete ? s.sprints[done] : null;
+
+    const pills = s.sprints.slice(0, compact ? 4 : 12).map((sp, i) => {
+      const cls = i < done ? 'is-done' : (i === done ? 'is-next' : '');
+      const ico = i < done ? '✓' : (i === done ? '⚡' : '○');
+      return `<span class="ts-node-pill ${cls}">${ico} ${esc(sp.title)}</span>`;
+    }).join('') + (compact && s.sprints.length > 4 ? `<span class="ts-node-pill">+${s.sprints.length - 4} more</span>` : '');
+
+    const promptMsg = isComplete
+      ? `🏁 100% Exam-Mastery Coverage Complete (${genCount} verified PYQs saved in your Vault)!`
+      : `Sprint ${done}/${total} complete — अभी <b>${remaining} high-yield sub-topic${remaining > 1 ? 's' : ''}</b> बाकी हैं (Next: <b>${esc(nextNode.title)}</b>)। क्या अगला स्प्रिंट शुरू करें?`;
+
+    return `<div class="ts-scale-box">
+      <div class="ts-scale-head">
+        <span>🎯 ${esc(s.packTitle)}</span>
+        <span class="ts-scale-pct">${pct}% · ${genCount} / ~${estTotal} PYQs</span>
+      </div>
+      <div class="ts-scale-track"><div class="ts-scale-fill" style="width:${Math.max(4, pct)}%;"></div></div>
+      <div class="ts-node-pills">${pills}</div>
+      <div style="font-size:0.78rem; color:var(--ink-hi); line-height:1.45;">${promptMsg}</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        ${!isComplete ? `<button type="button" class="ctrl-btn btn-primary" id="${compact ? 'btn-ts-float-next' : 'btn-ts-next-sprint'}" style="flex:1; justify-content:center; font-weight:800;">⚡ Next Sprint (${done + 1}/${total})</button>` : ''}
+        <button type="button" class="ctrl-btn ${isComplete ? 'btn-primary' : ''}" id="${compact ? 'btn-ts-float-open' : 'btn-ts-open-pack'}" style="flex:1; justify-content:center; font-weight:800;">🚀 Open Pack (${genCount})</button>
+        ${!compact ? `<button type="button" class="ctrl-btn" id="btn-ts-reset-session" title="Start a different topic">↺ New</button>` : ''}
+      </div>
+    </div>`;
+  }
+
+  function renderSessionCard() {
+    const s = loadSession();
+    if (s && Array.isArray(s.sprints) && s.sprints.length > 0) {
+      sessionBox.style.display = 'block';
+      sessionBox.innerHTML = buildCoverageScaleHtml(s, false);
+    } else {
+      sessionBox.style.display = 'none';
+      sessionBox.innerHTML = '';
+    }
+  }
+
+  function renderTsFloatingDock() {
+    if (!floatDock || !miniPill) return;
+    const s = loadSession();
+    if (tsBusy && tsMissionState) {
+      const ms = tsMissionState;
+      const elapsed = Math.max(0, Math.floor((Date.now() - ms.startedAt) / 1000));
+      const mm = String(Math.floor(elapsed / 60)).padStart(2, '0');
+      const ss = String(elapsed % 60).padStart(2, '0');
+      if (tsMinimized) {
+        floatDock.classList.remove('open');
+        floatDock.innerHTML = '';
+        miniPill.className = 'dpyq-mini-pill no-print open';
+        miniPill.textContent = `🎯 Sniper · ${ms.phaseShort} · ${mm}:${ss} ↗`;
+        return;
+      }
+      miniPill.classList.remove('open');
+      floatDock.innerHTML = `<div class="dpyq-mission-card">
+        <div class="dpyq-mission-top">
+          <span class="dpyq-mission-pill">🎯 v13.0 AGENTIC SNIPER</span>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span class="dpyq-mission-timer" id="ts-mission-timer">⏱️ ${mm}:${ss}</span>
+            <button type="button" class="dpyq-float-min-btn" id="btn-ts-minimize">— Min</button>
+          </div>
+        </div>
+        <div class="dpyq-mission-hero">
+          <div class="dpyq-mission-orb" aria-hidden="true">🎯</div>
+          <div>
+            <div class="dpyq-mission-title">${esc(ms.phaseTitle)}</div>
+            <div class="dpyq-mission-sub">${esc(ms.title)} · ${esc(ms.subline)}</div>
+          </div>
+        </div>
+        <div class="dpyq-shimmer-bar"></div>
+      </div>`;
+      floatDock.classList.add('open');
+      return;
+    }
+
+    if (s && s._showFloatReady) {
+      const done = Math.min(s.completedSprints || 0, s.sprints.length);
+      const total = s.sprints.length;
+      const pct = Math.round((done / total) * 100);
+      if (tsMinimized) {
+        floatDock.classList.remove('open');
+        floatDock.innerHTML = '';
+        miniPill.className = 'dpyq-mini-pill no-print open is-ready';
+        miniPill.textContent = done < total
+          ? `✅ Sprint ${done}/${total} (${pct}%) · +Next ↗`
+          : `🏁 100% Sniper Pack Ready (${s.generatedCount} Qs) ↗`;
+        return;
+      }
+      miniPill.classList.remove('open');
+      floatDock.innerHTML = `<div class="dpyq-mission-card" style="border-color:#10B981;">
+        <div class="dpyq-mission-top">
+          <span class="dpyq-mission-pill" style="background:rgba(16,185,129,0.14); color:#059669;">✅ SPRINT ${done}/${total} READY</span>
+          <button type="button" class="dpyq-float-min-btn" id="btn-ts-dismiss-float">✕</button>
+        </div>
+        ${buildCoverageScaleHtml(s, true)}
+      </div>`;
+      floatDock.classList.add('open');
+      return;
+    }
+
+    floatDock.classList.remove('open');
+    floatDock.innerHTML = '';
+    miniPill.classList.remove('open');
+  }
+
+  function openSniperPackInVault(s) {
+    if (!s || !s.packId) return;
+    s._showFloatReady = false;
+    saveSession(s);
+    renderTsFloatingDock();
+    const mcqTab = document.querySelector('.pg-uni-btn[data-uni="mcq"]');
+    if (mcqTab) mcqTab.click();
+    if (typeof switchVaultProfile === 'function') {
+      switchVaultProfile(s.vaultId || 'default', s.packId);
+    }
+  }
+
+  if (floatDock) floatDock.addEventListener('click', (e) => {
+    if (e.target.closest('#btn-ts-minimize')) {
+      tsMinimized = true;
+      renderTsFloatingDock();
+    } else if (e.target.closest('#btn-ts-dismiss-float')) {
+      const s = loadSession();
+      if (s) { s._showFloatReady = false; saveSession(s); }
+      renderTsFloatingDock();
+    } else if (e.target.closest('#btn-ts-float-next')) {
+      runNextSniperSprint();
+    } else if (e.target.closest('#btn-ts-float-open')) {
+      openSniperPackInVault(loadSession());
+    }
+  });
+  if (miniPill) miniPill.addEventListener('click', () => {
+    tsMinimized = false;
+    renderTsFloatingDock();
+  });
+
+  function parseJsonRobust(raw, wantArray) {
+    let txt = String(raw || '').replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+    const openCh = wantArray ? '[' : '{';
+    const closeCh = wantArray ? ']' : '}';
+    const re = wantArray ? /\[[\s\S]*\]/ : /\{[\s\S]*\}/;
+    const m = txt.match(re);
+    if (m) {
+      try { return JSON.parse(m[0]); } catch (_) {}
+    }
+    if (wantArray) {
+      const si = txt.indexOf('[');
+      const lo = txt.lastIndexOf('}');
+      if (si >= 0 && lo > si) {
+        try { return JSON.parse(txt.slice(si, lo + 1) + ']'); } catch (_) {}
+      }
+    }
+    const si = txt.indexOf(openCh);
+    const ei = txt.lastIndexOf(closeCh);
+    if (si >= 0 && ei > si) {
+      try { return JSON.parse(txt.slice(si, ei + 1)); } catch (_) {}
+    }
+    throw new Error('Invalid JSON');
+  }
+
+  async function saveSprintQuestionsToVault(session, newQs) {
+    const vaultId = session.vaultId || 'default';
+    const packId = session.packId;
+    let existingPacks = [];
+    if (typeof readPacksFromAnyVaultIDB === 'function') {
+      try { existingPacks = await readPacksFromAnyVaultIDB(vaultId); } catch (_) { existingPacks = []; }
+    }
+    const prevEntry = (existingPacks || []).find(p => p && p.id === packId);
+    const prevQs = (prevEntry && prevEntry.payload && Array.isArray(prevEntry.payload.questions)) ? prevEntry.payload.questions.slice() : [];
+    const oldLen = prevQs.length;
+    const oldFirstEn = prevQs[0] ? prevQs[0].en : 'empty';
+    const oldStateKey = (oldLen && typeof hashCode === 'function')
+      ? ('brahmastra_titan_v10_' + oldLen + '_' + hashCode(session.packTitle + '|' + oldFirstEn))
+      : null;
+
+    const existingNorms = new Set(prevQs.map(q => normStem(q.en)));
+    const mergedQs = prevQs.slice();
+    let added = 0;
+    (newQs || []).forEach(q => {
+      const opts = Array.isArray(q.opts) ? q.opts : (Array.isArray(q.options) ? q.options : null);
+      if (!q || !q.en || !opts || opts.length !== 4) return;
+      const nk = normStem(q.en);
+      if (!nk || existingNorms.has(nk)) return;
+      existingNorms.add(nk);
+      mergedQs.push({
+        id: mergedQs.length + 1,
+        topic: String(q.topic || session.topic || session.subject).trim(),
+        exam: String(q.exam || session.exam || 'Expected').trim(),
+        en: String(q.en).trim(),
+        hi: String(q.hi || '').trim(),
+        opts: opts.slice(0, 4).map(o => String(o).trim()),
+        ans: Math.max(0, Math.min(3, Number(q.ans) || 0)),
+        flowHtml: String(q.flowHtml || q.ankiFact || '').trim(),
+        svg: String(q.svg || '').trim(),
+        ankiFact: String(q.ankiFact || q.en).trim(),
+        cloze: String(q.cloze || q.ankiFact || q.en).trim(),
+        hook: String(q.hook || '').trim(),
+        optNotes: null
+      });
+      added++;
+    });
+
+    const freshTs = Date.now();
+    const maxOrder = (existingPacks || []).reduce((m, c) => Math.max(m, typeof c.order === 'number' ? c.order : 0), 0);
+    const entry = {
+      id: packId,
+      title: session.packTitle,
+      group: session.subject || 'Topic Sniper',
+      order: prevEntry && typeof prevEntry.order === 'number' ? prevEntry.order : (maxOrder + 1),
+      hidden: false,
+      updatedAt: freshTs,
+      payload: {
+        chapterTitle: session.packTitle,
+        targetExam: session.exam || session.category || 'Exam PYQ',
+        questions: mergedQs
+      }
+    };
+    if (typeof clearDeletedPackTombstone === 'function') clearDeletedPackTombstone(vaultId, packId, freshTs);
+    if (typeof writePackToAnyVaultIDB === 'function') await writePackToAnyVaultIDB(vaultId, entry);
+
+    // Migrate activeRoundPool if appending Sprint 2+
+    if (oldStateKey && mergedQs.length > oldLen && typeof hashCode === 'function') {
+      const newStateKey = 'brahmastra_titan_v10_' + mergedQs.length + '_' + hashCode(session.packTitle + '|' + (mergedQs[0]?.en || 'empty'));
+      if (oldStateKey !== newStateKey) {
+        try {
+          const oldRaw = (typeof safeGetStorage === 'function') ? safeGetStorage(oldStateKey) : localStorage.getItem(oldStateKey);
+          if (oldRaw) {
+            const stObj = JSON.parse(oldRaw);
+            if (stObj && Array.isArray(stObj.activeRoundPool)) {
+              const pSet = new Set(stObj.activeRoundPool.map(Number));
+              mergedQs.forEach(q => {
+                if (!pSet.has(q.id)) {
+                  stObj.activeRoundPool.push(q.id);
+                  stObj.optionOrders = stObj.optionOrders || {};
+                  stObj.optionOrders[q.id] = [0, 1, 2, 3];
+                }
+              });
+            }
+            if (typeof safeSetStorage === 'function') safeSetStorage(newStateKey, JSON.stringify(stObj));
+            else localStorage.setItem(newStateKey, JSON.stringify(stObj));
+            if (typeof safeRemoveStorage === 'function') safeRemoveStorage(oldStateKey);
+          }
+        } catch (_) {}
+      }
+    }
+
+    if (typeof currentVaultId !== 'undefined' && currentVaultId === vaultId && Array.isArray(chapterLibraryCache)) {
+      const idx = chapterLibraryCache.findIndex(c => c.id === packId);
+      if (idx >= 0) chapterLibraryCache[idx] = entry;
+      else chapterLibraryCache.push(entry);
+      const isViewingThisPack = (typeof safeGetStorage === 'function' && typeof ACTIVE_CH_KEY !== 'undefined')
+        ? (safeGetStorage(ACTIVE_CH_KEY) === packId)
+        : false;
+      if (isViewingThisPack) {
+        currentPayload = entry.payload;
+        QUIZ_DATA = entry.payload.questions;
+        if (typeof loadState === 'function') loadState();
+        if (typeof renderAll === 'function') renderAll(false);
+      }
+      if (typeof renderChapterLibraryPills === 'function') renderChapterLibraryPills();
+      if (typeof renderVaultManagerModal === 'function') renderVaultManagerModal();
+      if (typeof updateVaultHeroBanner === 'function') updateVaultHeroBanner();
+    }
+    if (typeof scheduleAutoPackSync === 'function') scheduleAutoPackSync();
+    return { added, totalCount: mergedQs.length, coveredStems: mergedQs.map(q => q.en) };
+  }
+
+  async function startNewSniperMission() {
+    if (tsBusy) return;
+    const api = window.__titanBatchApi;
+    if (!api || !api.hasKey || !api.hasKey()) {
+      if (api && api.openKeyModal) api.openKeyModal();
+      return;
+    }
+    const subject = (document.getElementById('ts-subject')?.value || '').trim();
+    if (!subject) {
+      if (typeof showToast === 'function') showToast('⚠️ पहले Subject का नाम लिखें (बाकी सब Optional है)।');
+      document.getElementById('ts-subject')?.focus();
+      return;
+    }
+    const topic = (document.getElementById('ts-topic')?.value || '').trim();
+    const category = document.getElementById('ts-category')?.value || 'Auto-Detect';
+    const exam = (document.getElementById('ts-exam')?.value || '').trim();
+    const stage = document.getElementById('ts-stage')?.value || 'Auto';
+    const qLang = getSegVal('qLang');
+    const optLang = getSegVal('optLang');
+    const curYear = new Date().getFullYear();
+
+    const packTitle = topic ? `${subject} — ${topic}` : `${subject} Master PYQ Pack`;
+    const vaultId = (typeof currentVaultId !== 'undefined' && currentVaultId && (typeof DOC_PYQ_VAULT_ID === 'undefined' || currentVaultId !== DOC_PYQ_VAULT_ID)) ? currentVaultId : 'default';
+    const packId = 'sniper_' + (typeof hashCode === 'function' ? hashCode(packTitle + '|' + exam) : Date.now().toString(36));
+
+    modal.classList.remove('open');
+    tsBusy = true;
+    tsMinimized = false;
+    tsMissionState = {
+      phaseShort: 'Mapping',
+      phaseTitle: 'Agent 1: Mapping 4-Level Syllabus...',
+      title: packTitle,
+      subline: `Analyzing ${curYear - 1}–${curYear} Latest PYQ Trends`,
+      startedAt: Date.now()
+    };
+    renderTsFloatingDock();
+    if (tsTick) clearInterval(tsTick);
+    tsTick = setInterval(() => {
+      if (!tsBusy || !tsMissionState) return;
+      const elapsed = Math.floor((Date.now() - tsMissionState.startedAt) / 1000);
+      const mm = String(Math.floor(elapsed / 60)).padStart(2, '0');
+      const ss = String(elapsed % 60).padStart(2, '0');
+      const tEl = document.getElementById('ts-mission-timer');
+      if (tEl) tEl.textContent = `⏱️ ${mm}:${ss}`;
+      if (tsMinimized && miniPill && miniPill.classList.contains('open')) {
+        miniPill.textContent = `🎯 Sniper · ${tsMissionState.phaseShort} · ${mm}:${ss} ↗`;
+      }
+    }, 1000);
+
+    try {
+      const mapPrompt = `You are a 4-Level Indian Competitive Exam Syllabus Strategist (${curYear - 1}–${curYear} Latest Exam Trends).
+Subject: ${subject}
+Chapter/Topic: ${topic || 'Complete High-Yield Core Syllabus'}
+Exam Category: ${category}
+Target Exam: ${exam || 'All-India One-Day Competitive Exams (SSC JE, RRB JE, UPPCL, DDA, DSSSB, State AE/JE, SSC CGL)'}
+Stage/Tier: ${stage}
+
+Decompose this Subject/Topic into an optimal sequence of 2 to 6 focused high-yield PYQ Sprints (Dynamic Sweet Spot: narrow topic = 2–3 sprints of ~10 Qs; broad chapter/subject = 4–6 sprints of ~10–12 Qs). Prioritize latest ${curYear - 1}–${curYear} recurring exam patterns and cross-exam high-yield sub-topics.
+Return STRICT JSON ONLY:
+{
+  "estimatedTotal": 40,
+  "sprints": [
+    { "title": "Short 2-4 word sub-topic", "focus": "Key IS codes / articles / formulas / traps to cover" }
+  ]
+}`;
+      const rawMap = await api.callText(
+        [{ text: mapPrompt }],
+        'Return ONLY valid JSON with estimatedTotal and sprints array. Zero markdown fences.',
+        null,
+        { maxOutputTokens: 2048, temperature: 0.3, thinkingLevel: 'low' }
+      );
+      const plan = parseJsonRobust(rawMap, false);
+      const sprints = (Array.isArray(plan?.sprints) && plan.sprints.length > 0)
+        ? plan.sprints.slice(0, 8).map(sp => ({ title: String(sp.title || 'Core Concepts').trim(), focus: String(sp.focus || '').trim() }))
+        : [{ title: topic || subject, focus: 'Core high-yield PYQs & traps' }];
+
+      const session = {
+        packId, packTitle, vaultId, subject, topic, category, exam, stage, qLang, optLang,
+        estimatedTotal: Number(plan?.estimatedTotal) || (sprints.length * 10),
+        sprints,
+        completedSprints: 0,
+        generatedCount: 0,
+        coveredStems: [],
+        _showFloatReady: false
+      };
+      saveSession(session);
+      tsBusy = false;
+      await runNextSniperSprint();
+    } catch (err) {
+      tsBusy = false;
+      tsMissionState = null;
+      if (tsTick) { clearInterval(tsTick); tsTick = null; }
+      renderTsFloatingDock();
+      if (typeof showToast === 'function') showToast('⚠️ Syllabus mapping failed — कृपया दोबारा ट्राई करें।');
+    }
+  }
+
+  async function runNextSniperSprint() {
+    if (tsBusy) return;
+    const session = loadSession();
+    if (!session || !Array.isArray(session.sprints) || session.completedSprints >= session.sprints.length) return;
+    const api = window.__titanBatchApi;
+    if (!api || !api.hasKey || !api.hasKey()) {
+      if (api && api.openKeyModal) api.openKeyModal();
+      return;
+    }
+
+    const sprintIdx = session.completedSprints;
+    const sprint = session.sprints[sprintIdx];
+    const totalSprints = session.sprints.length;
+    const curYear = new Date().getFullYear();
+
+    tsBusy = true;
+    tsMissionState = {
+      phaseShort: `Sprint ${sprintIdx + 1}/${totalSprints}`,
+      phaseTitle: `Agentic Sprint ${sprintIdx + 1}/${totalSprints} Running...`,
+      title: session.packTitle,
+      subline: `Mining: ${sprint.title} (${curYear - 1}–${curYear} Trends)`,
+      startedAt: Date.now()
+    };
+    renderTsFloatingDock();
+    if (!tsTick) {
+      tsTick = setInterval(() => {
+        if (!tsBusy || !tsMissionState) return;
+        const elapsed = Math.floor((Date.now() - tsMissionState.startedAt) / 1000);
+        const mm = String(Math.floor(elapsed / 60)).padStart(2, '0');
+        const ss = String(elapsed % 60).padStart(2, '0');
+        const tEl = document.getElementById('ts-mission-timer');
+        if (tEl) tEl.textContent = `⏱️ ${mm}:${ss}`;
+        if (tsMinimized && miniPill && miniPill.classList.contains('open')) {
+          miniPill.textContent = `🎯 Sniper · ${tsMissionState.phaseShort} · ${mm}:${ss} ↗`;
+        }
+      }, 1000);
+    }
+
+    try {
+      const qLangRule = session.qLang === 'English'
+        ? 'Put crisp exam-hall English in "en" and leave "hi": "".'
+        : (session.qLang === 'Hindi'
+          ? 'Put crisp Devanagari Hindi (with English technical terms in Latin script) in "en" and leave "hi": "".'
+          : 'Put crisp exam-hall English in "en" AND clean Devanagari Hindi translation (English technical terms strictly in Latin script) in "hi".');
+      const optLangRule = session.optLang === 'Hindi'
+        ? 'Write all 4 "opts" in Devanagari Hindi (keeping technical terms/units in Latin script).'
+        : (session.optLang === 'Bilingual'
+          ? 'Write all 4 "opts" in Bilingual format: "English Term (हिंदी)" with equal ±15% length.'
+          : 'Write all 4 "opts" in Pure Technical English.');
+
+      const coveredBlock = (session.coveredStems && session.coveredStems.length)
+        ? `\nALREADY GENERATED QUESTIONS (DO NOT repeat or test the same fact again):\n` + session.coveredStems.slice(-50).map((st, i) => `${i + 1}. ${st}`).join('\n') + '\n'
+        : '';
+
+      const sprintPrompt = `You are the Elite Council of 5 Indian Competitive Exam Grandmasters (v13.0 Pure JSON PYQ-Sniper Engine).
+TARGET CONTEXT:
+- Subject: ${session.subject}
+- Chapter/Topic: ${session.topic || session.subject}
+- CURRENT SPRINT (${sprintIdx + 1}/${totalSprints}): "${sprint.title}" — Focus: ${sprint.focus || 'High-yield PYQs, formulas, limits, exceptions & sister traps'}
+- Exam Category: ${session.category} | Target Exam: ${session.exam || 'All-India One-Day Exams (SSC JE, RRB JE, UPPCL, DDA, DSSSB, State AE/JE)'} | Stage: ${session.stage}
+- LATEST TREND PRIORITY: Prioritize real PYQs & latest ${curYear - 1}–${curYear} recurring exam-hall patterns across Indian one-day exams (85-95% authentic PYQs + 5-15% high-probability Expected).
+${coveredBlock}
+Generate 10 to 12 peak-strength, sniper-sharp MCQs for THIS sprint with ZERO filler and Q1 === QN energy parity!
+MANDATORY v13.0 IRON LAWS:
+1. Question Language: ${qLangRule}
+2. Option Language: ${optLangRule}
+3. 6-Point Adversarial Distractors: All 4 "opts" MUST have equal length (±15%), identical unit/class, zero lexical echo, zero extreme-word tells, tempting sister-concept traps. Balance "ans" (0,1,2,3) evenly.
+4. Honest Exam Stamp: Authentic "exam" (e.g., "SSC JE 2024", "RRB JE / SSC JE PYQ", "Expected"). NEVER fabricate fake years!
+5. Textbook LaTeX Lock: Wrap ALL math/chemical formulas in $...$ with double-escaped backslashes ("$\\\\frac{wL^2}{8}$", "$0.7\\\\sqrt{f_{ck}}$", "$H_2O$").
+6. Visual Micro-Flowchart ("flowHtml"): Use exact classes:
+   <span class=\\"fc-node\\">[Clause/Topic]</span> <span class=\\"fc-arrow\\">➔</span> <span class=\\"fc-ans\\">🎯 [Exact Answer]</span> <span class=\\"fc-sub\\">⚡ Trap Diff: [Distractor 1 ➔ Fact] | [Distractor 2 ➔ Fact]</span>
+7. Khan Sir (Patna) + Gorakhpuri Desi Memory Hook ("hook"): ALWAYS write 2–3 vivid, non-repetitive Devanagari Hindi sentences keeping ALL English technical terms strictly in English Latin script (ZERO ugly Devanagari transliteration of English words, ZERO meta-labels).
+
+Return STRICT JSON array ONLY (no markdown fences, no prose):
+[
+  {
+    "topic": "${sprint.title}",
+    "exam": "SSC JE 2024",
+    "en": "Crisp 1-2 line question?",
+    "hi": "Clean Hindi translation (or empty if English Only)",
+    "opts": ["Option A", "Option B", "Option C", "Option D"],
+    "ans": 1,
+    "flowHtml": "<span class=\\"fc-node\\">Topic</span> <span class=\\"fc-arrow\\">➔</span> <span class=\\"fc-ans\\">🎯 Answer</span> <span class=\\"fc-sub\\">⚡ Trap Diff: Sister ➔ Fact</span>",
+    "ankiFact": "One-line arrow revision fact",
+    "cloze": "Sentence with {{c1::Exact Answer}}.",
+    "hook": "2 vivid Desi Hindi memory-weld sentences."
+  }
+]`;
+
+      const rawQs = await api.callText(
+        [{ text: sprintPrompt }],
+        'Return ONLY a valid RFC 8259 JSON array of 10-12 v13.0 PYQ objects with double-escaped LaTeX. Zero markdown fences, zero prose.',
+        null,
+        { maxOutputTokens: 12288, temperature: 0.35, thinkingLevel: 'medium' }
+      );
+      const arr = parseJsonRobust(rawQs, true);
+      if (!Array.isArray(arr) || !arr.length) throw new Error('Empty sprint');
+
+      const saved = await saveSprintQuestionsToVault(session, arr);
+      session.completedSprints = sprintIdx + 1;
+      session.generatedCount = saved.totalCount;
+      session.coveredStems = saved.coveredStems.slice(-80);
+      session._showFloatReady = true;
+      saveSession(session);
+
+      if (typeof playFeedbackSound === 'function') playFeedbackSound('correct');
+      if (typeof showToast === 'function') showToast(`🎯 Sprint ${session.completedSprints}/${totalSprints} complete (+${saved.added} PYQs saved)!`);
+    } catch (err) {
+      if (typeof showToast === 'function') showToast('⚠️ Sprint generation failed — दोबारा ट्राई करें।');
+    } finally {
+      tsBusy = false;
+      tsMissionState = null;
+      if (tsTick) { clearInterval(tsTick); tsTick = null; }
+      renderSessionCard();
+      renderTsFloatingDock();
+    }
+  }
+
+  openBtn.addEventListener('click', () => {
+    renderSessionCard();
+    modal.classList.add('open');
+  });
+  if (closeBtn) closeBtn.addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+  if (startBtn) startBtn.addEventListener('click', startNewSniperMission);
+
+  window.__titanOnPackDeletedForSniper = function(deletedPackId) {
+    const s = loadSession();
+    if (s && s.packId === deletedPackId) {
+      saveSession(null);
+      renderSessionCard();
+      renderTsFloatingDock();
+    }
+  };
+
+  updateLaunchDot();
+})();
+</script>
+
 </body>
 </html>
