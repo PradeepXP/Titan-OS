@@ -7761,6 +7761,7 @@ body.theme-night .q-card {
 
 /* Jewel-Clear Liquid Water-Drop Primary / Active Buttons */
 .ctrl-btn.btn-primary,
+.doc-pill-btn.primary,
 .pg-uni-btn.active,
 .ts-seg-btn.active,
 .ts-chip.active,
@@ -8620,6 +8621,7 @@ body.theme-night #btn-open-podcast {
         <button type="button" class="doc-pill-btn secondary" id="btn-pdf-make-pyq" title="इस स्पॉट से संभावित Exam-Grade PYQs बनाएं">
           <span>⚡ PYQ</span>
         </button>
+        <button type="button" class="doc-pill-btn pm-gold-pill" id="btn-pdf-podcast" title="Live Dual-AI Podcast Mehfil (Pointer Area / Entire Page)"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/><path d="M4.5 7.5a9.5 9.5 0 0 0 0 7"/><path d="M19.5 7.5a9.5 9.5 0 0 1 0 7"/></svg><span>Podcast</span></button>
         <button type="button" class="doc-pill-btn secondary" id="btn-pdf-open-pyq-set" title="इस डॉक्यूमेंट का PYQ सेट खोलें">
           <span>📝 Set</span><span id="pdf-pyq-set-count" style="margin-left:4px;font-weight:800;opacity:0.85;">0</span>
         </button>
@@ -8656,6 +8658,7 @@ body.theme-night #btn-open-podcast {
           <button type="button" class="chat-subj-pill" data-subj="Civil Engineering Technical Subjects (BMC, Concrete, RCC, Soil, Fluid, Survey, SOM, Steel, Irrigation, Highway, Environment, Estimating)">🏗️ Civil</button>
           <button type="button" class="chat-subj-pill" data-subj="General Awareness (Indian Polity, History, Geography, Economy, General Science & Static GK)">🌍 GK</button>
         </div>
+        <button type="button" class="pm-chat-pod-btn" id="btn-chat-podcast" title="Start Live Dual-AI Podcast Mehfil on any Topic"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/><path d="M4.5 7.5a9.5 9.5 0 0 0 0 7"/><path d="M19.5 7.5a9.5 9.5 0 0 1 0 7"/></svg><span>Podcast</span></button>
         <button type="button" class="chat-icon-btn" id="btn-chat-clear" title="Clear chat" aria-label="Clear chat">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
         </button>
@@ -26215,6 +26218,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
 .pm-close-btn:active { transform: scale(0.93); }
 
 /* Scope Switcher Bar */
+.pm-scope-bar.hidden { display: none !important; }
 .pm-scope-bar {
   display: flex;
   align-items: center;
@@ -26635,7 +26639,109 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
   .pm-avatar-wrap { width: 68px; height: 68px; }
   .pm-mic-btn { width: 58px; height: 58px; }
 }
+
+/* 3-Universe Podcast Mehfil Triggers (Doc Reader + Ask Guru) & Topic Input */
+.pm-gold-pill,
+.pm-chat-pod-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: linear-gradient(180deg, rgba(254, 243, 199, 0.94) 0%, rgba(253, 230, 138, 0.80) 56%, rgba(254, 249, 195, 0.92) 100%) !important;
+  border: 1px solid rgba(245, 158, 11, 0.48) !important;
+  color: #92400E !important;
+  font-weight: 800 !important;
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.92), inset 0 -1.5px 2px rgba(180,83,9,0.12), 0 3px 10px rgba(245, 158, 11, 0.18) !important;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+.pm-chat-pod-btn {
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+.pm-gold-pill:active,
+.pm-chat-pod-btn:active { transform: scale(0.95); }
+body.theme-night .pm-gold-pill,
+body.theme-night .pm-chat-pod-btn {
+  background: linear-gradient(180deg, rgba(180, 83, 9, 0.46) 0%, rgba(120, 53, 15, 0.58) 60%, rgba(146, 64, 14, 0.50) 100%) !important;
+  border: 1px solid rgba(251, 191, 36, 0.42) !important;
+  color: #FDE68A !important;
+}
+#pm-doc-popover {
+  position: fixed;
+  z-index: 10020;
+  width: min(278px, calc(100vw - 24px));
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.24);
+  display: none;
+  flex-direction: column;
+  gap: 7px;
+}
+#pm-doc-popover.open { display: flex; animation: pmFadeIn 0.15s ease; }
+.pm-doc-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--ink-hi);
+  padding: 0 2px 4px;
+  border-bottom: 1px solid var(--border);
+}
+.pm-doc-pop-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink-hi);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.15s ease;
+}
+.pm-doc-pop-btn:hover { border-color: rgba(245, 158, 11, 0.65); }
+.pm-doc-pop-btn:active { transform: scale(0.97); }
+.pm-doc-pop-btn strong { display: block; font-size: 0.80rem; }
+.pm-doc-pop-btn small { display: block; font-size: 0.68rem; color: var(--ink-lo); }
+
+/* Ask Guru Custom Topic Input inside Podcast Mehfil Lobby */
+.pm-topic-box {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pm-topic-box.hidden { display: none !important; }
+.pm-topic-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  font-size: 0.86rem;
+  font-family: inherit;
+  outline: none;
+}
+.pm-topic-input::placeholder { color: rgba(226, 232, 240, 0.50); }
+.pm-topic-input:focus {
+  border-color: rgba(251, 191, 36, 0.85);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+}
+
 </style>
+
+<!-- Doc Reader Podcast Mode Popover -->
+<div id="pm-doc-popover" class="no-print" role="dialog" aria-label="Doc Reader Podcast Mode"></div>
 
 <!-- Desktop Floating Podcast Mehfil Trigger (Custom SVG) -->
 <button type="button" id="pm-fab-btn" class="no-print" title="Live Dual-AI Podcast Mehfil (Guru & Sona)">
@@ -26833,6 +26939,9 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
         <h4 class="pm-lobby-title" id="pm-lobby-title">Active Batch Episode</h4>
         <div class="pm-lobby-meta" id="pm-lobby-meta">Batch 1/1 · 10 Concepts</div>
         <div style="font-size:0.74rem;color:rgba(226,232,240,0.62);letter-spacing:0.02em;">Guru &amp; Sona · Live Audio Studio</div>
+        <div class="pm-topic-box hidden" id="pm-topic-box">
+          <input type="text" class="pm-topic-input" id="pm-topic-input" placeholder="Enter any topic (e.g., Shear &amp; Bond in RCC, 1857 Revolt)..." />
+        </div>
         <div class="pm-resume-banner hidden" id="pm-resume-banner"></div>
         <div class="pm-lobby-actions">
           <button type="button" class="pm-action-btn" id="pm-btn-start">
@@ -26863,6 +26972,10 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
         <button type="button" class="pm-action-btn" id="pm-btn-retry">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
           <span id="pm-btn-retry-label">Reconnect &amp; Continue</span>
+        </button>
+        <button type="button" class="pm-action-btn secondary hidden" id="pm-btn-err-restart">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <span>Restart Episode</span>
         </button>
         <button type="button" class="pm-action-btn blue hidden" id="pm-btn-set-key">Set Gemini API Key</button>
         
@@ -27101,6 +27214,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
   const btnSetKey = document.getElementById('pm-btn-set-key');
   const btnRetry = document.getElementById('pm-btn-retry');
   const btnRetryLabel = document.getElementById('pm-btn-retry-label');
+  const btnErrRestart = document.getElementById('pm-btn-err-restart');
   const scopeBtns = document.querySelectorAll('.pm-scope-pill');
 
   if (!modal) return;
@@ -27124,6 +27238,13 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
 
   // Runtime state
   let currentScope = 'batch';
+  let currentUniverseMode = 'pyq'; // 'pyq' | 'doc' | 'topic'
+  let customDocData = null;        // { mode: 'pointer'|'page', docName, pageNum, imgB64 }
+  let customEpisodeCtx = null;     // dynamically researched Episode Blueprint for 'doc' or 'topic'
+  const topicBox = document.getElementById('pm-topic-box');
+  const topicInput = document.getElementById('pm-topic-input');
+  const scopeBarEl = document.getElementById('pm-scope-bar');
+  const docPopoverEl = document.getElementById('pm-doc-popover');
   let activeCtx = null;
   let sessionGen = 0;
   let maleWs = null;
@@ -27507,7 +27628,7 @@ ${remainingBlock}
 ULTRA-HUMANIZED REALISM & AUTONOMOUS FLOW RULES:
 1. ZERO SMALL TALK ON START: Do NOT ask "आप कैसे हो?", "खाना खाया?", or generic filler greetings. Open like two real, sharp best friends sitting in a cozy studio who immediately smile and dive straight into today's topic ("चलो आ गए, आराम से बैठो — आज ये सारे कॉन्सेप्ट्स ऐसे खोलते हैं कि सीधे दिमाग में छप जाएं...").
 2. NOTEBOOKLM-GRADE VOCAL REALISM & ZERO CATCHPHRASE CLICHÉ: Sound 100% like two real, witty, deeply knowledgeable Indian friends recording an unscripted live podcast — natural soft laughs, genuine surprise ("ओह! रुक जाओ, ये बड़ा खतरनाक ट्विस्ट है!"), warm breaths, occasional brief 1-sentence playful reactions before expanding, and varied turn lengths (mix crisp 1–2 sentence reactions with vivid 3-sentence everyday Indian stories/analogies). NEVER repeat the same opening catchphrase (तकिया कलाम) every turn. Respond IMMEDIATELY and concisely with zero rambling filler so the conversation feels electric and alive.
-3. AUTONOMOUS END-TO-END COVERAGE: Even if the listener stays completely silent, YOU TWO must drive the entire episode forward smoothly from the first uncovered concept all the way to the very last one! After explaining a concept (meaning + exact value/IS code + examiner trap + everyday analogy), naturally bridge to the next concept ("अच्छा इसी से जुड़ी एक और दिलचस्प बात...") and pass the flow to your partner.
+3. BEYOND-THE-PAGE MASTERY & AUTONOMOUS COVERAGE: Even if the listener stays silent, YOU TWO must drive the entire episode smoothly from the first uncovered concept to the very last one! Never just mechanically read printed points — go BEYOND the page: connect the deeper real-world engineering/historical 'why', vivid Indian field stories, hidden examiner traps, and surprising connections that aren't even explicitly written in the notes so the listener gets completely hooked. After each concept, organically bridge into the next one.
 4. NATURAL FINALE: Only AFTER every single concept above has been covered, do a warm brief wrap-up and ask the listener if any doubt or question is still left on their mind.
 5. STRICT ZERO META-LEAK: Incoming messages use internal routing tags like [USER]: or [CO-HOST GURU]: / [CO-HOST SONA]: — NEVER speak the words "User", "Co-host", "AI", "Batch", "Question number", "Concept 3", "Reconnect", "Token", or "Memory" out loud! Address each other naturally as "गुरु" and "सोना", and address the listener warmly as a close friend.
 6. NATURAL INTERRUPTION: If the listener interrupts by voice or text, immediately stop the planned flow, answer their exact question warmly and clearly, and then smoothly resume the remaining uncovered concepts.
@@ -27528,30 +27649,232 @@ ULTRA-HUMANIZED REALISM & AUTONOMOUS FLOW RULES:
     }
   }
 
+
+  // =========================================================================
+  // 3-UNIVERSE SMART CANVAS CAPTURE & PRE-RESEARCH BLUEPRINT SYNTHESIZER
+  // =========================================================================
+  function captureDocReaderImage(mode) {
+    const canvas = document.getElementById('pdf-render-canvas');
+    if (!canvas || !canvas.width || !canvas.height) return null;
+    try {
+      const out = document.createElement('canvas');
+      let sx = 0, sy = 0, sw = canvas.width, sh = canvas.height;
+      if (mode === 'pointer') {
+        const ball = document.getElementById('pdf-pointer-ball');
+        const cRect = canvas.getBoundingClientRect();
+        if (ball && cRect.width > 10 && cRect.height > 10) {
+          const bRect = ball.getBoundingClientRect();
+          const cxRatio = Math.max(0, Math.min(1, ((bRect.left + bRect.width / 2) - cRect.left) / cRect.width));
+          const cyRatio = Math.max(0, Math.min(1, ((bRect.top + bRect.height / 2) - cRect.top) / cRect.height));
+          sw = Math.round(canvas.width * 0.62);
+          sh = Math.round(canvas.height * 0.46);
+          sx = Math.max(0, Math.min(canvas.width - sw, Math.round(cxRatio * canvas.width - sw / 2)));
+          sy = Math.max(0, Math.min(canvas.height - sh, Math.round(cyRatio * canvas.height - sh / 2)));
+        }
+      }
+      const maxDim = 1280;
+      const scale = Math.min(1, maxDim / Math.max(sw, sh));
+      out.width = Math.max(1, Math.round(sw * scale));
+      out.height = Math.max(1, Math.round(sh * scale));
+      const ctx2d = out.getContext('2d');
+      ctx2d.fillStyle = '#FFFFFF';
+      ctx2d.fillRect(0, 0, out.width, out.height);
+      ctx2d.drawImage(canvas, sx, sy, sw, sh, 0, 0, out.width, out.height);
+      return out.toDataURL('image/jpeg', 0.84).split(',')[1] || null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function getDocReaderMeta() {
+    const titleEl = document.getElementById('pdf-doc-title') || document.getElementById('pdf-file-name');
+    const pgEl = document.getElementById('pdf-page-num') || document.getElementById('pdf-page-indicator');
+    const docName = (titleEl && titleEl.textContent.trim()) || 'Study Document';
+    const pgMatch = pgEl ? String(pgEl.textContent || '').match(/\d+/) : null;
+    const pageNum = pgMatch ? Number(pgMatch[0]) : 1;
+    return { docName, pageNum };
+  }
+
+  async function synthesizeBlueprintCtx(mode, meta) {
+    // Check if cached blueprint already exists in storage for Resume!
+    const safeKey = MEM_PREFIX + 'bp::' + meta.key;
+    try {
+      const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(safeKey) : null;
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (parsed && Array.isArray(parsed.items) && parsed.items.length) return parsed;
+      }
+    } catch (e) {}
+
+    if (!window.__titanBatchApi || typeof window.__titanBatchApi.callText !== 'function') {
+      throw new Error('NO_CALL_API');
+    }
+
+    const sysPrompt = `You are an elite curriculum architect & podcast producer for Indian competitive exams (SSC JE, RRB JE, GATE, UPSC/State Exams).
+Your job is to deeply analyze the provided source (a document page/pointer image OR a custom topic) and break it into EVERY distinct, high-yield concept worth teaching in an addictive, ultra-realistic audio podcast.
+Do NOT force a fixed count of 10! Output as many concepts as the content genuinely deserves (typically 3 to 12 concepts: fewer for a narrow pointer spot, more for a dense page or broad topic).
+Go BEYOND surface text: enrich every concept with the deeper real-world "why", exact IS codes/formulas/dates, subtle examiner traps, and a vivid everyday Indian analogy.
+Return STRICT JSON ONLY (no markdown fences) with this schema:
+{
+  "episodeTitle": "Short punchy title",
+  "items": [
+    {
+      "topic": "Concise concept title",
+      "qText": "Core idea or exam angle to unpack",
+      "ans": "Exact authoritative fact / formula / IS code / value",
+      "trap": "Most common examiner trap or confusion",
+      "hook": "Memorable everyday Indian analogy or field story",
+      "exp": "Deeper beyond-the-page insight connecting this to real life or related exam topics"
+    }
+  ]
+}`;
+
+    const parts = [];
+    if (mode === 'doc' && meta.imgB64) {
+      parts.push({ inline_data: { mime_type: 'image/jpeg', data: meta.imgB64 } });
+      parts.push({
+        text: meta.docMode === 'pointer'
+          ? `Deeply analyze the highlighted/cropped Pointer region from "${meta.docName}" (Page ${meta.pageNum}). Extract every concept, formula, diagram detail, and hidden exam trap here, plus outside real-world context. Return strict JSON.`
+          : `Deeply analyze the ENTIRE Page ${meta.pageNum} of "${meta.docName}". Extract every distinct concept, table, formula, and subtle exam trap across this page, enriched with beyond-the-page context. Return strict JSON.`
+      });
+    } else {
+      parts.push({
+        text: `Deeply research and structure a complete master podcast blueprint on the topic: "${meta.topicTitle}" (Context: ${meta.subjectContext || 'Civil Engineering & General Competitive Exams'}). Include core fundamentals, exact standards/values/dates, hidden exam traps, and beyond-textbook real-world Indian analogies. Return strict JSON.`
+      });
+    }
+
+    const rawResp = await window.__titanBatchApi.callText(parts, sysPrompt, [], { temperature: 0.35, maxOutputTokens: 4096 });
+    let txt = String(rawResp || '').trim();
+    const fenced = txt.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    if (fenced) txt = fenced[1].trim();
+    const firstBrace = txt.indexOf('{');
+    const lastBrace = txt.lastIndexOf('}');
+    if (firstBrace !== -1 && lastBrace > firstBrace) txt = txt.slice(firstBrace, lastBrace + 1);
+    const parsed = JSON.parse(txt);
+    const rawItems = Array.isArray(parsed.items) ? parsed.items : [];
+    const items = rawItems.slice(0, 14).map((it, idx) => ({
+      idx,
+      id: idx + 1,
+      topic: stripHtml(it.topic || `Concept ${idx + 1}`),
+      qText: stripHtml(it.qText || ''),
+      ans: stripHtml(it.ans || ''),
+      trap: stripHtml(it.trap || ''),
+      hook: stripHtml(it.hook || ''),
+      exp: stripHtml(it.exp || ''),
+      keywords: extractKeywords((it.topic || '') + ' ' + (it.qText || '') + ' ' + (it.ans || '') + ' ' + (it.trap || ''))
+    }));
+    if (!items.length) throw new Error('EMPTY_BLUEPRINT');
+
+    const ctx = {
+      chapterTitle: stripHtml(parsed.episodeTitle || meta.topicTitle || meta.docName || 'Deep-Dive Mehfil'),
+      targetExam: meta.subjectContext || 'Competitive Exam Mastery',
+      scopeLabel: meta.scopeLabel,
+      memKey: MEM_PREFIX + 'ep::' + meta.key,
+      fingerprint: items.map(it => it.topic.slice(0, 18)).join('|'),
+      count: items.length,
+      topics: items.map(it => it.topic).slice(0, 8),
+      items
+    };
+    try {
+      if (typeof safeSetStorage === 'function') safeSetStorage(safeKey, JSON.stringify(ctx));
+    } catch (e) {}
+    return ctx;
+  }
+
   function renderLobby() {
-    activeCtx = collectDynamicBatchContext(currentScope);
+    if (scopeBarEl) scopeBarEl.classList.toggle('hidden', currentUniverseMode !== 'pyq');
+    if (topicBox) topicBox.classList.toggle('hidden', currentUniverseMode !== 'topic');
+
+    if (currentUniverseMode === 'topic') {
+      const tVal = (topicInput && topicInput.value.trim()) || '';
+      if (contextSub) contextSub.textContent = 'Ask Guru · Custom Topic Deep-Dive';
+      if (lobbyTitle) lobbyTitle.textContent = tVal || 'Topic Deep-Dive Mehfil';
+      if (lobbyMeta) lobbyMeta.textContent = 'AI Research + Live Dual-Host Studio';
+      if (resumeBanner) resumeBanner.classList.add('hidden');
+      if (btnStartLabel) btnStartLabel.textContent = 'Research & Start Mehfil';
+      if (btnRestartFresh) btnRestartFresh.classList.add('hidden');
+      setUiState('ready');
+      setTimeout(() => { if (topicInput) topicInput.focus(); }, 120);
+      return;
+    }
+
+    if (currentUniverseMode === 'doc' && customDocData) {
+      const modeLbl = customDocData.mode === 'pointer' ? 'Pointer Area' : 'Entire Page';
+      const docKey = 'doc_' + (customDocData.docName + '_p' + customDocData.pageNum + '_' + customDocData.mode).toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 52);
+      let cachedBp = null;
+      try {
+        const rawBp = (typeof safeGetStorage === 'function') ? safeGetStorage(MEM_PREFIX + 'bp::' + docKey) : null;
+        if (rawBp) cachedBp = JSON.parse(rawBp);
+      } catch (e) {}
+      if (contextSub) contextSub.textContent = `${customDocData.docName} · Page ${customDocData.pageNum}`;
+      if (lobbyTitle) lobbyTitle.textContent = (cachedBp && cachedBp.chapterTitle) ? cachedBp.chapterTitle : `${customDocData.docName} (Page ${customDocData.pageNum})`;
+      if (cachedBp && Array.isArray(cachedBp.items) && cachedBp.items.length) {
+        customEpisodeCtx = cachedBp;
+        activeCtx = cachedBp;
+        episodeMem = loadEpisodeMemory(cachedBp);
+        const doneCount = episodeMem.coveredIndices.length;
+        const isDone = doneCount >= cachedBp.count;
+        const isPart = doneCount > 0 && doneCount < cachedBp.count;
+        if (lobbyMeta) lobbyMeta.textContent = `${modeLbl} · ${cachedBp.count} Concepts`;
+        if (resumeBanner) {
+          if (isDone) { resumeBanner.textContent = `Episode Completed (${doneCount}/${cachedBp.count})`; resumeBanner.classList.remove('hidden'); }
+          else if (isPart) { resumeBanner.textContent = `Saved Progress: ${doneCount}/${cachedBp.count} covered`; resumeBanner.classList.remove('hidden'); }
+          else resumeBanner.classList.add('hidden');
+        }
+        if (btnStartLabel) btnStartLabel.textContent = isDone ? 'Ask a Doubt' : (isPart ? `Resume from #${doneCount + 1}` : 'Start Mehfil');
+        if (btnRestartFresh) btnRestartFresh.classList.toggle('hidden', !(isPart || isDone));
+      } else {
+        customEpisodeCtx = null;
+        if (lobbyMeta) lobbyMeta.textContent = `${modeLbl} · Deep-Dive Studio`;
+        if (resumeBanner) resumeBanner.classList.add('hidden');
+        if (btnStartLabel) btnStartLabel.textContent = 'Analyze & Start Mehfil';
+        if (btnRestartFresh) btnRestartFresh.classList.add('hidden');
+      }
+      setUiState('ready');
+      return;
+    }
+
+    activeCtx = (currentUniverseMode === 'pyq' || !customEpisodeCtx) ? collectDynamicBatchContext(currentScope) : customEpisodeCtx;
     episodeMem = loadEpisodeMemory(activeCtx);
     if (contextSub) contextSub.textContent = `${activeCtx.chapterTitle} · ${activeCtx.scopeLabel}`;
     if (lobbyTitle) lobbyTitle.textContent = activeCtx.chapterTitle;
     if (lobbyMeta) lobbyMeta.textContent = `${activeCtx.scopeLabel} · ${activeCtx.count} Concepts`;
 
     const doneCount = episodeMem.coveredIndices.length;
-    const hasProgress = doneCount > 0 && doneCount < activeCtx.count;
+    const isCompleted = activeCtx.count > 0 && doneCount >= activeCtx.count;
+    const hasPartial = doneCount > 0 && doneCount < activeCtx.count;
+
     if (resumeBanner) {
-      if (hasProgress) {
-        resumeBanner.textContent = `पिछला सत्र ${doneCount}/${activeCtx.count} कॉन्सेप्ट्स तक कवर हुआ था — वहीं से बिना दोहराए आगे बढ़ें!`;
+      if (isCompleted) {
+        resumeBanner.textContent = `Episode Completed (${doneCount}/${activeCtx.count}) · Restart fresh or ask a doubt`;
+        resumeBanner.classList.remove('hidden');
+      } else if (hasPartial) {
+        resumeBanner.textContent = `Saved Progress: ${doneCount}/${activeCtx.count} covered`;
         resumeBanner.classList.remove('hidden');
       } else {
         resumeBanner.classList.add('hidden');
       }
     }
     if (btnStartLabel) {
-      btnStartLabel.textContent = hasProgress ? `Resume from #${doneCount + 1}` : 'Start Mehfil';
+      btnStartLabel.textContent = isCompleted
+        ? 'Ask a Doubt'
+        : (hasPartial ? `Resume from #${doneCount + 1}` : 'Start Mehfil');
     }
     if (btnRestartFresh) {
-      btnRestartFresh.classList.toggle('hidden', !hasProgress);
+      btnRestartFresh.classList.toggle('hidden', !(hasPartial || isCompleted));
     }
     setUiState('ready');
+  }
+
+  function restartBatchEpisodeFresh() {
+    activeCtx = (currentUniverseMode === 'pyq' || !customEpisodeCtx) ? collectDynamicBatchContext(currentScope) : customEpisodeCtx;
+    clearEpisodeMemory(activeCtx);
+    episodeMem = { fingerprint: activeCtx.fingerprint, coveredIndices: [], transcriptTail: [], updatedAt: Date.now() };
+    if (transcriptEl) {
+      transcriptEl.querySelectorAll('.pm-msg').forEach(n => n.remove());
+      if (emptyStageEl) emptyStageEl.style.display = 'flex';
+    }
+    connectDualLiveSessions(0, false);
   }
 
   function appendTranscript(speaker, text, skipMemSave) {
@@ -27730,7 +28053,8 @@ ULTRA-HUMANIZED REALISM & AUTONOMOUS FLOW RULES:
             teardownSessions();
             if (errorTitle) errorTitle.textContent = 'Episode Complete';
             if (errorDesc) errorDesc.textContent = `सभी ${activeCtx.count} कॉन्सेप्ट्स पूरे हो गए। कोई डाउट पूछना हो तो नीचे Continue दबाएँ।`;
-            if (btnRetryLabel) btnRetryLabel.textContent = 'Ask a Doubt / Continue';
+            if (btnRetryLabel) btnRetryLabel.textContent = 'Ask a Doubt';
+            if (btnErrRestart) btnErrRestart.classList.remove('hidden');
             if (liveText) liveText.textContent = 'Done';
             setUiState('error');
           }, waitMs);
@@ -27884,6 +28208,7 @@ ULTRA-HUMANIZED REALISM & AUTONOMOUS FLOW RULES:
       if (errorTitle) errorTitle.textContent = 'Gemini API Key आवश्यक है';
       if (errorDesc) errorDesc.textContent = 'Guru और Sona की लाइव ड्यूल-AI वॉयस महफ़िल चलाने के लिए पहले अपनी Gemini API Key सेट करें।';
       if (btnSetKey) btnSetKey.classList.remove('hidden');
+      if (btnErrRestart) btnErrRestart.classList.add('hidden');
       if (btnRetryLabel) btnRetryLabel.textContent = 'Retry';
       setUiState('error');
       return;
@@ -27951,6 +28276,7 @@ ULTRA-HUMANIZED REALISM & AUTONOMOUS FLOW RULES:
           ? `${saved}/${activeCtx.count} कॉन्सेप्ट्स याद हैं। Reconnect दबाते ही गुरु और सोना ठीक वहीं से आगे बढ़ेंगे।`
           : 'कृपया इंटरनेट या API Key जांचकर Reconnect करें।';
         if (btnRetryLabel) btnRetryLabel.textContent = saved > 0 ? `Reconnect & Continue (#${saved + 1})` : 'Reconnect';
+        if (btnErrRestart) btnErrRestart.classList.toggle('hidden', saved === 0);
         setUiState('error');
       };
       ws.onclose = () => {
@@ -27967,6 +28293,7 @@ ULTRA-HUMANIZED REALISM & AUTONOMOUS FLOW RULES:
             ? `घबराएँ नहीं — ${saved}/${activeCtx.count} तक का पूरा संदर्भ सुरक्षित है। Reconnect दबाते ही महफ़िल ठीक वहीं से आगे बढ़ेगी!`
             : 'दोबारा जुड़ने के लिए Reconnect दबाएँ।';
           if (btnRetryLabel) btnRetryLabel.textContent = saved > 0 ? `Reconnect & Continue (#${saved + 1})` : 'Reconnect & Continue';
+          if (btnErrRestart) btnErrRestart.classList.toggle('hidden', saved === 0);
           setUiState('error');
         }
       };
@@ -27987,8 +28314,12 @@ ULTRA-HUMANIZED REALISM & AUTONOMOUS FLOW RULES:
     }
   }
 
-  function openPodcastMehfil(scopeOverride) {
+  function openPodcastMehfil(scopeOverride, opts) {
     teardownSessions();
+    const o = opts || {};
+    currentUniverseMode = o.universe || 'pyq';
+    customDocData = o.docData || null;
+    if (currentUniverseMode === 'pyq') customEpisodeCtx = null;
     if (scopeOverride) currentScope = scopeOverride;
     scopeBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-pm-scope') === currentScope));
     if (typeof window.pauseFocusMusicForGenie === 'function') {
@@ -27996,7 +28327,78 @@ ULTRA-HUMANIZED REALISM & AUTONOMOUS FLOW RULES:
     }
     document.body.style.overflow = 'hidden';
     modal.classList.add('open');
+    if (currentUniverseMode === 'topic' && topicInput && o.prefillTopic) {
+      topicInput.value = o.prefillTopic;
+    }
     renderLobby();
+  }
+
+  function openDocPodcastPopover(anchorEl) {
+    if (!docPopoverEl) return;
+    const meta = getDocReaderMeta();
+    docPopoverEl.innerHTML = `
+      <div class="pm-doc-pop-head">
+        <span>Podcast Mehfil · Page ${meta.pageNum}</span>
+        <button type="button" style="border:none;background:transparent;color:inherit;font-weight:800;cursor:pointer;" id="pm-doc-pop-close">✕</button>
+      </div>
+      <button type="button" class="pm-doc-pop-btn" data-pm-doc="pointer">
+        <span style="font-size:1.1rem;">🎯</span>
+        <span><strong>Pointer Area</strong><small>Deep-dive on spotlighted concept + traps</small></span>
+      </button>
+      <button type="button" class="pm-doc-pop-btn" data-pm-doc="page">
+        <span style="font-size:1.1rem;">📄</span>
+        <span><strong>Entire Page</strong><small>Full page dynamic concepts + analogies</small></span>
+      </button>`;
+    const rect = anchorEl.getBoundingClientRect();
+    const left = Math.max(12, Math.min(window.innerWidth - 290, rect.left - 80));
+    const bottom = rect.top > 40 ? Math.max(12, window.innerHeight - rect.top + 8) : 76;
+    docPopoverEl.style.left = left + 'px';
+    docPopoverEl.style.bottom = bottom + 'px';
+    docPopoverEl.style.top = 'auto';
+    docPopoverEl.classList.add('open');
+
+    const closeBtn = document.getElementById('pm-doc-pop-close');
+    if (closeBtn) closeBtn.onclick = () => docPopoverEl.classList.remove('open');
+    docPopoverEl.querySelectorAll('[data-pm-doc]').forEach(btn => {
+      btn.onclick = () => {
+        const mode = btn.getAttribute('data-pm-doc');
+        docPopoverEl.classList.remove('open');
+        const imgB64 = captureDocReaderImage(mode);
+        if (!imgB64) {
+          if (typeof showToast === 'function') showToast('पहले Doc Reader में कोई PDF या Image पेज खोलें।');
+          return;
+        }
+        openPodcastMehfil('batch', {
+          universe: 'doc',
+          docData: { mode, docName: meta.docName, pageNum: meta.pageNum, imgB64 }
+        });
+      };
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    if (docPopoverEl && docPopoverEl.classList.contains('open')) {
+      if (!docPopoverEl.contains(e.target) && e.target.id !== 'btn-pdf-podcast' && !e.target.closest('#btn-pdf-podcast')) {
+        docPopoverEl.classList.remove('open');
+      }
+    }
+  });
+
+  // Bind Doc Reader & Ask Guru Podcast Buttons
+  const btnPdfPod = document.getElementById('btn-pdf-podcast');
+  if (btnPdfPod) {
+    btnPdfPod.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openDocPodcastPopover(btnPdfPod);
+    });
+  }
+  const btnChatPod = document.getElementById('btn-chat-podcast');
+  if (btnChatPod) {
+    btnChatPod.addEventListener('click', () => {
+      const chatInputEl = document.getElementById('chat-input');
+      const prefill = (chatInputEl && chatInputEl.value.trim()) ? chatInputEl.value.trim() : '';
+      openPodcastMehfil('batch', { universe: 'topic', prefillTopic: prefill });
+    });
   }
 
   function closePodcastMehfil(skipMusicResume) {
@@ -28012,12 +28414,81 @@ ULTRA-HUMANIZED REALISM & AUTONOMOUS FLOW RULES:
   if (fabBtn) fabBtn.addEventListener('click', () => openPodcastMehfil('batch'));
   if (btnClose) btnClose.addEventListener('click', closePodcastMehfil);
 
-  if (btnStart) btnStart.addEventListener('click', () => connectDualLiveSessions(0, false));
-  if (btnRestartFresh) btnRestartFresh.addEventListener('click', () => {
-    if (activeCtx) clearEpisodeMemory(activeCtx);
-    connectDualLiveSessions(0, false);
+  async function launchCurrentUniverseMehfil(forceFreshResearch) {
+    if (currentUniverseMode === 'pyq') {
+      connectDualLiveSessions(0, false);
+      return;
+    }
+    const apiKey = (window.__titanBatchApi && typeof window.__titanBatchApi.getApiKey === 'function')
+      ? window.__titanBatchApi.getApiKey() : '';
+    if (!apiKey) {
+      connectDualLiveSessions(0, false);
+      return;
+    }
+
+    if (currentUniverseMode === 'topic') {
+      const rawTopic = (topicInput && topicInput.value.trim()) || '';
+      if (!rawTopic) {
+        if (typeof showToast === 'function') showToast('कृपया पहले कोई टॉपिक लिखें।');
+        if (topicInput) topicInput.focus();
+        return;
+      }
+      const activeSubjBtn = document.querySelector('#chat-subject-bar .chat-subj-pill.active');
+      const subjCtx = activeSubjBtn ? activeSubjBtn.getAttribute('data-subj') : 'Competitive Exams';
+      const key = 'topic_' + rawTopic.toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 48);
+      if (forceFreshResearch && typeof safeRemoveStorage === 'function') safeRemoveStorage(MEM_PREFIX + 'bp::' + key);
+      setUiState('connecting');
+      if (connectingMsg) connectingMsg.textContent = `"${rawTopic}" पर डीप रिसर्च और एपिसोड तैयार हो रहा है...`;
+      try {
+        customEpisodeCtx = await synthesizeBlueprintCtx('topic', {
+          key, topicTitle: rawTopic, subjectContext: subjCtx, scopeLabel: 'Custom Deep-Dive'
+        });
+        connectDualLiveSessions(0, false);
+      } catch (e) {
+        if (errorTitle) errorTitle.textContent = 'रिसर्च पूरी नहीं हो पाई';
+        if (errorDesc) errorDesc.textContent = 'कृपया इंटरनेट या API Key जांचकर दोबारा कोशिश करें।';
+        setUiState('error');
+      }
+      return;
+    }
+
+    if (currentUniverseMode === 'doc' && customDocData) {
+      const key = 'doc_' + (customDocData.docName + '_p' + customDocData.pageNum + '_' + customDocData.mode).toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 52);
+      if (forceFreshResearch && typeof safeRemoveStorage === 'function') safeRemoveStorage(MEM_PREFIX + 'bp::' + key);
+      setUiState('connecting');
+      if (connectingMsg) connectingMsg.textContent = `Page ${customDocData.pageNum} (${customDocData.mode === 'pointer' ? 'Pointer' : 'Full Page'}) पढ़कर कॉन्सेप्ट्स निकाले जा रहे हैं...`;
+      try {
+        customEpisodeCtx = await synthesizeBlueprintCtx('doc', {
+          key,
+          docName: customDocData.docName,
+          pageNum: customDocData.pageNum,
+          docMode: customDocData.mode,
+          imgB64: customDocData.imgB64,
+          scopeLabel: `Page ${customDocData.pageNum} · ${customDocData.mode === 'pointer' ? 'Pointer Area' : 'Entire Page'}`
+        });
+        connectDualLiveSessions(0, false);
+      } catch (e) {
+        if (errorTitle) errorTitle.textContent = 'पेज एनालिसिस पूरा नहीं हो पाया';
+        if (errorDesc) errorDesc.textContent = 'कृपया इंटरनेट या API Key जांचकर दोबारा कोशिश करें।';
+        setUiState('error');
+      }
+    }
+  }
+  if (btnStart) btnStart.addEventListener('click', () => launchCurrentUniverseMehfil(false));
+  if (topicInput) {
+    topicInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); launchCurrentUniverseMehfil(false); }
+    });
+  }
+  if (btnRestartFresh) btnRestartFresh.addEventListener('click', restartBatchEpisodeFresh);
+  if (btnErrRestart) btnErrRestart.addEventListener('click', restartBatchEpisodeFresh);
+  if (btnRetry) btnRetry.addEventListener('click', () => {
+    if (currentUniverseMode !== 'pyq' && !customEpisodeCtx) {
+      launchCurrentUniverseMehfil(false);
+    } else {
+      connectDualLiveSessions(0, true);
+    }
   });
-  if (btnRetry) btnRetry.addEventListener('click', () => connectDualLiveSessions(0, true));
   if (btnLiveReconnect) btnLiveReconnect.addEventListener('click', () => connectDualLiveSessions(0, true));
 
   if (btnSetKey) btnSetKey.addEventListener('click', () => {
@@ -28111,14 +28582,18 @@ ULTRA-HUMANIZED REALISM & AUTONOMOUS FLOW RULES:
   const sparks = [0, 1].map(i => document.getElementById('gm-spark-' + i));
   const ribbon = document.getElementById('gm-wisp-ribbon');
   const lampSvg = document.querySelector('#btn-genie-lamp .genie-lamp-svg');
+  const pmModalEl = document.getElementById('podcast-mehfil-modal');
+  let cachedCreature = null;
+  let frameCounter = 0;
 
-  // Smooth, battery-safe 60fps VSync loop (immune to Android Animator Duration Scale = Off)
+  // Smooth, zero-GC, battery-safe 60fps VSync loop (immune to Android Animator Duration Scale = Off)
   let rafId = null;
   let startTs = 0;
 
   function tick(ts) {
     if (!startTs) startTs = ts;
-    const t = (ts - startTs) * 0.001; // seconds
+    const t = (ts - startTs) * 0.001;
+    frameCounter++;
 
     // 1. Gentle Magical Lamp Hover (2.4px silky levitation)
     if (lampSvg) {
@@ -28170,18 +28645,19 @@ ULTRA-HUMANIZED REALISM & AUTONOMOUS FLOW RULES:
       sp.setAttribute('opacity', op);
     }
 
-    // 5. Living Companion Creature Gentle Breathing (rAF fallback so it breathes even if OS anim = Off)
-    const creature = document.querySelector('#living-creature > div');
-    if (creature) {
+    // 5. Living Companion Creature Gentle Breathing (cached DOM ref, re-checked only once/sec)
+    if (!cachedCreature || !cachedCreature.isConnected || (frameCounter % 60 === 0)) {
+      cachedCreature = document.querySelector('#living-creature > div');
+    }
+    if (cachedCreature) {
       const b = 1 + Math.sin(t * 2.6) * 0.028;
       const by = Math.sin(t * 2.6) * -2.0;
-      creature.style.transform = `translate3d(0, ${by.toFixed(2)}px, 0) scale(${b.toFixed(4)})`;
+      cachedCreature.style.transform = `translate3d(0, ${by.toFixed(2)}px, 0) scale(${b.toFixed(4)})`;
     }
 
-    // 6. Podcast Mehfil Active Speaker Audio-Wave Bars (60fps rAF so equalizer glides even if OS anim = Off)
-    const pmModal = document.getElementById('podcast-mehfil-modal');
-    if (pmModal && pmModal.classList.contains('open')) {
-      const speakingCol = pmModal.querySelector('.pm-host-col.is-speaking');
+    // 6. Podcast Mehfil Active Speaker Audio-Wave Bars (runs ONLY when modal is open)
+    if (pmModalEl && pmModalEl.classList.contains('open')) {
+      const speakingCol = pmModalEl.querySelector('.pm-host-col.is-speaking');
       if (speakingCol) {
         const bars = speakingCol.querySelectorAll('.pm-mouth-bar');
         for (let b = 0; b < bars.length; b++) {
