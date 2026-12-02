@@ -8486,6 +8486,85 @@ body.theme-night .tsl-more-btn {
   color: #34D399;
 }
 .tsl-more-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.tsl-explain-btn {
+  border: 1px solid rgba(245,158,11,0.48);
+  background: linear-gradient(135deg, rgba(245,158,11,0.16), rgba(168,85,247,0.14));
+  color: #B45309;
+  font-size: 0.69rem;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.tsl-explain-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(245,158,11,0.22);
+}
+.tsl-explain-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+body.theme-night .tsl-explain-btn {
+  color: #FCD34D;
+  border-color: rgba(251,191,36,0.45);
+  background: linear-gradient(135deg, rgba(245,158,11,0.22), rgba(139,92,246,0.20));
+}
+.tsl-full-pill {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(16,185,129,0.18), rgba(245,158,11,0.16));
+  color: #047857;
+  border: 1px solid rgba(16,185,129,0.35);
+  white-space: nowrap;
+}
+body.theme-night .tsl-full-pill {
+  color: #6EE7B7;
+  border-color: rgba(52,211,153,0.4);
+}
+.tsl-polish-all-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid rgba(245,158,11,0.48);
+  background: linear-gradient(135deg, rgba(245,158,11,0.16), rgba(139,92,246,0.14));
+  color: #B45309;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 7px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.theme-night .tsl-polish-all-btn {
+  color: #FDE68A;
+  border-color: rgba(251,191,36,0.44);
+  background: linear-gradient(135deg, rgba(245,158,11,0.22), rgba(139,92,246,0.22));
+}
+.tsl-polish-all-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.tsl-vault-polish-btn {
+  border-color: rgba(245,158,11,0.52) !important;
+  background: linear-gradient(135deg, rgba(245,158,11,0.18), rgba(139,92,246,0.15)) !important;
+  color: #B45309 !important;
+  font-weight: 800 !important;
+}
+body.theme-night .tsl-vault-polish-btn {
+  color: #FDE68A !important;
+  border-color: rgba(251,191,36,0.46) !important;
+  background: linear-gradient(135deg, rgba(245,158,11,0.25), rgba(139,92,246,0.22)) !important;
+}
+.tsl-vault-polish-btn.is-polishing {
+  border-color: rgba(239,68,68,0.55) !important;
+  background: rgba(239,68,68,0.14) !important;
+  color: #DC2626 !important;
+}
+body.theme-night .tsl-vault-polish-btn.is-polishing {
+  color: #FCA5A5 !important;
+}
 .tsl-add-row {
   display: flex;
   align-items: center;
@@ -8874,6 +8953,10 @@ body.theme-night .tsl-more-btn {
         <button type="button" class="bsn-pill-btn bsn-compact-btn" id="btn-open-podcast" title="Hands-Free Active Recall Audio Podcast सुनें">
           <svg class="ui-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/><path d="M4.5 7.5a9.5 9.5 0 0 0 0 7"/><path d="M19.5 7.5a9.5 9.5 0 0 1 0 7"/></svg>
           <span>Podcast</span>
+        </button>
+        <button type="button" class="bsn-pill-btn bsn-compact-btn tsl-vault-polish-btn" id="btn-ts-vault-polish" style="display:none;" title="इस Pack के बचे हुए Questions में Peak-Strength Explanation + Trap Diff + Desi Hook जोड़ें">
+          <svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2L12 3z"/></svg>
+          <span id="ts-vault-polish-lbl">Polish (0)</span>
         </button>
         <button type="button" class="bsn-pill-btn bsn-compact-btn" id="btn-open-dna" title="Mistake DNA Radar — जानें नंबर क्यों कट रहे हैं">
           <svg class="ui-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="M17 6l-2.5-2.5"/><path d="M14 8l-1-1"/><path d="M7 18l2.5 2.5"/><path d="M3.5 14.5l.5.5"/><path d="M20 9l.5.5"/></svg>
@@ -15301,10 +15384,17 @@ function buildFeedbackInnerHtml(q, res, order) {
   const rlHtml = (res.status === 'correct' && !appState.cbtMode && !appState.starredInCurrentRound[q.id] && !getActiveUsedLifeline()[q.id])
     ? buildRecallLadderBarHtml(q.id)
     : '';
+  const flowRaw = String(q.flowHtml || '').trim();
+  const factRaw = String(q.ankiFact || '').trim();
+  const hookRaw = String(q.hook || '').trim();
+  const hasFlowOrFact = !!(flowRaw || factRaw || q.svg);
+  const hasHook = !!hookRaw;
+  const explHtml = (!hasFlowOrFact && !hasHook)
+    ? `<div class="one-liner-fact" style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;"><span>✨ Stage-2 Explanation &amp; Desi Hook pending</span><button type="button" class="mini-act-btn" onclick="window.__titanRunVaultPackPolish ? window.__titanRunVaultPackPolish() : document.getElementById('btn-ts-vault-polish')?.click()" style="font-weight:800; border-color:rgba(245,158,11,0.5); color:#B45309;">✨ Polish Pack</button></div>`
+    : `${hasFlowOrFact ? `<div class="one-liner-fact">📌 ${renderRichFlowHtml(flowRaw || escapeHtml(factRaw))}${q.svg ? `<div class="svg-wrap">${q.svg}</div>` : ''}</div>` : ''}${hasHook ? `<div class="memory-hook">💡 ${renderRichMath(hookRaw)}</div>` : ''}`;
   return `<div class="fb-status ${res.status === 'correct' ? 'is-ok' : 'is-bad'}">${statusText}</div>
     ${rlHtml}
-    <div class="one-liner-fact">📌 ${renderRichFlowHtml(q.flowHtml || escapeHtml(q.ankiFact))}${q.svg ? `<div class="svg-wrap">${q.svg}</div>` : ''}</div>
-    <div class="memory-hook">💡 ${renderRichMath(q.hook)}</div>
+    ${explHtml}
     ${buildPinnedMcqVisualHtml(q)}${typeof window.__bsnBuildCardExtrasHtml === 'function' ? window.__bsnBuildCardExtrasHtml(q, res) : ''}`;
 }
 
@@ -15326,6 +15416,7 @@ function renderAll(animateCards = true) {
   checkDueBanner();
 
   document.getElementById('cbt-bar').style.display = appState.cbtMode ? 'flex' : 'none';
+  if (typeof window.__titanRefreshVaultPolishPill === 'function') window.__titanRefreshVaultPolishPill();
 }
 
 function renderBreadcrumbs() {
@@ -23476,6 +23567,7 @@ ${chosenLens}
     const countEl = document.getElementById('bsn-notes-count');
 
     if (warmupLbl) warmupLbl.textContent = `Warmup (Q${info.startNum}–Q${info.endNum})`;
+    if (typeof window.__titanRefreshVaultPolishPill === 'function') window.__titanRefreshVaultPolishPill();
 
     const packKey = getCurrentPackKey();
     const rec = await loadPackRecord(packKey);
@@ -25959,6 +26051,8 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
   let tsCloseConfirmPending = false;
   let tsAutoChapIdx = null;
   let tsAutoAllActive = false;
+  let tsPolishAllActive = false;
+  let tsVaultPolishActive = false;
   let tsAutoStopRequested = false;
   let tsAddingChapIdx = null;
   let tsWakeLock = null;
@@ -26094,7 +26188,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
     if (!s || !Array.isArray(s.chapters) || !s.chapters.length) return '';
     const st = getLadderStats(s);
     const genCount = Number(s.generatedCount || 0);
-    const isLocked = !!(tsBusy || tsAutoAllActive || tsAutoChapIdx !== null);
+    const isLocked = !!(tsBusy || tsAutoAllActive || tsAutoChapIdx !== null || tsPolishAllActive || tsVaultPolishActive);
     const depthLabel = s.depth === 'subject'
       ? 'Subject → Chapters → Topics'
       : (s.depth === 'chapter' ? 'Chapter → Topics' : 'Micro-Topic');
@@ -26114,10 +26208,15 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
 
         let actionHtml = '';
         if (tp.status === 'done') {
-          actionHtml = `<span class="tsl-done-pill">✓ Done${tp.qCount ? ` · ${tp.qCount} Qs` : ''}</span>
-            <button type="button" class="tsl-more-btn" data-tsl-more="${ci}:${ti}" ${isLocked ? 'disabled' : ''} title="Mine 10-12 more deeper PYQs on this topic">+More</button>`;
+          const isFull = !!tp.explained;
+          actionHtml = isFull
+            ? `<span class="tsl-full-pill">★ ${tp.qCount || 0} Qs · Full</span>
+               <button type="button" class="tsl-more-btn" data-tsl-more="${ci}:${ti}" ${isLocked ? 'disabled' : ''} title="Mine 10-12 more deeper PYQs on this topic">+More</button>`
+            : `<span class="tsl-done-pill">✓ ${tp.qCount || 0} Qs</span>
+               <button type="button" class="tsl-explain-btn" data-tsl-explain="${ci}:${ti}" ${isLocked ? 'disabled' : ''} title="Stage 2: Peak-Strength Explanation, Trap Diff & Desi Hook जोड़ें">✨ +Explain</button>
+               <button type="button" class="tsl-more-btn" data-tsl-more="${ci}:${ti}" ${isLocked ? 'disabled' : ''} title="Mine 10-12 more deeper PYQs on this topic">+More</button>`;
         } else if (tp.status === 'running') {
-          actionHtml = `<span class="tsl-run-pill">⏳ Mining...</span>`;
+          actionHtml = `<span class="tsl-run-pill">${tp._stageLabel || '⏳ Mining...'}</span>`;
         } else if (tp.status === 'skipped') {
           actionHtml = `<span class="tsl-skip-pill">Skipped</span>
             <button type="button" class="tsl-skip-btn" data-tsl-undo="${ci}:${ti}" title="Restore Topic">↺ Undo</button>`;
@@ -26190,9 +26289,21 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
           <span class="tsl-stats-strong">${genCount} PYQs in Pack</span>
         </div>
         <div class="tsl-bar-track"><div class="tsl-bar-fill" style="width:${Math.max(st.resolved ? 6 : 0, st.pct)}%;"></div></div>
-        ${tsAutoAllActive
-          ? `<button type="button" class="tsl-auto-btn is-stop" data-tsl-autostop="1" style="width:100%; justify-content:center; padding:8px 10px; margin-top:2px;">${tsAutoStopRequested ? '⏳ Stopping after current topic...' : `⏹ Stop Auto-All (${st.done}/${st.total} Done)`}</button>`
-          : (st.pending >= 2 ? `<button type="button" class="tsl-auto-btn" data-tsl-autoall="1" ${tsBusy || tsAutoChapIdx !== null ? 'disabled' : ''} style="width:100%; margin-top:2px;">⚡ Generate All (${st.pending})</button>` : '')}
+        ${(() => {
+          const unexpCnt = (s.chapters || []).reduce((acc, c) => acc + (c.topics || []).filter(t => t.status === 'done' && !t.explained).length, 0);
+          let out = '';
+          if (tsAutoAllActive) {
+            out += `<button type="button" class="tsl-auto-btn is-stop" data-tsl-autostop="1" style="width:100%; justify-content:center; padding:8px 10px; margin-top:2px;">${tsAutoStopRequested ? '⏳ Stopping after current topic...' : `⏹ Stop (${st.done}/${st.total} Done)`}</button>`;
+          } else if (st.pending >= 2) {
+            out += `<button type="button" class="tsl-auto-btn" data-tsl-autoall="1" ${isLocked ? 'disabled' : ''} style="width:100%; margin-top:2px;">⚡ Generate All (${st.pending})</button>`;
+          }
+          if (tsPolishAllActive) {
+            out += `<button type="button" class="tsl-auto-btn is-stop" data-tsl-autostop="1" style="width:100%; justify-content:center; padding:8px 10px; margin-top:4px;">${tsAutoStopRequested ? '⏳ Stopping after current topic...' : `⏹ Stop Polish (${unexpCnt} left)`}</button>`;
+          } else if (unexpCnt >= 1 && !tsAutoAllActive) {
+            out += `<button type="button" class="tsl-polish-all-btn" data-tsl-polishall="1" ${isLocked ? 'disabled' : ''} style="width:100%; margin-top:4px;">✨ Polish Explanations (${unexpCnt})</button>`;
+          }
+          return out;
+        })()}
       </div>
       ${completeHtml}
       <div class="tsl-chapters">${chaptersHtml}</div>
@@ -26239,7 +26350,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
           <span class="dpyq-mission-pill">🎯 SYLLABUS LADDER ENGINE</span>
           <div style="display:flex; align-items:center; gap:6px;">
             <span class="dpyq-mission-timer" id="ts-mission-timer">⏱️ ${mm}:${ss}</span>
-            ${(tsAutoChapIdx !== null || tsAutoAllActive) ? `<button type="button" class="dpyq-float-min-btn" id="btn-ts-float-autostop" style="color:#EF4444;border-color:rgba(239,68,68,0.4);">⏹ Stop</button>` : ''}
+            ${(tsAutoChapIdx !== null || tsAutoAllActive || tsPolishAllActive || tsVaultPolishActive) ? `<button type="button" class="dpyq-float-min-btn" id="btn-ts-float-autostop" style="color:#EF4444;border-color:rgba(239,68,68,0.4);">⏹ Stop</button>` : ''}
             <button type="button" class="dpyq-float-min-btn" id="btn-ts-minimize">— Min</button>
           </div>
         </div>
@@ -26355,6 +26466,18 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
       runAutoMineAll();
       return;
     }
+    const expBtn = e.target.closest('[data-tsl-explain]');
+    if (expBtn) {
+      const [ci, ti] = expBtn.getAttribute('data-tsl-explain').split(':').map(Number);
+      tsCloseConfirmPending = false;
+      polishTopicExplanations(ci, ti);
+      return;
+    }
+    if (e.target.closest('[data-tsl-polishall]')) {
+      tsCloseConfirmPending = false;
+      runAutoPolishAll();
+      return;
+    }
     if (e.target.closest('[data-tsl-autostop]')) {
       tsAutoStopRequested = true;
       renderSessionCard();
@@ -26453,7 +26576,11 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
       tsAutoStopRequested = true;
       renderSessionCard();
       renderTsFloatingDock();
-      if (typeof showToast === 'function') showToast('⏹ Current topic पूरा होते ही Auto-Mine रुक जाएगा।');
+      refreshVaultPolishPill();
+      const msg = (tsVaultPolishActive || tsPolishAllActive)
+        ? '⏹ Current batch पूरा होते ही Polish रुक जाएगा।'
+        : '⏹ Current topic पूरा होते ही Auto-Mine रुक जाएगा।';
+      if (typeof showToast === 'function') showToast(msg);
       return;
     }
     if (e.target.closest('#btn-ts-minimize')) {
@@ -26567,27 +26694,30 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
     const existingNorms = new Set(prevQs.map(q => normStem(q.en)));
     const mergedQs = prevQs.slice();
     let added = 0;
+    const addedIds = [];
     (newQs || []).forEach(q => {
       const opts = Array.isArray(q.opts) ? q.opts : (Array.isArray(q.options) ? q.options : null);
       if (!q || !q.en || !opts || opts.length !== 4) return;
       const nk = normStem(q.en);
       if (!nk || existingNorms.has(nk)) return;
       existingNorms.add(nk);
+      const newId = mergedQs.length + 1;
       mergedQs.push({
-        id: mergedQs.length + 1,
+        id: newId,
         topic: String(q.topic || topicLabel || session.topic || session.subject).trim(),
         exam: String(q.exam || session.exam || 'Expected').trim(),
         en: String(q.en).trim(),
         hi: String(q.hi || '').trim(),
         opts: opts.slice(0, 4).map(o => String(o).trim()),
         ans: Math.max(0, Math.min(3, Number(q.ans) || 0)),
-        flowHtml: String(q.flowHtml || q.ankiFact || '').trim(),
+        flowHtml: String(q.flowHtml || '').trim(),
         svg: String(q.svg || '').trim(),
-        ankiFact: String(q.ankiFact || q.en).trim(),
-        cloze: String(q.cloze || q.ankiFact || q.en).trim(),
+        ankiFact: String(q.ankiFact || '').trim(),
+        cloze: String(q.cloze || '').trim(),
         hook: String(q.hook || '').trim(),
         optNotes: null
       });
+      addedIds.push(newId);
       added++;
     });
 
@@ -26653,7 +26783,8 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
       if (typeof updateVaultHeroBanner === 'function') updateVaultHeroBanner();
     }
     if (typeof scheduleAutoPackSync === 'function') scheduleAutoPackSync();
-    return { added, totalCount: mergedQs.length, coveredStems: mergedQs.map(q => q.en) };
+    if (typeof refreshVaultPolishPill === "function") refreshVaultPolishPill();
+    return { added, addedIds, totalCount: mergedQs.length, coveredStems: mergedQs.map(q => q.en) };
   }
 
   function startTimerLoop() {
@@ -27008,35 +27139,31 @@ MANDATORY v13.0 IRON LAWS:
    - HARD BAN on spelling numbers out in English words (NEVER write "Zero-point-one to four percent limit" or "Three to eight percent proportion"!) and HARD BAN on adding artificial filler tail words ("limit", "concentration", "range", "proportion", "duration") just to pad option length!
    - Match unit/class cleanly across all 4 options, zero lexical echo, zero extreme-word tells, tempting sister-concept traps, and balance "ans" (0,1,2,3) evenly.
 4. Honest Exam Stamp: Use authentic PYQ tags ("SSC JE PYQ", "RRB JE / SSC JE PYQ", "State AE/JE PYQ", or exact year ONLY when 100% verified — NEVER fabricate fake years!).
-5. Textbook LaTeX Lock: Wrap ALL math/chemical formulas in $...$ with double-escaped backslashes ("$\\\\frac{wL^2}{8}$", "$0.7\\\\sqrt{f_{ck}}$", "$H_2O$").
-6. Visual Micro-Flowchart ("flowHtml"): Use exact classes:
-   <span class=\\"fc-node\\">[Clause/Topic]</span> <span class=\\"fc-arrow\\">➔</span> <span class=\\"fc-ans\\">🎯 [Exact Answer]</span> <span class=\\"fc-sub\\">⚡ Trap Diff: [Distractor 1 ➔ Fact] | [Distractor 2 ➔ Fact]</span>
-7. STRICT DEVANAGARI HINDI + LATIN TECHNICAL TERM LAW (FOR "hi", "flowHtml" notes & "hook"):
+5. Textbook LaTeX Lock: Wrap ALL math/chemical formulas in $...$ with double-escaped backslashes ("$\\frac{wL^2}{8}$", "$0.7\\sqrt{f_{ck}}$", "$H_2O$").
+6. STRICT DEVANAGARI HINDI + LATIN TECHNICAL TERM LAW (FOR "hi"):
    - Write ALL Hindi words STRICTLY in PURE DEVANAGARI SCRIPT (देवनागरी हिंदी) — HARD BAN on Roman Hinglish.
    - Keep ALL English technical terms, IS Codes, formulas, material/test names strictly in English Latin script.
-   - "hook" (Khan Sir Patna + Gorakhpuri Desi Brain-Weld): Write 2–3 punchy, unforgettable Devanagari Hindi sentences rotating phonetic, number-code, visual action scene, confusion-killer pair & street-smart desi logic — zero robotic clichés, zero meta-labels!
+7. STAGE-1 PEAK-STRENGTH FOCUS (QUESTIONS & OPTIONS ONLY):
+   - Devote 100% of your brainpower strictly to authentic PYQ stems, real exam-hall numeric/LaTeX options, and 100% verified answer keys ("ans").
+   - DO NOT output explanations, flowHtml, ankiFact, cloze, or hook here (those are generated in Stage-2 Peak-Strength Polish).
 
 Return STRICT JSON array ONLY (no markdown fences, no prose):
 [
   {
     "topic": "${tp.title}",
-    "exam": "SSC JE 2024",
-    "en": "Crisp 1-2 line question?",
-    "hi": "Clean Hindi translation (or empty if English Only)",
+    "exam": "SSC JE PYQ",
+    "en": "Crisp 1-2 line authentic exam question?",
+    "hi": "Clean Devanagari Hindi translation (or empty if English Only)",
     "opts": ["Option A", "Option B", "Option C", "Option D"],
-    "ans": 1,
-    "flowHtml": "<span class=\\"fc-node\\">Topic</span> <span class=\\"fc-arrow\\">➔</span> <span class=\\"fc-ans\\">🎯 Answer</span> <span class=\\"fc-sub\\">⚡ Trap Diff: Sister ➔ Fact</span>",
-    "ankiFact": "One-line arrow revision fact",
-    "cloze": "Sentence with {{c1::Exact Answer}}.",
-    "hook": "2 vivid Desi Hindi memory-weld sentences."
+    "ans": 1
   }
 ]`;
 
       const rawQs = await api.callText(
         [{ text: sprintPrompt }],
-        'Return ONLY a valid RFC 8259 JSON array of 10-12 v13.0 PYQ objects with double-escaped LaTeX. Zero markdown fences, zero prose.',
+        'Return ONLY a valid RFC 8259 JSON array of 10-12 Stage-1 PYQ objects (topic, exam, en, hi, opts, ans) with double-escaped LaTeX. Zero markdown fences, zero prose.',
         null,
-        { maxOutputTokens: 12288, temperature: 0.35, thinkingLevel: 'medium' }
+        { maxOutputTokens: 8192, temperature: 0.35, thinkingLevel: 'medium' }
       );
       const arr = parseJsonRobust(rawQs, true);
       if (!Array.isArray(arr) || !arr.length) throw new Error('Empty topic result');
@@ -27044,6 +27171,9 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
       const saved = await saveSprintQuestionsToVault(session, arr, `${chapter.title} · ${tp.title}`);
       tp.status = 'done';
       tp.qCount = prevQCount + saved.added;
+      tp.qIds = Array.from(new Set([...(Array.isArray(tp.qIds) ? tp.qIds : []), ...(saved.addedIds || [])]));
+      tp.explained = false;
+      delete tp._stageLabel;
       session.generatedCount = saved.totalCount;
       session.coveredStems = saved.coveredStems.slice(-120);
       session._lastMinedTitle = tp.title;
@@ -27074,6 +27204,403 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
       renderTsFloatingDock();
     }
   }
+
+
+  // ============================================================================
+  // STAGE 2: PEAK-STRENGTH EXPLANATION + TRAP DIFF + DESI HOOK FACTORY (v15.0)
+  // ============================================================================
+  function isQuestionUnexplained(q) {
+    if (!q) return false;
+    const hasFlow = String(q.flowHtml || '').trim().length > 12;
+    const hasHook = String(q.hook || '').trim().length > 8;
+    return !hasFlow || !hasHook;
+  }
+
+  async function patchPackExplanationsInVault(vaultId, packId, patchMap) {
+    if (!patchMap || !patchMap.size) return 0;
+    let existingPacks = [];
+    if (typeof readPacksFromAnyVaultIDB === 'function') {
+      try { existingPacks = await readPacksFromAnyVaultIDB(vaultId); } catch (_) { existingPacks = []; }
+    }
+    const entry = (existingPacks || []).find(p => p && p.id === packId);
+    let patched = 0;
+
+    if (entry && entry.payload && Array.isArray(entry.payload.questions)) {
+      entry.payload.questions.forEach(q => {
+        const hit = patchMap.get(Number(q.id));
+        if (!hit) return;
+        if (hit.flowHtml) q.flowHtml = String(hit.flowHtml).trim();
+        if (hit.ankiFact) q.ankiFact = String(hit.ankiFact).trim();
+        if (hit.cloze) q.cloze = String(hit.cloze).trim();
+        if (hit.hook) q.hook = String(hit.hook).trim();
+        patched++;
+      });
+      entry.updatedAt = Date.now();
+      if (typeof writePackToAnyVaultIDB === 'function') await writePackToAnyVaultIDB(vaultId, entry);
+
+      if (typeof currentVaultId !== 'undefined' && currentVaultId === vaultId && Array.isArray(chapterLibraryCache)) {
+        const idx = chapterLibraryCache.findIndex(c => c.id === packId);
+        if (idx >= 0) chapterLibraryCache[idx] = entry;
+      }
+      const isViewing = (typeof safeGetStorage === 'function' && typeof ACTIVE_CH_KEY !== 'undefined')
+        ? (safeGetStorage(ACTIVE_CH_KEY) === packId)
+        : false;
+      if (isViewing && Array.isArray(QUIZ_DATA)) {
+        QUIZ_DATA.forEach(q => {
+          const hit = patchMap.get(Number(q.id));
+          if (!hit) return;
+          if (hit.flowHtml) q.flowHtml = String(hit.flowHtml).trim();
+          if (hit.ankiFact) q.ankiFact = String(hit.ankiFact).trim();
+          if (hit.cloze) q.cloze = String(hit.cloze).trim();
+          if (hit.hook) q.hook = String(hit.hook).trim();
+        });
+        if (typeof currentPayload !== 'undefined' && currentPayload) currentPayload.questions = QUIZ_DATA;
+        if (typeof renderAll === 'function') renderAll(false);
+      }
+      if (typeof scheduleAutoPackSync === 'function') scheduleAutoPackSync();
+    } else if (Array.isArray(QUIZ_DATA)) {
+      // Fallback: active pack in memory (e.g., imported/default pack)
+      QUIZ_DATA.forEach(q => {
+        const hit = patchMap.get(Number(q.id));
+        if (!hit) return;
+        if (hit.flowHtml) q.flowHtml = String(hit.flowHtml).trim();
+        if (hit.ankiFact) q.ankiFact = String(hit.ankiFact).trim();
+        if (hit.cloze) q.cloze = String(hit.cloze).trim();
+        if (hit.hook) q.hook = String(hit.hook).trim();
+        patched++;
+      });
+      if (typeof renderAll === 'function') renderAll(false);
+    }
+    refreshVaultPolishPill();
+    return patched;
+  }
+
+  async function polishQuestionsBatch(qsList, contextLabel) {
+    const api = window.__titanBatchApi;
+    if (!api || !api.hasKey || !api.hasKey()) {
+      if (api && api.openKeyModal) api.openKeyModal();
+      return new Map();
+    }
+    const compactInput = qsList.map(q => ({
+      id: Number(q.id),
+      topic: q.topic || contextLabel || '',
+      en: q.en || '',
+      opts: Array.isArray(q.opts) ? q.opts : [],
+      ans: Number(q.ans) || 0,
+      correctOption: Array.isArray(q.opts) ? (q.opts[Number(q.ans) || 0] || '') : ''
+    }));
+
+    const polishPrompt = `You are the Elite Council of Indian Competitive Exam Grandmasters + Khan Sir Patna + Gorakhpuri Memory Architect (v15.0 Stage-2 Peak-Strength Explanation Engine).
+CONTEXT: ${contextLabel || 'Competitive Exam PYQ Pack'}
+You are given ${compactInput.length} ALREADY VERIFIED exam MCQs below. Your SOLE mission is to craft 10/10 Peak-Strength Explanations, Trap Diffs, Anki Active-Recall Facts, Cloze Cards, and Unforgettable Desi Brain-Weld Hooks for EVERY single question with Q1 === QN energy parity!
+
+MANDATORY STAGE-2 IRON LAWS:
+1. 100% Fact-Key Alignment: NEVER contradict the given "ans" / "correctOption". Explain WHY it is right and WHY the tempting sister distractors are wrong!
+2. Textbook LaTeX Lock: Wrap ALL math/chemical formulas in $...$ with double-escaped backslashes ("$\\frac{wL^2}{8}$", "$0.7\\sqrt{f_{ck}}$", "$H_2O$").
+3. Visual Micro-Flowchart ("flowHtml"): Use EXACT HTML classes:
+   <span class=\"fc-node\">[Clause/Topic]</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-ans\">🎯 [Exact Answer]</span> <span class=\"fc-sub\">⚡ Trap Diff: [Distractor 1 ➔ Real Fact] | [Distractor 2 ➔ Real Fact]</span>
+4. STRICT DEVANAGARI HINDI + LATIN TECHNICAL TERM LAW (FOR "flowHtml" notes & "hook"):
+   - Write ALL Hindi words STRICTLY in PURE DEVANAGARI SCRIPT (देवनागरी हिंदी) — HARD BAN on Roman Hinglish.
+   - Keep ALL English technical terms, IS Codes, formulas, material/test names strictly in English Latin script.
+   - "hook" (Khan Sir Patna + Gorakhpuri Desi Brain-Weld): Write 2–3 punchy, vivid, unforgettable Devanagari Hindi sentences rotating phonetic tricks, number-codes, visual action scenes, confusion-killer pairs & street-smart desi logic — zero robotic clichés, zero meta-labels!
+
+QUESTIONS TO POLISH:
+${JSON.stringify(compactInput)}
+
+Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, zero prose):
+[
+  {
+    "id": 1,
+    "flowHtml": "<span class=\"fc-node\">IS 456</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-ans\">🎯 Exact Answer</span> <span class=\"fc-sub\">⚡ Trap Diff: Sister Option ➔ Exact Fact</span>",
+    "ankiFact": "Crisp one-line arrow active-recall fact",
+    "cloze": "Crisp exam sentence with {{c1::Exact Answer}}.",
+    "hook": "2 vivid Desi Hindi memory-weld sentences."
+  }
+]`;
+
+    const raw = await api.callText(
+      [{ text: polishPrompt }],
+      'Return ONLY a valid RFC 8259 JSON array of Stage-2 explanation objects (id, flowHtml, ankiFact, cloze, hook) with double-escaped LaTeX. Zero markdown fences, zero prose.',
+      null,
+      { maxOutputTokens: 12288, temperature: 0.4, thinkingLevel: 'medium' }
+    );
+    const arr = parseJsonRobust(raw, true);
+    const map = new Map();
+    if (Array.isArray(arr)) {
+      arr.forEach((item, idx) => {
+        if (!item || typeof item !== 'object') return;
+        const targetId = Number(item.id) || (compactInput[idx] ? compactInput[idx].id : 0);
+        if (targetId) map.set(targetId, item);
+      });
+    }
+    return map;
+  }
+
+  async function polishTopicExplanations(chapIdx, topicIdx) {
+    if (tsBusy) {
+      if (typeof showToast === 'function') showToast('⏳ एक Task अभी चल रहा है — कृपया थोड़ा रुकें।');
+      return false;
+    }
+    const session = loadSession();
+    if (!session || !session.chapters || !session.chapters[chapIdx] || !session.chapters[chapIdx].topics[topicIdx]) return false;
+    const chapter = session.chapters[chapIdx];
+    const tp = chapter.topics[topicIdx];
+    if (tp.status !== 'done') return false;
+
+    const api = window.__titanBatchApi;
+    if (!api || !api.hasKey || !api.hasKey()) {
+      if (api && api.openKeyModal) api.openKeyModal();
+      return false;
+    }
+
+    // Load this topic's questions from Vault Pack
+    const vaultId = session.vaultId || 'default';
+    let existingPacks = [];
+    if (typeof readPacksFromAnyVaultIDB === 'function') {
+      try { existingPacks = await readPacksFromAnyVaultIDB(vaultId); } catch (_) { existingPacks = []; }
+    }
+    const entry = (existingPacks || []).find(p => p && p.id === session.packId);
+    const packQs = (entry && entry.payload && Array.isArray(entry.payload.questions)) ? entry.payload.questions : [];
+    const idSet = new Set(Array.isArray(tp.qIds) ? tp.qIds.map(Number) : []);
+    let targetQs = idSet.size
+      ? packQs.filter(q => idSet.has(Number(q.id)) && isQuestionUnexplained(q))
+      : packQs.filter(q => String(q.topic || '').toLowerCase().includes(String(tp.title || '').toLowerCase().slice(0, 16)) && isQuestionUnexplained(q));
+    if (!targetQs.length) {
+      tp.explained = true;
+      saveSession(session);
+      renderSessionCard();
+      return true;
+    }
+
+    tp.status = 'running';
+    tp._stageLabel = '✨ Polishing...';
+    saveSession(session);
+    tsBusy = true;
+    tsMinimized = false;
+    tsMissionState = {
+      phaseShort: tp.title.slice(0, 14),
+      phaseTitle: `✨ Stage-2 Polish: ${tp.title}`,
+      title: `${chapter.title}`,
+      subline: `Peak-Strength Trap Diff + Desi Brain-Weld (${targetQs.length} Qs)`,
+      startedAt: Date.now(),
+      chapIdx,
+      topicIdx
+    };
+    renderSessionCard();
+    renderTsFloatingDock();
+    startTimerLoop();
+
+    try {
+      const patchMap = await polishQuestionsBatch(targetQs, `${session.subject} · ${chapter.title} · ${tp.title}`);
+      if (!patchMap.size) throw new Error('Empty Stage-2 polish result');
+      const patched = await patchPackExplanationsInVault(vaultId, session.packId, patchMap);
+      tp.status = 'done';
+      tp.explained = true;
+      delete tp._stageLabel;
+      session._lastMinedTitle = `✨ ${tp.title} (Full)`;
+      session._lastAdded = patched;
+      session._showFloatReady = !modal.classList.contains('open');
+      saveSession(session);
+      if (typeof playFeedbackSound === 'function') playFeedbackSound('correct');
+      if (typeof showToast === 'function') showToast(`✨ "${tp.title}" Full Explanations & Hooks जुड़ गए (${patched} Qs)!`);
+      return true;
+    } catch (err) {
+      tp.status = 'done';
+      delete tp._stageLabel;
+      saveSession(session);
+      if (typeof showToast === 'function') showToast('⚠️ Stage-2 Polish failed — कृपया दोबारा try करें।');
+      return false;
+    } finally {
+      tsBusy = false;
+      tsMissionState = null;
+      if (tsTick) { clearInterval(tsTick); tsTick = null; }
+      renderSessionCard();
+      renderTsFloatingDock();
+      refreshVaultPolishPill();
+    }
+  }
+
+  async function runAutoPolishAll() {
+    if (tsBusy || tsAutoChapIdx !== null || tsAutoAllActive || tsPolishAllActive || tsVaultPolishActive) return;
+    tsPolishAllActive = true;
+    tsAutoStopRequested = false;
+    await acquireSniperWakeLock();
+    renderSessionCard();
+    let consecutiveFails = 0;
+    const skippedFailedIds = new Set();
+    try {
+      while (!tsAutoStopRequested) {
+        const s = loadSession();
+        if (!s || !Array.isArray(s.chapters)) break;
+        let foundCi = -1, foundTi = -1;
+        for (let ci = 0; ci < s.chapters.length; ci++) {
+          const tps = s.chapters[ci].topics || [];
+          const ti = tps.findIndex(t => t.status === 'done' && !t.explained && !skippedFailedIds.has(t.id));
+          if (ti >= 0) { foundCi = ci; foundTi = ti; break; }
+        }
+        if (foundCi < 0) break;
+        if (s.chapters[foundCi].expanded === false) {
+          s.chapters[foundCi].expanded = true;
+          saveSession(s);
+          renderSessionCard();
+        }
+        const topicId = s.chapters[foundCi].topics[foundTi].id;
+        let ok = await polishTopicExplanations(foundCi, foundTi);
+        if (!ok && !tsAutoStopRequested) {
+          await tsSleep(getCooldownMs() * 2);
+          ok = await polishTopicExplanations(foundCi, foundTi);
+        }
+        if (ok) {
+          consecutiveFails = 0;
+          if (!tsAutoStopRequested) await tsSleep(getCooldownMs());
+        } else {
+          skippedFailedIds.add(topicId);
+          consecutiveFails++;
+          if (consecutiveFails >= 3) {
+            if (typeof showToast === 'function') showToast('⚠️ Network/Quota issue — Polish paused. सारा progress safe है!');
+            break;
+          }
+        }
+      }
+      if (!tsAutoStopRequested && typeof showToast === 'function') {
+        showToast('★ सभी Topics के Peak-Strength Explanations & Desi Hooks तैयार हैं!');
+      }
+    } finally {
+      tsPolishAllActive = false;
+      tsAutoStopRequested = false;
+      releaseSniperWakeLock();
+      renderSessionCard();
+      renderTsFloatingDock();
+      refreshVaultPolishPill();
+    }
+  }
+
+  // ============================================================================
+  // POST-LOAD VAULT POLISH PILL (#btn-ts-vault-polish inside #batch-smart-bar)
+  // ============================================================================
+  function refreshVaultPolishPill() {
+    const btn = document.getElementById('btn-ts-vault-polish');
+    const lbl = document.getElementById('ts-vault-polish-lbl');
+    if (!btn || !lbl) return;
+    const list = (typeof QUIZ_DATA !== 'undefined' && Array.isArray(QUIZ_DATA)) ? QUIZ_DATA : [];
+    const missing = list.filter(isQuestionUnexplained);
+    if (tsVaultPolishActive) {
+      btn.style.display = 'inline-flex';
+      btn.classList.add('is-polishing');
+      lbl.textContent = tsAutoStopRequested ? 'Stopping...' : `Stop (${missing.length})`;
+      return;
+    }
+    btn.classList.remove('is-polishing');
+    if (missing.length > 0) {
+      btn.style.display = 'inline-flex';
+      lbl.textContent = `Polish (${missing.length})`;
+    } else {
+      btn.style.display = 'none';
+    }
+  }
+  window.__titanRefreshVaultPolishPill = refreshVaultPolishPill;
+
+  async function runVaultPackPolish() {
+    if (tsVaultPolishActive) {
+      tsAutoStopRequested = true;
+      refreshVaultPolishPill();
+      if (typeof showToast === 'function') showToast('⏹ Current batch पूरा होते ही Polish रुक जाएगा।');
+      return;
+    }
+    if (tsBusy || tsAutoAllActive || tsAutoChapIdx !== null || tsPolishAllActive) {
+      if (typeof showToast === 'function') showToast('⏳ एक Topic Sniper task अभी चल रहा है — कृपया थोड़ा रुकें।');
+      return;
+    }
+    const api = window.__titanBatchApi;
+    if (!api || !api.hasKey || !api.hasKey()) {
+      if (api && api.openKeyModal) api.openKeyModal();
+      return;
+    }
+    const list = (typeof QUIZ_DATA !== 'undefined' && Array.isArray(QUIZ_DATA)) ? QUIZ_DATA : [];
+    const missingAll = list.filter(isQuestionUnexplained);
+    if (!missingAll.length) {
+      refreshVaultPolishPill();
+      return;
+    }
+
+    const activeVaultId = (typeof currentVaultId !== 'undefined' && currentVaultId) ? currentVaultId : 'default';
+    const activePackId = (typeof safeGetStorage === 'function' && typeof ACTIVE_CH_KEY !== 'undefined') ? safeGetStorage(ACTIVE_CH_KEY) : null;
+    const packTitle = (typeof currentPayload !== 'undefined' && currentPayload && currentPayload.chapterTitle) ? currentPayload.chapterTitle : 'Active PYQ Pack';
+
+    tsVaultPolishActive = true;
+    tsBusy = true;
+    tsAutoStopRequested = false;
+    tsMinimized = false;
+    await acquireSniperWakeLock();
+    refreshVaultPolishPill();
+
+    let consecutiveFails = 0;
+    let totalPolished = 0;
+    const CHUNK = 10;
+
+    try {
+      for (let i = 0; i < missingAll.length && !tsAutoStopRequested; i += CHUNK) {
+        const chunk = missingAll.slice(i, i + CHUNK);
+        const batchNo = Math.floor(i / CHUNK) + 1;
+        const totalBatches = Math.ceil(missingAll.length / CHUNK);
+        tsMissionState = {
+          phaseShort: `Polish ${batchNo}/${totalBatches}`,
+          phaseTitle: `✨ Polishing Q${chunk[0].id}–Q${chunk[chunk.length - 1].id}`,
+          title: packTitle,
+          subline: `Batch ${batchNo}/${totalBatches} · Peak-Strength Trap Diff + Desi Hooks`,
+          startedAt: Date.now()
+        };
+        renderTsFloatingDock();
+        startTimerLoop();
+
+        let ok = false;
+        try {
+          let patchMap = await polishQuestionsBatch(chunk, packTitle);
+          if (!patchMap.size && !tsAutoStopRequested) {
+            await tsSleep(getCooldownMs() * 2);
+            patchMap = await polishQuestionsBatch(chunk, packTitle);
+          }
+          if (patchMap.size) {
+            const patched = await patchPackExplanationsInVault(activeVaultId, activePackId, patchMap);
+            totalPolished += patched;
+            ok = true;
+          }
+        } catch (_) { ok = false; }
+
+        if (ok) {
+          consecutiveFails = 0;
+          refreshVaultPolishPill();
+          if (i + CHUNK < missingAll.length && !tsAutoStopRequested) {
+            await tsSleep(getCooldownMs());
+          }
+        } else {
+          consecutiveFails++;
+          if (consecutiveFails >= 3) {
+            if (typeof showToast === 'function') showToast('⚠️ Network/Quota issue — Polish paused. बाकी progress safe है!');
+            break;
+          }
+        }
+      }
+      if (totalPolished > 0) {
+        if (typeof playFeedbackSound === 'function') playFeedbackSound('correct');
+        if (typeof showToast === 'function') showToast(`★ ${totalPolished} Questions में Peak-Strength Explanations & Desi Hooks सेव हो गए!`);
+      }
+    } finally {
+      tsVaultPolishActive = false;
+      tsBusy = false;
+      tsAutoStopRequested = false;
+      tsMissionState = null;
+      if (tsTick) { clearInterval(tsTick); tsTick = null; }
+      releaseSniperWakeLock();
+      renderTsFloatingDock();
+      refreshVaultPolishPill();
+    }
+  }
+
+  window.__titanRunVaultPackPolish = runVaultPackPolish;
+  const vaultPolishBtnEl = document.getElementById('btn-ts-vault-polish');
+  if (vaultPolishBtnEl) vaultPolishBtnEl.addEventListener('click', runVaultPackPolish);
+  setTimeout(refreshVaultPolishPill, 400);
 
   openBtn.addEventListener('click', () => {
     tsCloseConfirmPending = false;
