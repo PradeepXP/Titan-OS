@@ -26677,10 +26677,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
           <span>Continue</span>
         </button>
-        <button type="button" class="pm-head-pill-btn" id="pm-btn-offline-tts" title="Classic Offline Revision TTS">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-          <span>Offline</span>
-        </button>
+
         <button type="button" class="pm-close-btn" id="pm-btn-close" aria-label="Close Podcast Mehfil">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
@@ -26712,35 +26709,139 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
     <div class="pm-state-box" id="pm-state-ready">
       <div class="pm-lobby-card">
         <div class="pm-lobby-avatars">
-          <svg width="58" height="58" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-            <circle cx="40" cy="40" r="36" fill="#2E1065" stroke="#C084FC" stroke-width="2"/>
-            <rect x="15" y="25" width="50" height="24" rx="12" fill="#0F172A" stroke="#A855F7" stroke-width="1.5"/>
-            <ellipse class="pm-eye" cx="30" cy="37" rx="4.5" ry="5.5" fill="#E879F9"/>
-            <ellipse class="pm-eye" cx="50" cy="37" rx="4.5" ry="5.5" fill="#E879F9"/>
-            <path d="M30 57 Q40 63 50 57" stroke="#D8B4FE" stroke-width="2.5" stroke-linecap="round"/>
-          </svg>
-          <svg width="58" height="58" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-            <circle cx="40" cy="40" r="36" fill="#451A03" stroke="#FBBF24" stroke-width="2"/>
-            <rect x="15" y="25" width="50" height="24" rx="12" fill="#0F172A" stroke="#F59E0B" stroke-width="1.5"/>
-            <ellipse class="pm-eye" cx="30" cy="37" rx="4.5" ry="5.5" fill="#FBBF24"/>
-            <ellipse class="pm-eye" cx="50" cy="37" rx="4.5" ry="5.5" fill="#FBBF24"/>
-            <path d="M30 57 Q40 63 50 57" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round"/>
-          </svg>
+          <svg width="72" height="72" viewBox="0 0 96 96" fill="none" aria-label="Sona Co-host">
+  <defs>
+    <radialGradient id="pmSonaBgL" cx="50%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#581C87"/>
+      <stop offset="65%" stop-color="#2E1065"/>
+      <stop offset="100%" stop-color="#140A29"/>
+    </radialGradient>
+    <linearGradient id="pmSonaSkinL" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FDE4CF"/>
+      <stop offset="100%" stop-color="#F2B892"/>
+    </linearGradient>
+    <linearGradient id="pmSonaHairL" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#271636"/>
+      <stop offset="100%" stop-color="#11091C"/>
+    </linearGradient>
+    <linearGradient id="pmSonaHpL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E879F9"/>
+      <stop offset="100%" stop-color="#9333EA"/>
+    </linearGradient>
+    <clipPath id="pmSonaClipL"><circle cx="48" cy="48" r="43"/></clipPath>
+  </defs>
+  <circle cx="48" cy="48" r="44" fill="url(#pmSonaBgL)" stroke="#C084FC" stroke-width="2.2"/>
+  <g clip-path="url(#pmSonaClipL)">
+    <!-- Soft Studio Rim Glow -->
+    <circle cx="48" cy="44" r="28" fill="#A855F7" fill-opacity="0.18"/>
+    <!-- Shoulders / Cozy Studio Top -->
+    <path d="M18 96 C20 75 31 69 48 69 C65 69 76 75 78 96 Z" fill="#6B21A8"/>
+    <path d="M38 69 Q48 76 58 69 L55 77 Q48 81 41 77 Z" fill="#C084FC" fill-opacity="0.35"/>
+    <!-- Flowing Back Hair -->
+    <path d="M22 44 C20 23 32 16 48 16 C64 16 76 23 74 44 C76 62 73 74 68 82 L28 82 C23 74 20 62 22 44 Z" fill="url(#pmSonaHairL)"/>
+    <!-- Neck -->
+    <rect x="42" y="59" width="12" height="12" rx="5" fill="#E8A87C"/>
+    <!-- Headphone Band -->
+    <path d="M21 48 C21 26 33 17 48 17 C63 17 75 26 75 48" stroke="url(#pmSonaHpL)" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+    <!-- Face -->
+    <ellipse cx="48" cy="45" rx="18.5" ry="20.5" fill="url(#pmSonaSkinL)"/>
+    <!-- Soft Warm Cheek Blush -->
+    <ellipse cx="36.5" cy="50" rx="3.8" ry="2.1" fill="#F472B6" fill-opacity="0.28"/>
+    <ellipse cx="59.5" cy="50" rx="3.8" ry="2.1" fill="#F472B6" fill-opacity="0.28"/>
+    <!-- Swept Front Hair Fringe -->
+    <path d="M28 42 C29 27 38 22 49 23 C60 23 67 29 68 41 C62 33 54 31 46 31 C38 31 33 35 28 42 Z" fill="url(#pmSonaHairL)"/>
+    <!-- Small Cute Bindi -->
+    <circle cx="48" cy="36.2" r="1.35" fill="#C026D3"/>
+    <!-- Expressive Eyes with Highlights -->
+    <g class="pm-eye">
+      <ellipse cx="40.5" cy="44" rx="2.9" ry="3.4" fill="#1E1B4B"/>
+      <circle cx="41.4" cy="42.8" r="1.05" fill="#FFFFFF"/>
+      <path d="M36.5 41.2 Q40.5 39 44.2 41.4" stroke="#1E1B4B" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+    </g>
+    <g class="pm-eye">
+      <ellipse cx="55.5" cy="44" rx="2.9" ry="3.4" fill="#1E1B4B"/>
+      <circle cx="56.4" cy="42.8" r="1.05" fill="#FFFFFF"/>
+      <path d="M51.8 41.4 Q55.5 39 59.5 41.2" stroke="#1E1B4B" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+    </g>
+    <!-- Subtle Nose & Warm Genuine Smile -->
+    <path d="M47.8 46.5 Q49 49.5 47.4 50.5" stroke="#C88B66" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+    <path d="M41.5 54.2 Q48 59.4 54.5 54.2" stroke="#9D174D" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+    <!-- Studio Headphone Earcups -->
+    <rect x="20" y="39" width="8.5" height="17" rx="4.2" fill="url(#pmSonaHpL)" stroke="#F5D0FE" stroke-width="1.1"/>
+    <rect x="67.5" y="39" width="8.5" height="17" rx="4.2" fill="url(#pmSonaHpL)" stroke="#F5D0FE" stroke-width="1.1"/>
+    <!-- Studio Boom Mic -->
+    <path d="M25 54 Q30 62 41 59.5" stroke="#E2E8F0" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    <circle cx="42.2" cy="59.4" r="2.2" fill="#E879F9"/>
+  </g>
+</svg>
+          <svg width="72" height="72" viewBox="0 0 96 96" fill="none" aria-label="Guru Co-host">
+  <defs>
+    <radialGradient id="pmGuruBgL" cx="50%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#78350F"/>
+      <stop offset="65%" stop-color="#3B1A08"/>
+      <stop offset="100%" stop-color="#170B04"/>
+    </radialGradient>
+    <linearGradient id="pmGuruSkinL" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#F6CEAA"/>
+      <stop offset="100%" stop-color="#DDA273"/>
+    </linearGradient>
+    <linearGradient id="pmGuruHpL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCD34D"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <clipPath id="pmGuruClipL"><circle cx="48" cy="48" r="43"/></clipPath>
+  </defs>
+  <circle cx="48" cy="48" r="44" fill="url(#pmGuruBgL)" stroke="#FBBF24" stroke-width="2.2"/>
+  <g clip-path="url(#pmGuruClipL)">
+    <circle cx="48" cy="44" r="28" fill="#F59E0B" fill-opacity="0.16"/>
+    <!-- Shoulders / Warm Studio Hoodie -->
+    <path d="M16 96 C19 74 31 68 48 68 C65 68 77 74 80 96 Z" fill="#1E293B"/>
+    <path d="M37 68 L48 79 L59 68" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <!-- Neck -->
+    <rect x="41.5" y="58" width="13" height="12" rx="5" fill="#CF9162"/>
+    <!-- Headphone Band -->
+    <path d="M21 47 C21 25 33 16 48 16 C63 16 75 25 75 47" stroke="url(#pmGuruHpL)" stroke-width="4.4" stroke-linecap="round" fill="none"/>
+    <!-- Face -->
+    <ellipse cx="48" cy="45" rx="18.5" ry="20.5" fill="url(#pmGuruSkinL)"/>
+    <!-- Styled Indian Male Hair -->
+    <path d="M29 41 C28 24 38 19 49 19 C60 19 68 25 67 41 C63 32 56 29 48 29 C39 29 33 33 29 41 Z" fill="#1C1917"/>
+    <!-- Light Friendly Beard / Stubble Contour -->
+    <path d="M31.5 51 C33 61 40 65.5 48 65.5 C56 65.5 63 61 64.5 51 C61 56 55 59.5 48 59.5 C41 59.5 35 56 31.5 51 Z" fill="#292524" fill-opacity="0.58"/>
+    <!-- Expressive Eyebrows & Warm Eyes -->
+    <path d="M35.5 39.2 Q40.5 37.2 44.5 39" stroke="#1C1917" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    <path d="M51.5 39 Q55.5 37.2 60.5 39.2" stroke="#1C1917" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    <g class="pm-eye">
+      <ellipse cx="40.5" cy="44" rx="2.8" ry="3.2" fill="#1C1917"/>
+      <circle cx="41.4" cy="42.9" r="1.0" fill="#FFFFFF"/>
+    </g>
+    <g class="pm-eye">
+      <ellipse cx="55.5" cy="44" rx="2.8" ry="3.2" fill="#1C1917"/>
+      <circle cx="56.4" cy="42.9" r="1.0" fill="#FFFFFF"/>
+    </g>
+    <!-- Nose & Confident Warm Smile -->
+    <path d="M48 46.2 Q49.2 49.4 47.6 50.4" stroke="#B57B52" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+    <path d="M41.2 54 Q48 59.2 54.8 54" stroke="#78350F" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <!-- Studio Headphone Earcups -->
+    <rect x="20" y="38.5" width="8.5" height="17" rx="4.2" fill="url(#pmGuruHpL)" stroke="#FEF3C7" stroke-width="1.1"/>
+    <rect x="67.5" y="38.5" width="8.5" height="17" rx="4.2" fill="url(#pmGuruHpL)" stroke="#FEF3C7" stroke-width="1.1"/>
+    <!-- Studio Boom Mic -->
+    <path d="M71 53.5 Q66 61.5 55 59" stroke="#E2E8F0" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    <circle cx="53.8" cy="58.9" r="2.2" fill="#FBBF24"/>
+  </g>
+</svg>
         </div>
         <h4 class="pm-lobby-title" id="pm-lobby-title">Active Batch Episode</h4>
         <div class="pm-lobby-meta" id="pm-lobby-meta">Batch 1/1 · 10 Concepts</div>
-        <p class="pm-lobby-desc">
-          <strong>Guru</strong> और <strong>Sona</strong> इस पूरे बैच के हर कॉन्सेप्ट, ट्रैप और देसी उदाहरण को आपस में असली दोस्तों की तरह कवर करेंगे। आप बस सुनें — और जब मन करे बीच में बोलें या लिखें।
-        </p>
+        <div style="font-size:0.74rem;color:rgba(226,232,240,0.62);letter-spacing:0.02em;">Guru &amp; Sona · Live Audio Studio</div>
         <div class="pm-resume-banner hidden" id="pm-resume-banner"></div>
         <div class="pm-lobby-actions">
           <button type="button" class="pm-action-btn" id="pm-btn-start">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
             <span id="pm-btn-start-label">Start Mehfil</span>
           </button>
           <button type="button" class="pm-action-btn secondary hidden" id="pm-btn-restart-fresh">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
-            <span>Start Fresh</span>
+            <span>Restart</span>
           </button>
         </div>
       </div>
@@ -26764,7 +26865,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
           <span id="pm-btn-retry-label">Reconnect &amp; Continue</span>
         </button>
         <button type="button" class="pm-action-btn blue hidden" id="pm-btn-set-key">Set Gemini API Key</button>
-        <button type="button" class="pm-action-btn secondary" id="pm-btn-fallback-tts">Offline TTS</button>
+        
       </div>
     </div>
 
@@ -26775,30 +26876,80 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
         <div class="pm-host-col sona" id="pm-col-sona">
           <div class="pm-avatar-wrap">
             <div class="pm-avatar-ring"></div>
-            <svg width="74" height="74" viewBox="0 0 80 80" fill="none" aria-label="Sona Co-host">
-              <defs>
-                <radialGradient id="pmSonaGrad" cx="50%" cy="35%" r="65%">
-                  <stop offset="0%" stop-color="#3B0764"/>
-                  <stop offset="100%" stop-color="#1E1B4B"/>
-                </radialGradient>
-              </defs>
-              <circle cx="40" cy="40" r="36" fill="url(#pmSonaGrad)" stroke="#C084FC" stroke-width="2"/>
-              <rect x="15" y="25" width="50" height="24" rx="12" fill="#0F172A" stroke="#A855F7" stroke-width="1.5"/>
-              <ellipse class="pm-eye" cx="30" cy="37" rx="4.5" ry="5.5" fill="#E879F9"/>
-              <ellipse class="pm-eye" cx="50" cy="37" rx="4.5" ry="5.5" fill="#E879F9"/>
-              <circle cx="31.5" cy="35" r="1.4" fill="#FFFFFF"/>
-              <circle cx="51.5" cy="35" r="1.4" fill="#FFFFFF"/>
-              <g fill="#D8B4FE">
-                <rect class="pm-mouth-bar" x="28" y="56" width="3" height="6" rx="1.5"/>
-                <rect class="pm-mouth-bar" x="33.5" y="54" width="3" height="10" rx="1.5"/>
-                <rect class="pm-mouth-bar" x="39" y="53" width="3" height="12" rx="1.5"/>
-                <rect class="pm-mouth-bar" x="44.5" y="54" width="3" height="10" rx="1.5"/>
-                <rect class="pm-mouth-bar" x="50" y="56" width="3" height="6" rx="1.5"/>
-              </g>
-            </svg>
+            <svg width="80" height="80" viewBox="0 0 96 96" fill="none" aria-label="Sona Co-host">
+  <defs>
+    <radialGradient id="pmSonaBgS" cx="50%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#581C87"/>
+      <stop offset="65%" stop-color="#2E1065"/>
+      <stop offset="100%" stop-color="#140A29"/>
+    </radialGradient>
+    <linearGradient id="pmSonaSkinS" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FDE4CF"/>
+      <stop offset="100%" stop-color="#F2B892"/>
+    </linearGradient>
+    <linearGradient id="pmSonaHairS" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#271636"/>
+      <stop offset="100%" stop-color="#11091C"/>
+    </linearGradient>
+    <linearGradient id="pmSonaHpS" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E879F9"/>
+      <stop offset="100%" stop-color="#9333EA"/>
+    </linearGradient>
+    <clipPath id="pmSonaClipS"><circle cx="48" cy="48" r="43"/></clipPath>
+  </defs>
+  <circle cx="48" cy="48" r="44" fill="url(#pmSonaBgS)" stroke="#C084FC" stroke-width="2.2"/>
+  <g clip-path="url(#pmSonaClipS)">
+    <!-- Soft Studio Rim Glow -->
+    <circle cx="48" cy="44" r="28" fill="#A855F7" fill-opacity="0.18"/>
+    <!-- Shoulders / Cozy Studio Top -->
+    <path d="M18 96 C20 75 31 69 48 69 C65 69 76 75 78 96 Z" fill="#6B21A8"/>
+    <path d="M38 69 Q48 76 58 69 L55 77 Q48 81 41 77 Z" fill="#C084FC" fill-opacity="0.35"/>
+    <!-- Flowing Back Hair -->
+    <path d="M22 44 C20 23 32 16 48 16 C64 16 76 23 74 44 C76 62 73 74 68 82 L28 82 C23 74 20 62 22 44 Z" fill="url(#pmSonaHairS)"/>
+    <!-- Neck -->
+    <rect x="42" y="59" width="12" height="12" rx="5" fill="#E8A87C"/>
+    <!-- Headphone Band -->
+    <path d="M21 48 C21 26 33 17 48 17 C63 17 75 26 75 48" stroke="url(#pmSonaHpS)" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+    <!-- Face -->
+    <ellipse cx="48" cy="45" rx="18.5" ry="20.5" fill="url(#pmSonaSkinS)"/>
+    <!-- Soft Warm Cheek Blush -->
+    <ellipse cx="36.5" cy="50" rx="3.8" ry="2.1" fill="#F472B6" fill-opacity="0.28"/>
+    <ellipse cx="59.5" cy="50" rx="3.8" ry="2.1" fill="#F472B6" fill-opacity="0.28"/>
+    <!-- Swept Front Hair Fringe -->
+    <path d="M28 42 C29 27 38 22 49 23 C60 23 67 29 68 41 C62 33 54 31 46 31 C38 31 33 35 28 42 Z" fill="url(#pmSonaHairS)"/>
+    <!-- Small Cute Bindi -->
+    <circle cx="48" cy="36.2" r="1.35" fill="#C026D3"/>
+    <!-- Expressive Eyes with Highlights -->
+    <g class="pm-eye">
+      <ellipse cx="40.5" cy="44" rx="2.9" ry="3.4" fill="#1E1B4B"/>
+      <circle cx="41.4" cy="42.8" r="1.05" fill="#FFFFFF"/>
+      <path d="M36.5 41.2 Q40.5 39 44.2 41.4" stroke="#1E1B4B" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+    </g>
+    <g class="pm-eye">
+      <ellipse cx="55.5" cy="44" rx="2.9" ry="3.4" fill="#1E1B4B"/>
+      <circle cx="56.4" cy="42.8" r="1.05" fill="#FFFFFF"/>
+      <path d="M51.8 41.4 Q55.5 39 59.5 41.2" stroke="#1E1B4B" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+    </g>
+    <!-- Subtle Nose & Warm Genuine Smile -->
+    <path d="M47.8 46.5 Q49 49.5 47.4 50.5" stroke="#C88B66" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+    <path d="M41.5 54.2 Q48 59.4 54.5 54.2" stroke="#9D174D" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+    <!-- Studio Headphone Earcups -->
+    <rect x="20" y="39" width="8.5" height="17" rx="4.2" fill="url(#pmSonaHpS)" stroke="#F5D0FE" stroke-width="1.1"/>
+    <rect x="67.5" y="39" width="8.5" height="17" rx="4.2" fill="url(#pmSonaHpS)" stroke="#F5D0FE" stroke-width="1.1"/>
+    <!-- Studio Boom Mic -->
+    <path d="M25 54 Q30 62 41 59.5" stroke="#E2E8F0" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    <circle cx="42.2" cy="59.4" r="2.2" fill="#E879F9"/>
+  </g>
+</svg>
           </div>
           <div class="pm-host-name">Sona</div>
-          <div class="pm-host-tag">Co-Host · Kore</div>
+          <svg width="34" height="12" viewBox="0 0 34 12" fill="#D8B4FE" aria-hidden="true">
+            <rect class="pm-mouth-bar" x="3" y="3" width="3" height="6" rx="1.5"/>
+            <rect class="pm-mouth-bar" x="9" y="2" width="3" height="8" rx="1.5"/>
+            <rect class="pm-mouth-bar" x="15" y="1" width="3" height="10" rx="1.5"/>
+            <rect class="pm-mouth-bar" x="21" y="2" width="3" height="8" rx="1.5"/>
+            <rect class="pm-mouth-bar" x="27" y="3" width="3" height="6" rx="1.5"/>
+          </svg>
         </div>
 
         <!-- Center: User Interactive Mic -->
@@ -26816,30 +26967,70 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
         <div class="pm-host-col guru" id="pm-col-guru">
           <div class="pm-avatar-wrap">
             <div class="pm-avatar-ring"></div>
-            <svg width="74" height="74" viewBox="0 0 80 80" fill="none" aria-label="Guru Co-host">
-              <defs>
-                <radialGradient id="pmGuruGrad" cx="50%" cy="35%" r="65%">
-                  <stop offset="0%" stop-color="#451A03"/>
-                  <stop offset="100%" stop-color="#1C1917"/>
-                </radialGradient>
-              </defs>
-              <circle cx="40" cy="40" r="36" fill="url(#pmGuruGrad)" stroke="#FBBF24" stroke-width="2"/>
-              <rect x="15" y="25" width="50" height="24" rx="12" fill="#0F172A" stroke="#F59E0B" stroke-width="1.5"/>
-              <ellipse class="pm-eye" cx="30" cy="37" rx="4.5" ry="5.5" fill="#FBBF24"/>
-              <ellipse class="pm-eye" cx="50" cy="37" rx="4.5" ry="5.5" fill="#FBBF24"/>
-              <circle cx="31.5" cy="35" r="1.4" fill="#FFFFFF"/>
-              <circle cx="51.5" cy="35" r="1.4" fill="#FFFFFF"/>
-              <g fill="#FDE68A">
-                <rect class="pm-mouth-bar" x="28" y="56" width="3" height="6" rx="1.5"/>
-                <rect class="pm-mouth-bar" x="33.5" y="54" width="3" height="10" rx="1.5"/>
-                <rect class="pm-mouth-bar" x="39" y="53" width="3" height="12" rx="1.5"/>
-                <rect class="pm-mouth-bar" x="44.5" y="54" width="3" height="10" rx="1.5"/>
-                <rect class="pm-mouth-bar" x="50" y="56" width="3" height="6" rx="1.5"/>
-              </g>
-            </svg>
+            <svg width="80" height="80" viewBox="0 0 96 96" fill="none" aria-label="Guru Co-host">
+  <defs>
+    <radialGradient id="pmGuruBgS" cx="50%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#78350F"/>
+      <stop offset="65%" stop-color="#3B1A08"/>
+      <stop offset="100%" stop-color="#170B04"/>
+    </radialGradient>
+    <linearGradient id="pmGuruSkinS" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#F6CEAA"/>
+      <stop offset="100%" stop-color="#DDA273"/>
+    </linearGradient>
+    <linearGradient id="pmGuruHpS" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCD34D"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <clipPath id="pmGuruClipS"><circle cx="48" cy="48" r="43"/></clipPath>
+  </defs>
+  <circle cx="48" cy="48" r="44" fill="url(#pmGuruBgS)" stroke="#FBBF24" stroke-width="2.2"/>
+  <g clip-path="url(#pmGuruClipS)">
+    <circle cx="48" cy="44" r="28" fill="#F59E0B" fill-opacity="0.16"/>
+    <!-- Shoulders / Warm Studio Hoodie -->
+    <path d="M16 96 C19 74 31 68 48 68 C65 68 77 74 80 96 Z" fill="#1E293B"/>
+    <path d="M37 68 L48 79 L59 68" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <!-- Neck -->
+    <rect x="41.5" y="58" width="13" height="12" rx="5" fill="#CF9162"/>
+    <!-- Headphone Band -->
+    <path d="M21 47 C21 25 33 16 48 16 C63 16 75 25 75 47" stroke="url(#pmGuruHpS)" stroke-width="4.4" stroke-linecap="round" fill="none"/>
+    <!-- Face -->
+    <ellipse cx="48" cy="45" rx="18.5" ry="20.5" fill="url(#pmGuruSkinS)"/>
+    <!-- Styled Indian Male Hair -->
+    <path d="M29 41 C28 24 38 19 49 19 C60 19 68 25 67 41 C63 32 56 29 48 29 C39 29 33 33 29 41 Z" fill="#1C1917"/>
+    <!-- Light Friendly Beard / Stubble Contour -->
+    <path d="M31.5 51 C33 61 40 65.5 48 65.5 C56 65.5 63 61 64.5 51 C61 56 55 59.5 48 59.5 C41 59.5 35 56 31.5 51 Z" fill="#292524" fill-opacity="0.58"/>
+    <!-- Expressive Eyebrows & Warm Eyes -->
+    <path d="M35.5 39.2 Q40.5 37.2 44.5 39" stroke="#1C1917" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    <path d="M51.5 39 Q55.5 37.2 60.5 39.2" stroke="#1C1917" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    <g class="pm-eye">
+      <ellipse cx="40.5" cy="44" rx="2.8" ry="3.2" fill="#1C1917"/>
+      <circle cx="41.4" cy="42.9" r="1.0" fill="#FFFFFF"/>
+    </g>
+    <g class="pm-eye">
+      <ellipse cx="55.5" cy="44" rx="2.8" ry="3.2" fill="#1C1917"/>
+      <circle cx="56.4" cy="42.9" r="1.0" fill="#FFFFFF"/>
+    </g>
+    <!-- Nose & Confident Warm Smile -->
+    <path d="M48 46.2 Q49.2 49.4 47.6 50.4" stroke="#B57B52" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+    <path d="M41.2 54 Q48 59.2 54.8 54" stroke="#78350F" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <!-- Studio Headphone Earcups -->
+    <rect x="20" y="38.5" width="8.5" height="17" rx="4.2" fill="url(#pmGuruHpS)" stroke="#FEF3C7" stroke-width="1.1"/>
+    <rect x="67.5" y="38.5" width="8.5" height="17" rx="4.2" fill="url(#pmGuruHpS)" stroke="#FEF3C7" stroke-width="1.1"/>
+    <!-- Studio Boom Mic -->
+    <path d="M71 53.5 Q66 61.5 55 59" stroke="#E2E8F0" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    <circle cx="53.8" cy="58.9" r="2.2" fill="#FBBF24"/>
+  </g>
+</svg>
           </div>
           <div class="pm-host-name">Guru</div>
-          <div class="pm-host-tag">Co-Host · Fenrir</div>
+          <svg width="34" height="12" viewBox="0 0 34 12" fill="#FDE68A" aria-hidden="true">
+            <rect class="pm-mouth-bar" x="3" y="3" width="3" height="6" rx="1.5"/>
+            <rect class="pm-mouth-bar" x="9" y="2" width="3" height="8" rx="1.5"/>
+            <rect class="pm-mouth-bar" x="15" y="1" width="3" height="10" rx="1.5"/>
+            <rect class="pm-mouth-bar" x="21" y="2" width="3" height="8" rx="1.5"/>
+            <rect class="pm-mouth-bar" x="27" y="3" width="3" height="6" rx="1.5"/>
+          </svg>
         </div>
       </div>
 
@@ -26852,13 +27043,13 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
             <ellipse cx="24" cy="19" rx="3.2" ry="6.2" fill="#6EE7B7"/>
             <ellipse cx="56" cy="19" rx="3.2" ry="6.2" fill="#6EE7B7"/>
           </svg>
-          <div>गुरु और सोना अभी शुरू कर रहे हैं — आराम से सुनें।</div>
+          <div>Live Audio Studio</div>
         </div>
       </div>
 
       <!-- Bottom Glassmorphic Pill Input Dock -->
       <form class="pm-dock" id="pm-chat-form" autocomplete="off">
-        <input type="text" class="pm-input" id="pm-chat-input" placeholder="कोई डाउट आए तो बीच में यहाँ लिखें या माइक दबाएँ..." />
+        <input type="text" class="pm-input" id="pm-chat-input" placeholder="Ask a doubt or interrupt..." />
         <button type="submit" class="pm-send-btn" id="pm-btn-send">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
           <span>Send</span>
@@ -26907,11 +27098,9 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
 
   const btnClose = document.getElementById('pm-btn-close');
   const btnLiveReconnect = document.getElementById('pm-btn-live-reconnect');
-  const btnOfflineTts = document.getElementById('pm-btn-offline-tts');
   const btnSetKey = document.getElementById('pm-btn-set-key');
   const btnRetry = document.getElementById('pm-btn-retry');
   const btnRetryLabel = document.getElementById('pm-btn-retry-label');
-  const btnFallbackTts = document.getElementById('pm-btn-fallback-tts');
   const scopeBtns = document.querySelectorAll('.pm-scope-pill');
 
   if (!modal) return;
@@ -26959,6 +27148,9 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
   // Mobile-Safe Web Audio Playback Engine (Native Hardware Sample Rate)
   let playCtx = null;
   let nextStartTime = 0;
+  let lastQueuedSpeaker = null;
+  let wrapPhase = 0; // 0=covering, 1=ask-doubts, 2=final-goodbye -> auto-stop
+  let autoCloseTimer = null;
   const activeSources = new Set();
 
   // Mic Input Engine (16kHz Int16 PCM)
@@ -27008,7 +27200,13 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
       src.buffer = audioBuf;
       src.connect(ctx.destination);
       const now = ctx.currentTime;
-      const startAt = Math.max(now + 0.015, nextStartTime);
+      // Tight NotebookLM-style conversational handoff: trim 140ms of trailing dead-air when speaker switches
+      let targetStart = nextStartTime;
+      if (lastQueuedSpeaker && lastQueuedSpeaker !== speaker && targetStart > now + 0.16) {
+        targetStart = Math.max(now + 0.01, targetStart - 0.14);
+      }
+      lastQueuedSpeaker = speaker;
+      const startAt = Math.max(now + 0.006, targetStart);
       src.start(startAt);
       nextStartTime = startAt + audioBuf.duration;
       activeSources.add(src);
@@ -27308,7 +27506,7 @@ ${remainingBlock}
 
 ULTRA-HUMANIZED REALISM & AUTONOMOUS FLOW RULES:
 1. ZERO SMALL TALK ON START: Do NOT ask "आप कैसे हो?", "खाना खाया?", or generic filler greetings. Open like two real, sharp best friends sitting in a cozy studio who immediately smile and dive straight into today's topic ("चलो आ गए, आराम से बैठो — आज ये सारे कॉन्सेप्ट्स ऐसे खोलते हैं कि सीधे दिमाग में छप जाएं...").
-2. ZERO REPETITIVE CATCHPHRASES (NO तकिया कलाम): Never repeat the same opening phrase every turn. Speak with natural human variety — genuine curiosity, occasional brief chuckle, crisp 1-line reactions ("हाँ, ये पॉइंट बहुत लोग मिस कर देते हैं!"), relatable everyday Indian analogies (चाय की टपरी, गाँव का घर, सड़क-पुल, क्रिकेट, रोज़मर्रा के किस्से) woven organically into exam-accurate facts, IS codes, and formulas.
+2. NOTEBOOKLM-GRADE VOCAL REALISM & ZERO CATCHPHRASE CLICHÉ: Sound 100% like two real, witty, deeply knowledgeable Indian friends recording an unscripted live podcast — natural soft laughs, genuine surprise ("ओह! रुक जाओ, ये बड़ा खतरनाक ट्विस्ट है!"), warm breaths, occasional brief 1-sentence playful reactions before expanding, and varied turn lengths (mix crisp 1–2 sentence reactions with vivid 3-sentence everyday Indian stories/analogies). NEVER repeat the same opening catchphrase (तकिया कलाम) every turn. Respond IMMEDIATELY and concisely with zero rambling filler so the conversation feels electric and alive.
 3. AUTONOMOUS END-TO-END COVERAGE: Even if the listener stays completely silent, YOU TWO must drive the entire episode forward smoothly from the first uncovered concept all the way to the very last one! After explaining a concept (meaning + exact value/IS code + examiner trap + everyday analogy), naturally bridge to the next concept ("अच्छा इसी से जुड़ी एक और दिलचस्प बात...") and pass the flow to your partner.
 4. NATURAL FINALE: Only AFTER every single concept above has been covered, do a warm brief wrap-up and ask the listener if any doubt or question is still left on their mind.
 5. STRICT ZERO META-LEAK: Incoming messages use internal routing tags like [USER]: or [CO-HOST GURU]: / [CO-HOST SONA]: — NEVER speak the words "User", "Co-host", "AI", "Batch", "Question number", "Concept 3", "Reconnect", "Token", or "Memory" out loud! Address each other naturally as "गुरु" and "सोना", and address the listener warmly as a close friend.
@@ -27323,7 +27521,6 @@ ULTRA-HUMANIZED REALISM & AUTONOMOUS FLOW RULES:
     if (stateConnected) stateConnected.classList.toggle('hidden', mode !== 'connected');
     if (progressStrip) progressStrip.classList.toggle('hidden', mode !== 'connected');
     if (btnLiveReconnect) btnLiveReconnect.classList.toggle('hidden', mode !== 'connected');
-    if (btnOfflineTts) btnOfflineTts.classList.toggle('hidden', mode === 'connected');
     if (liveText) {
       liveText.textContent = mode === 'connected' ? 'LIVE'
         : (mode === 'connecting' ? 'Joining'
@@ -27436,12 +27633,15 @@ ULTRA-HUMANIZED REALISM & AUTONOMOUS FLOW RULES:
           setUiState('connected');
           renderProgressStrip();
           const doneCount = episodeMem ? episodeMem.coveredIndices.length : 0;
+          const allDone = activeCtx.count > 0 && doneCount >= activeCtx.count;
           const isResume = doneCount > 0 && doneCount < activeCtx.count;
           const firstUncovered = activeCtx.items.find(it => !episodeMem.coveredIndices.includes(it.idx)) || activeCtx.items[0];
 
-          const kickoff = isResume
-            ? `[USER]: चलो वहीं से आगे बढ़ते हैं। (Internal: Pick up smoothly and naturally right into "${firstUncovered.topic}" without ever mentioning disconnecting, resuming, or numbers. 2–3 crisp natural sentences, then hand off to Sona.)`
-            : `[USER]: चलो शुरू करते हैं! (Internal: Skip small talk completely. Open warmly like two close friends starting a rich podcast episode on "${activeCtx.chapterTitle}" and dive straight into the first concept "${firstUncovered ? firstUncovered.topic : activeCtx.chapterTitle}" in 2–3 crisp natural sentences, then pass naturally to Sona.)`;
+          const kickoff = allDone
+            ? `[USER]: एक डाउट पूछना है। (Internal: All concepts were already covered. Warmly invite the listener in 1 short friendly sentence to ask their doubt, then pause and wait.)`
+            : (isResume
+              ? `[USER]: चलो वहीं से आगे बढ़ते हैं। (Internal: Pick up smoothly and naturally right into "${firstUncovered.topic}" without ever mentioning disconnecting, resuming, or numbers. 2–3 crisp natural sentences, then hand off to Sona.)`
+              : `[USER]: चलो शुरू करते हैं! (Internal: Skip small talk completely. Open warmly like two close friends starting a rich podcast episode on "${activeCtx.chapterTitle}" and dive straight into the first concept "${firstUncovered ? firstUncovered.topic : activeCtx.chapterTitle}" in 2–3 crisp natural sentences, then pass naturally to Sona.)`);
 
           activeAI = 'male';
           lastMaleActivity = Date.now();
@@ -27469,6 +27669,8 @@ ULTRA-HUMANIZED REALISM & AUTONOMOUS FLOW RULES:
       if (sc.interrupted) {
         if (role === 'male') maleInterrupted = true;
         else femaleInterrupted = true;
+        if (wrapPhase >= 2) wrapPhase = 1;
+        if (autoCloseTimer) { clearTimeout(autoCloseTimer); autoCloseTimer = null; }
         stopAllAudioPlayback();
         setSpeakingVisual(null);
       }
@@ -27513,19 +27715,48 @@ ULTRA-HUMANIZED REALISM & AUTONOMOUS FLOW RULES:
         appendTranscript(role, bufText);
         updateCoverageFromSpeech(bufText);
 
-        // SAFEGUARD 5: Normal Co-Host Turn Handoff
+        // SAFEGUARD 5: Normal Co-Host Turn Handoff + Clean Auto-Shutdown After Full Batch Goodbye
         const nextRole = role === 'male' ? 'female' : 'male';
         const speakerTag = role === 'male' ? 'GURU' : 'SONA';
+        const remainingCount = activeCtx.items.length - episodeMem.coveredIndices.length;
+
+        // If wrapPhase === 2, both hosts have now wrapped up & said goodbye -> gracefully auto-stop!
+        if (wrapPhase >= 2) {
+          clearWatchdog();
+          const waitMs = playCtx ? Math.max(800, Math.ceil((nextStartTime - playCtx.currentTime) * 1000) + 600) : 1000;
+          if (autoCloseTimer) clearTimeout(autoCloseTimer);
+          autoCloseTimer = setTimeout(() => {
+            if (myGen !== sessionGen) return;
+            teardownSessions();
+            if (errorTitle) errorTitle.textContent = 'Episode Complete';
+            if (errorDesc) errorDesc.textContent = `सभी ${activeCtx.count} कॉन्सेप्ट्स पूरे हो गए। कोई डाउट पूछना हो तो नीचे Continue दबाएँ।`;
+            if (btnRetryLabel) btnRetryLabel.textContent = 'Ask a Doubt / Continue';
+            if (liveText) liveText.textContent = 'Done';
+            setUiState('error');
+          }, waitMs);
+          return;
+        }
+
         activeAI = nextRole;
         const partnerWs = nextRole === 'male' ? maleWs : femaleWs;
         if (nextRole === 'male') lastMaleActivity = Date.now();
         else lastFemaleActivity = Date.now();
 
-        const remainingCount = activeCtx.items.length - episodeMem.coveredIndices.length;
-        const nextUncovered = activeCtx.items.find(it => !episodeMem.coveredIndices.includes(it.idx));
-        const flowHint = remainingCount === 0
-          ? `\n[INTERNAL FLOW]: All concepts are now covered. Give a warm brief closing thought and gently ask the listener if any doubt or question is still left on their mind, then pause naturally for them.`
-          : (nextUncovered ? `\n[INTERNAL FLOW]: React naturally to ${speakerTag} and keep progressing smoothly toward "${nextUncovered.topic}" (do not speak meta words).` : '');
+        let flowHint = '';
+        if (remainingCount === 0) {
+          if (wrapPhase === 0) {
+            wrapPhase = 1;
+            flowHint = `\n[INTERNAL FLOW]: All concepts are now complete. Warmly ask the listener if any doubt or question is still left on their mind, and share a brief friendly closing thought with your partner (2 natural sentences).`;
+          } else {
+            wrapPhase = 2;
+            flowHint = `\n[INTERNAL FLOW]: Give a short, warm, natural goodbye (1–2 sentences) wrapping up the episode cleanly. Do not start any new topic.`;
+          }
+        } else {
+          const nextUncovered = activeCtx.items.find(it => !episodeMem.coveredIndices.includes(it.idx));
+          if (nextUncovered) {
+            flowHint = `\n[INTERNAL FLOW]: React immediately and naturally to ${speakerTag} (varied human expression, no catchphrase cliché) and weave smoothly into "${nextUncovered.topic}" without meta words.`;
+          }
+        }
 
         sendJson(partnerWs, {
           clientContent: {
@@ -27582,6 +27813,8 @@ ULTRA-HUMANIZED REALISM & AUTONOMOUS FLOW RULES:
     try {
       ensurePlayCtx();
       clearWatchdog();
+      if (wrapPhase >= 2) wrapPhase = 1;
+      if (autoCloseTimer) { clearTimeout(autoCloseTimer); autoCloseTimer = null; }
       micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
       const AC = window.AudioContext || window.webkitAudioContext;
       micCtx = new AC();
@@ -27625,6 +27858,9 @@ ULTRA-HUMANIZED REALISM & AUTONOMOUS FLOW RULES:
     femaleInterrupted = false;
     emptyTurns = 0;
     turnsSinceAdvance = 0;
+    wrapPhase = 0;
+    lastQueuedSpeaker = null;
+    if (autoCloseTimer) { clearTimeout(autoCloseTimer); autoCloseTimer = null; }
     try { if (maleWs) { maleWs.onclose = null; maleWs.onerror = null; maleWs.onmessage = null; maleWs.close(); } } catch (e) {}
     try { if (femaleWs) { femaleWs.onclose = null; femaleWs.onerror = null; femaleWs.onmessage = null; femaleWs.close(); } } catch (e) {}
     maleWs = null;
@@ -27646,7 +27882,7 @@ ULTRA-HUMANIZED REALISM & AUTONOMOUS FLOW RULES:
 
     if (!apiKey) {
       if (errorTitle) errorTitle.textContent = 'Gemini API Key आवश्यक है';
-      if (errorDesc) errorDesc.textContent = 'Guru और Sona की लाइव ड्यूल-AI वॉयस महफ़िल चलाने के लिए पहले अपनी Gemini API Key सेट करें, या Offline TTS सुनें।';
+      if (errorDesc) errorDesc.textContent = 'Guru और Sona की लाइव ड्यूल-AI वॉयस महफ़िल चलाने के लिए पहले अपनी Gemini API Key सेट करें।';
       if (btnSetKey) btnSetKey.classList.remove('hidden');
       if (btnRetryLabel) btnRetryLabel.textContent = 'Retry';
       setUiState('error');
@@ -27713,7 +27949,7 @@ ULTRA-HUMANIZED REALISM & AUTONOMOUS FLOW RULES:
         if (errorTitle) errorTitle.textContent = 'कनेक्शन रुक गया — मेमोरी सुरक्षित है';
         if (errorDesc) errorDesc.textContent = saved > 0
           ? `${saved}/${activeCtx.count} कॉन्सेप्ट्स याद हैं। Reconnect दबाते ही गुरु और सोना ठीक वहीं से आगे बढ़ेंगे।`
-          : 'कृपया इंटरनेट या API Key जांचकर Reconnect करें, या Offline TTS सुनें।';
+          : 'कृपया इंटरनेट या API Key जांचकर Reconnect करें।';
         if (btnRetryLabel) btnRetryLabel.textContent = saved > 0 ? `Reconnect & Continue (#${saved + 1})` : 'Reconnect';
         setUiState('error');
       };
@@ -27772,17 +28008,9 @@ ULTRA-HUMANIZED REALISM & AUTONOMOUS FLOW RULES:
     }
   }
 
-  function openOfflineTtsFallback() {
-    closePodcastMehfil(true);
-    const oldPodModal = document.getElementById('podcast-modal');
-    if (oldPodModal) oldPodModal.classList.add('open');
-  }
-
   // Wire triggers
   if (fabBtn) fabBtn.addEventListener('click', () => openPodcastMehfil('batch'));
   if (btnClose) btnClose.addEventListener('click', closePodcastMehfil);
-  if (btnOfflineTts) btnOfflineTts.addEventListener('click', openOfflineTtsFallback);
-  if (btnFallbackTts) btnFallbackTts.addEventListener('click', openOfflineTtsFallback);
 
   if (btnStart) btnStart.addEventListener('click', () => connectDualLiveSessions(0, false));
   if (btnRestartFresh) btnRestartFresh.addEventListener('click', () => {
@@ -27821,6 +28049,8 @@ ULTRA-HUMANIZED REALISM & AUTONOMOUS FLOW RULES:
       appendTranscript('user', txt);
       stopAllAudioPlayback();
       emptyTurns = 0;
+      if (wrapPhase > 0) wrapPhase = 1;
+      if (autoCloseTimer) { clearTimeout(autoCloseTimer); autoCloseTimer = null; }
       const target = getActiveWs();
       if (activeAI === 'male') lastMaleActivity = Date.now();
       else lastFemaleActivity = Date.now();
