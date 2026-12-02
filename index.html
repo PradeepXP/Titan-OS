@@ -18728,15 +18728,44 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     for (let i = 0; i < models.length; i++) {
       const m = models[i];
       try {
-        const resp = await pgFetchGemini(`models/${m}:generateContent`, cleanKey, {
+        const reqThinkingLvl = (genOpts && genOpts.thinkingLevel) ? String(genOpts.thinkingLevel).toLowerCase() : '';
+        const buildGenCfg = (skipThinking) => {
+          const base = {
+            temperature: (genOpts && typeof genOpts.temperature === 'number') ? genOpts.temperature : 0.45,
+            maxOutputTokens: (genOpts && genOpts.maxOutputTokens) ? genOpts.maxOutputTokens : 8192
+          };
+          if (skipThinking) return base;
+          if (/^gemini-(?:3|4)/i.test(m)) {
+            base.thinkingConfig = { thinkingLevel: reqThinkingLvl || 'low' };
+          } else if (/^gemini-2\.5/i.test(m) && reqThinkingLvl) {
+            const bMap = { high: 8192, medium: 4096, low: 1024 };
+            base.thinkingConfig = { thinkingBudget: bMap[reqThinkingLvl] || 2048 };
+          }
+          return base;
+        };
+        let resp = await pgFetchGemini(`models/${m}:generateContent`, cleanKey, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: systemInstruction }] },
             contents: contents,
-            generationConfig: Object.assign({ temperature: (genOpts && typeof genOpts.temperature === 'number') ? genOpts.temperature : 0.45, maxOutputTokens: (genOpts && genOpts.maxOutputTokens) ? genOpts.maxOutputTokens : 8192 }, /^gemini-4/i.test(m) ? { thinkingConfig: { thinkingLevel: (genOpts && genOpts.thinkingLevel) ? genOpts.thinkingLevel : 'low' } } : {})
+            generationConfig: buildGenCfg(false)
           })
         });
+        if (!resp.ok && resp.status === 400 && (reqThinkingLvl || /^gemini-(?:3|4)/i.test(m))) {
+          const peekErr = await pgParseApiError(resp.clone());
+          if (/thinkingConfig|thinkingLevel|thinkingBudget/i.test(peekErr)) {
+            resp = await pgFetchGemini(`models/${m}:generateContent`, cleanKey, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                systemInstruction: { parts: [{ text: systemInstruction }] },
+                contents: contents,
+                generationConfig: buildGenCfg(true)
+              })
+            });
+          }
+        }
         if (!resp.ok) {
           const errMsg = await pgParseApiError(resp);
           const sugM = errMsg.match(/use\s+models\/([a-z0-9._-]+)/i);
@@ -26029,7 +26058,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
 
         return `<div class="tsl-topic-row ${statusCls}">
           <div class="tsl-topic-info">
-            <div class="tsl-topic-name">${esc(tp.title)}</div>
+            <div class="tsl-topic-name">${esc(tp.title)}${tp.weight === 'high' ? ' <span title="High-Yield Exam Hotspot" style="font-size:0.72rem;color:#F59E0B;">🔥</span>' : ''}</div>
             ${tp.focus ? `<div class="tsl-topic-focus">${esc(tp.focus)}</div>` : ''}
           </div>
           <div class="tsl-topic-actions">${actionHtml}</div>
@@ -26394,6 +26423,19 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
     if (si >= 0 && ei > si) {
       try { return JSON.parse(txt.slice(si, ei + 1)); } catch (_) {}
     }
+    if (!wantArray && si >= 0 && txt.indexOf('"chapters"') >= 0) {
+      let cut = txt.lastIndexOf('}');
+      while (cut > si) {
+        const sub = txt.slice(si, cut + 1);
+        for (const suffix of [']}]}', ']}', '}]}']) {
+          try {
+            const obj = JSON.parse(sub + suffix);
+            if (obj && Array.isArray(obj.chapters) && obj.chapters.length) return obj;
+          } catch (_) {}
+        }
+        cut = txt.lastIndexOf('}', cut - 1);
+      }
+    }
     throw new Error('Invalid JSON');
   }
 
@@ -26548,35 +26590,41 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
     tsBusy = true;
     tsMinimized = false;
     tsMissionState = {
-      phaseShort: 'Ladder',
-      phaseTitle: 'Building Hierarchical Syllabus Ladder...',
+      phaseShort: 'Deep Scan',
+      phaseTitle: 'Deep Cross-Exam Syllabus Radar...',
       title: packTitle,
-      subline: `Mapping Chapters & Micro-Topics (${curYear - 1}–${curYear} Exam Syllabus)`,
+      subline: `Scanning ${curYear - 2}–${curYear} PYQ Mutations & Zero-Omission Topics`,
       startedAt: Date.now()
     };
     renderTsFloatingDock();
     startTimerLoop();
 
     try {
-      const mapPrompt = `You are an Elite Indian Competitive Exam Syllabus Ladder Architect (${curYear - 1}–${curYear} Latest Syllabus).
+      const mapPrompt = `You are a Ruthless, Zero-Laziness Indian Competitive Exam Syllabus Forensic Auditor (${curYear - 2}–${curYear} Cross-Exam PYQ Radar).
 User Input:
 - Subject: "${subject}"
-- Chapter / Topic: "${topic || '(Not specified — full Subject requested)'}"
+- Chapter / Topic: "${topic || '(Not specified — FULL exhaustive Subject syllabus requested)'}"
 - Exam Category: ${category}
-- Target Exam: ${exam || 'All-India One-Day Competitive Exams (SSC JE, RRB JE, UPPCL, DDA, State AE/JE, SSC CGL)'}
+- Target Exam: ${exam || 'All-India One-Day & Technical Exams (SSC JE, RRB JE, UPPCL, DDA, DSSSB, State AE/JE, SSC CGL, NTPC, UPSC/State PCS, GATE/ESE)'}
 - Stage/Tier: ${stage}
 
-STRICT DESCENDING GRANULARITY LAW (STOP AT TOPIC LEVEL — NO OVER-SPLITTING!):
+ANTI-LAZINESS & ZERO-OMISSION CROSS-EXAM AUDIT PROTOCOL:
+Before outputting JSON, mentally audit EVERY standard textbook unit, IS Code / Constitutional Article / NCERT section, AND cross-exam PYQ mutations from ${curYear - 2} to ${curYear} (how questions asked in State AE/JE, SSC CGL, RRB, GATE, or UPSC migrate into ${curYear} exams).
+- NEVER take shortcuts, NEVER skip "minor" chapters that silently drop 1–2 surprise marks every year, and NEVER lazily merge 3–4 distinct testable concepts into 1 vague mega-topic!
+- Every topic node must be sharp enough to generate 10–12 rock-solid PYQs with zero filler, yet exhaustive enough that completing the ladder leaves ZERO syllabus blind spots.
+- Mark high-frequency exam-hall hotspot topics with "weight": "high" and supporting topics with "weight": "med".
+
+STRICT DESCENDING GRANULARITY LAW (STOP AT TOPIC LEVEL):
 1. If user gave a BROAD SUBJECT (Chapter/Topic is empty, OR Chapter/Topic is itself a broad subject):
    - Set "depth": "subject".
-   - Break the Subject down into its REAL Chapters (5 to 16 chapters in logical study sequence).
-   - Inside EACH Chapter, list its crisp Micro-Topics (3 to 6 high-yield topics per chapter).
-2. If user gave a CHAPTER (e.g., "Cement", "Shear & Bond", "Human Digestive System", "Parliament"):
+   - Map EVERY real syllabus Chapter in logical study sequence (do NOT cap artificially — cover all real chapters, typically 8 to 24 chapters for a full subject).
+   - Inside EACH Chapter, map EVERY testable Micro-Topic (typically 4 to 10 crisp topics per chapter — zero skipped clauses, tests, exceptions, or numericals).
+2. If user gave a CHAPTER (e.g., "Cement", "Shear & Bond", "Human Digestive System", "Parliament", "Soil Classification"):
    - Set "depth": "chapter".
-   - Return 1 chapter named after that Chapter, containing 4 to 10 crisp Micro-Topics inside it.
+   - Return 1 chapter named after that Chapter, containing ALL distinct testable Micro-Topics inside it (typically 6 to 16 crisp topics — do NOT lump multiple tests/tables/rules together).
 3. If user gave a SINGLE SPECIFIC MICRO-TOPIC (e.g., "Vicat Apparatus", "Slump Test", "Mitosis"):
    - Set "depth": "topic".
-   - Return 1 chapter containing ONLY 1 to 2 laser-focused topic nodes (STOP at topic level, zero artificial bloat).
+   - Return 1 chapter containing ONLY 1 to 3 laser-focused topic nodes (STOP cleanly at topic level, zero artificial bloat).
 
 Return STRICT JSON ONLY (no markdown fences, no prose):
 {
@@ -26585,26 +26633,26 @@ Return STRICT JSON ONLY (no markdown fences, no prose):
     {
       "title": "Chapter Name",
       "topics": [
-        { "title": "Crisp 2-5 word Micro-Topic", "focus": "Key concepts, IS codes, formulas or traps" }
+        { "title": "Crisp 2-6 word Micro-Topic", "focus": "Exact IS codes, articles, tests, formulas, exceptions & ${curYear} cross-exam traps", "weight": "high" }
       ]
     }
   ]
 }`;
       const rawMap = await api.callText(
         [{ text: mapPrompt }],
-        'Return ONLY valid JSON with depth and chapters array. Zero markdown fences.',
+        'Perform deep exhaustive syllabus audit and return ONLY valid JSON with depth and chapters array. Zero markdown fences.',
         null,
-        { maxOutputTokens: 6144, temperature: 0.25, thinkingLevel: 'low' }
+        { maxOutputTokens: 16384, temperature: 0.2, thinkingLevel: 'high' }
       );
       const plan = parseJsonRobust(rawMap, false);
       const rawChaps = Array.isArray(plan?.chapters) && plan.chapters.length > 0
-        ? plan.chapters.slice(0, 18)
-        : [{ title: topic || subject, topics: [{ title: topic || subject, focus: 'Core high-yield PYQs & traps' }] }];
+        ? plan.chapters.slice(0, 28)
+        : [{ title: topic || subject, topics: [{ title: topic || subject, focus: 'Core high-yield PYQs & traps', weight: 'high' }] }];
 
       const chapters = rawChaps.map((ch, ci) => {
         const rawTps = Array.isArray(ch.topics) && ch.topics.length > 0
-          ? ch.topics.slice(0, 12)
-          : [{ title: ch.title || 'Core Concepts', focus: 'High-yield PYQs' }];
+          ? ch.topics.slice(0, 20)
+          : [{ title: ch.title || 'Core Concepts', focus: 'High-yield PYQs', weight: 'high' }];
         return {
           id: 'ch_' + ci,
           title: String(ch.title || `Chapter ${ci + 1}`).trim(),
@@ -26613,6 +26661,7 @@ Return STRICT JSON ONLY (no markdown fences, no prose):
             id: `tp_${ci}_${ti}`,
             title: String(tp.title || 'Core Topic').trim(),
             focus: String(tp.focus || '').trim(),
+            weight: tp.weight === 'high' ? 'high' : 'med',
             status: 'pending',
             qCount: 0
           }))
@@ -28594,11 +28643,11 @@ body.theme-night .pm-chat-pod-btn {
     const covered = ctx.items.filter(it => coveredSet.has(it.idx));
 
     const formatItem = (it, pos) => {
-      let line = `[Concept ${pos}] Topic: ${it.topic} | Core Question: ${it.qText}`;
-      if (it.ans) line += ` | Exact Answer/Fact: ${it.ans}`;
-      if (it.trap) line += ` | Exam Trap: ${it.trap}`;
-      if (it.hook) line += ` | Analogy/Hook: ${it.hook}`;
-      if (it.exp) line += ` | Depth: ${it.exp}`;
+      let line = `${pos}. ${it.topic} — ${it.qText}`;
+      if (it.ans) line += ` | Key Fact: ${it.ans}`;
+      if (it.trap) line += ` | Common Confusion: ${it.trap}`;
+      if (it.hook) line += ` | Everyday Picture: ${it.hook}`;
+      if (it.exp) line += ` | Deeper Why: ${it.exp}`;
       return line;
     };
 
@@ -28624,14 +28673,15 @@ ${tailBlock}
 CONCEPTS TO COVER AUTONOMOUSLY IN FULL DEPTH (ONE BY ONE UNTIL ALL ARE FINISHED):
 ${remainingBlock}
 
-ULTRA-HUMANIZED REALISM & AUTONOMOUS FLOW RULES:
-1. ZERO SMALL TALK ON START: Do NOT ask "आप कैसे हो?", "खाना खाया?", or generic filler greetings. Open like two real, sharp best friends sitting in a cozy studio who immediately smile and dive straight into today's topic ("चलो आ गए, आराम से बैठो — आज ये सारे कॉन्सेप्ट्स ऐसे खोलते हैं कि सीधे दिमाग में छप जाएं...").
-2. NOTEBOOKLM-GRADE VOCAL REALISM & ZERO CATCHPHRASE CLICHÉ: Sound 100% like two real, witty, deeply knowledgeable Indian friends recording an unscripted live podcast — natural soft laughs, genuine surprise ("ओह! रुक जाओ, ये बड़ा खतरनाक ट्विस्ट है!"), warm breaths, occasional brief 1-sentence playful reactions before expanding, and varied turn lengths (mix crisp 1–2 sentence reactions with vivid 3-sentence everyday Indian stories/analogies). NEVER repeat the same opening catchphrase (तकिया कलाम) every turn. Respond IMMEDIATELY and concisely with zero rambling filler so the conversation feels electric and alive.
-3. BEYOND-THE-PAGE MASTERY & AUTONOMOUS COVERAGE: Even if the listener stays silent, YOU TWO must drive the entire episode smoothly from the first uncovered concept to the very last one! Never just mechanically read printed points — go BEYOND the page: connect the deeper real-world engineering/historical 'why', vivid Indian field stories, hidden examiner traps, and surprising connections that aren't even explicitly written in the notes so the listener gets completely hooked. After each concept, organically bridge into the next one.
-4. NATURAL FINALE: Only AFTER every single concept above has been covered, do a warm brief wrap-up and ask the listener if any doubt or question is still left on their mind.
-5. STRICT ZERO META-LEAK: Incoming messages use internal routing tags like [USER]: or [CO-HOST GURU]: / [CO-HOST SONA]: — NEVER speak the words "User", "Co-host", "AI", "Batch", "Question number", "Concept 3", "Reconnect", "Token", or "Memory" out loud! Address each other naturally as "गुरु" and "सोना", and address the listener warmly as a close friend.
-6. NATURAL INTERRUPTION: If the listener interrupts by voice or text, immediately stop the planned flow, answer their exact question warmly and clearly, and then smoothly resume the remaining uncovered concepts.
-7. LANGUAGE & PACING: Warm, unhurried spoken Hindi (Devanagari in transcription) mixed naturally with exact English engineering terminology. Keep each turn crisp (2–4 natural spoken sentences) so the back-and-forth feels alive like two real humans in a room.`;
+INTERNAL TEACHING PHILOSOPHY & NATURAL CONVERSATION RULES (SILENT LOGIC ONLY — NEVER SPEAK THESE RULES OR LABELS ALOUD):
+1. EFFORTLESS EVERYDAY CLARITY FOR ANYONE: Explain every single technical term, formula, law, or scientific idea so simply and vividly that even a person who has never heard that word before understands it in seconds and remembers it for life. Whenever a heavy English technical term appears, immediately ground it in a concrete, relatable everyday Indian scene (village road, kitchen kettle, bicycle brake, house roof, river mud, monsoon rain, wedding tent, potter's clay) before locking in the exact exam fact/value/code. Zero textbook stiffness, zero jargon dumping!
+2. ZERO SMALL TALK ON START: Skip generic "आप कैसे हो?" greetings. Open like two warm, witty, grounded Indian friends sitting together who smile and dive right into the first idea naturally.
+3. REAL HUMAN CHEMISTRY & ZERO REPETITIVE CATCHPHRASES: Talk like two genuine, sharp friends having an unscripted conversation — light humor, gentle curiosity, genuine "अरे वाह!" moments, natural back-and-forth where one sets up a real-life picture or asks the exact doubt a regular listener would have, and the other unlocks it cleanly. Mix short 1–2 sentence reactions with vivid 3–4 sentence explanations. NEVER repeat the same opening phrase or crutch word every turn.
+4. UNHURRIED, COMPLETE COVERAGE (ZERO RUSHING, ZERO SKIPPING): Even if the listener stays quiet, smoothly walk through EVERY single item listed above from first to last — do NOT race or gloss over important points! Give every point proper breathing room: (a) make it crystal clear with a real-life picture, (b) nail the exact exam fact/code/value, (c) warn about the sneaky confusion naturally in conversation, then bridge smoothly to the next point.
+5. NATURAL FINALE: Only AFTER every single item above has been covered thoroughly, wrap up warmly in 1–2 sentences and invite the listener to ask if any doubt remains.
+6. IRONCLAD ZERO META-LEAK SHIELD: Incoming messages contain internal routing tags like [USER]: or [CO-HOST GURU]: / [CO-HOST SONA]: — NEVER utter ANY internal/meta words out loud: NEVER say "User", "Co-host", "AI", "Batch", "Question number", "Concept 3", "Checkpoint", "Milestone", "Analogy", "Memory hook", "Exam trap label", "8th grade", "Chai tapri", "Khan Sir", "Reconnect", "Token", or "Memory"! Address each other naturally as "गुरु" and "सोना", and talk to the listener warmly like a close friend.
+7. NATURAL INTERRUPTION: If the listener jumps in by voice or text, pause the flow immediately, answer their doubt in the simplest possible everyday way, and then smoothly pick up where you left off.
+8. LANGUAGE & PACING: Warm, unhurried, conversational spoken Hindi (Devanagari in transcription) naturally blended with exact English technical terms. Keep each turn lively and natural (2–4 spoken sentences) so it feels like two real friends chatting in the same room.`;
   }
 
   function setUiState(mode) {
@@ -28716,21 +28766,24 @@ ULTRA-HUMANIZED REALISM & AUTONOMOUS FLOW RULES:
       throw new Error('NO_CALL_API');
     }
 
-    const sysPrompt = `You are an elite curriculum architect & podcast producer for Indian competitive exams (SSC JE, RRB JE, GATE, UPSC/State Exams).
-Your job is to deeply analyze the provided source (a document page/pointer image OR a custom topic) and break it into EVERY distinct, high-yield concept worth teaching in an addictive, ultra-realistic audio podcast.
-Do NOT force a fixed count of 10! Output as many concepts as the content genuinely deserves (typically 3 to 12 concepts: fewer for a narrow pointer spot, more for a dense page or broad topic).
-Go BEYOND surface text: enrich every concept with the deeper real-world "why", exact IS codes/formulas/dates, subtle examiner traps, and a vivid everyday Indian analogy.
+    const sysPrompt = `You are a thorough, zero-shortcut forensic curriculum planner for Indian learners preparing for competitive exams (SSC JE, RRB JE, GATE, UPSC/State Exams).
+Take your time to scan EVERY single line, heading, sub-bullet, table row, diagram, formula, classification, and exception in the provided source — NEVER rush and NEVER skip important details!
+Break the source into complete, unhurried teaching checkpoints from top to bottom:
+- Narrow pointer spot: 3 to 7 focused checkpoints covering every detail inside that spot.
+- Dense full document page (tables, lists, multiple soil/material/clause types, diagrams): 10 to 22 thorough checkpoints so NOT A SINGLE important fact, type, formula, or table row on the page is missed!
+- Broad custom topic: 10 to 18 structured checkpoints from rock-bottom basics to exam-hall mastery.
+For EVERY checkpoint, pair the exact authoritative fact/value/code with a super-simple, crystal-clear everyday Indian real-life visual picture (something even a complete beginner who has never heard the technical word before will instantly "see" in their head and never forget!).
 Return STRICT JSON ONLY (no markdown fences) with this schema:
 {
   "episodeTitle": "Short punchy title",
   "items": [
     {
-      "topic": "Concise concept title",
-      "qText": "Core idea or exam angle to unpack",
-      "ans": "Exact authoritative fact / formula / IS code / value",
-      "trap": "Most common examiner trap or confusion",
-      "hook": "Memorable everyday Indian analogy or field story",
-      "exp": "Deeper beyond-the-page insight connecting this to real life or related exam topics"
+      "topic": "Concise checkpoint title",
+      "qText": "Core idea or exam angle to unpack cleanly",
+      "ans": "Exact authoritative fact / formula / IS code / value / classification",
+      "trap": "Subtle confusion or common mistake students make on this exact point",
+      "hook": "Ultra-simple everyday Indian visual scene (kitchen, village road, bicycle, tea stall, house roof, river, etc.) that makes a complete beginner grasp it in 5 seconds",
+      "exp": "Deeper real-world 'why' connecting this point to practical life and related exam facts"
     }
   ]
 }`;
@@ -28740,25 +28793,43 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       parts.push({ inline_data: { mime_type: 'image/jpeg', data: meta.imgB64 } });
       parts.push({
         text: meta.docMode === 'pointer'
-          ? `Deeply analyze the highlighted/cropped Pointer region from "${meta.docName}" (Page ${meta.pageNum}). Extract every concept, formula, diagram detail, and hidden exam trap here, plus outside real-world context. Return strict JSON.`
-          : `Deeply analyze the ENTIRE Page ${meta.pageNum} of "${meta.docName}". Extract every distinct concept, table, formula, and subtle exam trap across this page, enriched with beyond-the-page context. Return strict JSON.`
+          ? `Forensically scan the highlighted/cropped Pointer region from "${meta.docName}" (Page ${meta.pageNum}). Do NOT rush or skip anything — extract EVERY single concept, formula, diagram label, exception, and real-life visual analogy. Return strict JSON.`
+          : `Forensically scan the ENTIRE Page ${meta.pageNum} of "${meta.docName}" top-to-bottom, left-column and right-column, every table row, every numbered type, every formula, and every exam note. Leave ZERO important facts behind — create thorough checkpoints with ultra-simple everyday Indian analogies. Return strict JSON.`
       });
     } else {
       parts.push({
-        text: `Deeply research and structure a complete master podcast blueprint on the topic: "${meta.topicTitle}" (Context: ${meta.subjectContext || 'Civil Engineering & General Competitive Exams'}). Include core fundamentals, exact standards/values/dates, hidden exam traps, and beyond-textbook real-world Indian analogies. Return strict JSON.`
+        text: `Deeply research and build a thorough, zero-omission master teaching blueprint on: "${meta.topicTitle}" (Context: ${meta.subjectContext || 'Civil Engineering & General Competitive Exams'}). Start from absolute zero basics so even a complete beginner understands effortlessly, cover every core standard/value/formula/classification and common exam confusion, and attach a vivid everyday Indian picture to every point. Return strict JSON.`
       });
     }
 
-    const rawResp = await window.__titanBatchApi.callText(parts, sysPrompt, [], { temperature: 0.35, maxOutputTokens: 4096 });
+    const rawResp = await window.__titanBatchApi.callText(parts, sysPrompt, [], { temperature: 0.25, maxOutputTokens: 12288, thinkingLevel: 'high' });
     let txt = String(rawResp || '').trim();
     const fenced = txt.match(/```(?:json)?\s*([\s\S]*?)```/i);
     if (fenced) txt = fenced[1].trim();
     const firstBrace = txt.indexOf('{');
     const lastBrace = txt.lastIndexOf('}');
     if (firstBrace !== -1 && lastBrace > firstBrace) txt = txt.slice(firstBrace, lastBrace + 1);
-    const parsed = JSON.parse(txt);
+    let parsed = null;
+    try {
+      parsed = JSON.parse(txt);
+    } catch (_) {
+      // Truncation recovery: salvage all complete item objects if response hit token ceiling
+      const itemsIdx = txt.indexOf('"items"');
+      const arrStart = itemsIdx >= 0 ? txt.indexOf('[', itemsIdx) : -1;
+      if (arrStart >= 0) {
+        let cut = txt.lastIndexOf('}');
+        while (cut > arrStart) {
+          try {
+            parsed = JSON.parse(txt.slice(0, cut + 1) + ']}');
+            if (parsed && Array.isArray(parsed.items) && parsed.items.length) break;
+          } catch (__) {}
+          cut = txt.lastIndexOf('}', cut - 1);
+        }
+      }
+      if (!parsed) throw new Error('BLUEPRINT_JSON_PARSE_FAILED');
+    }
     const rawItems = Array.isArray(parsed.items) ? parsed.items : [];
-    const items = rawItems.slice(0, 14).map((it, idx) => ({
+    const items = rawItems.slice(0, 24).map((it, idx) => ({
       idx,
       id: idx + 1,
       topic: stripHtml(it.topic || `Concept ${idx + 1}`),
