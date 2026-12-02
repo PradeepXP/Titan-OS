@@ -29128,6 +29128,41 @@ body.theme-night .pm-chat-pod-btn {
   padding: 4px 1px 8px;
 }
 .pm-notes-drawer.open { display: flex; }
+.pm-notes-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 2px 4px;
+}
+.pm-notes-head-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #CBD5E1;
+  letter-spacing: 0.02em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pm-copy-notes-btn {
+  appearance: none;
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  background: rgba(16, 185, 129, 0.16);
+  color: #A7F3D0;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.18s ease, transform 0.14s ease;
+}
+.pm-copy-notes-btn:hover { background: rgba(16, 185, 129, 0.28); transform: translateY(-1px); }
+.pm-note-bullet {
+  font-size: 12px;
+  line-height: 1.48;
+  color: rgba(241, 245, 249, 0.94);
+}
 .pm-note-card {
   border-radius: 14px;
   padding: 10px 12px;
@@ -29775,6 +29810,7 @@ body.theme-night .pm-chat-pod-btn {
   let masterGain = null;
   let lastVisualSpeaker = null;
   let ignoreAudioUntil = 0;
+  let postMicPrerollUntil = 0;
   let nextStartTime = 0;
   let lastQueuedSpeaker = null;
   let wrapPhase = 0; // 0=covering, 1=ask-doubts, 2=final-goodbye -> auto-stop
@@ -29873,29 +29909,21 @@ body.theme-night .pm-chat-pod-btn {
       for (let i = 0; i < sampleCount; i++) {
         float32[i] = view.getInt16(i * 2, true) / 32768.0;
       }
-      const isSpeakerSwitch = !!(lastQueuedSpeaker && lastQueuedSpeaker !== speaker);
-      // Trim dead leading silence on the first chunk of a speaker switch (keep 35ms natural breath pre-roll)
-      if (isSpeakerSwitch && float32.length > 1200) {
-        let firstVoice = 0;
-        while (firstVoice < float32.length && Math.abs(float32[firstVoice]) < 0.008) firstVoice++;
-        const trimStart = Math.max(0, firstVoice - 840);
-        if (trimStart > 480 && trimStart < float32.length - 480) {
-          float32 = float32.subarray(trimStart);
-        }
-      }
       const audioBuf = ctx.createBuffer(1, float32.length, 24000);
       audioBuf.copyToChannel(float32, 0);
       const src = ctx.createBufferSource();
       src.buffer = audioBuf;
       src.connect(masterGain || ctx.destination);
       const now = ctx.currentTime;
-      // Seamless studio handoff: trim 280ms of trailing dead-air when speaker switches (no awkward pause!)
-      let targetStart = nextStartTime;
-      if (isSpeakerSwitch && targetStart > now + 0.34) {
-        targetStart = Math.max(now + 0.01, targetStart - 0.32);
+      // Never chop leading consonants or trailing words — play every syllable cleanly!
+      let minStart = now + 0.02;
+      if (postMicPrerollUntil && Date.now() < postMicPrerollUntil) {
+        // Give Android 220ms to switch audio hardware from Mic back to Speaker so first words never clip!
+        minStart = now + 0.22;
+        postMicPrerollUntil = 0;
       }
       lastQueuedSpeaker = speaker;
-      const startAt = Math.max(now + 0.006, targetStart);
+      const startAt = Math.max(minStart, nextStartTime);
       src.start(startAt);
       nextStartTime = startAt + audioBuf.duration;
       activeSources.add(src);
@@ -29928,31 +29956,18 @@ body.theme-night .pm-chat-pod-btn {
     if (colGuru) colGuru.classList.toggle('is-speaking', speaker === 'male');
     if (colSona) colSona.classList.toggle('is-speaking', speaker === 'female');
     if (isListening) {
-      updateCyberEyes('listening', 'center', 'Listening to You · बोलिए भाई');
+      updateCyberEyes('listening', 'center', 'Listening...');
       return;
     }
     if (speaker && speaker !== lastVisualSpeaker) {
       lastVisualSpeaker = speaker;
-      speakerSwitchCount++;
       if (fierceTimer) { clearTimeout(fierceTimer); fierceTimer = null; }
-      const baseMood = speaker === 'male' ? 'guru' : 'sona';
-      const baseGaze = speaker === 'male' ? 'right' : 'left';
-      const baseLabel = speaker === 'male' ? 'Guru Speaking · Live' : 'Sona Speaking · Live';
-      if (speakerSwitchCount % 3 === 0) {
-        updateCyberEyes('fierce', 'up', 'High-Yield Focus · Exam Lock');
-        fierceTimer = setTimeout(() => {
-          fierceTimer = null;
-          if (!isListening && lastVisualSpeaker === speaker) {
-            updateCyberEyes(baseMood, baseGaze, baseLabel);
-          }
-        }, 1900);
-      } else {
-        updateCyberEyes(baseMood, baseGaze, baseLabel);
-      }
+      if (speaker === 'male') updateCyberEyes('guru', 'right', 'Guru Speaking');
+      else updateCyberEyes('sona', 'left', 'Sona Speaking');
     } else if (!speaker) {
       lastVisualSpeaker = null;
       if (fierceTimer) { clearTimeout(fierceTimer); fierceTimer = null; }
-      updateCyberEyes('idle', 'center', 'Live Mehfil · Ready');
+      updateCyberEyes('idle', 'center', 'Live Audio Studio');
     }
   }
 
@@ -29963,43 +29978,69 @@ body.theme-night .pm-chat-pod-btn {
     if (!items.length) {
       const empty = document.createElement('div');
       empty.className = 'pm-note-card c-cyan';
-      empty.innerHTML = '<div class="pm-note-title">✨ Colorful Notes Ready</div><div class="pm-note-desi">जैसे ही Podcast Mehfil शुरू होगी, इस विषय के सभी ज़रूरी exam points और desi tricks यहाँ रंगीन cards में दिखेंगे (0 extra tokens)।</div>';
+      empty.innerHTML = '<div class="pm-note-title">✨ Key Points Notes</div><div class="pm-note-bullet">जैसे ही सेशन शुरू होगा, इस टॉपिक के मुख्य Key Points यहाँ साफ़ bullet points में दिखेंगे।</div>';
       notesDrawerEl.appendChild(empty);
       return;
     }
+    const head = document.createElement('div');
+    head.className = 'pm-notes-head';
+    const hTitle = document.createElement('div');
+    hTitle.className = 'pm-notes-head-title';
+    const chap = sanitizeForSpokenContext((activeCtx && activeCtx.chapterTitle) || 'Key Points');
+    hTitle.textContent = `📌 ${chap} (${items.length} Key Points)`;
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'pm-copy-notes-btn';
+    copyBtn.id = 'pm-btn-copy-notes';
+    copyBtn.textContent = '📋 Copy Notes';
+    const plainLines = [`${chap} — Key Points`, ''];
     const palette = ['c-emerald', 'c-amber', 'c-rose', 'c-cyan', 'c-violet'];
+    head.appendChild(hTitle);
+    head.appendChild(copyBtn);
+    notesDrawerEl.appendChild(head);
+
     items.forEach((it, i) => {
       const card = document.createElement('div');
       card.className = 'pm-note-card ' + palette[i % palette.length];
-      const titleText = sanitizeForSpokenContext(it.topic || it.qText || ('Point ' + (i + 1)));
-      const factText = sanitizeForSpokenContext(it.ans || '');
-      const desiText = sanitizeForSpokenContext(it.hook || it.exp || '');
-      const trapText = sanitizeForSpokenContext(it.trap || '');
+      const titleText = sanitizeForSpokenContext(it.topic || ('Point ' + (i + 1)));
+      const factText = sanitizeForSpokenContext(it.ans || it.qText || '');
 
       const titleEl = document.createElement('div');
       titleEl.className = 'pm-note-title';
-      titleEl.textContent = `${i + 1}. ${titleText}`;
+      titleEl.textContent = `• ${titleText}`;
       card.appendChild(titleEl);
 
-      if (factText) {
-        const badge = document.createElement('div');
-        badge.className = 'pm-note-badge';
-        badge.textContent = '🎯 ' + factText;
-        card.appendChild(badge);
-      }
-      if (desiText) {
-        const desi = document.createElement('div');
-        desi.className = 'pm-note-desi';
-        desi.textContent = '💡 ' + desiText;
-        card.appendChild(desi);
-      }
-      if (trapText) {
-        const trap = document.createElement('div');
-        trap.className = 'pm-note-trap';
-        trap.textContent = '⚠️ Exam Trap: ' + trapText;
-        card.appendChild(trap);
+      if (factText && factText !== titleText) {
+        const bulletEl = document.createElement('div');
+        bulletEl.className = 'pm-note-bullet';
+        bulletEl.textContent = factText;
+        card.appendChild(bulletEl);
+        plainLines.push(`• ${titleText}: ${factText}`);
+      } else {
+        plainLines.push(`• ${titleText}`);
       }
       notesDrawerEl.appendChild(card);
+    });
+
+    copyBtn.addEventListener('click', () => {
+      const textToCopy = plainLines.join('\n');
+      const done = () => {
+        copyBtn.textContent = '✓ Copied!';
+        setTimeout(() => { copyBtn.textContent = '📋 Copy Notes'; }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy).then(done).catch(() => {
+          const ta = document.createElement('textarea');
+          ta.value = textToCopy; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta); done();
+        });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = textToCopy; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta); done();
+      }
     });
   }
 
@@ -30982,53 +31023,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         else femaleTextBuf += sc.outputTranscription.text;
       }
 
-      // EARLY HANDOFF PRE-TRIGGER: If speaker has produced substantial text (>=48 chars) and
-      // audio stream pauses for 420ms, wake partner BEFORE slow server turnComplete arrives!
-      if (gotAudioChunk && wrapPhase === 0 && !isListening) {
-        if (earlyHandoffTimer) clearTimeout(earlyHandoffTimer);
-        const queuedAudioMs = (playCtx && nextStartTime > playCtx.currentTime)
-          ? Math.round((nextStartTime - playCtx.currentTime) * 1000) : 0;
-        const handoffWaitMs = Math.max(550, Math.min(9000, queuedAudioMs - 950));
-        earlyHandoffTimer = setTimeout(() => {
-          if (myGen !== sessionGen || activeAI !== role || isListening || wrapPhase >= 1) return;
-          const partial = (role === 'male' ? maleTextBuf : femaleTextBuf).trim();
-          if (partial.length < 48) return;
-          const nextR = role === 'male' ? 'female' : 'male';
-          const pWs = nextR === 'male' ? maleWs : femaleWs;
-          if (!pWs || pWs.readyState !== WebSocket.OPEN) return;
-          earlyHandoffRole = role;
-          if (role === 'male') maleTextBuf = '';
-          else femaleTextBuf = '';
-          appendTranscript(role, partial);
-          updateCoverageFromSpeech(partial);
-          activeAI = nextR;
-          if (nextR === 'male') lastMaleActivity = Date.now();
-          else lastFemaleActivity = Date.now();
-          const sTag = role === 'male' ? 'GURU' : 'SONA';
-          const remCnt = activeCtx.items.length - episodeMem.coveredIndices.length;
-          const nextUnc = activeCtx.items.find(it => !episodeMem.coveredIndices.includes(it.idx));
-          const sHindi = role === 'male' ? 'गुरु' : 'सोना';
-          let fHint = '';
-          if (remCnt === 0) {
-            wrapPhase = 1;
-            fHint = `\n(अब सब पूरा हो गया है — 2 शांत वाक्यों में पूछो कि क्या कोई डाउट बचा है।)`;
-          } else if (nextUnc) {
-            if (lastGuidedTopicIdx !== nextUnc.idx) { lastGuidedTopicIdx = nextUnc.idx; turnsOnCurrentTopic = 1; }
-            else { turnsOnCurrentTopic++; }
-            fHint = turnsOnCurrentTopic < 2
-              ? `\n(अभी "${nextUnc.topic}" पर ही रुको — ${sHindi} की बात पर प्यार से रिएक्ट करो और एक आसान रोज़मर्रा का सवाल या तस्वीर जोड़ो।)`
-              : `\n(अब आराम से "${nextUnc.topic}" की तरफ बढ़ो और एक सरल रोज़मर्रा का उदाहरण देकर बताओ।)`;
-            if (turnsOnCurrentTopic >= 2) turnsOnCurrentTopic = 0;
-          }
-          sendJson(pWs, {
-            clientContent: {
-              turns: [{ role: 'user', parts: [{ text: `${sHindi} ने कहा: "${partial}"${fHint}` }] }],
-              turnComplete: true
-            }
-          });
-          if (remCnt > 0 && wrapPhase === 0) scheduleContinuityWatchdog(myGen);
-        }, handoffWaitMs);
-      }
+      // Clean Turn-Complete Handoff Only: never steal activeAI mid-stream so last words never vanish!
 
       // Turn Complete Handling
       if (sc.turnComplete) {
@@ -31198,6 +31193,9 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     try { if (micStream) micStream.getTracks().forEach(t => t.stop()); } catch (e) {}
     try { if (micCtx && micCtx.state !== 'closed') micCtx.close(); } catch (e) {}
     micProcessor = null; micSource = null; micStream = null; micCtx = null;
+    if (wasListening) {
+      postMicPrerollUntil = Date.now() + 900;
+    }
     // Signal instant end-of-speech to Gemini Live VAD when user manually finishes speaking!
     if (wasListening && manualFinish) {
       const tWs = getActiveWs();
