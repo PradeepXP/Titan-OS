@@ -28948,6 +28948,254 @@ body.theme-night .pm-chat-pod-btn {
   animation: pmMeterShimmer 1.8s linear infinite;
   transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
+/* === PODCAST MEHFIL NEXT-GEN UPGRADE: LIP-SYNC, BIKER LED CYBER EYES, ZERO-SPOILER STAGE & COLORFUL NOTES === */
+.pm-smile-idle { transition: opacity 0.14s ease; }
+.pm-mouth-talk {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center center;
+  transition: opacity 0.12s ease;
+}
+.pm-avatar-col.is-speaking .pm-smile-idle { opacity: 0; }
+.pm-avatar-col.is-speaking .pm-mouth-talk {
+  opacity: 1;
+  animation: pmLipTalk 0.24s ease-in-out infinite alternate;
+}
+@keyframes pmLipTalk {
+  0%   { transform: scaleY(0.45) scaleX(1.08); }
+  45%  { transform: scaleY(1.38) scaleX(0.92); }
+  100% { transform: scaleY(0.85) scaleX(1.04); }
+}
+
+.pm-stage-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 4px;
+  margin: -4px -2px 4px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  flex-shrink: 0;
+}
+.pm-empty-stage { width: 100%; }
+.pm-stage-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: rgba(226, 232, 240, 0.72);
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  padding: 4px 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.pm-notes-toggle-btn {
+  appearance: none;
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(236, 72, 153, 0.22));
+  color: #FEF3C7;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.pm-notes-toggle-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28); }
+.pm-notes-toggle-btn.active {
+  background: linear-gradient(135deg, #F59E0B, #EC4899);
+  color: #0F172A;
+  border-color: transparent;
+}
+
+/* Biker-Helmet LED Backpack Dynamic Cyber Eyes */
+.pm-visor-shell {
+  position: relative;
+  width: min(260px, 90%);
+  padding: 16px 14px 12px;
+  border-radius: 22px;
+  background: radial-gradient(circle at 50% 35%, rgba(15, 23, 42, 0.96), rgba(2, 6, 23, 0.99));
+  border: 1.5px solid rgba(56, 189, 248, 0.34);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 0 22px rgba(56, 189, 248, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.pm-visor-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 1px, transparent 1px, transparent 3px);
+  pointer-events: none;
+}
+.pm-visor-shell[data-mood="guru"] {
+  border-color: rgba(251, 191, 36, 0.65);
+  box-shadow: 0 10px 32px rgba(245, 158, 11, 0.24), inset 0 0 24px rgba(245, 158, 11, 0.18);
+  --led-main: #FBBF24;
+  --led-core: #FEF3C7;
+  --led-glow: rgba(251, 191, 36, 0.85);
+}
+.pm-visor-shell[data-mood="sona"] {
+  border-color: rgba(244, 114, 182, 0.65);
+  box-shadow: 0 10px 32px rgba(236, 72, 153, 0.24), inset 0 0 24px rgba(236, 72, 153, 0.18);
+  --led-main: #F472B6;
+  --led-core: #FCE7F3;
+  --led-glow: rgba(244, 114, 182, 0.85);
+}
+.pm-visor-shell[data-mood="fierce"] {
+  border-color: rgba(239, 68, 68, 0.85);
+  box-shadow: 0 10px 36px rgba(239, 68, 68, 0.38), inset 0 0 28px rgba(239, 68, 68, 0.28);
+  --led-main: #FF2E43;
+  --led-core: #FFE4E6;
+  --led-glow: rgba(255, 46, 67, 0.95);
+}
+.pm-visor-shell[data-mood="listening"] {
+  border-color: rgba(16, 185, 129, 0.82);
+  box-shadow: 0 10px 34px rgba(16, 185, 129, 0.30), inset 0 0 26px rgba(16, 185, 129, 0.22);
+  --led-main: #34D399;
+  --led-core: #D1FAE5;
+  --led-glow: rgba(52, 211, 153, 0.92);
+}
+.pm-visor-shell[data-mood="idle"] {
+  --led-main: #38BDF8;
+  --led-core: #E0F2FE;
+  --led-glow: rgba(56, 189, 248, 0.78);
+}
+.pm-visor-svg {
+  width: 214px;
+  height: 76px;
+  overflow: visible;
+  filter: drop-shadow(0 0 8px var(--led-glow, rgba(56, 189, 248, 0.7)));
+  transition: filter 0.3s ease;
+}
+.pm-led-eye-group {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: pmCyberBlink 4.6s ease-in-out infinite;
+}
+@keyframes pmCyberBlink {
+  0%, 91%, 100% { transform: scaleY(1); }
+  94%, 97%      { transform: scaleY(0.08); }
+}
+.pm-led-iris {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), fill 0.28s ease;
+}
+.pm-visor-shell[data-gaze="left"] .pm-led-iris   { transform: translate(-7px, 0px); }
+.pm-visor-shell[data-gaze="right"] .pm-led-iris  { transform: translate(7px, 0px); }
+.pm-visor-shell[data-gaze="up"] .pm-led-iris     { transform: translate(0px, -4px); }
+.pm-visor-shell[data-gaze="down"] .pm-led-iris   { transform: translate(0px, 4px); }
+.pm-visor-shell[data-gaze="center"] .pm-led-iris { transform: translate(0px, 0px); }
+.pm-led-brow {
+  transition: transform 0.28s ease, stroke 0.28s ease;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+.pm-visor-shell[data-mood="fierce"] .pm-led-brow-l { transform: rotate(10deg) translateY(3px); }
+.pm-visor-shell[data-mood="fierce"] .pm-led-brow-r { transform: rotate(-10deg) translateY(3px); }
+.pm-visor-status {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--led-core, #E0F2FE);
+  text-align: center;
+  opacity: 0.92;
+}
+
+/* Compact User-Only Doubt Ribbon (Zero Spoiler Stage) */
+.pm-user-ribbon {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  margin-top: 6px;
+}
+.pm-user-ribbon:empty { display: none; }
+.pm-user-chip {
+  align-self: flex-end;
+  max-width: 88%;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(6, 182, 212, 0.20));
+  border: 1px solid rgba(52, 211, 153, 0.42);
+  color: #ECFDF5;
+  padding: 6px 11px;
+  border-radius: 13px 13px 3px 13px;
+  font-size: 12px;
+  line-height: 1.38;
+}
+.pm-user-chip b { color: #6EE7B7; font-size: 10.5px; margin-right: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* Zero-Extra-Token Colorful Notes Drawer */
+.pm-notes-drawer {
+  display: none;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+  padding: 4px 1px 8px;
+}
+.pm-notes-drawer.open { display: flex; }
+.pm-note-card {
+  border-radius: 14px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.92));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.pm-note-card.c-emerald { border-left: 4px solid #10B981; background: linear-gradient(135deg, rgba(6, 78, 59, 0.42), rgba(15, 23, 42, 0.92)); }
+.pm-note-card.c-amber   { border-left: 4px solid #F59E0B; background: linear-gradient(135deg, rgba(120, 53, 15, 0.40), rgba(15, 23, 42, 0.92)); }
+.pm-note-card.c-rose    { border-left: 4px solid #F43F5E; background: linear-gradient(135deg, rgba(136, 19, 55, 0.40), rgba(15, 23, 42, 0.92)); }
+.pm-note-card.c-cyan    { border-left: 4px solid #06B6D4; background: linear-gradient(135deg, rgba(22, 78, 99, 0.42), rgba(15, 23, 42, 0.92)); }
+.pm-note-card.c-violet  { border-left: 4px solid #8B5CF6; background: linear-gradient(135deg, rgba(76, 29, 149, 0.42), rgba(15, 23, 42, 0.92)); }
+.pm-note-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #F8FAFC;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.pm-note-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  color: #FEF3C7;
+  background: rgba(245, 158, 11, 0.22);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  padding: 2px 8px;
+  border-radius: 7px;
+}
+.pm-note-desi {
+  font-size: 11.8px;
+  line-height: 1.44;
+  color: rgba(226, 232, 240, 0.92);
+}
+.pm-note-trap {
+  font-size: 11.2px;
+  line-height: 1.38;
+  color: #FDA4AF;
+  background: rgba(244, 63, 94, 0.12);
+  border: 1px solid rgba(244, 63, 94, 0.25);
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
 @keyframes pmMeterShimmer {
   0% { background-position: 0% 50%; }
   100% { background-position: 200% 50%; }
@@ -29283,7 +29531,8 @@ body.theme-night .pm-chat-pod-btn {
     </g>
     <!-- Subtle Nose & Warm Genuine Smile -->
     <path d="M47.8 46.5 Q49 49.5 47.4 50.5" stroke="#C88B66" stroke-width="1.2" stroke-linecap="round" fill="none"/>
-    <path d="M41.5 54.2 Q48 59.4 54.5 54.2" stroke="#9D174D" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+    <path class="pm-smile-idle" d="M41.5 54.2 Q48 59.4 54.5 54.2" stroke="#9D174D" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+              <ellipse class="pm-mouth-talk" cx="48" cy="55.8" rx="4.2" ry="2.4" fill="#9D174D" stroke="#F472B6" stroke-width="1"/>
     <!-- Studio Headphone Earcups -->
     <rect x="20" y="39" width="8.5" height="17" rx="4.2" fill="url(#pmSonaHpS)" stroke="#F5D0FE" stroke-width="1.1"/>
     <rect x="67.5" y="39" width="8.5" height="17" rx="4.2" fill="url(#pmSonaHpS)" stroke="#F5D0FE" stroke-width="1.1"/>
@@ -29364,7 +29613,8 @@ body.theme-night .pm-chat-pod-btn {
     </g>
     <!-- Nose & Confident Warm Smile -->
     <path d="M48 46.2 Q49.2 49.4 47.6 50.4" stroke="#B57B52" stroke-width="1.3" stroke-linecap="round" fill="none"/>
-    <path d="M41.2 54 Q48 59.2 54.8 54" stroke="#78350F" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <path class="pm-smile-idle" d="M41.2 54 Q48 59.2 54.8 54" stroke="#78350F" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+              <ellipse class="pm-mouth-talk" cx="48" cy="55.6" rx="4.4" ry="2.5" fill="#78350F" stroke="#FBBF24" stroke-width="1"/>
     <!-- Studio Headphone Earcups -->
     <rect x="20" y="38.5" width="8.5" height="17" rx="4.2" fill="url(#pmGuruHpS)" stroke="#FEF3C7" stroke-width="1.1"/>
     <rect x="67.5" y="38.5" width="8.5" height="17" rx="4.2" fill="url(#pmGuruHpS)" stroke="#FEF3C7" stroke-width="1.1"/>
@@ -29385,17 +29635,40 @@ body.theme-night .pm-chat-pod-btn {
         </div>
       </div>
 
-      <!-- Live Auto-Scrolling Transcript -->
+      <!-- Clean Zero-Spoiler Live Stage + Biker LED Cyber Eyes + Colorful Notes -->
       <div class="pm-transcript" id="pm-transcript">
-        <div class="pm-empty-stage" id="pm-empty-stage">
-          <svg width="74" height="34" viewBox="0 0 80 38" fill="none" aria-hidden="true">
-            <ellipse class="pm-eye" cx="24" cy="19" rx="11" ry="8" fill="#10B981" fill-opacity="0.24" stroke="#34D399" stroke-width="1.6"/>
-            <ellipse class="pm-eye" cx="56" cy="19" rx="11" ry="8" fill="#10B981" fill-opacity="0.24" stroke="#34D399" stroke-width="1.6"/>
-            <ellipse cx="24" cy="19" rx="3.2" ry="6.2" fill="#6EE7B7"/>
-            <ellipse cx="56" cy="19" rx="3.2" ry="6.2" fill="#6EE7B7"/>
-          </svg>
-          <div>Live Audio Studio</div>
+        <div class="pm-stage-toolbar">
+          <span class="pm-stage-pill" id="pm-stage-pill">🎧 Clean Audio Stage</span>
+          <button type="button" class="pm-notes-toggle-btn" id="pm-btn-toggle-notes">✨ Colorful Notes</button>
         </div>
+        <div class="pm-empty-stage" id="pm-empty-stage">
+          <div class="pm-visor-shell" id="pm-visor-shell" data-mood="idle" data-gaze="center">
+            <svg class="pm-visor-svg" viewBox="0 0 220 76" fill="none" aria-hidden="true">
+              <path d="M12 18 L52 8 L168 8 L208 18 L200 64 L162 70 L58 70 L20 64 Z" fill="rgba(15,23,42,0.55)" stroke="var(--led-main, #38BDF8)" stroke-opacity="0.35" stroke-width="1.5"/>
+              <g class="pm-led-eye-group">
+                <path class="pm-led-brow pm-led-brow-l" d="M30 22 L92 30" stroke="var(--led-main, #38BDF8)" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M34 32 L88 37 L82 56 L42 54 Z" fill="var(--led-main, #38BDF8)" fill-opacity="0.16" stroke="var(--led-main, #38BDF8)" stroke-width="2.2" stroke-linejoin="round"/>
+                <g class="pm-led-iris">
+                  <polygon points="55,37 69,38 66,53 53,52" fill="var(--led-main, #38BDF8)"/>
+                  <circle cx="61" cy="45" r="3.4" fill="var(--led-core, #E0F2FE)"/>
+                </g>
+              </g>
+              <rect x="103" y="34" width="14" height="3" rx="1.5" fill="var(--led-main, #38BDF8)" fill-opacity="0.65"/>
+              <rect x="106" y="42" width="8" height="3" rx="1.5" fill="var(--led-core, #E0F2FE)" fill-opacity="0.5"/>
+              <g class="pm-led-eye-group">
+                <path class="pm-led-brow pm-led-brow-r" d="M190 22 L128 30" stroke="var(--led-main, #38BDF8)" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M186 32 L132 37 L138 56 L178 54 Z" fill="var(--led-main, #38BDF8)" fill-opacity="0.16" stroke="var(--led-main, #38BDF8)" stroke-width="2.2" stroke-linejoin="round"/>
+                <g class="pm-led-iris">
+                  <polygon points="151,38 165,37 167,52 154,53" fill="var(--led-main, #38BDF8)"/>
+                  <circle cx="159" cy="45" r="3.4" fill="var(--led-core, #E0F2FE)"/>
+                </g>
+              </g>
+            </svg>
+            <div class="pm-visor-status" id="pm-visor-status">Live Mehfil · Ready</div>
+          </div>
+          <div class="pm-user-ribbon" id="pm-user-ribbon"></div>
+        </div>
+        <div class="pm-notes-drawer" id="pm-notes-drawer"></div>
       </div>
 
       <!-- Bottom Glassmorphic Pill Input Dock -->
@@ -29444,6 +29717,14 @@ body.theme-night .pm-chat-pod-btn {
   const micLabel = document.getElementById('pm-mic-label');
   const transcriptEl = document.getElementById('pm-transcript');
   const emptyStageEl = document.getElementById('pm-empty-stage');
+  const visorShell = document.getElementById('pm-visor-shell');
+  const visorStatus = document.getElementById('pm-visor-status');
+  const userRibbonEl = document.getElementById('pm-user-ribbon');
+  const notesDrawerEl = document.getElementById('pm-notes-drawer');
+  const btnToggleNotes = document.getElementById('pm-btn-toggle-notes');
+  let notesDrawerOpen = false;
+  let speakerSwitchCount = 0;
+  let fierceTimer = null;
   const chatForm = document.getElementById('pm-chat-form');
   const chatInput = document.getElementById('pm-chat-input');
 
@@ -29508,8 +29789,10 @@ body.theme-night .pm-chat-pod-btn {
   let didKickoff = false;
   let episodeMem = null;
 
-  // Mobile-Safe Web Audio Playback Engine (Native Hardware Sample Rate)
+  // Mobile-Safe Web Audio Playback Engine (Native Hardware Sample Rate + Smooth Master Gain)
   let playCtx = null;
+  let masterGain = null;
+  let lastVisualSpeaker = null;
   let nextStartTime = 0;
   let lastQueuedSpeaker = null;
   let wrapPhase = 0; // 0=covering, 1=ask-doubts, 2=final-goodbye -> auto-stop
@@ -29528,7 +29811,14 @@ body.theme-night .pm-chat-pod-btn {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!playCtx || playCtx.state === 'closed') {
       playCtx = new AC();
+      masterGain = playCtx.createGain();
+      masterGain.gain.value = 1.0;
+      masterGain.connect(playCtx.destination);
       nextStartTime = playCtx.currentTime;
+    } else if (!masterGain) {
+      masterGain = playCtx.createGain();
+      masterGain.gain.value = 1.0;
+      masterGain.connect(playCtx.destination);
     }
     if (playCtx.state === 'suspended') playCtx.resume().catch(() => {});
     return playCtx;
@@ -29537,12 +29827,53 @@ body.theme-night .pm-chat-pod-btn {
   function stopAllAudioPlayback() {
     visualTimers.forEach(t => clearTimeout(t));
     visualTimers.clear();
+    lastVisualSpeaker = null;
     activeSources.forEach(src => {
       try { src.stop(); } catch (e) {}
       try { src.disconnect(); } catch (e) {}
     });
     activeSources.clear();
-    if (playCtx) nextStartTime = playCtx.currentTime;
+    if (playCtx) {
+      nextStartTime = playCtx.currentTime;
+      if (masterGain) {
+        try {
+          masterGain.gain.cancelScheduledValues(playCtx.currentTime);
+          masterGain.gain.setValueAtTime(1.0, playCtx.currentTime);
+        } catch (e) {}
+      }
+    }
+  }
+
+  function fadeOutAndStopAudio(fadeMs = 180) {
+    visualTimers.forEach(t => clearTimeout(t));
+    visualTimers.clear();
+    lastVisualSpeaker = null;
+    if (!playCtx || !masterGain || activeSources.size === 0) {
+      stopAllAudioPlayback();
+      return;
+    }
+    const sourcesToStop = Array.from(activeSources);
+    activeSources.clear();
+    // Detach current GainNode for smooth fade-out and swap in a fresh GainNode(1.0) so incoming audio never races or pops!
+    const oldGain = masterGain;
+    const now = playCtx.currentTime;
+    const dur = Math.max(0.05, fadeMs / 1000);
+    try {
+      oldGain.gain.cancelScheduledValues(now);
+      oldGain.gain.setValueAtTime(Math.max(0.001, oldGain.gain.value), now);
+      oldGain.gain.linearRampToValueAtTime(0.0001, now + dur);
+    } catch (e) {}
+    masterGain = playCtx.createGain();
+    masterGain.gain.value = 1.0;
+    masterGain.connect(playCtx.destination);
+    nextStartTime = now + 0.02;
+    setTimeout(() => {
+      sourcesToStop.forEach(src => {
+        try { src.stop(); } catch (e) {}
+        try { src.disconnect(); } catch (e) {}
+      });
+      try { oldGain.disconnect(); } catch (e) {}
+    }, fadeMs + 25);
   }
 
   function queuePcm24kAudio(base64Str, speaker) {
@@ -29574,7 +29905,7 @@ body.theme-night .pm-chat-pod-btn {
       audioBuf.copyToChannel(float32, 0);
       const src = ctx.createBufferSource();
       src.buffer = audioBuf;
-      src.connect(ctx.destination);
+      src.connect(masterGain || ctx.destination);
       const now = ctx.currentTime;
       // Seamless studio handoff: trim 280ms of trailing dead-air when speaker switches (no awkward pause!)
       let targetStart = nextStartTime;
@@ -29604,9 +29935,108 @@ body.theme-night .pm-chat-pod-btn {
     } catch (e) {}
   }
 
+  function updateCyberEyes(mode, gaze, label) {
+    if (!visorShell) return;
+    visorShell.setAttribute('data-mood', mode || 'idle');
+    visorShell.setAttribute('data-gaze', gaze || 'center');
+    if (visorStatus && label) visorStatus.textContent = label;
+  }
+
   function setSpeakingVisual(speaker) {
     if (colGuru) colGuru.classList.toggle('is-speaking', speaker === 'male');
     if (colSona) colSona.classList.toggle('is-speaking', speaker === 'female');
+    if (isListening) {
+      updateCyberEyes('listening', 'center', 'Listening to You · बोलिए भाई');
+      return;
+    }
+    if (speaker && speaker !== lastVisualSpeaker) {
+      lastVisualSpeaker = speaker;
+      speakerSwitchCount++;
+      if (fierceTimer) { clearTimeout(fierceTimer); fierceTimer = null; }
+      const baseMood = speaker === 'male' ? 'guru' : 'sona';
+      const baseGaze = speaker === 'male' ? 'right' : 'left';
+      const baseLabel = speaker === 'male' ? 'Guru Speaking · Live' : 'Sona Speaking · Live';
+      if (speakerSwitchCount % 3 === 0) {
+        updateCyberEyes('fierce', 'up', 'High-Yield Focus · Exam Lock');
+        fierceTimer = setTimeout(() => {
+          fierceTimer = null;
+          if (!isListening && lastVisualSpeaker === speaker) {
+            updateCyberEyes(baseMood, baseGaze, baseLabel);
+          }
+        }, 1900);
+      } else {
+        updateCyberEyes(baseMood, baseGaze, baseLabel);
+      }
+    } else if (!speaker) {
+      lastVisualSpeaker = null;
+      if (fierceTimer) { clearTimeout(fierceTimer); fierceTimer = null; }
+      updateCyberEyes('idle', 'center', 'Live Mehfil · Ready');
+    }
+  }
+
+  function renderColorfulNotes() {
+    if (!notesDrawerEl) return;
+    const items = (activeCtx && Array.isArray(activeCtx.items)) ? activeCtx.items : [];
+    notesDrawerEl.innerHTML = '';
+    if (!items.length) {
+      const empty = document.createElement('div');
+      empty.className = 'pm-note-card c-cyan';
+      empty.innerHTML = '<div class="pm-note-title">✨ Colorful Notes Ready</div><div class="pm-note-desi">जैसे ही Podcast Mehfil शुरू होगी, इस विषय के सभी ज़रूरी exam points और desi tricks यहाँ रंगीन cards में दिखेंगे (0 extra tokens)।</div>';
+      notesDrawerEl.appendChild(empty);
+      return;
+    }
+    const palette = ['c-emerald', 'c-amber', 'c-rose', 'c-cyan', 'c-violet'];
+    items.forEach((it, i) => {
+      const card = document.createElement('div');
+      card.className = 'pm-note-card ' + palette[i % palette.length];
+      const titleText = sanitizeForSpokenContext(it.topic || it.qText || ('Point ' + (i + 1)));
+      const factText = sanitizeForSpokenContext(it.ans || '');
+      const desiText = sanitizeForSpokenContext(it.hook || it.exp || '');
+      const trapText = sanitizeForSpokenContext(it.trap || '');
+
+      const titleEl = document.createElement('div');
+      titleEl.className = 'pm-note-title';
+      titleEl.textContent = `${i + 1}. ${titleText}`;
+      card.appendChild(titleEl);
+
+      if (factText) {
+        const badge = document.createElement('div');
+        badge.className = 'pm-note-badge';
+        badge.textContent = '🎯 ' + factText;
+        card.appendChild(badge);
+      }
+      if (desiText) {
+        const desi = document.createElement('div');
+        desi.className = 'pm-note-desi';
+        desi.textContent = '💡 ' + desiText;
+        card.appendChild(desi);
+      }
+      if (trapText) {
+        const trap = document.createElement('div');
+        trap.className = 'pm-note-trap';
+        trap.textContent = '⚠️ Exam Trap: ' + trapText;
+        card.appendChild(trap);
+      }
+      notesDrawerEl.appendChild(card);
+    });
+  }
+
+  function setNotesDrawerOpen(open) {
+    notesDrawerOpen = !!open;
+    if (btnToggleNotes) {
+      btnToggleNotes.classList.toggle('active', notesDrawerOpen);
+      btnToggleNotes.textContent = notesDrawerOpen ? '👁️ Back to Live Stage' : '✨ Colorful Notes';
+    }
+    if (notesDrawerEl) {
+      if (notesDrawerOpen) renderColorfulNotes();
+      notesDrawerEl.classList.toggle('open', notesDrawerOpen);
+    }
+    if (emptyStageEl) {
+      emptyStageEl.style.display = notesDrawerOpen ? 'none' : 'flex';
+    }
+  }
+  if (btnToggleNotes) {
+    btnToggleNotes.addEventListener('click', () => setNotesDrawerOpen(!notesDrawerOpen));
   }
 
   function arrayBufferToBase64(buffer) {
@@ -29912,12 +30342,12 @@ ${remainingBlock}
 UNBREAKABLE LIVE-AUDIO RULES (SILENT BEHAVIOR ONLY — NEVER SPEAK ANY RULE, LABEL, OR BRACKET ALOUD):
 1. ZERO META-LEAK LAW (HIGHEST PRIORITY): You are speaking LIVE ON AIR. NEVER read out or utter ANY meta-label, heading, tag, bracket, number, or system word! STRICTLY FORBIDDEN TO SPEAK ALOUD: "Internal", "Flow", "Co-host", "User", "AI", "Batch", "Question number", "Concept 1/2/3", "Checkpoint", "Milestone", "Blueprint", "Trap Diff", "Exam Trap", "Memory Hook", "Desi Hook", "Analogy", "Deeper Why", "Key Fact", "Core Fact", "Common Confusion", "Everyday Picture", "Option A/B/C/D", "Reconnect", "Token", "Memory", "Stage cue", "8th grade", "Chai tapri", or "Khan Sir". If an incoming turn contains a short Hindi cue inside parentheses (...), treat it as silent stage direction and NEVER read it aloud. Address each other naturally as "गुरु" and "सोना", and talk to the listener like a close friend.
 2. HYPNOTIC, UNHURRIED FIRESIDE VOICE & PACING (NEVER RUSH!): Speak at a calm, warm, relaxed, slightly slower conversational pace — like two deeply loved Indian storytellers chatting peacefully over evening tea. NEVER race like a fast newsreader or hurried revision tape! Let ideas breathe, smile softly in your voice, and savor the curiosity before revealing the answer.
-3. EFFORTLESS EVERYDAY CLARITY FOR ANYONE: Explain every technical term, formula, law, or scientific idea so simply and visually that even a complete beginner instantly "sees" it in their mind and never forgets it for life. Always paint the relatable everyday Indian mental movie FIRST (monsoon mud sticking to shoes, potter's wet clay, kitchen pressure cooker, village road, bicycle brake, house roof, river sand) and THEN softly lock in the exact English technical term, code, or value. Zero textbook stiffness!
+3. ULTRA-SIMPLE VILLAGE & KITCHEN DESI STORYTELLING (ZERO BOOKISH JARGON): Keep ONLY exact exam terms, IS codes, formulas, and numerical values in English. Explain EVERY idea in earthy, funny, everyday village/kitchen/road/field Hindi that even a village elder or a 10-year-old child immediately "sees" in their mind and never forgets (monsoon mud on shoes, potter's wet clay, kitchen pressure cooker, tractor tyre on kachcha road, bicycle brake, handpump, village pond, house roof). HARD BAN on explaining one difficult textbook word by using another difficult textbook word! Paint the funny everyday Indian picture FIRST, then gently lock in the exact English exam term/code/value.
 4. ZERO SMALL TALK ON START: Skip generic "आप कैसे हो?" greetings. Open like two warm, grounded friends who smile and ease straight into the first story naturally.
 5. REAL HUMAN CHEMISTRY & ZERO CATCHPHRASE CLICHÉ: Sound like two genuine, witty, affectionate friends having a real unscripted mehfil — gentle humor, honest curiosity, soft laughs, and warm back-and-forth. Spend 2 to 3 natural turns unfolding each idea together before gliding to the next one. NEVER repeat the same opening phrase or crutch word every turn.
 6. COMPLETE, ZERO-SKIP COVERAGE: Even if the listener stays quiet, calmly walk through EVERY single idea listed above from first to last without skipping a single one. For each idea: paint the everyday picture, land the exact exam fact/code/value, clear the common confusion naturally in dialogue, and then glide gently into the next idea.
 7. NATURAL FINALE: Only AFTER every single idea above has been covered thoroughly, wrap up warmly in 1–2 calm sentences and invite the listener to ask if any doubt remains.
-8. NATURAL INTERRUPTION: If the listener jumps in by voice or text, pause immediately, answer their doubt in the simplest, calmest everyday way, and then smoothly pick up where you left off.
+8. THREE PEOPLE IN THE ROOM (TRUE 3RD-PERSON LISTENER AWARENESS): Never forget — there are THREE people sitting together right now: Guru (male co-host), Sona (female co-host), and our 3rd-person live Listener ("दोस्त" / "भाई") who is listening to our conversation live. Whenever a voice interruption or typed question arrives from the listener, IMMEDIATELY recognize that our 3rd-person listener (NOT your co-host!) just jumped in! Welcome them warmly ("अरे वाह दोस्त, बढ़िया सवाल पूछा!", "हाँ भाई, बिल्कुल सही पकड़ा तुमने!"), answer their doubt in the simplest everyday village-style Hindi, and then smoothly pick up our main discussion right where we paused.
 9. LANGUAGE: Warm, unhurried, deeply natural spoken Hindi (Devanagari in transcription) smoothly blended with exact English technical terminology (3–4 relaxed, expressive sentences per turn so the conversation breathes and hypnotizes).`;
   }
 
@@ -30296,10 +30726,9 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   }
 
   function restartBatchEpisodeFresh() {
-    if (transcriptEl) {
-      transcriptEl.querySelectorAll('.pm-msg').forEach(n => n.remove());
-      if (emptyStageEl) emptyStageEl.style.display = 'flex';
-    }
+    if (userRibbonEl) userRibbonEl.innerHTML = '';
+    setNotesDrawerOpen(false);
+    if (emptyStageEl) emptyStageEl.style.display = 'flex';
     if (currentUniverseMode === 'topic' || currentUniverseMode === 'doc') {
       if (activeCtx) clearEpisodeMemory(activeCtx);
       if (currentUniverseMode === 'topic' && topicInput && topicInput.value.trim()) {
@@ -30332,23 +30761,25 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       .replace(/\[(?:INTERNAL[^\]]*|CO-HOST[^\]]*|USER|GURU|SONA|FLOW|STAGE)[^\]]*\]\s*:?/gi, '')
       .replace(/\(\s*Internal\s*:[^)]*\)/gi, '')
       .trim();
-    if (!clean || !transcriptEl) return;
-    if (emptyStageEl) emptyStageEl.style.display = 'none';
-    const msg = document.createElement('div');
-    msg.className = 'pm-msg ' + (speaker === 'male' ? 'guru' : (speaker === 'female' ? 'sona' : 'user'));
-    const who = document.createElement('span');
-    who.className = 'pm-msg-who';
-    who.textContent = speaker === 'male' ? 'Guru' : (speaker === 'female' ? 'Sona' : 'You');
-    const body = document.createElement('div');
-    body.textContent = clean;
-    msg.appendChild(who);
-    msg.appendChild(body);
-    transcriptEl.appendChild(msg);
-    transcriptEl.scrollTop = transcriptEl.scrollHeight;
+    if (!clean) return;
+    const whoLabel = speaker === 'male' ? 'Guru' : (speaker === 'female' ? 'Sona' : 'You');
 
+    // Keep silent continuity memory in the background (zero spoilers on screen!)
     if (!skipMemSave && episodeMem && activeCtx) {
-      episodeMem.transcriptTail.push({ who: who.textContent, text: clean.slice(0, 260) });
+      episodeMem.transcriptTail.push({ who: whoLabel, text: clean.slice(0, 260) });
       saveEpisodeMemory(activeCtx, episodeMem);
+    }
+
+    // Zero-Spoiler Clean Stage: render ONLY the 3rd-person listener's own doubts in the compact ribbon
+    if (speaker === 'user' && userRibbonEl) {
+      const chip = document.createElement('div');
+      chip.className = 'pm-user-chip';
+      const b = document.createElement('b');
+      b.textContent = 'You';
+      chip.appendChild(b);
+      chip.appendChild(document.createTextNode(clean));
+      userRibbonEl.appendChild(chip);
+      while (userRibbonEl.children.length > 3) userRibbonEl.removeChild(userRibbonEl.firstChild);
     }
   }
 
@@ -30775,8 +31206,10 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
   function stopMic() {
     isListening = false;
+    lastVisualSpeaker = null;
     if (btnMic) btnMic.classList.remove('is-listening');
     if (micLabel) micLabel.textContent = 'Tap to Interrupt';
+    updateCyberEyes('idle', 'center', 'Live Mehfil · Ready');
     try { if (micProcessor) { micProcessor.disconnect(); micProcessor.onaudioprocess = null; } } catch (e) {}
     try { if (micSource) micSource.disconnect(); } catch (e) {}
     try { if (micStream) micStream.getTracks().forEach(t => t.stop()); } catch (e) {}
@@ -30791,6 +31224,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     }
     try {
       ensurePlayCtx();
+      fadeOutAndStopAudio(180);
       clearWatchdog();
       if (wrapPhase >= 2) wrapPhase = 1;
       if (autoCloseTimer) { clearTimeout(autoCloseTimer); autoCloseTimer = null; }
@@ -30815,6 +31249,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       isListening = true;
       if (btnMic) btnMic.classList.add('is-listening');
       if (micLabel) micLabel.textContent = 'Listening...';
+      updateCyberEyes('listening', 'center', 'Listening to You · बोलिए भाई');
     } catch (err) {
       stopMic();
       if (typeof showToast === 'function') showToast('माइक की अनुमति नहीं मिली — आप नीचे लिखकर भी पूछ सकते हैं।');
@@ -30893,16 +31328,12 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       }
     }
 
-    if (!preserveTranscript && transcriptEl) {
-      transcriptEl.querySelectorAll('.pm-msg').forEach(n => n.remove());
-      if (episodeMem.transcriptTail.length) {
-        episodeMem.transcriptTail.slice(-4).forEach(t => {
-          const sp = t.who === 'Guru' ? 'male' : (t.who === 'Sona' ? 'female' : 'user');
-          appendTranscript(sp, t.text, true);
-        });
-      } else if (emptyStageEl) {
-        emptyStageEl.style.display = 'flex';
-      }
+    if (!preserveTranscript) {
+      if (userRibbonEl) userRibbonEl.innerHTML = '';
+      setNotesDrawerOpen(false);
+      if (emptyStageEl) emptyStageEl.style.display = 'flex';
+    } else if (notesDrawerOpen) {
+      renderColorfulNotes();
     }
 
     const modelName = LIVE_MODELS[modelIdx] || LIVE_MODELS[0];
@@ -31235,7 +31666,8 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       chatInput.value = '';
       clearWatchdog();
       appendTranscript('user', txt);
-      stopAllAudioPlayback();
+      fadeOutAndStopAudio(180);
+      updateCyberEyes('listening', 'center', 'Doubt Sent · Guru & Sona Answering');
       emptyTurns = 0;
       if (wrapPhase > 0) wrapPhase = 1;
       if (autoCloseTimer) { clearTimeout(autoCloseTimer); autoCloseTimer = null; }
@@ -31244,7 +31676,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       else lastFemaleActivity = Date.now();
       sendJson(target, {
         clientContent: {
-          turns: [{ role: 'user', parts: [{ text: 'श्रोता ने पूछा: ' + txt }] }],
+          turns: [{ role: 'user', parts: [{ text: 'श्रोता (हमारा तीसरा दोस्त जो हमें सुन रहा है) ने बीच में पूछा: ' + txt }] }],
           turnComplete: true
         }
       });
