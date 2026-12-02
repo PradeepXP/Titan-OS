@@ -8641,6 +8641,23 @@ body.theme-night .tsl-vault-polish-btn.is-polishing {
   overflow: visible !important;
   box-shadow: 0 10px 26px rgba(37, 99, 235, 0.42), inset 0 1px 1px rgba(255,255,255,0.45) !important;
 }
+#ts-mini-pill {
+  transition: opacity 0.45s cubic-bezier(0.22,1,0.36,1), transform 0.28s cubic-bezier(0.22,1,0.36,1), box-shadow 0.35s ease !important;
+}
+#ts-mini-pill.is-ghost {
+  opacity: 0.36 !important;
+  transform: scale(0.93);
+}
+#ts-mini-pill.is-ghost:hover,
+#ts-mini-pill.is-ghost:active {
+  opacity: 1 !important;
+  transform: scale(1.04);
+}
+#ts-mini-pill.is-pulse-flash {
+  opacity: 1 !important;
+  transform: scale(1.1);
+  box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.30), 0 10px 28px rgba(16, 185, 129, 0.55) !important;
+}
 #ts-mini-pill:active { cursor: grabbing !important; }
 #ts-mini-pill::before {
   content: '';
@@ -11452,8 +11469,16 @@ function restoreSafeInlineTags(str) {
     .replace(/\\%/g, '%');
 }
 
+function normalizeEscapedMathDelimiters(str) {
+  return String(str || '')
+    // Heal LLM-escaped dollar math like \$CaO\$ or \$SiO_2\$ -> $CaO$, $SiO_2$
+    .replace(/\\\$([^\$\n]+?)\\\$/g, (_, m) => '$' + m + '$')
+    // Heal display math \[...\] -> $$...$$
+    .replace(/\\\[([\s\S]+?)\\\]/g, (_, m) => '$$' + m + '$$');
+}
+
 function renderRichMath(rawText) {
-  const esc = escapeHtml(rawText || '');
+  const esc = escapeHtml(normalizeEscapedMathDelimiters(rawText || ''));
   let out = esc
     .replace(/\$\$([\s\S]+?)\$\$/g, (_, m) => `<span class="m-math">${formatMathExpr(m)}</span>`)
     .replace(/\$([^\$\n]+?)\$/g, (_, m) => `<span class="m-math">${formatMathExpr(m)}</span>`)
@@ -11466,7 +11491,7 @@ function renderRichMath(rawText) {
 }
 
 function renderRichFlowHtml(flowStr) {
-  let s = String(flowStr || '');
+  let s = normalizeEscapedMathDelimiters(flowStr || '');
   s = s.replace(/\$\$([\s\S]+?)\$\$/g, (_, m) => `<span class="m-math">${formatMathExpr(m)}</span>`)
        .replace(/\$([^\$\n]+?)\$/g, (_, m) => `<span class="m-math">${formatMathExpr(m)}</span>`)
        .replace(/\\\((.+?)\\\)/g, (_, m) => `<span class="m-math">${formatMathExpr(m)}</span>`);
@@ -13742,7 +13767,7 @@ function cleanTextForSpeech(raw) {
     .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '$1 divided by $2')
     .replace(/\\sqrt\{([^{}]+)\}/g, 'square root of $1')
     .replace(/\\(?:bar|overline|hat|vec|tilde|dot|text|mathrm|mathbf|ce)\{([^{}]+)\}/g, '$1')
-    .replace(/\$+/g, '')
+    .replace(/\\([\$\(\)\[\]])/g, '').replace(/\$+/g, '')
     .replace(/[_^]\{([^{}]+)\}/g, ' $1 ')
     .replace(/\\times/g, ' into ')
     .replace(/\\pm/g, ' plus or minus ')
@@ -25448,7 +25473,7 @@ INTERNAL 5-AGENT RED-TEAM SELF-VERIFICATION GATE (MANDATORY BEFORE OUTPUT):
 1. Exam-Appearing Filter: Only output genuine exam-hall PYQ facts that real SSC JE / RRB JE / State AE examiners ask. Skip trivial filler.
 2. Real Exam-Hall Options & Adversarial Distractors: Write numbers, decimals, percentages, ranges, units & formulas in crisp exam-hall digits/symbols/LaTeX (e.g., "0.1% – 4%", "$0.7\\sqrt{f_{ck}}$", "$30\\text{ min}$", "M20") — HARD BAN on spelling numbers in words ("Zero-point-one to four percent") or padding with filler tail words ("limit", "range", "concentration", "proportion")! For text/concept options keep parallel phrasing and balanced length, zero lexical echo, zero extreme-word tells, and tempting sister-concept traps. Distribute "ans" (0,1,2,3) evenly.
 3. 100% Fact-Key Alignment: Verify "ans" matches "flowHtml", "ankiFact", and "hook" with ZERO contradictions.
-4. Textbook LaTeX Lock: Wrap ALL math formulas, fractions, roots, exponents & chemical notations in clean $...$ LaTeX with double-escaped backslashes (e.g., "$\\frac{wL^2}{8}$", "$0.7\\sqrt{f_{ck}}$", "$H_2O$", "$C_3A$").
+4. Textbook LaTeX Lock: Wrap ALL math formulas, fractions, roots, exponents & chemical notations in plain $...$ LaTeX with double-escaped command backslashes (e.g., "$\\frac{wL^2}{8}$", "$0.7\\sqrt{f_{ck}}$", "$H_2O$", "$C_3A$"). NEVER put a backslash before $ (write "$SiO_2$", NEVER "\\$SiO_2\\$"!).
 5. Clean Bilingual + Latin Technical Term Lock: Write "hi" in natural Devanagari Hindi, keeping English technical terms, IS codes & test names strictly in English Latin script (ZERO ugly Devanagari transliteration of English words, ZERO flag emojis, ZERO meta-labels like "Explanation:" or "Memory Hook:").
 
 VISUAL MICRO-FLOWCHART ("flowHtml") & KHAN SIR + GORAKHPURI DESI MEMORY HOOK ("hook"):
@@ -26053,6 +26078,58 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
   let tsAutoAllActive = false;
   let tsPolishAllActive = false;
   let tsVaultPolishActive = false;
+  let tsOrbGhostTimer = null;
+  let tsOrbFlashTimer = null;
+  let tsOrbFlashDone = false;
+
+  function isBatchQueueActive() {
+    return !!(tsAutoAllActive || tsAutoChapIdx !== null || tsPolishAllActive || tsVaultPolishActive);
+  }
+
+  function clearOrbTimers() {
+    if (tsOrbGhostTimer) { clearTimeout(tsOrbGhostTimer); tsOrbGhostTimer = null; }
+    if (tsOrbFlashTimer) { clearTimeout(tsOrbFlashTimer); tsOrbFlashTimer = null; }
+    tsOrbFlashDone = false;
+  }
+
+  function pulseOrbThenGhost(flashGreen) {
+    if (!miniPill) return;
+    clearOrbTimers();
+    miniPill.classList.remove('is-ghost');
+    if (flashGreen) {
+      tsOrbFlashDone = true;
+      miniPill.classList.add('is-pulse-flash');
+      tsOrbFlashTimer = setTimeout(() => {
+        tsOrbFlashDone = false;
+        if (miniPill) miniPill.classList.remove('is-pulse-flash');
+      }, 1500);
+    } else {
+      miniPill.classList.remove('is-pulse-flash');
+    }
+    tsOrbGhostTimer = setTimeout(() => {
+      if (miniPill && miniPill.classList.contains('open') && tsMinimized) {
+        miniPill.classList.add('is-ghost');
+      }
+    }, 2600);
+  }
+
+  function getOrbLiveDisplay(mm, ss) {
+    const s = loadSession();
+    if (tsVaultPolishActive && tsMissionState && tsMissionState.orbBadge) {
+      return { ic: tsOrbFlashDone ? '✅' : '✨', lbl: tsMissionState.orbBadge };
+    }
+    if (isBatchQueueActive() && s) {
+      const st = getLadderStats(s);
+      if (tsPolishAllActive) {
+        const expDone = (s.chapters || []).reduce((a, c) => a + (c.topics || []).filter(t => t.status === 'done' && t.explained).length, 0);
+        const totalDone = Math.max(1, st.done);
+        return { ic: tsOrbFlashDone ? '✅' : '✨', lbl: `${Math.min(expDone + (tsBusy && !tsOrbFlashDone ? 1 : 0), totalDone)}/${totalDone}` };
+      }
+      const curStep = Math.min(st.done + (tsBusy && !tsOrbFlashDone ? 1 : 0), Math.max(1, st.total));
+      return { ic: tsOrbFlashDone ? '✅' : '🎯', lbl: `${curStep}/${Math.max(1, st.total)}` };
+    }
+    return { ic: (tsMissionState && tsMissionState.phaseTitle && tsMissionState.phaseTitle.includes('Polish')) ? '✨' : '🎯', lbl: `${mm}:${ss}` };
+  }
   let tsAutoStopRequested = false;
   let tsAddingChapIdx = null;
   let tsWakeLock = null;
@@ -26340,8 +26417,11 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
       if (tsMinimized) {
         floatDock.classList.remove('open');
         floatDock.innerHTML = '';
-        miniPill.className = 'dpyq-mini-pill no-print open';
-        miniPill.innerHTML = `<span class="ts-orb-ic">🎯</span><span class="ts-orb-lbl">${mm}:${ss}</span>`;
+        const keepGhost = miniPill.classList.contains('is-ghost');
+        const keepFlash = miniPill.classList.contains('is-pulse-flash');
+        const disp = getOrbLiveDisplay(mm, ss);
+        miniPill.className = 'dpyq-mini-pill no-print open' + (keepGhost ? ' is-ghost' : '') + (keepFlash ? ' is-pulse-flash' : '');
+        miniPill.innerHTML = `<span class="ts-orb-ic">${disp.ic}</span><span class="ts-orb-lbl">${disp.lbl}</span>`;
         return;
       }
       miniPill.classList.remove('open');
@@ -26367,7 +26447,18 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
       return;
     }
 
-    if (s && s._showFloatReady) {
+    if (isBatchQueueActive() && tsMinimized) {
+      floatDock.classList.remove('open');
+      floatDock.innerHTML = '';
+      const keepGhost = miniPill.classList.contains('is-ghost');
+      const keepFlash = miniPill.classList.contains('is-pulse-flash');
+      const disp = getOrbLiveDisplay('00', '00');
+      miniPill.className = 'dpyq-mini-pill no-print open' + (keepGhost ? ' is-ghost' : '') + (keepFlash ? ' is-pulse-flash' : '');
+      miniPill.innerHTML = `<span class="ts-orb-ic">${disp.ic}</span><span class="ts-orb-lbl">${disp.lbl}</span>`;
+      return;
+    }
+
+    if (s && s._showFloatReady && !isBatchQueueActive()) {
       const st = getLadderStats(s);
       if (tsMinimized) {
         floatDock.classList.remove('open');
@@ -26586,6 +26677,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
     if (e.target.closest('#btn-ts-minimize')) {
       tsMinimized = true;
       renderTsFloatingDock();
+      pulseOrbThenGhost(false);
     } else if (e.target.closest('#btn-ts-dismiss-float')) {
       const s = loadSession();
       if (s) { s._showFloatReady = false; saveSession(s); }
@@ -26797,9 +26889,11 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
       const tEl = document.getElementById('ts-mission-timer');
       if (tEl) tEl.textContent = `⏱️ ${mm}:${ss}`;
       if (tsMinimized && miniPill && miniPill.classList.contains('open')) {
+        const disp = getOrbLiveDisplay(mm, ss);
+        const icEl = miniPill.querySelector('.ts-orb-ic');
         const lbl = miniPill.querySelector('.ts-orb-lbl');
-        if (lbl) lbl.textContent = `${mm}:${ss}`;
-        else miniPill.innerHTML = `<span class="ts-orb-ic">🎯</span><span class="ts-orb-lbl">${mm}:${ss}</span>`;
+        if (icEl && lbl) { icEl.textContent = disp.ic; lbl.textContent = disp.lbl; }
+        else miniPill.innerHTML = `<span class="ts-orb-ic">${disp.ic}</span><span class="ts-orb-lbl">${disp.lbl}</span>`;
       }
     }, 1000);
   }
@@ -26978,8 +27072,11 @@ Return STRICT JSON ONLY (no markdown fences, no prose):
     if (tsBusy || tsAutoChapIdx !== null || tsAutoAllActive) return;
     tsAutoChapIdx = chapIdx;
     tsAutoStopRequested = false;
+    tsMinimized = true;
     await acquireSniperWakeLock();
     renderSessionCard();
+    renderTsFloatingDock();
+    pulseOrbThenGhost(false);
     let consecutiveFails = 0;
     try {
       while (!tsAutoStopRequested) {
@@ -26987,14 +27084,19 @@ Return STRICT JSON ONLY (no markdown fences, no prose):
         if (!s || !s.chapters || !s.chapters[chapIdx]) break;
         const nextTi = s.chapters[chapIdx].topics.findIndex(t => t.status === 'pending');
         if (nextTi < 0) break;
-        let ok = await mineTopicNode(chapIdx, nextTi, false);
-        if (!ok && !tsAutoStopRequested) {
-          await tsSleep(getCooldownMs() * 2);
+        let ok = false;
+        const retryDelays = [0, 3200, 6200, 10000];
+        for (let att = 0; att < retryDelays.length && !ok && !tsAutoStopRequested; att++) {
+          if (retryDelays[att] > 0) await tsSleep(retryDelays[att]);
           ok = await mineTopicNode(chapIdx, nextTi, false);
         }
         if (ok) {
           consecutiveFails = 0;
-          if (!tsAutoStopRequested) await tsSleep(getCooldownMs());
+          const chkS = loadSession();
+          const hasMore = chkS && Array.isArray(chkS.chapters) && chkS.chapters.some(c =>
+            (c.topics || []).some(t => tsPolishAllActive ? (t.status === 'done' && !t.explained) : (t.status === 'pending'))
+          );
+          if (!tsAutoStopRequested && hasMore) await tsSleep(getCooldownMs());
         } else {
           consecutiveFails++;
           if (consecutiveFails >= 2) break;
@@ -27003,6 +27105,14 @@ Return STRICT JSON ONLY (no markdown fences, no prose):
     } finally {
       tsAutoChapIdx = null;
       tsAutoStopRequested = false;
+      clearOrbTimers();
+      if (miniPill) miniPill.classList.remove('is-ghost', 'is-pulse-flash');
+      const finS = loadSession();
+      if (finS && finS.generatedCount > 0) {
+        finS._showFloatReady = !modal.classList.contains('open');
+        saveSession(finS);
+      }
+      tsMinimized = false;
       releaseSniperWakeLock();
       renderSessionCard();
       renderTsFloatingDock();
@@ -27013,10 +27123,14 @@ Return STRICT JSON ONLY (no markdown fences, no prose):
     if (tsBusy || tsAutoChapIdx !== null || tsAutoAllActive) return;
     tsAutoAllActive = true;
     tsAutoStopRequested = false;
+    tsMinimized = true;
     await acquireSniperWakeLock();
     renderSessionCard();
+    renderTsFloatingDock();
+    pulseOrbThenGhost(false);
     let consecutiveFails = 0;
-    const skippedFailedIds = new Set();
+    const deferredIds = new Set();
+    let sweepDone = false;
     try {
       while (!tsAutoStopRequested) {
         const s = loadSession();
@@ -27024,32 +27138,42 @@ Return STRICT JSON ONLY (no markdown fences, no prose):
         let foundCi = -1, foundTi = -1;
         for (let ci = 0; ci < s.chapters.length; ci++) {
           const tps = s.chapters[ci].topics || [];
-          const ti = tps.findIndex(t => t.status === 'pending' && !skippedFailedIds.has(t.id));
+          const ti = tps.findIndex(t => t.status === 'pending' && !deferredIds.has(t.id));
           if (ti >= 0) { foundCi = ci; foundTi = ti; break; }
+        }
+        // Zero-Skip 2nd-Pass Sweep: if any topic failed earlier, sweep back once more before finishing!
+        if (foundCi < 0 && deferredIds.size > 0 && !sweepDone && consecutiveFails < 3) {
+          sweepDone = true;
+          deferredIds.clear();
+          await tsSleep(5000);
+          continue;
         }
         if (foundCi < 0) break;
 
-        // Auto-expand the chapter currently being mined so user sees live ladder progress
         if (s.chapters[foundCi].expanded === false) {
           s.chapters[foundCi].expanded = true;
           saveSession(s);
           renderSessionCard();
         }
         const topicId = s.chapters[foundCi].topics[foundTi].id;
-        let ok = await mineTopicNode(foundCi, foundTi, false);
-        if (!ok && !tsAutoStopRequested) {
-          // Smart 1-time auto-retry after calm backoff for transient network/429 blips
-          await tsSleep(getCooldownMs() * 2);
+        let ok = false;
+        const retryDelays = [0, 3200, 6200, 10000];
+        for (let att = 0; att < retryDelays.length && !ok && !tsAutoStopRequested; att++) {
+          if (retryDelays[att] > 0) await tsSleep(retryDelays[att]);
           ok = await mineTopicNode(foundCi, foundTi, false);
         }
         if (ok) {
           consecutiveFails = 0;
-          if (!tsAutoStopRequested) await tsSleep(getCooldownMs());
+          const chkS = loadSession();
+          const hasMore = chkS && Array.isArray(chkS.chapters) && chkS.chapters.some(c =>
+            (c.topics || []).some(t => t.status === 'pending')
+          );
+          if (!tsAutoStopRequested && hasMore) await tsSleep(getCooldownMs());
         } else {
-          skippedFailedIds.add(topicId);
+          deferredIds.add(topicId);
           consecutiveFails++;
           if (consecutiveFails >= 3) {
-            if (typeof showToast === 'function') showToast('⚠️ Network/Quota issue — Auto-All paused. सारा progress safe है!');
+            if (typeof showToast === 'function') showToast('⚠️ Network/Quota issue — Auto-All paused. सारा progress safe है, 1 tap में resume करें!');
             break;
           }
         }
@@ -27062,6 +27186,14 @@ Return STRICT JSON ONLY (no markdown fences, no prose):
     } finally {
       tsAutoAllActive = false;
       tsAutoStopRequested = false;
+      clearOrbTimers();
+      if (miniPill) miniPill.classList.remove('is-ghost', 'is-pulse-flash');
+      const finS = loadSession();
+      if (finS && finS.generatedCount > 0) {
+        finS._showFloatReady = !modal.classList.contains('open');
+        saveSession(finS);
+      }
+      tsMinimized = false;
       releaseSniperWakeLock();
       renderSessionCard();
       renderTsFloatingDock();
@@ -27091,7 +27223,7 @@ Return STRICT JSON ONLY (no markdown fences, no prose):
     tp.status = 'running';
     saveSession(session);
     tsBusy = true;
-    tsMinimized = false;
+    if (!isBatchQueueActive()) tsMinimized = false;
     tsMissionState = {
       phaseShort: tp.title.slice(0, 14),
       phaseTitle: `Mining PYQs: ${tp.title}`,
@@ -27139,7 +27271,7 @@ MANDATORY v13.0 IRON LAWS:
    - HARD BAN on spelling numbers out in English words (NEVER write "Zero-point-one to four percent limit" or "Three to eight percent proportion"!) and HARD BAN on adding artificial filler tail words ("limit", "concentration", "range", "proportion", "duration") just to pad option length!
    - Match unit/class cleanly across all 4 options, zero lexical echo, zero extreme-word tells, tempting sister-concept traps, and balance "ans" (0,1,2,3) evenly.
 4. Honest Exam Stamp: Use authentic PYQ tags ("SSC JE PYQ", "RRB JE / SSC JE PYQ", "State AE/JE PYQ", or exact year ONLY when 100% verified — NEVER fabricate fake years!).
-5. Textbook LaTeX Lock: Wrap ALL math/chemical formulas in $...$ with double-escaped backslashes ("$\\frac{wL^2}{8}$", "$0.7\\sqrt{f_{ck}}$", "$H_2O$").
+5. Textbook LaTeX Lock: Wrap ALL math/chemical formulas in plain $...$ with double-escaped command backslashes ("$\\frac{wL^2}{8}$", "$0.7\\sqrt{f_{ck}}$", "$H_2O$", "$SiO_2$"). NEVER put a backslash before $ (write "$SiO_2$", NEVER "\\$SiO_2\\$"!).
 6. STRICT DEVANAGARI HINDI + LATIN TECHNICAL TERM LAW (FOR "hi"):
    - Write ALL Hindi words STRICTLY in PURE DEVANAGARI SCRIPT (देवनागरी हिंदी) — HARD BAN on Roman Hinglish.
    - Keep ALL English technical terms, IS Codes, formulas, material/test names strictly in English Latin script.
@@ -27189,12 +27321,16 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
 
       saveSession(session);
       if (typeof playFeedbackSound === 'function') playFeedbackSound('correct');
-      if (typeof showToast === 'function') showToast(`✅ "${tp.title}" Done (+${saved.added} PYQs · Pack Total: ${saved.totalCount})!`);
+      if (isBatchQueueActive()) {
+        if (tsMinimized) pulseOrbThenGhost(true);
+      } else if (typeof showToast === 'function') {
+        showToast(`✅ "${tp.title}" Done (+${saved.added} PYQs · Pack Total: ${saved.totalCount})!`);
+      }
       return true;
     } catch (err) {
       tp.status = prevStatus === 'done' ? 'done' : 'pending';
       saveSession(session);
-      if (typeof showToast === 'function') showToast('⚠️ Topic PYQ generation failed — कृपया दोबारा try करें।');
+      if (!isBatchQueueActive() && typeof showToast === 'function') showToast('⚠️ Topic PYQ generation failed — कृपया दोबारा try करें।');
       return false;
     } finally {
       tsBusy = false;
@@ -27296,7 +27432,7 @@ You are given ${compactInput.length} ALREADY VERIFIED exam MCQs below. Your SOLE
 
 MANDATORY STAGE-2 IRON LAWS:
 1. 100% Fact-Key Alignment: NEVER contradict the given "ans" / "correctOption". Explain WHY it is right and WHY the tempting sister distractors are wrong!
-2. Textbook LaTeX Lock: Wrap ALL math/chemical formulas in $...$ with double-escaped backslashes ("$\\frac{wL^2}{8}$", "$0.7\\sqrt{f_{ck}}$", "$H_2O$").
+2. Textbook LaTeX Lock: Wrap ALL math/chemical formulas in plain $...$ with double-escaped command backslashes ("$\\frac{wL^2}{8}$", "$0.7\\sqrt{f_{ck}}$", "$H_2O$", "$SiO_2$"). NEVER put a backslash before $ (write "$SiO_2$", NEVER "\\$SiO_2\\$"!).
 3. Visual Micro-Flowchart ("flowHtml"): Use EXACT HTML classes:
    <span class=\"fc-node\">[Clause/Topic]</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-ans\">🎯 [Exact Answer]</span> <span class=\"fc-sub\">⚡ Trap Diff: [Distractor 1 ➔ Real Fact] | [Distractor 2 ➔ Real Fact]</span>
 4. STRICT DEVANAGARI HINDI + LATIN TECHNICAL TERM LAW (FOR "flowHtml" notes & "hook"):
@@ -27376,7 +27512,7 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
     tp._stageLabel = '✨ Polishing...';
     saveSession(session);
     tsBusy = true;
-    tsMinimized = false;
+    if (!isBatchQueueActive()) tsMinimized = false;
     tsMissionState = {
       phaseShort: tp.title.slice(0, 14),
       phaseTitle: `✨ Stage-2 Polish: ${tp.title}`,
@@ -27402,13 +27538,17 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
       session._showFloatReady = !modal.classList.contains('open');
       saveSession(session);
       if (typeof playFeedbackSound === 'function') playFeedbackSound('correct');
-      if (typeof showToast === 'function') showToast(`✨ "${tp.title}" Full Explanations & Hooks जुड़ गए (${patched} Qs)!`);
+      if (isBatchQueueActive()) {
+        if (tsMinimized) pulseOrbThenGhost(true);
+      } else if (typeof showToast === 'function') {
+        showToast(`✨ "${tp.title}" Full Explanations & Hooks जुड़ गए (${patched} Qs)!`);
+      }
       return true;
     } catch (err) {
       tp.status = 'done';
       delete tp._stageLabel;
       saveSession(session);
-      if (typeof showToast === 'function') showToast('⚠️ Stage-2 Polish failed — कृपया दोबारा try करें।');
+      if (!isBatchQueueActive() && typeof showToast === 'function') showToast('⚠️ Stage-2 Polish failed — कृपया दोबारा try करें।');
       return false;
     } finally {
       tsBusy = false;
@@ -27424,10 +27564,14 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
     if (tsBusy || tsAutoChapIdx !== null || tsAutoAllActive || tsPolishAllActive || tsVaultPolishActive) return;
     tsPolishAllActive = true;
     tsAutoStopRequested = false;
+    tsMinimized = true;
     await acquireSniperWakeLock();
     renderSessionCard();
+    renderTsFloatingDock();
+    pulseOrbThenGhost(false);
     let consecutiveFails = 0;
-    const skippedFailedIds = new Set();
+    const deferredIds = new Set();
+    let sweepDone = false;
     try {
       while (!tsAutoStopRequested) {
         const s = loadSession();
@@ -27435,8 +27579,14 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
         let foundCi = -1, foundTi = -1;
         for (let ci = 0; ci < s.chapters.length; ci++) {
           const tps = s.chapters[ci].topics || [];
-          const ti = tps.findIndex(t => t.status === 'done' && !t.explained && !skippedFailedIds.has(t.id));
+          const ti = tps.findIndex(t => t.status === 'done' && !t.explained && !deferredIds.has(t.id));
           if (ti >= 0) { foundCi = ci; foundTi = ti; break; }
+        }
+        if (foundCi < 0 && deferredIds.size > 0 && !sweepDone && consecutiveFails < 3) {
+          sweepDone = true;
+          deferredIds.clear();
+          await tsSleep(5000);
+          continue;
         }
         if (foundCi < 0) break;
         if (s.chapters[foundCi].expanded === false) {
@@ -27445,19 +27595,24 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
           renderSessionCard();
         }
         const topicId = s.chapters[foundCi].topics[foundTi].id;
-        let ok = await polishTopicExplanations(foundCi, foundTi);
-        if (!ok && !tsAutoStopRequested) {
-          await tsSleep(getCooldownMs() * 2);
+        let ok = false;
+        const retryDelays = [0, 3200, 6200, 10000];
+        for (let att = 0; att < retryDelays.length && !ok && !tsAutoStopRequested; att++) {
+          if (retryDelays[att] > 0) await tsSleep(retryDelays[att]);
           ok = await polishTopicExplanations(foundCi, foundTi);
         }
         if (ok) {
           consecutiveFails = 0;
-          if (!tsAutoStopRequested) await tsSleep(getCooldownMs());
+          const chkS = loadSession();
+          const hasMore = chkS && Array.isArray(chkS.chapters) && chkS.chapters.some(c =>
+            (c.topics || []).some(t => t.status === 'done' && !t.explained)
+          );
+          if (!tsAutoStopRequested && hasMore) await tsSleep(getCooldownMs());
         } else {
-          skippedFailedIds.add(topicId);
+          deferredIds.add(topicId);
           consecutiveFails++;
           if (consecutiveFails >= 3) {
-            if (typeof showToast === 'function') showToast('⚠️ Network/Quota issue — Polish paused. सारा progress safe है!');
+            if (typeof showToast === 'function') showToast('⚠️ Network/Quota issue — Polish paused. सारा progress safe है, 1 tap में resume करें!');
             break;
           }
         }
@@ -27468,6 +27623,14 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
     } finally {
       tsPolishAllActive = false;
       tsAutoStopRequested = false;
+      clearOrbTimers();
+      if (miniPill) miniPill.classList.remove('is-ghost', 'is-pulse-flash');
+      const finS = loadSession();
+      if (finS && finS.generatedCount > 0) {
+        finS._showFloatReady = !modal.classList.contains('open');
+        saveSession(finS);
+      }
+      tsMinimized = false;
       releaseSniperWakeLock();
       renderSessionCard();
       renderTsFloatingDock();
@@ -27530,7 +27693,7 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
     tsVaultPolishActive = true;
     tsBusy = true;
     tsAutoStopRequested = false;
-    tsMinimized = false;
+    tsMinimized = true;
     await acquireSniperWakeLock();
     refreshVaultPolishPill();
 
@@ -27545,12 +27708,14 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
         const totalBatches = Math.ceil(missingAll.length / CHUNK);
         tsMissionState = {
           phaseShort: `Polish ${batchNo}/${totalBatches}`,
+          orbBadge: `${batchNo}/${totalBatches}`,
           phaseTitle: `✨ Polishing Q${chunk[0].id}–Q${chunk[chunk.length - 1].id}`,
           title: packTitle,
           subline: `Batch ${batchNo}/${totalBatches} · Peak-Strength Trap Diff + Desi Hooks`,
           startedAt: Date.now()
         };
         renderTsFloatingDock();
+        if (batchNo === 1 && tsMinimized) pulseOrbThenGhost(false);
         startTimerLoop();
 
         let ok = false;
@@ -27569,6 +27734,7 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
 
         if (ok) {
           consecutiveFails = 0;
+          if (tsMinimized) pulseOrbThenGhost(true);
           refreshVaultPolishPill();
           if (i + CHUNK < missingAll.length && !tsAutoStopRequested) {
             await tsSleep(getCooldownMs());
@@ -27590,6 +27756,9 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
       tsBusy = false;
       tsAutoStopRequested = false;
       tsMissionState = null;
+      clearOrbTimers();
+      if (miniPill) miniPill.classList.remove('is-ghost', 'is-pulse-flash');
+      tsMinimized = false;
       if (tsTick) { clearInterval(tsTick); tsTick = null; }
       releaseSniperWakeLock();
       renderTsFloatingDock();
