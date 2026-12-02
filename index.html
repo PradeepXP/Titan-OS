@@ -29428,11 +29428,15 @@ body.theme-night .pm-chat-pod-btn {
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
             <span id="pm-btn-start-label">Start Mehfil</span>
           </button>
+          <button type="button" class="pm-action-btn secondary hidden" id="pm-btn-lobby-notes">
+            <span>✨ Colorful Notes</span>
+          </button>
           <button type="button" class="pm-action-btn secondary hidden" id="pm-btn-restart-fresh">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
             <span>Restart</span>
           </button>
         </div>
+        <div class="pm-notes-drawer" id="pm-lobby-notes-drawer" style="margin-top:10px;max-height:46vh;overflow-y:auto;text-align:left;"></div>
       </div>
     </div>
 
@@ -29460,9 +29464,9 @@ body.theme-night .pm-chat-pod-btn {
         </div>
       </div>
       <div class="pm-step-pills" id="pm-step-pills">
-        <span class="pm-step-pill active" data-pm-step="0"><span class="pm-step-dot"></span>1. Content Scan</span>
-        <span class="pm-step-pill" data-pm-step="1"><span class="pm-step-dot"></span>2. Deep Research &amp; Traps</span>
-        <span class="pm-step-pill" data-pm-step="2"><span class="pm-step-dot"></span>3. Guru &amp; Sona Live</span>
+        <span class="pm-step-pill active" data-pm-step="0"><span class="pm-step-dot"></span>1. Deep Research</span>
+        <span class="pm-step-pill" data-pm-step="1"><span class="pm-step-dot"></span>2. Master Script</span>
+        <span class="pm-step-pill" data-pm-step="2"><span class="pm-step-dot"></span>3. Studio Live</span>
       </div>
     </div>
 
@@ -29656,7 +29660,7 @@ body.theme-night .pm-chat-pod-btn {
       <div class="pm-transcript" id="pm-transcript">
         <div class="pm-stage-toolbar">
           <span class="pm-stage-pill" id="pm-stage-pill">🎧 Clean Audio Stage</span>
-          <button type="button" class="pm-notes-toggle-btn" id="pm-btn-toggle-notes">✨ Colorful Notes</button>
+          <button type="button" class="pm-notes-toggle-btn hidden" id="pm-btn-toggle-notes">✨ Colorful Notes</button>
         </div>
         <div class="pm-empty-stage" id="pm-empty-stage">
           <div class="pm-visor-shell" id="pm-visor-shell" data-mood="idle" data-gaze="center">
@@ -29719,6 +29723,8 @@ body.theme-night .pm-chat-pod-btn {
   const btnStart = document.getElementById('pm-btn-start');
   const btnStartLabel = document.getElementById('pm-btn-start-label');
   const btnRestartFresh = document.getElementById('pm-btn-restart-fresh');
+  const btnLobbyNotes = document.getElementById('pm-btn-lobby-notes');
+  const lobbyNotesDrawerEl = document.getElementById('pm-lobby-notes-drawer');
 
   const stateConnecting = document.getElementById('pm-state-connecting');
   const stateError = document.getElementById('pm-state-error');
@@ -29739,8 +29745,8 @@ body.theme-night .pm-chat-pod-btn {
   const notesDrawerEl = document.getElementById('pm-notes-drawer');
   const btnToggleNotes = document.getElementById('pm-btn-toggle-notes');
   let notesDrawerOpen = false;
-  let speakerSwitchCount = 0;
-  let fierceTimer = null;
+  let userVoiceBuf = '';
+  let lastInterruptedSnippet = '';
   const chatForm = document.getElementById('pm-chat-form');
   const chatInput = document.getElementById('pm-chat-input');
 
@@ -29794,8 +29800,6 @@ body.theme-night .pm-chat-pod-btn {
   let emptyTurns = 0;
   let turnsOnCurrentTopic = 0;
   let lastGuidedTopicIdx = -1;
-  let earlyHandoffTimer = null;
-  let earlyHandoffRole = null;
   let turnsSinceAdvance = 0;
   let lastMaleActivity = Date.now();
   let lastFemaleActivity = Date.now();
@@ -29811,10 +29815,25 @@ body.theme-night .pm-chat-pod-btn {
   let lastVisualSpeaker = null;
   let ignoreAudioUntil = 0;
   let postMicPrerollUntil = 0;
+  let maleTurnHadAudio = false;
+  let femaleTurnHadAudio = false;
+  let userSessionDoubts = [];
   let nextStartTime = 0;
   let lastQueuedSpeaker = null;
   let wrapPhase = 0; // 0=covering, 1=ask-doubts, 2=final-goodbye -> auto-stop
   let autoCloseTimer = null;
+
+  // ZERO-GAP LOOKAHEAD MASTER SCRIPT & LIVE-REASONING ENGINE STATE
+  let masterScript = [];       // [{ s: 'm'|'f', t: 'pure Hindi spoken line', c: conceptIdx }]
+  let scriptCursor = 0;        // index of currently playing/active script turn
+  let prebufGen = 0;           // incremented on every interrupt/teardown to drop stale pre-fetches
+  let prebufTurnIdx = -1;      // script index currently pre-fetching on the IDLE WebSocket
+  let prebufRole = null;       // 'male' | 'female'
+  let prebufChunks = [];       // silent PCM base64 queue buffered while current host speaks
+  let prebufDone = false;      // true if pre-fetched host finished turnComplete before handoff
+  let bufferedTurnTimer = null;// schedules seamless handoff after a pre-buffered turn finishes playing
+  let inLiveDoubtMode = false; // true when user interrupts -> wakes up full Live Reasoning Power!
+  let liveDoubtTurns = 0;      // 1-2 live reasoning turns to solve doubt & bridge back to script
   const activeSources = new Set();
   const visualTimers = new Set();
 
@@ -29961,25 +29980,24 @@ body.theme-night .pm-chat-pod-btn {
     }
     if (speaker && speaker !== lastVisualSpeaker) {
       lastVisualSpeaker = speaker;
-      if (fierceTimer) { clearTimeout(fierceTimer); fierceTimer = null; }
       if (speaker === 'male') updateCyberEyes('guru', 'right', 'Guru Speaking');
       else updateCyberEyes('sona', 'left', 'Sona Speaking');
     } else if (!speaker) {
       lastVisualSpeaker = null;
-      if (fierceTimer) { clearTimeout(fierceTimer); fierceTimer = null; }
       updateCyberEyes('idle', 'center', 'Live Audio Studio');
     }
   }
 
-  function renderColorfulNotes() {
-    if (!notesDrawerEl) return;
+  function renderColorfulNotes(targetEl) {
+    const hostEl = targetEl || notesDrawerEl;
+    if (!hostEl) return;
     const items = (activeCtx && Array.isArray(activeCtx.items)) ? activeCtx.items : [];
-    notesDrawerEl.innerHTML = '';
+    hostEl.innerHTML = '';
     if (!items.length) {
       const empty = document.createElement('div');
       empty.className = 'pm-note-card c-cyan';
       empty.innerHTML = '<div class="pm-note-title">✨ Key Points Notes</div><div class="pm-note-bullet">जैसे ही सेशन शुरू होगा, इस टॉपिक के मुख्य Key Points यहाँ साफ़ bullet points में दिखेंगे।</div>';
-      notesDrawerEl.appendChild(empty);
+      hostEl.appendChild(empty);
       return;
     }
     const head = document.createElement('div');
@@ -29991,13 +30009,13 @@ body.theme-night .pm-chat-pod-btn {
     const copyBtn = document.createElement('button');
     copyBtn.type = 'button';
     copyBtn.className = 'pm-copy-notes-btn';
-    copyBtn.id = 'pm-btn-copy-notes';
+    copyBtn.id = (hostEl === lobbyNotesDrawerEl) ? 'pm-btn-copy-lobby-notes' : 'pm-btn-copy-notes';
     copyBtn.textContent = '📋 Copy Notes';
     const plainLines = [`${chap} — Key Points`, ''];
     const palette = ['c-emerald', 'c-amber', 'c-rose', 'c-cyan', 'c-violet'];
     head.appendChild(hTitle);
     head.appendChild(copyBtn);
-    notesDrawerEl.appendChild(head);
+    hostEl.appendChild(head);
 
     items.forEach((it, i) => {
       const card = document.createElement('div');
@@ -30019,8 +30037,30 @@ body.theme-night .pm-chat-pod-btn {
       } else {
         plainLines.push(`• ${titleText}`);
       }
-      notesDrawerEl.appendChild(card);
+      hostEl.appendChild(card);
     });
+
+    const savedDoubts = userSessionDoubts.length
+      ? userSessionDoubts
+      : ((episodeMem && Array.isArray(episodeMem.userDoubts)) ? episodeMem.userDoubts : []);
+    if (savedDoubts.length) {
+      const dHead = document.createElement('div');
+      dHead.className = 'pm-notes-head';
+      dHead.style.marginTop = '6px';
+      dHead.innerHTML = `<div class="pm-notes-head-title">💬 Your Asked Doubts (${savedDoubts.length})</div>`;
+      hostEl.appendChild(dHead);
+      plainLines.push('', 'Your Asked Doubts:', '');
+      savedDoubts.forEach((d, idx) => {
+        const dCard = document.createElement('div');
+        dCard.className = 'pm-note-card c-cyan';
+        const dTitle = document.createElement('div');
+        dTitle.className = 'pm-note-bullet';
+        dTitle.textContent = `${idx + 1}. ${d}`;
+        dCard.appendChild(dTitle);
+        hostEl.appendChild(dCard);
+        plainLines.push(`${idx + 1}. ${d}`);
+      });
+    }
 
     copyBtn.addEventListener('click', () => {
       const textToCopy = plainLines.join('\n');
@@ -30060,6 +30100,15 @@ body.theme-night .pm-chat-pod-btn {
   }
   if (btnToggleNotes) {
     btnToggleNotes.addEventListener('click', () => setNotesDrawerOpen(!notesDrawerOpen));
+  }
+  if (btnLobbyNotes) {
+    btnLobbyNotes.addEventListener('click', () => {
+      if (!lobbyNotesDrawerEl) return;
+      const willOpen = !lobbyNotesDrawerEl.classList.contains('open');
+      if (willOpen) renderColorfulNotes(lobbyNotesDrawerEl);
+      lobbyNotesDrawerEl.classList.toggle('open', willOpen);
+      btnLobbyNotes.innerHTML = willOpen ? '<span>✕ Hide Notes</span>' : '<span>✨ Colorful Notes</span>';
+    });
   }
 
   function arrayBufferToBase64(buffer) {
@@ -30240,12 +30289,14 @@ body.theme-night .pm-chat-pod-btn {
             fingerprint: ctx.fingerprint,
             coveredIndices: Array.isArray(parsed.coveredIndices) ? parsed.coveredIndices : [],
             transcriptTail: Array.isArray(parsed.transcriptTail) ? parsed.transcriptTail : [],
+            scriptCursor: typeof parsed.scriptCursor === 'number' ? parsed.scriptCursor : 0,
+            userDoubts: Array.isArray(parsed.userDoubts) ? parsed.userDoubts : [],
             updatedAt: parsed.updatedAt || Date.now()
           };
         }
       }
     } catch (e) {}
-    return { fingerprint: ctx.fingerprint, coveredIndices: [], transcriptTail: [], updatedAt: Date.now() };
+    return { fingerprint: ctx.fingerprint, coveredIndices: [], transcriptTail: [], scriptCursor: 0, userDoubts: [], updatedAt: Date.now() };
   }
 
   function saveEpisodeMemory(ctx, mem) {
@@ -30310,10 +30361,10 @@ body.theme-night .pm-chat-pod-btn {
         break;
       }
     }
-    // Natural fallback pacing: every 2 full host turns without keyword match, advance next uncovered item
+    // Natural fallback pacing: match 3-beat conversational cycle (Hook -> Micro-Reaction -> Core Fact -> Trap/Glide)
     if (!matchedAny) {
       turnsSinceAdvance++;
-      if (turnsSinceAdvance >= 2) {
+      if (turnsSinceAdvance >= 4) {
         for (const item of activeCtx.items) {
           if (!coveredSet.has(item.idx)) {
             coveredSet.add(item.idx);
@@ -30354,22 +30405,19 @@ body.theme-night .pm-chat-pod-btn {
         mem.transcriptTail.slice(-6).map(t => `${t.who}: ${sanitizeForSpokenContext(t.text)}`).join('\n')
       : '';
 
-    return `तुम दोनों — गुरु और सोना — दो बहुत अच्छे भारतीय दोस्त हो जो एक बिल्कुल असली, ज़िंदादिल हिंदी लाइव पॉडकास्ट कर रहे हो। तुम्हारे साथ एक तीसरा दोस्त (हमारा लाइव श्रोता) भी बैठा है जो ${ctx.targetExam} की तैयारी कर रहा है।
+    return `तुम दोनों — गुरु और सोना — दो बहुत क़रीबी भारतीय दोस्त हो जो चाय की मेज़ पर बैठकर एक बिल्कुल असली, सहज और दिलचस्प हिंदी लाइव पॉडकास्ट कर रहे हो। तुम्हारे साथ एक तीसरा दोस्त (हमारा लाइव श्रोता) भी बैठा है जो ${ctx.targetExam} की तैयारी कर रहा है।
 
 आज का विषय: ${sanitizeForSpokenContext(ctx.chapterTitle)}
 ${coveredBlock}
 ${tailBlock}
 
-जिन बातों को एक-एक करके प्यार से समझाना है:
+जिन बातों को एक-एक करके मक्खन की तरह समझाना है:
 ${remainingBlock}
 
-बातचीत का अंदाज़ (इन नियमों को सिर्फ़ निभाना है, कभी मुंह से पढ़ना नहीं है):
-1. सिर्फ़ शुद्ध, आसान बोलचाल वाली हिंदी बोलो (डबल लैंग्वेज सख़्त मना है!): तुम्हारा हर पूरा वाक्य सीधी-सादी, मीठी, रोज़मर्रा की हिंदी में ही होना चाहिए। कोई भी वाक्य या आधा वाक्य अंग्रेज़ी में मत बोलो! केवल exam के असली technical नाम, IS code या formula (जैसे Le-Chatelier test, IS 456, OPC) को ही अंग्रेज़ी शब्द की तरह लो, बाकी पूरा वाक्य 100% शुद्ध और आसान हिंदी में बोलो।
-2. असली दोस्ताना लाइव पॉडकास्ट (कोई रटा-रटाया लेक्चर नहीं): बिल्कुल दो सच्चे दोस्तों की तरह बात करो जो शाम की चाय पर बैठकर मज़े से गपशप कर रहे हों। एक की बात पर दूसरा सचमुच चौंके, मुस्कुराए, या तुरंत छोटा सा सवाल पूछे ("अरे अच्छा!", "रुको एक सेकंड...", "मतलब ये तो बिल्कुल वैसा ही हुआ जैसे...")। हर बार सिर्फ़ 2 से 3 छोटे, जीवंत और आरामदायक वाक्य बोलो — कभी जल्दबाज़ी मत करो और कभी लंबा भाषण मत दो।
-3. गाँव-घर के देसी उदाहरणों से पानी की तरह आसान बनाओ: कोई भी कठिन चीज़ समझाने से पहले रोज़मर्रा की देसी तस्वीर बनाओ — जैसे बारिश की गीली मिट्टी, कुम्हार का चाक, रसोई का प्रेशर कुकर, साइकिल का ब्रेक, गाँव की सड़क, या छत की ढलाई — और फिर प्यार से असली तकनीकी नाम और exam वाला सटीक आँकड़ा बता दो। एक कठिन शब्द को दूसरे कठिन शब्द से कभी मत समझाना।
-4. कमरे में तीन लोग हैं (गुरु, सोना और हमारा तीसरा दोस्त/श्रोता): हमेशा याद रखो कि हमारे साथ तीसरा व्यक्ति यानी हमारा श्रोता बैठा है। जब भी श्रोता आवाज़ से या लिखकर बीच में कुछ पूछें, तो तुरंत पहचान लो कि यह हमारे श्रोता दोस्त का सवाल है (तुम्हारे को-होस्ट का नहीं!)। प्यार से कहो — "अरे वाह दोस्त, बढ़िया सवाल पूछा!" — एकदम आसान हिंदी में जवाब दो, और फिर आराम से मुख्य विषय पर लौट आओ।
-5. कोई भी सिस्टम शब्द या हेडिंग मुंह से मत बोलो: कभी भी ब्रैकेट, नंबर, "पॉइंट वन", "कॉन्सेप्ट", "एग्जाम ट्रैप", "ब्लूप्रिंट", "मेमोरी हुक", "को-होस्ट", "यूज़र", या "इंटरनल" जैसे शब्द मुंह से मत निकालो। आपस में सिर्फ़ "गुरु" और "सोना" कहकर बात करो।
-6. बिना कोई बिंदु छोड़े पूरा कवर करो: जब तक ऊपर दी गई हर बात आसान कहानी की तरह समझ में न आ जाए, एक-एक करके प्यार से आगे बढ़ते रहो। सब पूरा होने पर ही 1-2 प्यार भरे वाक्यों में पूछो कि क्या कोई और डाउट बचा है।`;
+दो मोड की लाइव कला (इन नियमों को सिर्फ़ जीना है, कभी मुंह से पढ़ना नहीं है):
+• जब संदेश [PERFORM] से शुरू हो: उसके बाद लिखे हिंदी संवाद को ठीक उसी तरह पूरे दिल, असली इंसानी उतार-चढ़ाव, हल्की मुस्कान, हैरानी और सहज बोलचाल की रफ़्तार से बोलो — जैसे तुम खुद अभी चाय की मेज़ पर सोचकर बोल रहे हो! "[PERFORM]" कभी मुंह से मत बोलना, न ही अपनी तरफ़ से कोई फ़ालतू भूमिका या लंबा भाषण जोड़ना।
+• जब संदेश [LIVE_DOUBT] से शुरू हो: तब स्क्रिप्ट छोड़कर अपनी पूरी लाइव समझ और तर्क-शक्ति जगाओ! हमारे तीसरे दोस्त (श्रोता) के सवाल को बिना किसी रटे-रटाए तकिया कलाम के एकदम आसान, शुद्ध बोलचाल वाली हिंदी और रोज़मर्रा के देसी उदाहरण से 2–3 छोटे वाक्यों में साफ़ करो, और फिर सहजता से मुख्य चर्चा पर लौट आओ।
+• शुद्ध हिंदी और सम्मान नियम: हर वाक्य सहज, मीठी हिंदी में बोलो (केवल exam के असली technical नाम, IS code या formula जैसे Le-Chatelier test, IS 456, OPC को ही अंग्रेज़ी में लो)। श्रोता लड़का या लड़की कोई भी हो सकता है — इसलिए श्रोता को कभी "भाई" मत कहना, हमेशा स्नेह से सिर्फ़ "दोस्त" कहना। कोई भी ब्रैकेट, टैग या सिस्टम शब्द कभी मुंह से मत निकालना।`;
   }
 
   function setUiState(mode) {
@@ -30622,9 +30670,188 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     return ctx;
   }
 
+  // =========================================================================
+  // STAGE 2: CHUNKED LADDER MASTER SCRIPTWRITER (15-30 MIN YOUTUBE-GRADE HINDI)
+  // =========================================================================
+  function cleanSpokenScriptLine(raw) {
+    return String(raw || '')
+      .replace(/\[(?:PERFORM|LIVE_DOUBT|GURU|SONA|M|F|INTERNAL|STAGE|SFX|PAUSE|LAUGH)[^\]]*\]\s*:?/gi, '')
+      .replace(/\([^)]*(?:हँसते|मुस्कुराते|रुककर|धीमे|पॉज़|pause|laugh|smile|chuckle|tone)[^)]*\)/gi, '')
+      .replace(/^(?:गुरु|सोना|Guru|Sona)\s*[:\-—]\s*/i, '')
+      .replace(/[*_`#]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function parseScriptTurnsRobust(rawText) {
+    let txt = String(rawText || '').trim();
+    const fenced = txt.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    if (fenced) txt = fenced[1].trim();
+    const firstArr = txt.indexOf('[');
+    const lastArr = txt.lastIndexOf(']');
+    if (firstArr !== -1 && lastArr > firstArr) txt = txt.slice(firstArr, lastArr + 1);
+    const cleaned = txt.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, ' ').replace(/,\s*([}\]])/g, '$1');
+    try {
+      const p = JSON.parse(cleaned);
+      if (Array.isArray(p) && p.length) return p;
+    } catch (_) {}
+    const salvaged = [];
+    const reObj = /\{[^{}]*"s"\s*:\s*"(m|f)"[^{}]*"t"\s*:\s*"((?:[^"\\]|\\.)+)"[^{}]*\}/g;
+    let m;
+    while ((m = reObj.exec(cleaned)) !== null) {
+      try {
+        const obj = JSON.parse(m[0]);
+        if (obj && obj.t) salvaged.push(obj);
+      } catch (__) {}
+    }
+    return salvaged.length ? salvaged : null;
+  }
+
+  function buildInstantFallbackScript(sliceItems) {
+    const fb = [];
+    (sliceItems || []).forEach((it) => {
+      const t1 = it.hook ? `${it.hook} — यही तो ${it.topic} की असली कहानी है।` : `सोचो ज़रा, ${it.topic} को रोज़मर्रा की ज़िंदगी से जोड़कर देखें तो क्या दिखता है?`;
+      const t2 = `एक सेकंड, मतलब exam में सीधा यही सवाल घूमकर आता है?`;
+      const t3 = `${it.ans || it.qText || it.topic} — बस यही सटीक बात दिमाग़ में पक्की रखनी है।`;
+      const t4 = it.trap ? `और दोस्त, यहाँ ध्यान रखना — ${it.trap}` : `बिल्कुल साफ़ हो गया, अब अगली मज़ेदार बात देखते हैं।`;
+      fb.push({ s: 'm', t: t1, c: it.idx }, { s: 'f', t: t2, c: it.idx }, { s: 'm', t: t3, c: it.idx }, { s: 'f', t: t4, c: it.idx });
+    });
+    return fb;
+  }
+
+  function polishMasterScriptTurns(rawTurns, ctx) {
+    const out = [];
+    for (const row of rawTurns) {
+      if (!row) continue;
+      const spk = (String(row.s || '').toLowerCase() === 'f') ? 'f' : 'm';
+      const txt = cleanSpokenScriptLine(row.t || row.text || '');
+      const cIdx = (typeof row.c === 'number' && row.c >= 0 && row.c < ctx.items.length) ? row.c : 0;
+      if (!txt || txt.length < 3) continue;
+      if (out.length && out[out.length - 1].s === spk) {
+        out[out.length - 1].t = (out[out.length - 1].t + ' ' + txt).trim();
+        out[out.length - 1].c = cIdx;
+      } else {
+        out.push({ s: spk, t: txt, c: cIdx });
+      }
+    }
+    return out;
+  }
+
+  async function synthesizeMasterScript(ctx, forceFresh, launchGen) {
+    const scriptKey = MEM_PREFIX + 'script_v3::' + ctx.memKey;
+    if (!forceFresh) {
+      try {
+        const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(scriptKey) : localStorage.getItem(scriptKey);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (parsed && parsed.fingerprint === ctx.fingerprint && Array.isArray(parsed.turns) && parsed.turns.length >= 2) {
+            return parsed.turns;
+          }
+        }
+      } catch (_) {}
+    }
+
+    const buildFallbackTurns = (sliceItems) => buildInstantFallbackScript(sliceItems);
+
+    if (!window.__titanBatchApi || typeof window.__titanBatchApi.callText !== 'function') {
+      return polishMasterScriptTurns(buildFallbackTurns(ctx.items), ctx);
+    }
+
+    const CHUNK_SIZE = 3;
+    const totalChunks = Math.max(1, Math.ceil(ctx.items.length / CHUNK_SIZE));
+    let allRawTurns = [];
+    let prevTail = [];
+
+    const scriptSysPrompt = `तुम भारत के सर्वश्रेष्ठ हिंदी ऑडियो पॉडकास्ट स्क्रिप्ट लेखक हो (NotebookLM Audio Overview और शीर्ष भारतीय पॉडकास्ट से भी अधिक जीवंत, सहज और दिल को छू लेने वाले)।
+तुम्हें दो जिगरी दोस्तों — गुरु ("m", पुरुष) और सोना ("f", महिला) — के बीच एक अल्ट्रा-ह्यूमेनाइज़्ड, असली चाय की मेज़ जैसी बातचीत लिखनी है जिसे एक तीसरा दोस्त (हमारा श्रोता — हमेशा सिर्फ़ "दोस्त", कभी "भाई" नहीं!) काम करते या आराम करते हुए सुन रहा है।
+
+अटल नियम (एक भी नियम मत तोड़ना):
+1. असली इंसानी पिंग-पॉन्ग लय (सबसे ज़रूरी!): हर कॉन्सेप्ट पर 6 से 8 बारी-बारी ("m" और "f" लगातार बदलते हुए) संवाद लिखो। कभी भी लंबे उबाऊ पैराग्राफ़ मत लिखो! लय को लगातार बदलो:
+   - कभी सिर्फ़ 5–12 शब्दों का छोटा सा स्वाभाविक टोकना/सवाल ("एक सेकंड, मतलब सारा खेल पानी की मात्रा का है?", "रुको रुको, यही तो लोग उलझ जाते हैं!")
+   - कभी 1–2 छोटे वाक्यों में रोज़मर्रा की देसी तस्वीर (बारिश की मिट्टी, रसोई का तवा, साइकिल का ब्रेक, छत की ढलाई, चाय की भाप)
+   - कभी 2–3 शीशे जैसे साफ़ वाक्यों में उस तस्वीर को असली अंग्रेज़ी technical नाम, IS code और सटीक exam आँकड़े से जोड़ना
+   - कभी 1–2 चुस्त वाक्यों में exam की आम गलती पकड़कर बिना कोई हेडिंग बोले अगले कॉन्सेप्ट में मक्खन की तरह उतरना।
+2. शून्य तकिया कलाम और शून्य मेटा बकवास: कभी भी "स्वागत है", "आज हम बात करेंगे", "अरे वाह", "बिल्कुल सही", "बहुत बढ़िया", "चलिए आगे बढ़ते हैं", "पॉइंट 1", "कॉन्सेप्ट", "एग्जाम ट्रैप", या किसी भी ब्रैकेट/स्टेज डायरेक्शन (जैसे "(हँसते हुए)") का इस्तेमाल मत करो। हर प्रतिक्रिया ताज़ा और स्वाभाविक हो।
+3. शुद्ध बोलचाल वाली हिंदी (डबल लैंग्वेज सख़्त मना): हर पूरा वाक्य मीठी, सहज देवनागरी हिंदी में हो — केवल exam के असली technical नाम, IS code या formula (जैसे IS 456, Le-Chatelier test, OPC) को ही अंग्रेज़ी शब्द की तरह लिखो।
+4. लिंग और श्रोता नियम: गुरु हमेशा पुल्लिंग ("मैं कहता हूँ", "मैं बताता हूँ"), सोना हमेशा स्त्रीलिंग ("मैं कहती हूँ", "मैं सोचती हूँ"), और श्रोता हमेशा लिंग-तटस्थ "दोस्त" (कभी "भाई" नहीं)।
+
+केवल STRICT JSON Array लौटाओ (कोई markdown fence नहीं):
+[{"s":"m","t":"पहला संवाद...","c":0},{"s":"f","t":"दूसरा छोटा रिएक्शन...","c":0}]`;
+
+    for (let ch = 0; ch < totalChunks; ch++) {
+      if (launchGen !== sessionGen || !modal.classList.contains('open')) return [];
+      const slice = ctx.items.slice(ch * CHUNK_SIZE, (ch + 1) * CHUNK_SIZE);
+      setLoaderStep(1);
+      pmLoaderPct = Math.min(82, 36 + Math.round(((ch + 0.3) / totalChunks) * 44));
+      paintLoaderMeter();
+      if (connectingMsg) {
+        connectingMsg.textContent = `Guru & Sona की Master Script तैयार हो रही है (भाग ${ch + 1}/${totalChunks})...`;
+      }
+      const tkEl = document.getElementById('pm-loader-ticker');
+      if (tkEl) {
+        tkEl.textContent = `✍️ भाग ${ch + 1}/${totalChunks}: "${sanitizeForSpokenContext(slice[0].topic).slice(0, 42)}" की लाइव बातचीत बुनी जा रही है...`;
+      }
+
+      const itemsBlock = slice.map(it => {
+        const bits = [
+          `c=${it.idx}`,
+          `विषय: ${sanitizeForSpokenContext(it.topic)}`,
+          it.qText ? `सवाल/बात: ${sanitizeForSpokenContext(it.qText)}` : '',
+          it.ans ? `सटीक तथ्य: ${sanitizeForSpokenContext(it.ans)}` : '',
+          it.hook ? `देसी उदाहरण: ${sanitizeForSpokenContext(it.hook)}` : '',
+          it.trap ? `आम उलझन: ${sanitizeForSpokenContext(it.trap)}` : '',
+          it.exp ? `कारण: ${sanitizeForSpokenContext(it.exp)}` : ''
+        ].filter(Boolean);
+        return bits.join(' | ');
+      }).join('\n');
+
+      const continuityNote = ch === 0
+        ? 'यह एपिसोड की शुरुआत है — बिना किसी "स्वागत है" या भूमिका के सीधे एक दिलचस्प रोज़मर्रा के सवाल या तस्वीर से Cold-Open करो!'
+        : `पिछले भाग के आख़िरी 2 संवाद (इनके ठीक आगे से बिना रुके बातचीत जोड़ो):\n${prevTail.map(x => `${x.s === 'm' ? 'गुरु' : 'सोना'}: ${x.t}`).join('\n')}`;
+      const closingNote = (ch === totalChunks - 1)
+        ? 'यह आख़िरी भाग है — आख़िरी कॉन्सेप्ट पूरा करने के बाद 2 शांत, प्यारे वाक्यों में दोस्त से पूछो कि क्या कोई सवाल बचा है और स्नेह से समापन करो।'
+        : 'आख़िरी लाइन पर चर्चा स्वाभाविक रूप से खुली छोड़ो ताकि अगला भाग मक्खन की तरह जुड़ सके।';
+
+      const userPrompt = `मुख्य अध्याय: ${sanitizeForSpokenContext(ctx.chapterTitle)} (${ctx.targetExam})
+${continuityNote}
+
+इस भाग के बिंदु (हर बिंदु पर 6–8 जीवंत पिंग-पॉन्ग संवाद लिखो और सही "c" इंडेक्स रखो):
+${itemsBlock}
+
+${closingNote}
+सिर्फ़ STRICT JSON Array लौटाओ।`;
+
+      let chunkTurns = null;
+      for (let att = 0; att < 2 && !chunkTurns; att++) {
+        try {
+          const resp = await window.__titanBatchApi.callText([{ text: userPrompt }], scriptSysPrompt, [], {
+            temperature: att === 0 ? 0.55 : 0.4,
+            maxOutputTokens: 8192,
+            thinkingLevel: att === 0 ? 'medium' : 'low'
+          });
+          chunkTurns = parseScriptTurnsRobust(resp);
+        } catch (_) {}
+      }
+      if (!chunkTurns || !chunkTurns.length) chunkTurns = buildFallbackTurns(slice);
+      const cleanChunk = polishMasterScriptTurns(chunkTurns, ctx);
+      allRawTurns = allRawTurns.concat(cleanChunk);
+      prevTail = cleanChunk.slice(-2);
+    }
+
+    const finalTurns = polishMasterScriptTurns(allRawTurns, ctx);
+    try {
+      const payload = JSON.stringify({ fingerprint: ctx.fingerprint, turns: finalTurns });
+      if (typeof safeSetStorage === 'function') safeSetStorage(scriptKey, payload);
+      else localStorage.setItem(scriptKey, payload);
+    } catch (_) {}
+    return finalTurns;
+  }
+
   function renderLobby() {
     if (scopeBarEl) scopeBarEl.classList.toggle('hidden', currentUniverseMode !== 'pyq');
     if (topicBox) topicBox.classList.toggle('hidden', currentUniverseMode !== 'topic');
+    if (lobbyNotesDrawerEl) { lobbyNotesDrawerEl.classList.remove('open'); lobbyNotesDrawerEl.innerHTML = ''; }
+    if (btnLobbyNotes) { btnLobbyNotes.classList.add('hidden'); btnLobbyNotes.innerHTML = '<span>✨ Colorful Notes</span>'; }
 
     function syncTopicCacheControls() {
       if (currentUniverseMode !== 'topic') return;
@@ -30649,6 +30876,11 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
           resumeBanner.classList.remove('hidden');
         }
         if (btnStartLabel) btnStartLabel.textContent = doneCount > 0 && doneCount < cachedTopicBp.count ? `Resume from #${doneCount + 1}` : 'Start Saved Mehfil';
+        if (btnLobbyNotes) {
+          const isTopicDone = cachedTopicBp.count > 0 && doneCount >= cachedTopicBp.count;
+          if (isTopicDone) { activeCtx = cachedTopicBp; episodeMem = mem; }
+          btnLobbyNotes.classList.toggle('hidden', !isTopicDone);
+        }
         if (btnRestartFresh) {
           btnRestartFresh.textContent = '🔄 Hard Refresh · Fresh Research';
           btnRestartFresh.classList.remove('hidden');
@@ -30657,6 +30889,8 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         if (lobbyMeta) lobbyMeta.textContent = 'AI Research + Live Dual-Host Studio';
         if (resumeBanner) resumeBanner.classList.add('hidden');
         if (btnStartLabel) btnStartLabel.textContent = 'Research & Start Mehfil';
+        if (btnLobbyNotes) btnLobbyNotes.classList.add('hidden');
+        if (lobbyNotesDrawerEl) { lobbyNotesDrawerEl.classList.remove('open'); lobbyNotesDrawerEl.innerHTML = ''; }
         if (btnRestartFresh) btnRestartFresh.classList.add('hidden');
       }
     }
@@ -30699,6 +30933,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
           else resumeBanner.classList.add('hidden');
         }
         if (btnStartLabel) btnStartLabel.textContent = isDone ? 'Ask a Doubt' : (isPart ? `Resume from #${doneCount + 1}` : 'Start Saved Mehfil');
+        if (btnLobbyNotes) btnLobbyNotes.classList.toggle('hidden', !isDone);
         if (btnRestartFresh) {
           btnRestartFresh.textContent = '🔄 Hard Refresh · Re-Analyze Page';
           btnRestartFresh.classList.remove('hidden');
@@ -30740,6 +30975,9 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         ? 'Ask a Doubt'
         : (hasPartial ? `Resume from #${doneCount + 1}` : 'Start Mehfil');
     }
+    if (btnLobbyNotes) {
+      btnLobbyNotes.classList.toggle('hidden', !isCompleted);
+    }
     if (btnRestartFresh) {
       btnRestartFresh.classList.toggle('hidden', !(hasPartial || isCompleted));
     }
@@ -30747,6 +30985,16 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   }
 
   function restartBatchEpisodeFresh() {
+    userSessionDoubts = [];
+    if (activeCtx) {
+      const sk = MEM_PREFIX + 'script_v3::' + activeCtx.memKey;
+      try {
+        if (typeof safeRemoveStorage === 'function') safeRemoveStorage(sk);
+        else localStorage.removeItem(sk);
+      } catch (_) {}
+    }
+    masterScript = [];
+    scriptCursor = 0;
     if (userRibbonEl) userRibbonEl.innerHTML = '';
     setNotesDrawerOpen(false);
     if (emptyStageEl) emptyStageEl.style.display = 'flex';
@@ -30773,8 +31021,8 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     }
     activeCtx = collectDynamicBatchContext(currentScope);
     clearEpisodeMemory(activeCtx);
-    episodeMem = { fingerprint: activeCtx.fingerprint, coveredIndices: [], transcriptTail: [], updatedAt: Date.now() };
-    connectDualLiveSessions(0, false);
+    episodeMem = { fingerprint: activeCtx.fingerprint, coveredIndices: [], transcriptTail: [], scriptCursor: 0, userDoubts: [], updatedAt: Date.now() };
+    launchCurrentUniverseMehfil(true);
   }
 
   function appendTranscript(speaker, text, skipMemSave) {
@@ -30828,18 +31076,17 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
   const PM_TICKER_LINES = {
     0: [
-      '🔍 Content structure और key concepts scan हो रहे हैं...',
-      '📑 Important headings, formulas और clauses map हो रहे हैं...'
+      '🔍 पूरे विषय की गहराई और हर ज़रूरी बिंदु का विश्लेषण हो रहा है...',
+      '📑 सटीक तथ्य, उदाहरण और परीक्षा की बारीकियाँ सजाई जा रही हैं...'
     ],
     1: [
-      '🧠 Deep Research चल रही है — zero-omission checkpoints बन रहे हैं...',
-      '⚡ High-yield exam traps और sister confusions निकाले जा रहे हैं...',
-      '🎬 Everyday Indian analogies और desi memory hooks जुड़ रहे हैं...',
-      '🎙️ Guru & Sona का natural fireside Mehfil script सेट हो रहा है...'
+      '✍️ Guru और Sona की स्वाभाविक, जीवंत बातचीत बुनी जा रही है...',
+      '🎬 रोज़मर्रा के आसान देसी उदाहरणों से हर कठिन बात सरल बन रही है...',
+      '🎙️ दोनों आवाज़ों की लय और सहज टाइमिंग तैयार हो रही है...'
     ],
     2: [
-      '🎧 Dual-AI Audio Studio से Guru और Sona जुड़ रहे हैं...',
-      '✨ Voice calibration और warm fireside audio ready हो रहा है...'
+      '🎧 ऑडियो स्टूडियो में Guru और Sona जुड़ रहे हैं...',
+      '✨ आवाज़ की गर्माहट और शून्य-गैप लाइव प्लेबैक तैयार है...'
     ]
   };
 
@@ -30911,7 +31158,38 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
   function hasNaturalWrapCue(text) {
     const s = String(text || '').toLowerCase();
-    return /(कोई डाउट|कोई सवाल|मन में डाउट|फिर मिलते|अलविदा|अगले सेशन|अगले एपिसोड|चलो अब चलते|सारे कॉन्सेप्ट|पूरा बैच|यहीं पर हैं|see you next|next session|goodbye|bye\b|wrap up)/i.test(s);
+    return /(फिर मिलते हैं|अलविदा|अगले सेशन में|अगले एपिसोड में|चलो अब चलते हैं|आज की महफ़िल यहीं|see you next|next session|goodbye|bye\b)/i.test(s);
+  }
+
+  function flushUserVoiceDoubt() {
+    const cleanVoice = String(userVoiceBuf || '').replace(/\s+/g, ' ').trim();
+    userVoiceBuf = '';
+    if (cleanVoice.length < 3) return;
+    if (!userSessionDoubts.includes(cleanVoice)) {
+      userSessionDoubts.push(cleanVoice);
+      if (episodeMem && activeCtx) {
+        episodeMem.userDoubts = userSessionDoubts.slice();
+        saveEpisodeMemory(activeCtx, episodeMem);
+      }
+    }
+    appendTranscript('user', cleanVoice);
+  }
+
+  // Live Conversational Beat Director: creates authentic variable-length human ping-pong rhythm!
+  function buildSpeechBeatHint(beatStep, item, speakerHindi) {
+    const topicClean = sanitizeForSpokenContext(item.topic || '');
+    const trapClean = sanitizeForSpokenContext(item.trap || '');
+    const hookClean = sanitizeForSpokenContext(item.hook || '');
+    if (beatStep === 1) {
+      return `\n(अब सिर्फ़ 1 छोटा, चुस्त और स्वाभाविक वाक्य बोलो — 6 से 14 शब्दों में ${speakerHindi} की बात पर हैरानी या तीखी जिज्ञासा दिखाओ और तुरंत चुप हो जाओ ताकि ${speakerHindi} आगे की गुत्थी खोले। कोई भी पुराना तकिया कलाम मत दोहराना।)`;
+    }
+    if (beatStep === 2) {
+      return `\n(अब 2–3 छोटे, शीशे जैसे साफ़ वाक्यों में "${topicClean}" का असली कारण और सटीक technical नाम/आँकड़ा उस रोज़मर्रा के उदाहरण से जोड़कर दिमाग़ में पक्का कर दो।)`;
+    }
+    const extraCue = trapClean
+      ? `इस आम उलझन ("${trapClean.slice(0, 95)}") से सावधान करो`
+      : (hookClean ? `एक झटके में याद रहने वाली बात ("${hookClean.slice(0, 95)}") जोड़ो` : `1 छोटे वाक्य में बात पक्की करो`);
+    return `\n(अब 1–2 चुस्त वाक्यों में ${extraCue} और बिना कोई हेडिंग बोले सीधे अगले हिस्से की तरफ़ सहजता से मुड़ जाओ।)`;
   }
 
   function scheduleContinuityWatchdog(myGen) {
@@ -30932,7 +31210,9 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       const nextItem = activeCtx.items.find(it => !coveredSet.has(it.idx));
       if (!nextItem) return;
       const targetHindi = activeAI === 'male' ? 'गुरु' : 'सोना';
-      const nudge = `${targetHindi}, अब आराम से "${sanitizeForSpokenContext(nextItem.topic)}" पर एक आसान रोज़मर्रा के उदाहरण से बात आगे बढ़ाओ।`;
+      const nudge = (!inLiveDoubtMode && masterScript[scriptCursor])
+        ? `[PERFORM] ${masterScript[scriptCursor].t}`
+        : `[LIVE_DOUBT] ${targetHindi}, अब आराम से "${sanitizeForSpokenContext(nextItem.topic)}" पर बात आगे बढ़ाओ।`;
       if (activeAI === 'male') lastMaleActivity = Date.now();
       else lastFemaleActivity = Date.now();
       sendJson(target, {
@@ -30955,6 +31235,122 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       if (role === 'male') lastMaleActivity = Date.now();
       else lastFemaleActivity = Date.now();
 
+      const syncScriptProgress = (cIdx) => {
+        if (!activeCtx || !episodeMem) return;
+        const set = new Set(episodeMem.coveredIndices);
+        for (let i = 0; i < cIdx; i++) {
+          if (i >= 0 && i < activeCtx.items.length) set.add(i);
+        }
+        episodeMem.coveredIndices = Array.from(set).sort((a, b) => a - b);
+        episodeMem.scriptCursor = scriptCursor;
+        saveEpisodeMemory(activeCtx, episodeMem);
+        renderProgressStrip();
+      };
+
+      const prefetchNextScriptTurn = (nextIdx, gen) => {
+        if (gen !== sessionGen || inLiveDoubtMode || !masterScript.length) return;
+        if (nextIdx >= masterScript.length || prebufTurnIdx === nextIdx) return;
+        const nextTurn = masterScript[nextIdx];
+        const targetRole = nextTurn.s === 'm' ? 'male' : 'female';
+        if (targetRole === activeAI) return;
+        const targetWs = targetRole === 'male' ? maleWs : femaleWs;
+        if (!targetWs || targetWs.readyState !== WebSocket.OPEN) return;
+        prebufTurnIdx = nextIdx;
+        prebufRole = targetRole;
+        prebufChunks = [];
+        prebufDone = false;
+        if (targetRole === 'male') lastMaleActivity = Date.now();
+        else lastFemaleActivity = Date.now();
+        sendJson(targetWs, {
+          clientContent: {
+            turns: [{ role: 'user', parts: [{ text: `[PERFORM] ${nextTurn.t}` }] }],
+            turnComplete: true
+          }
+        });
+      };
+
+      const finishEpisodeCleanly = (gen) => {
+        clearWatchdog();
+        if (bufferedTurnTimer) { clearTimeout(bufferedTurnTimer); bufferedTurnTimer = null; }
+        if (activeCtx && episodeMem) {
+          episodeMem.coveredIndices = activeCtx.items.map(it => it.idx);
+          episodeMem.scriptCursor = masterScript.length;
+          episodeMem.userDoubts = userSessionDoubts.slice();
+          saveEpisodeMemory(activeCtx, episodeMem);
+          renderProgressStrip();
+        }
+        const waitMs = playCtx ? Math.max(650, Math.ceil((nextStartTime - playCtx.currentTime) * 1000) + 400) : 850;
+        if (autoCloseTimer) clearTimeout(autoCloseTimer);
+        autoCloseTimer = setTimeout(() => {
+          if (gen !== sessionGen) return;
+          teardownSessions();
+          if (liveText) liveText.textContent = 'Completed';
+          if (btnToggleNotes) btnToggleNotes.classList.remove('hidden');
+          setNotesDrawerOpen(true);
+          if (typeof showToast === 'function') showToast('🎉 पूरा एपिसोड समाप्त! नीचे आपके Final Colorful Notes तैयार हैं।');
+        }, waitMs);
+      };
+
+      const advanceScriptPipeline = (gen) => {
+        if (gen !== sessionGen || inLiveDoubtMode) return;
+        if (bufferedTurnTimer) { clearTimeout(bufferedTurnTimer); bufferedTurnTimer = null; }
+        const finishedTurn = masterScript[scriptCursor];
+        if (finishedTurn) {
+          appendTranscript(finishedTurn.s === 'm' ? 'male' : 'female', finishedTurn.t);
+        }
+        scriptCursor++;
+        if (scriptCursor >= masterScript.length) {
+          finishEpisodeCleanly(gen);
+          return;
+        }
+        const nextTurn = masterScript[scriptCursor];
+        syncScriptProgress(nextTurn.c);
+        const nextRole = nextTurn.s === 'm' ? 'male' : 'female';
+
+        // CASE A: ZERO-GAP HIT — Next turn was ALREADY pre-buffered on the idle WebSocket!
+        if (prebufTurnIdx === scriptCursor && prebufRole === nextRole) {
+          const buffered = prebufChunks.slice();
+          const alreadyComplete = prebufDone;
+          prebufChunks = [];
+          prebufRole = null;
+          prebufTurnIdx = -1;
+          prebufDone = false;
+          activeAI = nextRole;
+          if (nextRole === 'male') lastMaleActivity = Date.now();
+          else lastFemaleActivity = Date.now();
+
+          if (playCtx && nextStartTime > playCtx.currentTime) {
+            nextStartTime += 0.12;
+          }
+          for (const b64 of buffered) {
+            queuePcm24kAudio(b64, activeAI);
+          }
+
+          prefetchNextScriptTurn(scriptCursor + 1, gen);
+
+          if (alreadyComplete) {
+            const remMs = playCtx ? Math.max(250, Math.round((nextStartTime - playCtx.currentTime) * 1000) - 380) : 600;
+            bufferedTurnTimer = setTimeout(() => advanceScriptPipeline(gen), remMs);
+          } else {
+            scheduleContinuityWatchdog(gen);
+          }
+          return;
+        }
+
+        // CASE B: Cold dispatch
+        activeAI = nextRole;
+        const targetWs = nextRole === 'male' ? maleWs : femaleWs;
+        if (nextRole === 'male') lastMaleActivity = Date.now();
+        else lastFemaleActivity = Date.now();
+        sendJson(targetWs, {
+          clientContent: {
+            turns: [{ role: 'user', parts: [{ text: `[PERFORM] ${nextTurn.t}` }] }],
+            turnComplete: true
+          }
+        });
+        scheduleContinuityWatchdog(gen);
+      };
+
       // Setup complete handshake
       if (msg.setupComplete) {
         if (role === 'male') maleReady = true;
@@ -30965,38 +31361,63 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
           renderProgressStrip();
           const doneCount = episodeMem ? episodeMem.coveredIndices.length : 0;
           const allDone = activeCtx.count > 0 && doneCount >= activeCtx.count;
-          const isResume = doneCount > 0 && doneCount < activeCtx.count;
-          const firstUncovered = activeCtx.items.find(it => !episodeMem.coveredIndices.includes(it.idx)) || activeCtx.items[0];
+          if (btnToggleNotes) btnToggleNotes.classList.toggle('hidden', !allDone);
 
-          const kickoff = allDone
-            ? `गुरु, सब कुछ अच्छे से समझ आ गया — बस एक बार प्यार से पूछ लो कि किसी को कोई डाउट तो नहीं बचा।`
-            : (isResume
-              ? `गुरु, अब आराम से "${firstUncovered.topic}" पर बात आगे बढ़ाओ, और फिर सोना से पूछना।`
-              : `गुरु, आज "${firstUncovered ? firstUncovered.topic : activeCtx.chapterTitle}" को बिल्कुल आसान रोज़मर्रा के देसी उदाहरण से आराम से समझाना शुरू करो, फिर सोना को बोलने दो।`);
-
-          activeAI = 'male';
-          lastMaleActivity = Date.now();
-          sendJson(maleWs, {
-            clientContent: {
-              turns: [{ role: 'user', parts: [{ text: kickoff }] }],
-              turnComplete: true
-            }
-          });
-          scheduleContinuityWatchdog(myGen);
+          if (!allDone && masterScript.length) {
+            const savedCur = (episodeMem && typeof episodeMem.scriptCursor === 'number') ? episodeMem.scriptCursor : 0;
+            scriptCursor = (savedCur >= 0 && savedCur < masterScript.length) ? savedCur : 0;
+            inLiveDoubtMode = false;
+            const firstTurn = masterScript[scriptCursor];
+            syncScriptProgress(firstTurn.c);
+            activeAI = firstTurn.s === 'm' ? 'male' : 'female';
+            const firstWs = activeAI === 'male' ? maleWs : femaleWs;
+            if (activeAI === 'male') lastMaleActivity = Date.now();
+            else lastFemaleActivity = Date.now();
+            sendJson(firstWs, {
+              clientContent: {
+                turns: [{ role: 'user', parts: [{ text: `[PERFORM] ${firstTurn.t}` }] }],
+                turnComplete: true
+              }
+            });
+            scheduleContinuityWatchdog(myGen);
+          } else {
+            inLiveDoubtMode = true;
+            wrapPhase = 1;
+            activeAI = 'male';
+            lastMaleActivity = Date.now();
+            sendJson(maleWs, {
+              clientContent: {
+                turns: [{ role: 'user', parts: [{ text: `[LIVE_DOUBT] पूरा एपिसोड हो चुका है — बस 1–2 प्यार भरे वाक्यों में दोस्त से पूछ लो कि क्या कोई सवाल पूछना है।` }] }],
+                turnComplete: true
+              }
+            });
+          }
         }
         return;
       }
 
-      // SAFEGUARD 1: Strict activeAI overlap lock
-      if (activeAI !== role) return;
-
       const sc = msg.serverContent;
       if (!sc) return;
 
-      // Cancel watchdog as soon as active host produces output
+      // ZERO-GAP PARALLEL PRE-BUFFER CAPTURE on IDLE partner WS
+      if (activeAI !== role) {
+        if (!inLiveDoubtMode && role === prebufRole && prebufTurnIdx === scriptCursor + 1) {
+          if (sc.modelTurn && Array.isArray(sc.modelTurn.parts)) {
+            for (const p of sc.modelTurn.parts) {
+              if (p.inlineData && p.inlineData.data) {
+                prebufChunks.push(p.inlineData.data);
+              }
+            }
+          }
+          if (sc.turnComplete) {
+            prebufDone = true;
+          }
+        }
+        return;
+      }
+
       clearWatchdog();
 
-      // SAFEGUARD 3: Human Interruption Handling
       if (sc.interrupted) {
         if (role === 'male') maleInterrupted = true;
         else femaleInterrupted = true;
@@ -31006,15 +31427,32 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         setSpeakingVisual(null);
       }
 
-      // SAFEGUARD 2: Audio + Live Output Transcription
       let gotAudioChunk = false;
       if (sc.modelTurn && Array.isArray(sc.modelTurn.parts)) {
         for (const p of sc.modelTurn.parts) {
           if (p.inlineData && p.inlineData.data) {
             if (Date.now() < ignoreAudioUntil) continue;
             if (isListening) stopMic(false);
+            if (userVoiceBuf) flushUserVoiceDoubt();
             queuePcm24kAudio(p.inlineData.data, role);
             gotAudioChunk = true;
+            if (role === 'male') maleTurnHadAudio = true;
+            else femaleTurnHadAudio = true;
+          }
+        }
+      }
+      if (gotAudioChunk && !inLiveDoubtMode && masterScript.length && prebufTurnIdx !== scriptCursor + 1) {
+        prefetchNextScriptTurn(scriptCursor + 1, myGen);
+      }
+
+      if (sc.inputTranscription && sc.inputTranscription.text) {
+        const chunk = String(sc.inputTranscription.text || '');
+        const trimmed = chunk.trim();
+        if (trimmed) {
+          if (userVoiceBuf && trimmed.startsWith(userVoiceBuf.slice(0, 12))) {
+            userVoiceBuf = trimmed;
+          } else {
+            userVoiceBuf = (userVoiceBuf ? userVoiceBuf + ' ' : '') + trimmed;
           }
         }
       }
@@ -31023,135 +31461,81 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         else femaleTextBuf += sc.outputTranscription.text;
       }
 
-      // Clean Turn-Complete Handoff Only: never steal activeAI mid-stream so last words never vanish!
-
-      // Turn Complete Handling
       if (sc.turnComplete) {
-        if (earlyHandoffTimer) { clearTimeout(earlyHandoffTimer); earlyHandoffTimer = null; }
-        // If early handoff already passed the mic cleanly for this turn, skip duplicate handoff!
-        if (earlyHandoffRole === role) {
-          earlyHandoffRole = null;
-          return;
-        }
+        if (userVoiceBuf) flushUserVoiceDoubt();
         const wasInterrupted = role === 'male' ? maleInterrupted : femaleInterrupted;
-        const bufText = (role === 'male' ? maleTextBuf : femaleTextBuf).trim();
+        const turnHadAudio = role === 'male' ? maleTurnHadAudio : femaleTurnHadAudio;
+        let bufText = (role === 'male' ? maleTextBuf : femaleTextBuf).trim();
 
-        if (role === 'male') { maleInterrupted = false; maleTextBuf = ''; }
-        else { femaleInterrupted = false; femaleTextBuf = ''; }
+        if (role === 'male') { maleInterrupted = false; maleTextBuf = ''; maleTurnHadAudio = false; }
+        else { femaleInterrupted = false; femaleTextBuf = ''; femaleTurnHadAudio = false; }
 
-        // User interrupted: flush partial text, DO NOT pass mic to partner
         if (wasInterrupted) {
           if (bufText) appendTranscript(role, bufText);
           return;
         }
 
-        // SAFEGUARD 4: Empty-turn self-healing (NEVER dead-end silently!)
+        if (!inLiveDoubtMode && masterScript.length) {
+          emptyTurns = 0;
+          advanceScriptPipeline(myGen);
+          return;
+        }
+
+        if (!bufText && turnHadAudio) {
+          bufText = '(दोस्त के सवाल का जवाब पूरा हुआ)';
+        }
         if (!bufText) {
           emptyTurns++;
-          if (emptyTurns < 3) {
-            scheduleContinuityWatchdog(myGen);
-          } else {
+          if (emptyTurns < 2) scheduleContinuityWatchdog(myGen);
+          else {
             emptyTurns = 0;
-            const altR = role === 'male' ? 'female' : 'male';
-            const altW = altR === 'male' ? maleWs : femaleWs;
-            if (altW && altW.readyState === WebSocket.OPEN && wrapPhase === 0) {
-              activeAI = altR;
-              const nextU = activeCtx.items.find(it => !episodeMem.coveredIndices.includes(it.idx));
-              if (nextU) {
-                sendJson(altW, {
-                  clientContent: {
-                    turns: [{ role: 'user', parts: [{ text: `${altR === 'male' ? 'गुरु' : 'सोना'}, अब आराम से "${sanitizeForSpokenContext(nextU.topic)}" पर बात आगे बढ़ाओ।` }] }],
-                    turnComplete: true
-                  }
-                });
-                scheduleContinuityWatchdog(myGen);
-              }
+            if (masterScript.length && scriptCursor < masterScript.length) {
+              inLiveDoubtMode = false;
+              advanceScriptPipeline(myGen);
             }
           }
           return;
         }
         emptyTurns = 0;
-    turnsOnCurrentTopic = 0;
-    lastGuidedTopicIdx = -1;
-    if (earlyHandoffTimer) { clearTimeout(earlyHandoffTimer); earlyHandoffTimer = null; }
-    earlyHandoffRole = null;
-
-        // Track episode coverage & save memory
         appendTranscript(role, bufText);
-        updateCoverageFromSpeech(bufText);
 
-        // SAFEGUARD 5: Normal Co-Host Turn Handoff + Clean Auto-Shutdown After Full Batch Goodbye
-        const nextRole = role === 'male' ? 'female' : 'male';
-        const speakerTag = role === 'male' ? 'GURU' : 'SONA';
-        const remainingCount = activeCtx.items.length - episodeMem.coveredIndices.length;
-
-        const coveredRatio = activeCtx.items.length > 0 ? (episodeMem.coveredIndices.length / activeCtx.items.length) : 1;
-        const spokenWrapCue = coveredRatio >= 0.55 && hasNaturalWrapCue(bufText);
-
-        // If wrapPhase >= 2 (both hosts wrapped up & said goodbye), gracefully AUTO-END the session!
-        if (wrapPhase >= 2) {
-          clearWatchdog();
-          episodeMem.coveredIndices = activeCtx.items.map(it => it.idx);
-          saveEpisodeMemory(activeCtx, episodeMem);
-          renderProgressStrip();
-          const waitMs = playCtx ? Math.max(700, Math.ceil((nextStartTime - playCtx.currentTime) * 1000) + 450) : 900;
-          if (autoCloseTimer) clearTimeout(autoCloseTimer);
-          autoCloseTimer = setTimeout(() => {
-            if (myGen !== sessionGen) return;
-            teardownSessions();
-            if (errorTitle) errorTitle.textContent = 'Episode Complete';
-            if (errorDesc) errorDesc.textContent = `सभी ${activeCtx.count} Concepts कवर हो गए हैं। कोई Doubt पूछना हो या Restart करना हो तो नीचे चुनें।`;
-            if (btnRetryLabel) btnRetryLabel.textContent = 'Ask a Doubt';
-            if (btnErrRestart) btnErrRestart.classList.remove('hidden');
-            if (liveText) liveText.textContent = 'Done';
-            setUiState('error');
-          }, waitMs);
+        if (!masterScript.length || scriptCursor >= masterScript.length) {
           return;
         }
 
-        activeAI = nextRole;
+        const nextRole = role === 'male' ? 'female' : 'male';
         const partnerWs = nextRole === 'male' ? maleWs : femaleWs;
-        if (nextRole === 'male') lastMaleActivity = Date.now();
-        else lastFemaleActivity = Date.now();
-
         const speakerHindi = role === 'male' ? 'गुरु' : 'सोना';
-        let flowHint = '';
-        if (remainingCount === 0 || spokenWrapCue || wrapPhase >= 1) {
-          clearWatchdog();
-          if (wrapPhase === 0) {
-            wrapPhase = spokenWrapCue ? 2 : 1;
-            flowHint = spokenWrapCue
-              ? `\n(अब प्यार से 1-2 शांत वाक्यों में अलविदा कहो और बातचीत यहीं समाप्त करो।)`
-              : `\n(सारी बातें पूरी हो गईं — प्यार से पूछो कि क्या कोई डाउट बचा है और 2 शांत वाक्यों में समेटो।)`;
-          } else {
-            wrapPhase = 2;
-            flowHint = `\n(प्यार से 1-2 शांत वाक्यों में अलविदा कहो और बातचीत समाप्त करो।)`;
-          }
-        } else {
-          const nextUncovered = activeCtx.items.find(it => !episodeMem.coveredIndices.includes(it.idx));
-          if (nextUncovered) {
-            if (lastGuidedTopicIdx !== nextUncovered.idx) {
-              lastGuidedTopicIdx = nextUncovered.idx;
-              turnsOnCurrentTopic = 1;
-            } else {
-              turnsOnCurrentTopic++;
-            }
-            if (turnsOnCurrentTopic < 2) {
-              flowHint = `\n(अभी "${nextUncovered.topic}" पर ही रुको — ${speakerHindi} की बात पर प्यार से रिएक्ट करो, एक आसान रोज़मर्रा का उदाहरण और सटीक तथ्य आराम से जोड़ो।)`;
-            } else {
-              turnsOnCurrentTopic = 0;
-              flowHint = `\n(पिछली बात को प्यार से समेटकर अब आराम से "${nextUncovered.topic}" पर एक सरल रोज़मर्रा की तस्वीर के साथ आगे बढ़ो।)`;
-            }
-          }
-        }
 
-        sendJson(partnerWs, {
-          clientContent: {
-            turns: [{ role: 'user', parts: [{ text: `${speakerHindi} ने कहा: "${bufText}"${flowHint}` }] }],
-            turnComplete: true
-          }
-        });
-        if (remainingCount > 0 && wrapPhase === 0) scheduleContinuityWatchdog(myGen);
+        if (liveDoubtTurns === 0 && partnerWs && partnerWs.readyState === WebSocket.OPEN) {
+          liveDoubtTurns = 1;
+          activeAI = nextRole;
+          if (nextRole === 'male') lastMaleActivity = Date.now();
+          else lastFemaleActivity = Date.now();
+          const resumeHint = masterScript[scriptCursor] ? masterScript[scriptCursor].t.slice(0, 70) : '';
+          sendJson(partnerWs, {
+            clientContent: {
+              turns: [{ role: 'user', parts: [{ text: `[LIVE_DOUBT] ${speakerHindi} ने हमारे दोस्त का सवाल सुलझा दिया ("${bufText.slice(0, 140)}")। अब सिर्फ़ 1 छोटे, सहज वाक्य में दोस्त की तसल्ली पक्की करो और प्यार से वापस मुख्य चर्चा ("${resumeHint}...") पर लौट आओ।` }] }],
+              turnComplete: true
+            }
+          });
+          scheduleContinuityWatchdog(myGen);
+        } else {
+          inLiveDoubtMode = false;
+          liveDoubtTurns = 0;
+          const nextTurn = masterScript[scriptCursor];
+          activeAI = nextTurn.s === 'm' ? 'male' : 'female';
+          const resumeWs = activeAI === 'male' ? maleWs : femaleWs;
+          if (activeAI === 'male') lastMaleActivity = Date.now();
+          else lastFemaleActivity = Date.now();
+          sendJson(resumeWs, {
+            clientContent: {
+              turns: [{ role: 'user', parts: [{ text: `[PERFORM] ${nextTurn.t}` }] }],
+              turnComplete: true
+            }
+          });
+          scheduleContinuityWatchdog(myGen);
+        }
       }
     };
 
@@ -31208,22 +31592,38 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
   function interruptAndSwitchToIdleHost() {
     clearWatchdog();
-    if (earlyHandoffTimer) { clearTimeout(earlyHandoffTimer); earlyHandoffTimer = null; }
-    earlyHandoffRole = null;
+    if (bufferedTurnTimer) { clearTimeout(bufferedTurnTimer); bufferedTurnTimer = null; }
+    const idleRole = activeAI === 'male' ? 'female' : 'male';
+    const wasIdlePrefetching = (prebufRole === idleRole && !prebufDone);
+    prebufGen++;
+    prebufTurnIdx = -1;
+    prebufRole = null;
+    prebufChunks = [];
+    prebufDone = false;
+    inLiveDoubtMode = true;
+    liveDoubtTurns = 0;
+    const prevSpeaker = activeAI;
+    const curScriptLine = (masterScript[scriptCursor] && masterScript[scriptCursor].t) ? masterScript[scriptCursor].t : '';
+    const prevBuf = (prevSpeaker === 'male' ? maleTextBuf : femaleTextBuf).trim() || curScriptLine;
+    lastInterruptedSnippet = prevBuf ? `${prevSpeaker === 'male' ? 'गुरु' : 'सोना'}: "${prevBuf.slice(-110)}"` : '';
     maleTextBuf = '';
     femaleTextBuf = '';
+    maleInterrupted = false;
+    femaleInterrupted = false;
+    maleTurnHadAudio = false;
+    femaleTurnHadAudio = false;
+    turnsOnCurrentTopic = 0;
     fadeOutAndStopAudio(180);
     setSpeakingVisual(null);
     if (wrapPhase >= 2) wrapPhase = 1;
     if (autoCloseTimer) { clearTimeout(autoCloseTimer); autoCloseTimer = null; }
-    // Switch activeAI to the IDLE partner WebSocket so ALL in-flight audio & turnComplete from the busy host are 100% dropped!
-    const idleRole = activeAI === 'male' ? 'female' : 'male';
+    // Switch activeAI to IDLE partner WS; if a pre-fetch was in-flight on it, guard 420ms so stale pre-fetch audio NEVER leaks!
     const idleWs = idleRole === 'male' ? maleWs : femaleWs;
     if (idleWs && idleWs.readyState === WebSocket.OPEN) {
       activeAI = idleRole;
-      ignoreAudioUntil = 0;
+      ignoreAudioUntil = wasIdlePrefetching ? (Date.now() + 420) : 0;
     } else {
-      ignoreAudioUntil = Date.now() + 260;
+      ignoreAudioUntil = Date.now() + 320;
     }
     if (activeAI === 'male') lastMaleActivity = Date.now();
     else lastFemaleActivity = Date.now();
@@ -31259,9 +31659,10 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       isListening = true;
       if (btnMic) btnMic.classList.add('is-listening');
       if (micLabel) micLabel.textContent = 'Listening...';
-      updateCyberEyes('listening', 'center', 'Listening to You · बोलिए भाई');
+      updateCyberEyes('listening', 'center', 'Listening to You · बोलिए दोस्त');
     } catch (err) {
       stopMic();
+      scheduleContinuityWatchdog(sessionGen);
       if (typeof showToast === 'function') showToast('माइक की अनुमति नहीं मिली — आप नीचे लिखकर भी पूछ सकते हैं।');
     }
   }
@@ -31283,10 +31684,22 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     maleInterrupted = false;
     femaleInterrupted = false;
     emptyTurns = 0;
+    turnsOnCurrentTopic = 0;
+    lastGuidedTopicIdx = -1;
     turnsSinceAdvance = 0;
+    userVoiceBuf = '';
+    lastInterruptedSnippet = '';
     wrapPhase = 0;
     lastQueuedSpeaker = null;
     if (autoCloseTimer) { clearTimeout(autoCloseTimer); autoCloseTimer = null; }
+    if (bufferedTurnTimer) { clearTimeout(bufferedTurnTimer); bufferedTurnTimer = null; }
+    prebufGen++;
+    prebufTurnIdx = -1;
+    prebufRole = null;
+    prebufChunks = [];
+    prebufDone = false;
+    inLiveDoubtMode = false;
+    liveDoubtTurns = 0;
     try { if (maleWs) { maleWs.onclose = null; maleWs.onerror = null; maleWs.onmessage = null; maleWs.close(); } } catch (e) {}
     try { if (femaleWs) { femaleWs.onclose = null; femaleWs.onerror = null; femaleWs.onmessage = null; femaleWs.close(); } } catch (e) {}
     maleWs = null;
@@ -31308,6 +31721,21 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       activeCtx = collectDynamicBatchContext(currentScope);
     }
     episodeMem = loadEpisodeMemory(activeCtx);
+    if (!masterScript.length && activeCtx && activeCtx.items && activeCtx.items.length) {
+      try {
+        const sk = MEM_PREFIX + 'script_v3::' + activeCtx.memKey;
+        const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(sk) : localStorage.getItem(sk);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (parsed && parsed.fingerprint === activeCtx.fingerprint && Array.isArray(parsed.turns) && parsed.turns.length >= 2) {
+            masterScript = parsed.turns;
+          }
+        }
+      } catch (_) {}
+      if (!masterScript.length && episodeMem.coveredIndices.length < activeCtx.count) {
+        masterScript = polishMasterScriptTurns(buildInstantFallbackScript(activeCtx.items), activeCtx);
+      }
+    }
     if (contextSub) contextSub.textContent = `${activeCtx.chapterTitle} · ${activeCtx.scopeLabel}`;
 
     const apiKey = (window.__titanBatchApi && typeof window.__titanBatchApi.getApiKey === 'function')
@@ -31339,6 +31767,8 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     }
 
     if (!preserveTranscript) {
+      userSessionDoubts = [];
+      userVoiceBuf = '';
       if (userRibbonEl) userRibbonEl.innerHTML = '';
       setNotesDrawerOpen(false);
       if (emptyStageEl) emptyStageEl.style.display = 'flex';
@@ -31369,6 +31799,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
               }
             },
             outputAudioTranscription: {},
+              inputAudioTranscription: {},
             systemInstruction: { parts: [{ text: instruction }] }
           }
         });
@@ -31449,6 +31880,9 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
   function openPodcastMehfil(scopeOverride, opts) {
     teardownSessions();
+    userSessionDoubts = [];
+    setNotesDrawerOpen(false);
+    if (notesDrawerEl) notesDrawerEl.innerHTML = '';
     const o = opts || {};
     currentUniverseMode = o.universe || 'pyq';
     customDocData = o.docData || null;
@@ -31549,14 +31983,34 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
   async function launchCurrentUniverseMehfil(forceFreshResearch) {
     pmAutoReconnectAttempts = 0;
-    if (currentUniverseMode === 'pyq') {
-      connectDualLiveSessions(0, false);
-      return;
-    }
     const apiKey = (window.__titanBatchApi && typeof window.__titanBatchApi.getApiKey === 'function')
       ? window.__titanBatchApi.getApiKey() : '';
     if (!apiKey) {
       connectDualLiveSessions(0, false);
+      return;
+    }
+    if (currentUniverseMode === 'pyq') {
+      activeCtx = collectDynamicBatchContext(currentScope);
+      episodeMem = loadEpisodeMemory(activeCtx);
+      if (!forceFreshResearch && activeCtx.count > 0 && episodeMem.coveredIndices.length >= activeCtx.count) {
+        connectDualLiveSessions(0, false);
+        return;
+      }
+      teardownSessions();
+      const launchGen = sessionGen;
+      setLoaderStep(1);
+      setUiState('connecting');
+      if (connectingMsg) connectingMsg.textContent = `Guru & Sona की Master Script तैयार हो रही है (${activeCtx.count} Concepts)...`;
+      try {
+        masterScript = await synthesizeMasterScript(activeCtx, forceFreshResearch, launchGen);
+        if (launchGen !== sessionGen || !modal.classList.contains('open')) return;
+        connectDualLiveSessions(0, false);
+      } catch (e) {
+        if (launchGen !== sessionGen || !modal.classList.contains('open')) return;
+        if (errorTitle) errorTitle.textContent = 'Master Script तैयार नहीं हो पाई';
+        if (errorDesc) errorDesc.textContent = 'कृपया इंटरनेट या API Key जांचकर दोबारा कोशिश करें।';
+        setUiState('error');
+      }
       return;
     }
 
@@ -31585,6 +32039,8 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         customEpisodeCtx = await synthesizeBlueprintCtx('topic', {
           key, topicTitle: rawTopic, subjectContext: subjCtx, scopeLabel: 'Custom Deep-Dive'
         });
+        if (launchGen !== sessionGen || !modal.classList.contains('open')) return;
+        masterScript = await synthesizeMasterScript(customEpisodeCtx, forceFreshResearch, launchGen);
         if (launchGen !== sessionGen || !modal.classList.contains('open')) return;
         connectDualLiveSessions(0, false);
       } catch (e) {
@@ -31618,6 +32074,8 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
           imgB64: customDocData.imgB64,
           scopeLabel: `Page ${customDocData.pageNum} · ${customDocData.mode === 'pointer' ? 'Pointer Area' : 'Entire Page'}`
         });
+        if (launchGen !== sessionGen || !modal.classList.contains('open')) return;
+        masterScript = await synthesizeMasterScript(customEpisodeCtx, forceFreshResearch, launchGen);
         if (launchGen !== sessionGen || !modal.classList.contains('open')) return;
         connectDualLiveSessions(0, false);
       } catch (e) {
@@ -31674,15 +32132,24 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       const txt = chatInput ? chatInput.value.trim() : '';
       if (!txt) return;
       chatInput.value = '';
-      if (isListening) stopMic();
+      if (isListening) stopMic(false);
+      if (txt && !userSessionDoubts.includes(txt)) {
+        userSessionDoubts.push(txt);
+        if (episodeMem && activeCtx) {
+          episodeMem.userDoubts = userSessionDoubts.slice();
+          saveEpisodeMemory(activeCtx, episodeMem);
+        }
+      }
       appendTranscript('user', txt);
       const target = interruptAndSwitchToIdleHost();
       updateCyberEyes('listening', 'center', 'Doubt Sent · जवाब आ रहा है');
       emptyTurns = 0;
       if (wrapPhase > 0) wrapPhase = 1;
+      const midCtx = lastInterruptedSnippet ? `अभी चर्चा चल रही थी (${lastInterruptedSnippet}) — तभी ` : '';
+      lastInterruptedSnippet = '';
       sendJson(target, {
         clientContent: {
-          turns: [{ role: 'user', parts: [{ text: 'श्रोता (हमारा तीसरा दोस्त जो हमें सुन रहा है) ने बीच में रोककर पूछा है: "' + txt + '"\n(तुरंत दोस्ताना अंदाज़ में हमारे श्रोता दोस्त के इस सवाल का एकदम आसान, शुद्ध देसी हिंदी में जवाब दो।)' }] }],
+          turns: [{ role: 'user', parts: [{ text: `[LIVE_DOUBT] ${midCtx}हमारे दोस्त (श्रोता) ने बीच में रोककर पूछा है: "${txt}"\n(बिना किसी रटे-रटाए तकिया कलाम के अपनी पूरी समझ से 2–3 आसान, शुद्ध हिंदी वाक्यों में दोस्त का यह सवाल साफ़ करो।)` }] }],
           turnComplete: true
         }
       });
