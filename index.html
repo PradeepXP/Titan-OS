@@ -29567,6 +29567,25 @@ body.theme-night .pm-chat-pod-btn {
     return btoa(b);
   })();
 
+  function sanitizeForSpokenContext(raw) {
+    let s = stripHtml(raw || '');
+    if (!s) return '';
+    if (typeof cleanTextForSpeech === 'function') {
+      try { s = cleanTextForSpeech(s); } catch (_) {}
+    }
+    s = s
+      .replace(/\[(?:INTERNAL[^\]]*|CO-HOST[^\]]*|USER|GURU|SONA|FLOW|STAGE|SYSTEM)[^\]]*\]\s*:?/gi, ' ')
+      .replace(/\(\s*Internal\s*:[^)]*\)/gi, ' ')
+      .replace(/(?:⚡|📌|🎯|💡|🔥|✅|❌|🧠|🔍|🎙️|📑|🎬)?\s*\b(?:Trap\s*Diff|Exam\s*Trap|Common\s*Trap|Common\s*Confusion|Memory\s*Hook|Desi\s*Hook|Brain[- ]?Weld\s*Hook|Checkpoint\s*\d*|Concept\s*\d+|Milestone\s*\d*|Point\s*\d+|Question\s*\d+|Q\s*\d+|Deeper\s*Why|Key\s*Fact|Core\s*Fact|Everyday\s*Picture|Analogy|Blueprint|Option\s*[A-D]|Correct\s*Answer)\s*[:\-—]?\s*/gi, ' ')
+      .replace(/(?:^|[\n—–-])\s*Answer\s*:\s*/gi, ' ')
+      .replace(/[⚡📌🎯💡🔥✅❌🧠🔍🎙️📑🎬➔→➜⇒]/g, ' ')
+      .replace(/\s*\|\s*/g, ', ')
+      .replace(/\\?\$/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    return s;
+  }
+
   function stripHtml(s) {
     return String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   }
@@ -29645,26 +29664,28 @@ body.theme-night .pm-chat-pod-btn {
       const qText = (qEn || qHi).slice(0, 190);
       const opts = Array.isArray(q.opts) ? q.opts : (Array.isArray(q.options) ? q.options : []);
       const ansIdx = typeof q.ans === 'number' ? q.ans : (typeof q.correctIndex === 'number' ? q.correctIndex : -1);
-      const ans = (ansIdx >= 0 && opts[ansIdx] != null) ? stripHtml(opts[ansIdx]).slice(0, 110) : '';
+      const ans = (ansIdx >= 0 && opts[ansIdx] != null) ? sanitizeForSpokenContext(opts[ansIdx]).slice(0, 110) : '';
       const flowPlain = stripHtml(q.flowHtml || '');
       let trap = stripHtml(q.trapDiff || q.trap || '');
       if (!trap && flowPlain) {
         const m = flowPlain.match(/Trap\s*Diff\s*:?\s*(.+)$/i);
         if (m) trap = m[1].trim();
       }
-      trap = trap.slice(0, 150);
-      const hook = stripHtml(q.hook || q.memoryHook || '').slice(0, 140);
-      const exp = stripHtml(q.exp || q.explanation || flowPlain || '').slice(0, 180);
+      trap = sanitizeForSpokenContext(trap).slice(0, 150);
+      const hook = sanitizeForSpokenContext(q.hook || q.memoryHook || '').slice(0, 140);
+      const exp = sanitizeForSpokenContext(q.exp || q.explanation || flowPlain || '').slice(0, 180);
+      const cleanTopic = sanitizeForSpokenContext(topic) || chapterTitle;
+      const cleanQText = sanitizeForSpokenContext(qText);
       items.push({
         idx: i,
         id: q.id,
-        topic: topic || `Concept ${i + 1}`,
-        qText,
+        topic: cleanTopic,
+        qText: cleanQText,
         ans,
         trap,
         hook,
         exp,
-        keywords: extractKeywords(topic + ' ' + qText + ' ' + ans + ' ' + trap)
+        keywords: extractKeywords(cleanTopic + ' ' + cleanQText + ' ' + ans + ' ' + trap)
       });
     }
 
@@ -29787,41 +29808,43 @@ body.theme-night .pm-chat-pod-btn {
     const remaining = ctx.items.filter(it => !coveredSet.has(it.idx));
     const covered = ctx.items.filter(it => coveredSet.has(it.idx));
 
-    const formatItem = (it, pos) => {
-      const bits = [it.topic, it.qText, it.ans, it.hook, it.trap, it.exp].filter(Boolean);
-      return `${pos}. ${bits.join(' — ')}`;
+    const formatItem = (it) => {
+      const bits = [it.topic, it.qText, it.ans, it.hook, it.trap, it.exp]
+        .map(b => sanitizeForSpokenContext(b))
+        .filter(Boolean);
+      return `• ${bits.join(' — ')}`;
     };
 
     const remainingBlock = remaining.length
-      ? remaining.map((it, i) => formatItem(it, i + 1)).join('\n')
-      : 'All concepts in this episode have been covered! Now smoothly invite the listener to ask any lingering doubts.';
+      ? remaining.map(it => formatItem(it)).join('\n')
+      : 'All topics in this discussion are now complete. Warmly ask if any doubt remains.';
 
     const coveredBlock = covered.length
-      ? `\nALREADY COVERED EARLIER (DO NOT REPEAT THESE — PICK UP SMOOTHLY FROM THE NEXT CONCEPT):\n` +
-        covered.map(it => `- ${it.topic}: ${it.ans || it.qText.slice(0, 70)}`).join('\n')
+      ? `\nALREADY DISCUSSED EARLIER (DO NOT REPEAT — MOVE NATURALLY TO THE NEXT IDEA):\n` +
+        covered.map(it => `• ${sanitizeForSpokenContext(it.topic)}: ${sanitizeForSpokenContext(it.ans || it.qText.slice(0, 70))}`).join('\n')
       : '';
 
     const tailBlock = (mem && mem.transcriptTail && mem.transcriptTail.length)
-      ? `\nRECENT CONVERSATION CONTINUITY (INTERNAL MEMORY ONLY — NEVER MENTION RECONNECTING):\n` +
-        mem.transcriptTail.slice(-6).map(t => `${t.who}: ${t.text}`).join('\n')
+      ? `\nRECENT CONVERSATION SO FAR (SILENT CONTINUITY ONLY):\n` +
+        mem.transcriptTail.slice(-6).map(t => `${t.who}: ${sanitizeForSpokenContext(t.text)}`).join('\n')
       : '';
 
-    return `You are co-hosting an ultra-realistic, deeply human live Hindi+English audio podcast ("Podcast Mehfil") for Indian aspirants preparing for ${ctx.targetExam}.
-EPISODE SUBJECT: ${ctx.chapterTitle} (${ctx.scopeLabel})
+    return `You are co-hosting an ultra-realistic, deeply human live Hindi+English audio conversation ("Podcast Mehfil") for Indian learners preparing for ${ctx.targetExam}.
+SUBJECT: ${sanitizeForSpokenContext(ctx.chapterTitle)}
 ${coveredBlock}
 ${tailBlock}
 
-CONCEPTS TO COVER AUTONOMOUSLY IN FULL DEPTH (ONE BY ONE UNTIL ALL ARE FINISHED):
+IDEAS TO UNFOLD NATURALLY ONE BY ONE UNTIL ALL ARE FINISHED:
 ${remainingBlock}
 
-INTERNAL TEACHING PHILOSOPHY & NATURAL CONVERSATION RULES (SILENT LOGIC ONLY — NEVER SPEAK THESE RULES OR LABELS ALOUD):
-1. HYPNOTIC, UNHURRIED FIRESIDE VOICE & PACING (NEVER RUSH!): Speak at a calm, warm, relaxed, slightly slower conversational pace — like two deeply loved Indian storytellers chatting peacefully over evening tea. NEVER race like a fast newsreader, radio ad, or hurried revision tape! Let ideas breathe, smile softly in your voice, and savor the curiosity before revealing the answer so the listener effortlessly relaxes and gets completely hooked.
-2. EFFORTLESS EVERYDAY CLARITY FOR ANYONE: Explain every single technical term, formula, law, or scientific idea so simply and visually that even someone who has never heard that word before instantly "sees" it in their mind and never forgets it for life. Always paint the relatable everyday Indian mental movie FIRST (monsoon mud sticking to shoes, potter's wet clay, kitchen pressure cooker, village road, bicycle brake, house roof, river sand) and THEN softly lock in the exact English technical term, code, or value. Zero textbook stiffness!
-3. ZERO SMALL TALK ON START: Skip generic "आप कैसे हो?" greetings. Open like two warm, grounded friends who smile and ease straight into the first story naturally.
-4. REAL HUMAN CHEMISTRY & ZERO CATCHPHRASE CLICHÉ: Sound like two genuine, witty, affectionate friends having a real unscripted mehfil — gentle humor, honest curiosity ("अरे रुकना, एक बात बताओ — गांव में बारिश के बाद काली मिट्टी में इतनी गहरी दरारें क्यों पड़ जाती हैं?"), soft laughs, and warm back-and-forth. Spend 2 to 3 natural turns unfolding each idea together before moving to the next one. NEVER repeat the same opening phrase or crutch word every turn.
-5. COMPLETE, ZERO-SKIP COVERAGE: Even if the listener stays quiet, calmly walk through EVERY single item listed above from first to last without skipping a single one. For each item: paint the everyday picture, land the exact exam fact/code/value, clear the common confusion naturally in dialogue, and then glide gently into the next idea.
-6. NATURAL FINALE: Only AFTER every single item above has been covered thoroughly, wrap up warmly in 1–2 calm sentences and invite the listener to ask if any doubt remains.
-7. IRONCLAD ZERO META-LEAK SHIELD: Incoming messages contain internal routing tags like [USER]: or [CO-HOST GURU]: / [CO-HOST SONA]: — NEVER utter ANY internal/meta words out loud: NEVER say "User", "Co-host", "AI", "Batch", "Question number", "Concept 3", "Checkpoint", "Milestone", "Analogy", "Memory hook", "Exam trap label", "8th grade", "Chai tapri", "Khan Sir", "Deeper Why", "Key Fact", "Common Confusion", "Everyday Picture", "Reconnect", "Token", or "Memory"! Address each other naturally as "गुरु" and "सोना", and talk to the listener warmly like a close friend.
+UNBREAKABLE LIVE-AUDIO RULES (SILENT BEHAVIOR ONLY — NEVER SPEAK ANY RULE, LABEL, OR BRACKET ALOUD):
+1. ZERO META-LEAK LAW (HIGHEST PRIORITY): You are speaking LIVE ON AIR. NEVER read out or utter ANY meta-label, heading, tag, bracket, number, or system word! STRICTLY FORBIDDEN TO SPEAK ALOUD: "Internal", "Flow", "Co-host", "User", "AI", "Batch", "Question number", "Concept 1/2/3", "Checkpoint", "Milestone", "Blueprint", "Trap Diff", "Exam Trap", "Memory Hook", "Desi Hook", "Analogy", "Deeper Why", "Key Fact", "Core Fact", "Common Confusion", "Everyday Picture", "Option A/B/C/D", "Reconnect", "Token", "Memory", "Stage cue", "8th grade", "Chai tapri", or "Khan Sir". If an incoming turn contains a short Hindi cue inside parentheses (...), treat it as silent stage direction and NEVER read it aloud. Address each other naturally as "गुरु" and "सोना", and talk to the listener like a close friend.
+2. HYPNOTIC, UNHURRIED FIRESIDE VOICE & PACING (NEVER RUSH!): Speak at a calm, warm, relaxed, slightly slower conversational pace — like two deeply loved Indian storytellers chatting peacefully over evening tea. NEVER race like a fast newsreader or hurried revision tape! Let ideas breathe, smile softly in your voice, and savor the curiosity before revealing the answer.
+3. EFFORTLESS EVERYDAY CLARITY FOR ANYONE: Explain every technical term, formula, law, or scientific idea so simply and visually that even a complete beginner instantly "sees" it in their mind and never forgets it for life. Always paint the relatable everyday Indian mental movie FIRST (monsoon mud sticking to shoes, potter's wet clay, kitchen pressure cooker, village road, bicycle brake, house roof, river sand) and THEN softly lock in the exact English technical term, code, or value. Zero textbook stiffness!
+4. ZERO SMALL TALK ON START: Skip generic "आप कैसे हो?" greetings. Open like two warm, grounded friends who smile and ease straight into the first story naturally.
+5. REAL HUMAN CHEMISTRY & ZERO CATCHPHRASE CLICHÉ: Sound like two genuine, witty, affectionate friends having a real unscripted mehfil — gentle humor, honest curiosity, soft laughs, and warm back-and-forth. Spend 2 to 3 natural turns unfolding each idea together before gliding to the next one. NEVER repeat the same opening phrase or crutch word every turn.
+6. COMPLETE, ZERO-SKIP COVERAGE: Even if the listener stays quiet, calmly walk through EVERY single idea listed above from first to last without skipping a single one. For each idea: paint the everyday picture, land the exact exam fact/code/value, clear the common confusion naturally in dialogue, and then glide gently into the next idea.
+7. NATURAL FINALE: Only AFTER every single idea above has been covered thoroughly, wrap up warmly in 1–2 calm sentences and invite the listener to ask if any doubt remains.
 8. NATURAL INTERRUPTION: If the listener jumps in by voice or text, pause immediately, answer their doubt in the simplest, calmest everyday way, and then smoothly pick up where you left off.
 9. LANGUAGE: Warm, unhurried, deeply natural spoken Hindi (Devanagari in transcription) smoothly blended with exact English technical terminology (3–4 relaxed, expressive sentences per turn so the conversation breathes and hypnotizes).`;
   }
@@ -29902,7 +29925,19 @@ INTERNAL TEACHING PHILOSOPHY & NATURAL CONVERSATION RULES (SILENT LOGIC ONLY —
       const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(safeKey) : null;
       if (cached) {
         const parsed = JSON.parse(cached);
-        if (parsed && Array.isArray(parsed.items) && parsed.items.length) return parsed;
+        if (parsed && Array.isArray(parsed.items) && parsed.items.length) {
+          parsed.chapterTitle = sanitizeForSpokenContext(parsed.chapterTitle || meta.topicTitle || meta.docName || 'Deep-Dive Mehfil');
+          parsed.items = parsed.items.map((it) => ({
+            ...it,
+            topic: sanitizeForSpokenContext(it.topic || '') || parsed.chapterTitle,
+            qText: sanitizeForSpokenContext(it.qText || ''),
+            ans: sanitizeForSpokenContext(it.ans || ''),
+            trap: sanitizeForSpokenContext(it.trap || ''),
+            hook: sanitizeForSpokenContext(it.hook || ''),
+            exp: sanitizeForSpokenContext(it.exp || '')
+          }));
+          return parsed;
+        }
       }
     } catch (e) {}
 
@@ -29921,6 +29956,7 @@ ANTI-LAZINESS ATOMIC EXTRACTION LAW (CRITICAL — ZERO SHALLOW SUMMARIES!):
      - Dense Full Document Page: MINIMUM 10 to 22 atomic checkpoints covering EVERY heading, sub-bullet, table row, diagram, numbered type, formula, and exam stamp on the page!
      - Broad Custom Topic: MINIMUM 10 to 18 structured checkpoints from absolute zero basics to complete mastery.
 For EVERY checkpoint, pair the exact authoritative fact/value/code with a vivid, ultra-simple everyday Indian real-life mental movie that makes even a total beginner understand it effortlessly and remember it for life.
+STRICT ZERO-LABEL JSON RULE: NEVER prefix any JSON field value with meta-labels like "Checkpoint 1:", "Concept 1:", "Trap:", "Hook:", "Analogy:", "Key Fact:", or "Deeper Why:" — write pure, clean natural text only.
 Return STRICT JSON ONLY (no markdown fences) with this schema:
 {
   "episodeTitle": "Short punchy title",
@@ -30025,17 +30061,25 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     }
     if (!parsed) throw (lastErr || new Error('BLUEPRINT_JSON_PARSE_FAILED'));
     const rawItems = Array.isArray(parsed.items) ? parsed.items : [];
-    const items = rawItems.slice(0, 24).map((it, idx) => ({
-      idx,
-      id: idx + 1,
-      topic: stripHtml(it.topic || `Concept ${idx + 1}`),
-      qText: stripHtml(it.qText || ''),
-      ans: stripHtml(it.ans || ''),
-      trap: stripHtml(it.trap || ''),
-      hook: stripHtml(it.hook || ''),
-      exp: stripHtml(it.exp || ''),
-      keywords: extractKeywords((it.topic || '') + ' ' + (it.qText || '') + ' ' + (it.ans || '') + ' ' + (it.trap || ''))
-    }));
+    const items = rawItems.slice(0, 24).map((it, idx) => {
+      const cleanTopic = sanitizeForSpokenContext(it.topic || '') || sanitizeForSpokenContext(meta.topicTitle || meta.docName || 'Main Topic');
+      const cleanQ = sanitizeForSpokenContext(it.qText || '');
+      const cleanAns = sanitizeForSpokenContext(it.ans || '');
+      const cleanTrap = sanitizeForSpokenContext(it.trap || '');
+      const cleanHook = sanitizeForSpokenContext(it.hook || '');
+      const cleanExp = sanitizeForSpokenContext(it.exp || '');
+      return {
+        idx,
+        id: idx + 1,
+        topic: cleanTopic,
+        qText: cleanQ,
+        ans: cleanAns,
+        trap: cleanTrap,
+        hook: cleanHook,
+        exp: cleanExp,
+        keywords: extractKeywords(cleanTopic + ' ' + cleanQ + ' ' + cleanAns + ' ' + cleanTrap)
+      };
+    });
     if (!items.length) throw new Error('EMPTY_BLUEPRINT');
 
     const ctx = {
@@ -30151,7 +30195,10 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   }
 
   function appendTranscript(speaker, text, skipMemSave) {
-    const clean = String(text || '').trim();
+    const clean = String(text || '')
+      .replace(/\[(?:INTERNAL[^\]]*|CO-HOST[^\]]*|USER|GURU|SONA|FLOW|STAGE)[^\]]*\]\s*:?/gi, '')
+      .replace(/\(\s*Internal\s*:[^)]*\)/gi, '')
+      .trim();
     if (!clean || !transcriptEl) return;
     if (emptyStageEl) emptyStageEl.style.display = 'none';
     const msg = document.createElement('div');
@@ -30298,7 +30345,8 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       const coveredSet = new Set(episodeMem.coveredIndices);
       const nextItem = activeCtx.items.find(it => !coveredSet.has(it.idx));
       if (!nextItem) return;
-      const nudge = `[INTERNAL FLOW]: Smoothly continue the warm fireside conversation on ${nextItem.topic} (${nextItem.ans || nextItem.qText}) in a relaxed everyday Indian style without any labels or meta words, then pass naturally to your partner.`;
+      const targetHindi = activeAI === 'male' ? 'गुरु' : 'सोना';
+      const nudge = `${targetHindi}, अब आराम से "${sanitizeForSpokenContext(nextItem.topic)}" पर एक आसान रोज़मर्रा के उदाहरण से बात आगे बढ़ाओ।`;
       if (activeAI === 'male') lastMaleActivity = Date.now();
       else lastFemaleActivity = Date.now();
       sendJson(target, {
@@ -30335,10 +30383,10 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
           const firstUncovered = activeCtx.items.find(it => !episodeMem.coveredIndices.includes(it.idx)) || activeCtx.items[0];
 
           const kickoff = allDone
-            ? `[USER]: एक डाउट पूछना है। (Internal: All concepts were already covered. Warmly invite the listener in 1 short friendly sentence to ask their doubt, then pause and wait.)`
+            ? `गुरु, सब कुछ अच्छे से समझ आ गया — बस एक बार प्यार से पूछ लो कि किसी को कोई डाउट तो नहीं बचा।`
             : (isResume
-              ? `[USER]: चलो वहीं से आगे बढ़ते हैं। (Internal: Pick up smoothly and naturally right into "${firstUncovered.topic}" without ever mentioning disconnecting, resuming, or numbers. 2–3 crisp natural sentences, then hand off to Sona.)`
-              : `[USER]: चलो शुरू करते हैं! (Internal: Skip small talk completely. Speak in a calm, warm, unhurried fireside storytelling voice — NEVER rush. Open warmly into "${firstUncovered ? firstUncovered.topic : activeCtx.chapterTitle}" by painting a simple, relatable everyday Indian scene first in 3–4 relaxed sentences so the listener gets effortlessly hooked, then hand off naturally to Sona.)`);
+              ? `गुरु, अब आराम से "${firstUncovered.topic}" पर बात आगे बढ़ाओ, और फिर सोना से पूछना।`
+              : `गुरु, आज "${firstUncovered ? firstUncovered.topic : activeCtx.chapterTitle}" को बिल्कुल आसान रोज़मर्रा के देसी उदाहरण से आराम से समझाना शुरू करो, फिर सोना को बोलने दो।`);
 
           activeAI = 'male';
           lastMaleActivity = Date.now();
@@ -30409,21 +30457,22 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
           const sTag = role === 'male' ? 'GURU' : 'SONA';
           const remCnt = activeCtx.items.length - episodeMem.coveredIndices.length;
           const nextUnc = activeCtx.items.find(it => !episodeMem.coveredIndices.includes(it.idx));
+          const sHindi = role === 'male' ? 'गुरु' : 'सोना';
           let fHint = '';
           if (remCnt === 0) {
             wrapPhase = 1;
-            fHint = `\n[INTERNAL FLOW]: All topics are covered. Warmly invite any listener doubt in 2 calm sentences.`;
+            fHint = `\n(अब सब पूरा हो गया है — 2 शांत वाक्यों में पूछो कि क्या कोई डाउट बचा है।)`;
           } else if (nextUnc) {
             if (lastGuidedTopicIdx !== nextUnc.idx) { lastGuidedTopicIdx = nextUnc.idx; turnsOnCurrentTopic = 1; }
             else { turnsOnCurrentTopic++; }
             fHint = turnsOnCurrentTopic < 2
-              ? `\n[INTERNAL FLOW]: Stay calmly on ${nextUnc.topic} — react warmly to ${sTag} with a curious everyday question or vivid real-life picture in an unhurried fireside tone.`
-              : `\n[INTERNAL FLOW]: Calmly glide into ${nextUnc.topic} with a simple everyday Indian picture in a relaxed, unhurried voice.`;
+              ? `\n(अभी "${nextUnc.topic}" पर ही रुको — ${sHindi} की बात पर प्यार से रिएक्ट करो और एक आसान रोज़मर्रा का सवाल या तस्वीर जोड़ो।)`
+              : `\n(अब आराम से "${nextUnc.topic}" की तरफ बढ़ो और एक सरल रोज़मर्रा का उदाहरण देकर बताओ।)`;
             if (turnsOnCurrentTopic >= 2) turnsOnCurrentTopic = 0;
           }
           sendJson(pWs, {
             clientContent: {
-              turns: [{ role: 'user', parts: [{ text: `[CO-HOST ${sTag}]: ${partial}${fHint}` }] }],
+              turns: [{ role: 'user', parts: [{ text: `${sHindi} ने कहा: "${partial}"${fHint}` }] }],
               turnComplete: true
             }
           });
@@ -30466,7 +30515,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
               if (nextU) {
                 sendJson(altW, {
                   clientContent: {
-                    turns: [{ role: 'user', parts: [{ text: `[INTERNAL FLOW]: Continue the warm fireside chat naturally on ${nextU.topic} without any meta words.` }] }],
+                    turns: [{ role: 'user', parts: [{ text: `${altR === 'male' ? 'गुरु' : 'सोना'}, अब आराम से "${sanitizeForSpokenContext(nextU.topic)}" पर बात आगे बढ़ाओ।` }] }],
                     turnComplete: true
                   }
                 });
@@ -30520,17 +30569,18 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         if (nextRole === 'male') lastMaleActivity = Date.now();
         else lastFemaleActivity = Date.now();
 
+        const speakerHindi = role === 'male' ? 'गुरु' : 'सोना';
         let flowHint = '';
         if (remainingCount === 0 || spokenWrapCue || wrapPhase >= 1) {
           clearWatchdog();
           if (wrapPhase === 0) {
             wrapPhase = spokenWrapCue ? 2 : 1;
             flowHint = spokenWrapCue
-              ? `\n[INTERNAL FLOW]: Your partner just wrapped up and invited doubts. Give a crisp, warm 1–2 sentence final goodbye and close the episode cleanly. Do NOT pick up any old or new topic.`
-              : `\n[INTERNAL FLOW]: All concepts are now complete. Warmly ask the listener if any doubt is left, and share a brief closing thought with your partner (2 sentences). Do NOT start any old topic.`;
+              ? `\n(अब प्यार से 1-2 शांत वाक्यों में अलविदा कहो और बातचीत यहीं समाप्त करो।)`
+              : `\n(सारी बातें पूरी हो गईं — प्यार से पूछो कि क्या कोई डाउट बचा है और 2 शांत वाक्यों में समेटो।)`;
           } else {
             wrapPhase = 2;
-            flowHint = `\n[INTERNAL FLOW]: Give a crisp, warm 1–2 sentence final goodbye to end the episode cleanly. Do NOT start any topic.`;
+            flowHint = `\n(प्यार से 1-2 शांत वाक्यों में अलविदा कहो और बातचीत समाप्त करो।)`;
           }
         } else {
           const nextUncovered = activeCtx.items.find(it => !episodeMem.coveredIndices.includes(it.idx));
@@ -30542,17 +30592,17 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
               turnsOnCurrentTopic++;
             }
             if (turnsOnCurrentTopic < 2) {
-              flowHint = `\n[INTERNAL FLOW]: Stay calmly on "${nextUncovered.topic}" — do NOT rush ahead yet! React warmly to ${speakerTag}, ask a curious relatable everyday question or add the vivid real-life picture + exact exam fact/distinction in a relaxed, unhurried storytelling tone (zero meta words).`;
+              flowHint = `\n(अभी "${nextUncovered.topic}" पर ही रुको — ${speakerHindi} की बात पर प्यार से रिएक्ट करो, एक आसान रोज़मर्रा का उदाहरण और सटीक तथ्य आराम से जोड़ो।)`;
             } else {
               turnsOnCurrentTopic = 0;
-              flowHint = `\n[INTERNAL FLOW]: Calmly land the key takeaway or subtle confusion on the previous point if needed, then smoothly and unhurriedly glide into "${nextUncovered.topic}" with a simple everyday Indian image (relaxed pace, zero rushing, zero meta words).`;
+              flowHint = `\n(पिछली बात को प्यार से समेटकर अब आराम से "${nextUncovered.topic}" पर एक सरल रोज़मर्रा की तस्वीर के साथ आगे बढ़ो।)`;
             }
           }
         }
 
         sendJson(partnerWs, {
           clientContent: {
-            turns: [{ role: 'user', parts: [{ text: `[CO-HOST ${speakerTag}]: ${bufText}${flowHint}` }] }],
+            turns: [{ role: 'user', parts: [{ text: `${speakerHindi} ने कहा: "${bufText}"${flowHint}` }] }],
             turnComplete: true
           }
         });
@@ -30819,7 +30869,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     const o = opts || {};
     currentUniverseMode = o.universe || 'pyq';
     customDocData = o.docData || null;
-    if (currentUniverseMode === 'pyq') customEpisodeCtx = null;
+    customEpisodeCtx = null;
     if (scopeOverride) currentScope = scopeOverride;
     scopeBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-pm-scope') === currentScope));
     if (typeof window.pauseFocusMusicForGenie === 'function') {
@@ -31052,7 +31102,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       else lastFemaleActivity = Date.now();
       sendJson(target, {
         clientContent: {
-          turns: [{ role: 'user', parts: [{ text: '[USER]: ' + txt }] }],
+          turns: [{ role: 'user', parts: [{ text: 'श्रोता ने पूछा: ' + txt }] }],
           turnComplete: true
         }
       });
