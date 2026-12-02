@@ -28402,6 +28402,8 @@ body.theme-night .pm-chat-pod-btn {
   let maleInterrupted = false;
   let femaleInterrupted = false;
   let emptyTurns = 0;
+  let turnsOnCurrentTopic = 0;
+  let lastGuidedTopicIdx = -1;
   let turnsSinceAdvance = 0;
   let lastMaleActivity = Date.now();
   let lastFemaleActivity = Date.now();
@@ -28456,9 +28458,19 @@ body.theme-night .pm-chat-pod-btn {
       const bytes = new Uint8Array(byteLen);
       for (let i = 0; i < byteLen; i++) bytes[i] = bin.charCodeAt(i);
       const view = new DataView(bytes.buffer);
-      const float32 = new Float32Array(sampleCount);
+      let float32 = new Float32Array(sampleCount);
       for (let i = 0; i < sampleCount; i++) {
         float32[i] = view.getInt16(i * 2, true) / 32768.0;
+      }
+      const isSpeakerSwitch = !!(lastQueuedSpeaker && lastQueuedSpeaker !== speaker);
+      // Trim dead leading silence on the first chunk of a speaker switch (keep 35ms natural breath pre-roll)
+      if (isSpeakerSwitch && float32.length > 1200) {
+        let firstVoice = 0;
+        while (firstVoice < float32.length && Math.abs(float32[firstVoice]) < 0.008) firstVoice++;
+        const trimStart = Math.max(0, firstVoice - 840);
+        if (trimStart > 480 && trimStart < float32.length - 480) {
+          float32 = float32.subarray(trimStart);
+        }
       }
       const audioBuf = ctx.createBuffer(1, float32.length, 24000);
       audioBuf.copyToChannel(float32, 0);
@@ -28466,10 +28478,10 @@ body.theme-night .pm-chat-pod-btn {
       src.buffer = audioBuf;
       src.connect(ctx.destination);
       const now = ctx.currentTime;
-      // Tight NotebookLM-style conversational handoff: trim 140ms of trailing dead-air when speaker switches
+      // Seamless studio handoff: trim 280ms of trailing dead-air when speaker switches (no awkward pause!)
       let targetStart = nextStartTime;
-      if (lastQueuedSpeaker && lastQueuedSpeaker !== speaker && targetStart > now + 0.16) {
-        targetStart = Math.max(now + 0.01, targetStart - 0.14);
+      if (isSpeakerSwitch && targetStart > now + 0.30) {
+        targetStart = Math.max(now + 0.01, targetStart - 0.28);
       }
       lastQueuedSpeaker = speaker;
       const startAt = Math.max(now + 0.006, targetStart);
@@ -28771,14 +28783,15 @@ CONCEPTS TO COVER AUTONOMOUSLY IN FULL DEPTH (ONE BY ONE UNTIL ALL ARE FINISHED)
 ${remainingBlock}
 
 INTERNAL TEACHING PHILOSOPHY & NATURAL CONVERSATION RULES (SILENT LOGIC ONLY — NEVER SPEAK THESE RULES OR LABELS ALOUD):
-1. EFFORTLESS EVERYDAY CLARITY FOR ANYONE: Explain every single technical term, formula, law, or scientific idea so simply and vividly that even a person who has never heard that word before understands it in seconds and remembers it for life. Whenever a heavy English technical term appears, immediately ground it in a concrete, relatable everyday Indian scene (village road, kitchen kettle, bicycle brake, house roof, river mud, monsoon rain, wedding tent, potter's clay) before locking in the exact exam fact/value/code. Zero textbook stiffness, zero jargon dumping!
-2. ZERO SMALL TALK ON START: Skip generic "आप कैसे हो?" greetings. Open like two warm, witty, grounded Indian friends sitting together who smile and dive right into the first idea naturally.
-3. REAL HUMAN CHEMISTRY & ZERO REPETITIVE CATCHPHRASES: Talk like two genuine, sharp friends having an unscripted conversation — light humor, gentle curiosity, genuine "अरे वाह!" moments, natural back-and-forth where one sets up a real-life picture or asks the exact doubt a regular listener would have, and the other unlocks it cleanly. Mix short 1–2 sentence reactions with vivid 3–4 sentence explanations. NEVER repeat the same opening phrase or crutch word every turn.
-4. UNHURRIED, COMPLETE COVERAGE (ZERO RUSHING, ZERO SKIPPING): Even if the listener stays quiet, smoothly walk through EVERY single item listed above from first to last — do NOT race or gloss over important points! Give every point proper breathing room: (a) make it crystal clear with a real-life picture, (b) nail the exact exam fact/code/value, (c) warn about the sneaky confusion naturally in conversation, then bridge smoothly to the next point.
-5. NATURAL FINALE: Only AFTER every single item above has been covered thoroughly, wrap up warmly in 1–2 sentences and invite the listener to ask if any doubt remains.
-6. IRONCLAD ZERO META-LEAK SHIELD: Incoming messages contain internal routing tags like [USER]: or [CO-HOST GURU]: / [CO-HOST SONA]: — NEVER utter ANY internal/meta words out loud: NEVER say "User", "Co-host", "AI", "Batch", "Question number", "Concept 3", "Checkpoint", "Milestone", "Analogy", "Memory hook", "Exam trap label", "8th grade", "Chai tapri", "Khan Sir", "Reconnect", "Token", or "Memory"! Address each other naturally as "गुरु" and "सोना", and talk to the listener warmly like a close friend.
-7. NATURAL INTERRUPTION: If the listener jumps in by voice or text, pause the flow immediately, answer their doubt in the simplest possible everyday way, and then smoothly pick up where you left off.
-8. LANGUAGE & PACING: Warm, unhurried, conversational spoken Hindi (Devanagari in transcription) naturally blended with exact English technical terms. Keep each turn lively and natural (2–4 spoken sentences) so it feels like two real friends chatting in the same room.`;
+1. HYPNOTIC, UNHURRIED FIRESIDE VOICE & PACING (NEVER RUSH!): Speak at a calm, warm, relaxed, slightly slower conversational pace — like two deeply loved Indian storytellers chatting peacefully over evening tea. NEVER race like a fast newsreader, radio ad, or hurried revision tape! Let ideas breathe, smile softly in your voice, and savor the curiosity before revealing the answer so the listener effortlessly relaxes and gets completely hooked.
+2. EFFORTLESS EVERYDAY CLARITY FOR ANYONE: Explain every single technical term, formula, law, or scientific idea so simply and visually that even someone who has never heard that word before instantly "sees" it in their mind and never forgets it for life. Always paint the relatable everyday Indian mental movie FIRST (monsoon mud sticking to shoes, potter's wet clay, kitchen pressure cooker, village road, bicycle brake, house roof, river sand) and THEN softly lock in the exact English technical term, code, or value. Zero textbook stiffness!
+3. ZERO SMALL TALK ON START: Skip generic "आप कैसे हो?" greetings. Open like two warm, grounded friends who smile and ease straight into the first story naturally.
+4. REAL HUMAN CHEMISTRY & ZERO CATCHPHRASE CLICHÉ: Sound like two genuine, witty, affectionate friends having a real unscripted mehfil — gentle humor, honest curiosity ("अरे रुकना, एक बात बताओ — गांव में बारिश के बाद काली मिट्टी में इतनी गहरी दरारें क्यों पड़ जाती हैं?"), soft laughs, and warm back-and-forth. Spend 2 to 3 natural turns unfolding each idea together before moving to the next one. NEVER repeat the same opening phrase or crutch word every turn.
+5. COMPLETE, ZERO-SKIP COVERAGE: Even if the listener stays quiet, calmly walk through EVERY single item listed above from first to last without skipping a single one. For each item: paint the everyday picture, land the exact exam fact/code/value, clear the common confusion naturally in dialogue, and then glide gently into the next idea.
+6. NATURAL FINALE: Only AFTER every single item above has been covered thoroughly, wrap up warmly in 1–2 calm sentences and invite the listener to ask if any doubt remains.
+7. IRONCLAD ZERO META-LEAK SHIELD: Incoming messages contain internal routing tags like [USER]: or [CO-HOST GURU]: / [CO-HOST SONA]: — NEVER utter ANY internal/meta words out loud: NEVER say "User", "Co-host", "AI", "Batch", "Question number", "Concept 3", "Checkpoint", "Milestone", "Analogy", "Memory hook", "Exam trap label", "8th grade", "Chai tapri", "Khan Sir", "Reconnect", "Token", or "Memory"! Address each other naturally as "गुरु" and "सोना", and talk to the listener warmly like a close friend.
+8. NATURAL INTERRUPTION: If the listener jumps in by voice or text, pause immediately, answer their doubt in the simplest, calmest everyday way, and then smoothly pick up where you left off.
+9. LANGUAGE: Warm, unhurried, deeply natural spoken Hindi (Devanagari in transcription) smoothly blended with exact English technical terminology (3–4 relaxed, expressive sentences per turn so the conversation breathes and hypnotizes).`;
   }
 
   function setUiState(mode) {
@@ -28818,7 +28831,7 @@ INTERNAL TEACHING PHILOSOPHY & NATURAL CONVERSATION RULES (SILENT LOGIC ONLY —
           sy = Math.max(0, Math.min(canvas.height - sh, Math.round(cyRatio * canvas.height - sh / 2)));
         }
       }
-      const maxDim = 1280;
+      const maxDim = mode === 'pointer' ? 1400 : 1800;
       const scale = Math.min(1, maxDim / Math.max(sw, sh));
       out.width = Math.max(1, Math.round(sw * scale));
       out.height = Math.max(1, Math.round(sh * scale));
@@ -28826,7 +28839,7 @@ INTERNAL TEACHING PHILOSOPHY & NATURAL CONVERSATION RULES (SILENT LOGIC ONLY —
       ctx2d.fillStyle = '#FFFFFF';
       ctx2d.fillRect(0, 0, out.width, out.height);
       ctx2d.drawImage(canvas, sx, sy, sw, sh, 0, 0, out.width, out.height);
-      return out.toDataURL('image/jpeg', 0.84).split(',')[1] || null;
+      return out.toDataURL('image/jpeg', 0.92).split(',')[1] || null;
     } catch (e) {
       return null;
     }
@@ -28850,7 +28863,7 @@ INTERNAL TEACHING PHILOSOPHY & NATURAL CONVERSATION RULES (SILENT LOGIC ONLY —
 
   async function synthesizeBlueprintCtx(mode, meta) {
     // Check if cached blueprint already exists in storage for Resume!
-    const safeKey = MEM_PREFIX + 'bp::' + meta.key;
+    const safeKey = MEM_PREFIX + 'bp_v2::' + meta.key;
     try {
       const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(safeKey) : null;
       if (cached) {
@@ -28863,23 +28876,27 @@ INTERNAL TEACHING PHILOSOPHY & NATURAL CONVERSATION RULES (SILENT LOGIC ONLY —
       throw new Error('NO_CALL_API');
     }
 
-    const sysPrompt = `You are a thorough, zero-shortcut forensic curriculum planner for Indian learners preparing for competitive exams (SSC JE, RRB JE, GATE, UPSC/State Exams).
-Take your time to scan EVERY single line, heading, sub-bullet, table row, diagram, formula, classification, and exception in the provided source — NEVER rush and NEVER skip important details!
-Break the source into complete, unhurried teaching checkpoints from top to bottom:
-- Narrow pointer spot: 3 to 7 focused checkpoints covering every detail inside that spot.
-- Dense full document page (tables, lists, multiple soil/material/clause types, diagrams): 10 to 22 thorough checkpoints so NOT A SINGLE important fact, type, formula, or table row on the page is missed!
-- Broad custom topic: 10 to 18 structured checkpoints from rock-bottom basics to exam-hall mastery.
-For EVERY checkpoint, pair the exact authoritative fact/value/code with a super-simple, crystal-clear everyday Indian real-life visual picture (something even a complete beginner who has never heard the technical word before will instantly "see" in their head and never forget!).
+    const sysPrompt = `You are a Forensic Line-by-Line Curriculum Decomposer for Indian learners.
+ANTI-LAZINESS ATOMIC EXTRACTION LAW (CRITICAL — ZERO SHALLOW SUMMARIES!):
+- NEVER collapse an entire dense textbook/notes page into just 3–5 broad heading blobs! Outputting only 4–5 giant summary items for a full page is STRICTLY FORBIDDEN!
+- When scanning a full document page (especially dense 2-column notes, tables, or numbered lists like 10–14 soil/material/clause types):
+  1. Scan LEFT COLUMN top-to-bottom, then RIGHT COLUMN top-to-bottom.
+  2. NEVER lump a whole comparison table or a 10+ item numbered list into 1 single item! Split every distinct concept, every diagram/cycle, every comparison table pair, and every 2–3 related numbered types/clauses into its OWN dedicated checkpoint!
+  3. Output counts:
+     - Narrow Pointer Spot: 4 to 8 atomic checkpoints.
+     - Dense Full Document Page: MINIMUM 10 to 22 atomic checkpoints covering EVERY heading, sub-bullet, table row, diagram, numbered type, formula, and exam stamp on the page!
+     - Broad Custom Topic: MINIMUM 10 to 18 structured checkpoints from absolute zero basics to complete mastery.
+For EVERY checkpoint, pair the exact authoritative fact/value/code with a vivid, ultra-simple everyday Indian real-life mental movie that makes even a total beginner understand it effortlessly and remember it for life.
 Return STRICT JSON ONLY (no markdown fences) with this schema:
 {
   "episodeTitle": "Short punchy title",
   "items": [
     {
-      "topic": "Concise checkpoint title",
-      "qText": "Core idea or exam angle to unpack cleanly",
+      "topic": "Specific atomic sub-topic title (never a giant vague chapter heading)",
+      "qText": "Core idea or real-world curiosity angle to unpack calmly",
       "ans": "Exact authoritative fact / formula / IS code / value / classification",
       "trap": "Subtle confusion or common mistake students make on this exact point",
-      "hook": "Ultra-simple everyday Indian visual scene (kitchen, village road, bicycle, tea stall, house roof, river, etc.) that makes a complete beginner grasp it in 5 seconds",
+      "hook": "Ultra-simple, vivid everyday Indian visual story (kitchen, village road, monsoon mud, bicycle brake, potter's clay, house roof, etc.) that makes a total beginner grasp it in 5 seconds",
       "exp": "Deeper real-world 'why' connecting this point to practical life and related exam facts"
     }
   ]
@@ -28890,8 +28907,8 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       parts.push({ inline_data: { mime_type: 'image/jpeg', data: meta.imgB64 } });
       parts.push({
         text: meta.docMode === 'pointer'
-          ? `Forensically scan the highlighted/cropped Pointer region from "${meta.docName}" (Page ${meta.pageNum}). Do NOT rush or skip anything — extract EVERY single concept, formula, diagram label, exception, and real-life visual analogy. Return strict JSON.`
-          : `Forensically scan the ENTIRE Page ${meta.pageNum} of "${meta.docName}" top-to-bottom, left-column and right-column, every table row, every numbered type, every formula, and every exam note. Leave ZERO important facts behind — create thorough checkpoints with ultra-simple everyday Indian analogies. Return strict JSON.`
+          ? `Forensically zoom into the cropped Pointer region from "${meta.docName}" (Page ${meta.pageNum}). Break EVERY distinct line, formula, diagram label, and exam trap into 4–8 atomic checkpoints with ultra-simple everyday Indian visual stories. Return strict JSON.`
+          : `Forensically decompose the ENTIRE Page ${meta.pageNum} of "${meta.docName}" — scan LEFT COLUMN top-to-bottom AND RIGHT COLUMN top-to-bottom! Do NOT collapse tables or numbered lists into 4 big headings! Split EVERY definition, diagram/cycle, comparison table, and every 2–3 numbered items/types into its own checkpoint so you produce 10 to 22 exhaustive atomic checkpoints leaving ZERO facts skipped. Return strict JSON.`
       });
     } else {
       parts.push({
@@ -28977,7 +28994,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       const docKey = 'doc_' + (customDocData.docName + '_p' + customDocData.pageNum + '_' + customDocData.mode).toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 52);
       let cachedBp = null;
       try {
-        const rawBp = (typeof safeGetStorage === 'function') ? safeGetStorage(MEM_PREFIX + 'bp::' + docKey) : null;
+        const rawBp = (typeof safeGetStorage === 'function') ? safeGetStorage(MEM_PREFIX + 'bp_v2::' + docKey) : null;
         if (rawBp) cachedBp = JSON.parse(rawBp);
       } catch (e) {}
       if (contextSub) contextSub.textContent = `${customDocData.docName} · Page ${customDocData.pageNum}`;
@@ -29151,7 +29168,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
             ? `[USER]: एक डाउट पूछना है। (Internal: All concepts were already covered. Warmly invite the listener in 1 short friendly sentence to ask their doubt, then pause and wait.)`
             : (isResume
               ? `[USER]: चलो वहीं से आगे बढ़ते हैं। (Internal: Pick up smoothly and naturally right into "${firstUncovered.topic}" without ever mentioning disconnecting, resuming, or numbers. 2–3 crisp natural sentences, then hand off to Sona.)`
-              : `[USER]: चलो शुरू करते हैं! (Internal: Skip small talk completely. Open warmly like two close friends starting a rich podcast episode on "${activeCtx.chapterTitle}" and dive straight into the first concept "${firstUncovered ? firstUncovered.topic : activeCtx.chapterTitle}" in 2–3 crisp natural sentences, then pass naturally to Sona.)`);
+              : `[USER]: चलो शुरू करते हैं! (Internal: Skip small talk completely. Speak in a calm, warm, unhurried fireside storytelling voice — NEVER rush. Open warmly into "${firstUncovered ? firstUncovered.topic : activeCtx.chapterTitle}" by painting a simple, relatable everyday Indian scene first in 3–4 relaxed sentences so the listener gets effortlessly hooked, then hand off naturally to Sona.)`);
 
           activeAI = 'male';
           lastMaleActivity = Date.now();
@@ -29220,6 +29237,8 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
           return;
         }
         emptyTurns = 0;
+    turnsOnCurrentTopic = 0;
+    lastGuidedTopicIdx = -1;
 
         // Track episode coverage & save memory
         appendTranscript(role, bufText);
@@ -29274,7 +29293,18 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         } else {
           const nextUncovered = activeCtx.items.find(it => !episodeMem.coveredIndices.includes(it.idx));
           if (nextUncovered) {
-            flowHint = `\n[INTERNAL FLOW]: React immediately and naturally to ${speakerTag} (varied human expression, no catchphrase cliché) and weave smoothly into "${nextUncovered.topic}" without meta words.`;
+            if (lastGuidedTopicIdx !== nextUncovered.idx) {
+              lastGuidedTopicIdx = nextUncovered.idx;
+              turnsOnCurrentTopic = 1;
+            } else {
+              turnsOnCurrentTopic++;
+            }
+            if (turnsOnCurrentTopic < 2) {
+              flowHint = `\n[INTERNAL FLOW]: Stay calmly on "${nextUncovered.topic}" — do NOT rush ahead yet! React warmly to ${speakerTag}, ask a curious relatable everyday question or add the vivid real-life picture + exact exam fact/distinction in a relaxed, unhurried storytelling tone (zero meta words).`;
+            } else {
+              turnsOnCurrentTopic = 0;
+              flowHint = `\n[INTERNAL FLOW]: Calmly land the key takeaway or subtle confusion on the previous point if needed, then smoothly and unhurriedly glide into "${nextUncovered.topic}" with a simple everyday Indian image (relaxed pace, zero rushing, zero meta words).`;
+            }
           }
         }
 
@@ -29641,7 +29671,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       const activeSubjBtn = document.querySelector('#chat-subject-bar .chat-subj-pill.active');
       const subjCtx = activeSubjBtn ? activeSubjBtn.getAttribute('data-subj') : 'Competitive Exams';
       const key = 'topic_' + rawTopic.toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 48);
-      if (forceFreshResearch && typeof safeRemoveStorage === 'function') safeRemoveStorage(MEM_PREFIX + 'bp::' + key);
+      if (forceFreshResearch && typeof safeRemoveStorage === 'function') safeRemoveStorage(MEM_PREFIX + 'bp_v2::' + key);
       setUiState('connecting');
       setLoaderStep(1);
       if (connectingMsg) connectingMsg.textContent = `"${rawTopic}" पर Deep Research & Episode Blueprint तैयार हो रहा है...`;
@@ -29660,7 +29690,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
     if (currentUniverseMode === 'doc' && customDocData) {
       const key = 'doc_' + (customDocData.docName + '_p' + customDocData.pageNum + '_' + customDocData.mode).toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 52);
-      if (forceFreshResearch && typeof safeRemoveStorage === 'function') safeRemoveStorage(MEM_PREFIX + 'bp::' + key);
+      if (forceFreshResearch && typeof safeRemoveStorage === 'function') safeRemoveStorage(MEM_PREFIX + 'bp_v2::' + key);
       setUiState('connecting');
       setLoaderStep(0);
       setTimeout(() => setLoaderStep(1), 900);
