@@ -6990,6 +6990,21 @@ body.theme-night .dna-insight-banner {
     font-size: 0.78rem !important;
   }
 }
+@media (max-width: 400px) {
+  #pdf-action-dock {
+    gap: 4px !important;
+    padding: 4px 5px !important;
+  }
+  #pdf-action-dock .doc-pill-btn {
+    padding: 6px 8px !important;
+    font-size: 0.72rem !important;
+    gap: 3px !important;
+  }
+  #pdf-action-dock .doc-pill-btn svg {
+    width: 13px !important;
+    height: 13px !important;
+  }
+}
 
 
 /* === 3D-FEEL VISIBLE SPINNING SUDARSHAN CHAKRA (36px PRECISION WHEEL) === */
@@ -8034,6 +8049,490 @@ body.theme-night #btn-open-podcast {
 }
 </style>
 
+
+<style id="titan-topic-ladder-css">
+/* === TOPIC SNIPER v14.0: HIERARCHICAL SYLLABUS LADDER & MICRO-PYQ FACTORY === */
+.tsl-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tsl-hero {
+  background: var(--bg-soft, rgba(15,23,42,0.03));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+body.theme-night .tsl-hero {
+  background: rgba(255,255,255,0.035);
+}
+.tsl-hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tsl-hero-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.3;
+  min-width: 0;
+  word-break: break-word;
+}
+.tsl-depth-pill {
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(59,130,246,0.12);
+  color: #2563EB;
+  border: 1px solid rgba(59,130,246,0.25);
+  white-space: nowrap;
+}
+body.theme-night .tsl-depth-pill {
+  background: rgba(96,165,250,0.16);
+  color: #93C5FD;
+  border-color: rgba(96,165,250,0.3);
+}
+.tsl-stats-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.tsl-stats-strong {
+  color: var(--ink);
+  font-weight: 800;
+}
+.tsl-bar-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+.tsl-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3B82F6, #10B981);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tsl-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tsl-chap-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  overflow: hidden;
+}
+.tsl-chap-card.is-chap-done {
+  border-color: rgba(16,185,129,0.42);
+}
+.tsl-chap-head {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--ink);
+}
+.tsl-chap-head:hover {
+  background: rgba(148,163,184,0.08);
+}
+.tsl-chap-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+.tsl-chap-num {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: rgba(59,130,246,0.12);
+  color: #2563EB;
+}
+body.theme-night .tsl-chap-num {
+  background: rgba(96,165,250,0.18);
+  color: #93C5FD;
+}
+.tsl-chap-card.is-chap-done .tsl-chap-num {
+  background: rgba(16,185,129,0.16);
+  color: #059669;
+}
+body.theme-night .tsl-chap-card.is-chap-done .tsl-chap-num {
+  color: #34D399;
+}
+.tsl-chap-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.3;
+  min-width: 0;
+  word-break: break-word;
+}
+.tsl-chap-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.tsl-chap-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--bg-soft, rgba(148,163,184,0.14));
+  color: var(--muted);
+}
+.tsl-chap-card.is-chap-done .tsl-chap-badge {
+  background: rgba(16,185,129,0.14);
+  color: #059669;
+}
+body.theme-night .tsl-chap-card.is-chap-done .tsl-chap-badge {
+  color: #34D399;
+}
+.tsl-chap-chev {
+  font-size: 0.78rem;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+}
+.tsl-chap-card.is-open .tsl-chap-chev {
+  transform: rotate(180deg);
+}
+.tsl-topic-list {
+  display: none;
+  flex-direction: column;
+  padding: 4px 10px 10px 18px;
+  gap: 7px;
+  border-top: 1px solid var(--border);
+}
+.tsl-chap-card.is-open .tsl-topic-list {
+  display: flex;
+}
+.tsl-topic-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft, rgba(15,23,42,0.02));
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+body.theme-night .tsl-topic-row {
+  background: rgba(255,255,255,0.025);
+}
+.tsl-topic-row::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  width: 9px;
+  height: 2px;
+  background: var(--border);
+}
+.tsl-topic-row.is-done {
+  border-color: rgba(16,185,129,0.38);
+  background: rgba(16,185,129,0.06);
+}
+.tsl-topic-row.is-running {
+  border-color: rgba(59,130,246,0.55);
+  background: rgba(59,130,246,0.08);
+}
+.tsl-topic-row.is-skipped {
+  opacity: 0.62;
+}
+.tsl-topic-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.tsl-topic-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+  word-break: break-word;
+}
+.tsl-topic-row.is-skipped .tsl-topic-name {
+  text-decoration: line-through;
+}
+.tsl-topic-focus {
+  font-size: 0.71rem;
+  color: var(--muted);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.tsl-topic-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.tsl-mine-btn {
+  border: 1px solid rgba(147,197,253,0.55);
+  background: var(--wd-blue-bg, linear-gradient(135deg, #2563EB, #3B82F6));
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.14s ease, opacity 0.16s ease;
+}
+.tsl-mine-btn:active { transform: scale(0.95); }
+.tsl-mine-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.tsl-skip-btn {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 5px 7px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tsl-skip-btn:hover {
+  color: var(--ink);
+  border-color: var(--muted);
+}
+.tsl-done-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(16,185,129,0.16);
+  color: #059669;
+  border: 1px solid rgba(16,185,129,0.35);
+  white-space: nowrap;
+}
+body.theme-night .tsl-done-pill {
+  color: #34D399;
+}
+.tsl-run-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(59,130,246,0.15);
+  color: #2563EB;
+  border: 1px solid rgba(59,130,246,0.38);
+  white-space: nowrap;
+}
+body.theme-night .tsl-run-pill {
+  color: #93C5FD;
+}
+.tsl-skip-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.tsl-complete-banner {
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, rgba(16,185,129,0.14), rgba(59,130,246,0.08));
+  border: 1px solid rgba(16,185,129,0.42);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tsl-complete-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #059669;
+}
+body.theme-night .tsl-complete-title {
+  color: #34D399;
+}
+.tsl-complete-sub {
+  font-size: 0.76rem;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.tsl-footer {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+.tsl-close-btn {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 9px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  flex: 1;
+  min-width: 130px;
+  text-align: center;
+}
+.tsl-close-btn.is-confirm {
+  border-color: rgba(239,68,68,0.5);
+  background: rgba(239,68,68,0.1);
+  color: #DC2626;
+}
+body.theme-night .tsl-close-btn.is-confirm {
+  color: #FCA5A5;
+}
+@media (max-width: 400px) {
+  .tsl-topic-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .tsl-topic-actions {
+    justify-content: flex-end;
+  }
+}
+
+.tsl-chap-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 2px 0 4px;
+}
+.tsl-auto-btn {
+  border: 1px solid rgba(59,130,246,0.34);
+  background: rgba(59,130,246,0.09);
+  color: #2563EB;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+body.theme-night .tsl-auto-btn {
+  background: rgba(96,165,250,0.14);
+  color: #93C5FD;
+  border-color: rgba(96,165,250,0.34);
+}
+.tsl-auto-btn.is-stop {
+  border-color: rgba(239,68,68,0.45);
+  background: rgba(239,68,68,0.12);
+  color: #DC2626;
+}
+body.theme-night .tsl-auto-btn.is-stop {
+  color: #FCA5A5;
+}
+.tsl-more-btn {
+  border: 1px solid rgba(16,185,129,0.36);
+  background: transparent;
+  color: #059669;
+  font-size: 0.69rem;
+  font-weight: 800;
+  padding: 4px 7px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+body.theme-night .tsl-more-btn {
+  color: #34D399;
+}
+.tsl-more-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.tsl-add-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 2px;
+}
+.tsl-add-trigger {
+  border: 1px dashed var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+.tsl-add-trigger:hover {
+  color: var(--ink);
+  border-color: var(--muted);
+}
+.tsl-add-input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 9px;
+  border-radius: 9px;
+  outline: none;
+}
+.tsl-add-input:focus {
+  border-color: #3B82F6;
+}
+.tsl-export-btn {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 9px 11px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+</style>
 </head>
 <body data-universe="mcq">
 <div id="top-progress-bar"></div>
@@ -8614,10 +9113,6 @@ body.theme-night #btn-open-podcast {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-5 3.6L16.9 20 12 16.5 7.1 20 9 14.3l-5-3.6 6.1-1.9L12 3z"/></svg>
           <span>Explain</span>
         </button>
-        <button type="button" class="doc-pill-btn secondary" id="btn-pdf-next-explain">
-          <span>Next</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/></svg>
-        </button>
         <button type="button" class="doc-pill-btn secondary" id="btn-pdf-make-pyq" title="इस स्पॉट से संभावित Exam-Grade PYQs बनाएं">
           <span>⚡ PYQ</span>
         </button>
@@ -8632,6 +9127,12 @@ body.theme-night #btn-open-podcast {
 
       <div class="pdf-answer-box" id="pdf-answer-box">
         <div class="chat-msg ai" id="pdf-answer-content"></div>
+        <div class="pdf-ans-footer" style="display:flex;justify-content:flex-end;margin-top:10px;padding-top:8px;border-top:1px solid var(--border);">
+          <button type="button" class="doc-pill-btn secondary" id="btn-pdf-next-explain">
+          <span>Next Spot</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/></svg>
+        </button>
+        </div>
       </div>
 
       <aside id="pdf-history-drawer" aria-label="Document Chat History">
@@ -23577,8 +24078,9 @@ ${chosenLens}
         </div>
 
         <div style="display:flex; gap:8px; margin-top:6px;">
-          <button type="button" class="ctrl-btn btn-primary" id="btn-ts-start" style="flex:1; justify-content:center; padding:11px; font-weight:800;">
-            ⚡ Start Sniper
+          <button type="button" class="ctrl-btn btn-primary" id="btn-ts-start" style="flex:1; justify-content:center; padding:11px; font-weight:800; gap:7px;">
+            <svg class="ui-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>
+            <span>Build Syllabus Ladder</span>
           </button>
         </div>
       </div>
@@ -25352,11 +25854,13 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
 
 <script id="titan-topic-sniper-engine-js">
 (function initStandaloneTopicSniperEngine() {
-  const SESSION_KEY = 'brahmastra_topic_sniper_session_v13';
+  const SESSION_KEY = 'brahmastra_topic_sniper_session_v14';
+  const LEGACY_SESSION_KEY = 'brahmastra_topic_sniper_session_v13';
   const modal = document.getElementById('topic-sniper-modal');
   const openBtn = document.getElementById('btn-open-topic-sniper');
   const closeBtn = document.getElementById('btn-close-topic-sniper');
   const startBtn = document.getElementById('btn-ts-start');
+  const formWrap = document.getElementById('ts-form-wrap');
   const sessionBox = document.getElementById('ts-active-session-box');
   const floatDock = document.getElementById('ts-float-dock');
   const miniPill = document.getElementById('ts-mini-pill');
@@ -25365,20 +25869,80 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
   let tsBusy = false;
   let tsMinimized = false;
   let tsTick = null;
-  let tsMissionState = null; // { phase, sprintIdx, totalSprints, title, startedAt }
+  let tsMissionState = null; // { phaseShort, phaseTitle, title, subline, startedAt, chapIdx, topicIdx }
   let tsMemSession = null;
+  let tsCloseConfirmPending = false;
+  let tsAutoChapIdx = null;
+  let tsAutoStopRequested = false;
+  let tsAddingChapIdx = null;
 
   const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const normStem = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
+  function migrateLegacySession(old) {
+    if (!old || !Array.isArray(old.sprints) || !old.sprints.length) return null;
+    const doneCount = Number(old.completedSprints || 0);
+    return {
+      version: 14,
+      packId: old.packId,
+      packTitle: old.packTitle,
+      vaultId: old.vaultId || 'default',
+      subject: old.subject || '',
+      topic: old.topic || '',
+      category: old.category || 'Auto-Detect',
+      exam: old.exam || '',
+      stage: old.stage || 'Auto',
+      qLang: old.qLang || 'Bilingual',
+      optLang: old.optLang || 'English',
+      depth: old.topic ? 'chapter' : 'subject',
+      generatedCount: Number(old.generatedCount || 0),
+      coveredStems: Array.isArray(old.coveredStems) ? old.coveredStems : [],
+      _showFloatReady: !!old._showFloatReady,
+      _lastMinedTitle: '',
+      _lastAdded: 0,
+      chapters: [{
+        id: 'ch_0',
+        title: old.topic || old.subject || 'Syllabus Ladder',
+        expanded: true,
+        topics: old.sprints.map((sp, i) => ({
+          id: 'tp_0_' + i,
+          title: String(sp.title || 'Core Topic').trim(),
+          focus: String(sp.focus || '').trim(),
+          status: i < doneCount ? 'done' : 'pending',
+          qCount: i < doneCount ? 10 : 0
+        }))
+      }]
+    };
+  }
+
   function loadSession() {
     if (tsMemSession) return tsMemSession;
     try {
-      const raw = (typeof safeGetStorage === 'function') ? safeGetStorage(SESSION_KEY) : localStorage.getItem(SESSION_KEY);
-      tsMemSession = raw ? JSON.parse(raw) : null;
-      return tsMemSession;
-    } catch (_) { return tsMemSession; }
+      const getter = (typeof safeGetStorage === 'function') ? safeGetStorage : (k) => localStorage.getItem(k);
+      const raw = getter(SESSION_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.chapters) && parsed.chapters.length) {
+          // Recover any stuck 'running' status from a previous page reload
+          parsed.chapters.forEach(ch => (ch.topics || []).forEach(tp => {
+            if (tp.status === 'running' && !tsBusy) tp.status = 'pending';
+          }));
+          tsMemSession = parsed;
+          return tsMemSession;
+        }
+      }
+      const legacyRaw = getter(LEGACY_SESSION_KEY);
+      if (legacyRaw) {
+        const migrated = migrateLegacySession(JSON.parse(legacyRaw));
+        if (migrated) {
+          saveSession(migrated);
+          return migrated;
+        }
+      }
+    } catch (_) {}
+    return tsMemSession;
   }
+
   function saveSession(obj) {
     tsMemSession = obj || null;
     try {
@@ -25386,15 +25950,41 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
         if (typeof safeSetStorage === 'function') safeSetStorage(SESSION_KEY, JSON.stringify(obj));
         else localStorage.setItem(SESSION_KEY, JSON.stringify(obj));
       } else {
-        if (typeof safeRemoveStorage === 'function') safeRemoveStorage(SESSION_KEY);
-        else localStorage.removeItem(SESSION_KEY);
+        if (typeof safeRemoveStorage === 'function') {
+          safeRemoveStorage(SESSION_KEY);
+          safeRemoveStorage(LEGACY_SESSION_KEY);
+        } else {
+          localStorage.removeItem(SESSION_KEY);
+          localStorage.removeItem(LEGACY_SESSION_KEY);
+        }
       }
     } catch (_) {}
     updateLaunchDot();
   }
+
+  function getLadderStats(s) {
+    let total = 0, done = 0, skipped = 0, running = 0, pending = 0;
+    if (s && Array.isArray(s.chapters)) {
+      s.chapters.forEach(ch => {
+        (ch.topics || []).forEach(tp => {
+          total++;
+          if (tp.status === 'done') done++;
+          else if (tp.status === 'skipped') skipped++;
+          else if (tp.status === 'running') running++;
+          else pending++;
+        });
+      });
+    }
+    const resolved = done + skipped;
+    const pct = total > 0 ? Math.round((resolved / total) * 100) : 0;
+    const isComplete = total > 0 && pending === 0 && running === 0;
+    return { total, done, skipped, running, pending, resolved, pct, isComplete };
+  }
+
   function updateLaunchDot() {
     const s = loadSession();
-    openBtn.classList.toggle('has-session', !!(s && s.sprints && s.completedSprints < s.sprints.length));
+    const st = getLadderStats(s);
+    openBtn.classList.toggle('has-session', !!(s && st.total > 0 && !st.isComplete));
   }
 
   function getSegVal(name) {
@@ -25402,88 +25992,127 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
     return active ? active.getAttribute('data-val') : 'English';
   }
 
-  // Segmented pills & quick exam chips
-  modal.addEventListener('click', (e) => {
-    const seg = e.target.closest('.ts-seg-btn');
-    if (seg) {
-      const row = seg.closest('.ts-seg-row');
-      if (row) {
-        row.querySelectorAll('.ts-seg-btn').forEach(b => b.classList.remove('active'));
-        seg.classList.add('active');
-      }
-      return;
-    }
-    const chip = e.target.closest('[data-ts-exam]');
-    if (chip) {
-      const inp = document.getElementById('ts-exam');
-      if (inp) inp.value = chip.getAttribute('data-ts-exam');
-      modal.querySelectorAll('[data-ts-exam]').forEach(c => c.classList.toggle('active', c === chip));
-      return;
-    }
-    if (e.target.closest('#btn-ts-next-sprint')) {
-      modal.classList.remove('open');
-      runNextSniperSprint();
-      return;
-    }
-    if (e.target.closest('#btn-ts-open-pack')) {
-      const s = loadSession();
-      modal.classList.remove('open');
-      if (s && s.packId) openSniperPackInVault(s);
-      return;
-    }
-    if (e.target.closest('#btn-ts-reset-session')) {
-      saveSession(null);
-      renderSessionCard();
-      renderTsFloatingDock();
-      if (typeof showToast === 'function') showToast('✨ Ready for a fresh Topic Sniper mission!');
-    }
-  });
-
-  function buildCoverageScaleHtml(s, compact) {
-    if (!s || !Array.isArray(s.sprints) || !s.sprints.length) return '';
-    const done = Math.min(s.completedSprints || 0, s.sprints.length);
-    const total = s.sprints.length;
-    const pct = Math.round((done / total) * 100);
-    const estTotal = Number(s.estimatedTotal || (total * 10));
+  function buildLadderHtml(s) {
+    if (!s || !Array.isArray(s.chapters) || !s.chapters.length) return '';
+    const st = getLadderStats(s);
     const genCount = Number(s.generatedCount || 0);
-    const isComplete = done >= total;
-    const remaining = total - done;
-    const nextNode = !isComplete ? s.sprints[done] : null;
+    const depthLabel = s.depth === 'subject'
+      ? 'Subject → Chapters → Topics'
+      : (s.depth === 'chapter' ? 'Chapter → Topics' : 'Micro-Topic');
 
-    const pills = s.sprints.slice(0, compact ? 4 : 12).map((sp, i) => {
-      const cls = i < done ? 'is-done' : (i === done ? 'is-next' : '');
-      const ico = i < done ? '✓' : (i === done ? '⚡' : '○');
-      return `<span class="ts-node-pill ${cls}">${ico} ${esc(sp.title)}</span>`;
-    }).join('') + (compact && s.sprints.length > 4 ? `<span class="ts-node-pill">+${s.sprints.length - 4} more</span>` : '');
+    const chaptersHtml = s.chapters.map((ch, ci) => {
+      const tps = Array.isArray(ch.topics) ? ch.topics : [];
+      const chDone = tps.filter(t => t.status === 'done').length;
+      const chSkipped = tps.filter(t => t.status === 'skipped').length;
+      const chAllDone = tps.length > 0 && (chDone + chSkipped) === tps.length;
+      const isOpen = ch.expanded !== false;
+      const numStr = String(ci + 1).padStart(2, '0');
 
-    const promptMsg = isComplete
-      ? `🏁 100% Exam-Mastery Coverage Complete (${genCount} verified PYQs saved in your Vault)!`
-      : `Sprint ${done}/${total} complete — अभी <b>${remaining} high-yield sub-topic${remaining > 1 ? 's' : ''}</b> बाकी हैं (Next: <b>${esc(nextNode.title)}</b>)। क्या अगला स्प्रिंट शुरू करें?`;
+      const topicsHtml = tps.map((tp, ti) => {
+        const statusCls = tp.status === 'done'
+          ? 'is-done'
+          : (tp.status === 'running' ? 'is-running' : (tp.status === 'skipped' ? 'is-skipped' : ''));
 
-    return `<div class="ts-scale-box">
-      <div class="ts-scale-head">
-        <span>🎯 ${esc(s.packTitle)}</span>
-        <span class="ts-scale-pct">${pct}% · ${genCount} / ~${estTotal} PYQs</span>
+        let actionHtml = '';
+        if (tp.status === 'done') {
+          actionHtml = `<span class="tsl-done-pill">✓ Done${tp.qCount ? ` · ${tp.qCount} Qs` : ''}</span>
+            <button type="button" class="tsl-more-btn" data-tsl-more="${ci}:${ti}" ${tsBusy ? 'disabled' : ''} title="Mine 10-12 more deeper PYQs on this topic">+More</button>`;
+        } else if (tp.status === 'running') {
+          actionHtml = `<span class="tsl-run-pill">⏳ Mining...</span>`;
+        } else if (tp.status === 'skipped') {
+          actionHtml = `<span class="tsl-skip-pill">Skipped</span>
+            <button type="button" class="tsl-skip-btn" data-tsl-undo="${ci}:${ti}" title="Restore Topic">↺ Undo</button>`;
+        } else {
+          actionHtml = `<button type="button" class="tsl-mine-btn" data-tsl-mine="${ci}:${ti}" ${tsBusy ? 'disabled' : ''}>⚡ Generate PYQ</button>
+            <button type="button" class="tsl-skip-btn" data-tsl-skip="${ci}:${ti}" ${tsBusy ? 'disabled' : ''} title="Skip this topic">Skip</button>`;
+        }
+
+        return `<div class="tsl-topic-row ${statusCls}">
+          <div class="tsl-topic-info">
+            <div class="tsl-topic-name">${esc(tp.title)}</div>
+            ${tp.focus ? `<div class="tsl-topic-focus">${esc(tp.focus)}</div>` : ''}
+          </div>
+          <div class="tsl-topic-actions">${actionHtml}</div>
+        </div>`;
+      }).join('');
+
+      return `<div class="tsl-chap-card ${isOpen ? 'is-open' : ''} ${chAllDone ? 'is-chap-done' : ''}">
+        <button type="button" class="tsl-chap-head" data-tsl-toggle="${ci}">
+          <span class="tsl-chap-left">
+            <span class="tsl-chap-num">${chAllDone ? '✓' : numStr}</span>
+            <span class="tsl-chap-title">${esc(ch.title)}</span>
+          </span>
+          <span class="tsl-chap-right">
+            <span class="tsl-chap-badge">${chDone}/${tps.length}</span>
+            <span class="tsl-chap-chev">▾</span>
+          </span>
+        </button>
+        <div class="tsl-topic-list">
+          ${(() => {
+            const pendCnt = tps.filter(t => t.status === 'pending').length;
+            const isAutoHere = (tsAutoChapIdx === ci);
+            if (isAutoHere) {
+              return `<div class="tsl-chap-toolbar"><button type="button" class="tsl-auto-btn is-stop" data-tsl-autostop="1">${tsAutoStopRequested ? '⏳ Stopping after current...' : '⏹ Stop Auto-Mine'}</button></div>`;
+            }
+            if (pendCnt >= 2) {
+              return `<div class="tsl-chap-toolbar"><button type="button" class="tsl-auto-btn" data-tsl-autochap="${ci}" ${tsBusy ? 'disabled' : ''}>⚡ Auto-Mine Chapter (${pendCnt} left)</button></div>`;
+            }
+            return '';
+          })()}
+          ${topicsHtml}
+          <div class="tsl-add-row">
+            ${tsAddingChapIdx === ci
+              ? `<input type="text" class="tsl-add-input" id="tsl-custom-topic-input" placeholder="Custom topic name..." maxlength="90">
+                 <button type="button" class="tsl-mine-btn" data-tsl-add-save="${ci}">Add</button>
+                 <button type="button" class="tsl-skip-btn" data-tsl-add-cancel="1">✕</button>`
+              : `<button type="button" class="tsl-add-trigger" data-tsl-add-open="${ci}">+ Add custom topic to this chapter</button>`}
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+
+    const completeHtml = st.isComplete ? `<div class="tsl-complete-banner">
+      <div class="tsl-complete-title">🏁 Syllabus Ladder 100% Complete!</div>
+      <div class="tsl-complete-sub">${genCount} verified PYQs एक ही unified JSON Pack में save हो चुके हैं। अब नीचे से Pack खोलें या नया Topic शुरू करें।</div>
+    </div>` : '';
+
+    const closeBtnLabel = st.isComplete
+      ? '✨ Close Ladder & Start New'
+      : (tsCloseConfirmPending ? '✓ Pack Safe in Vault · Confirm Close' : '↺ Close Ladder & Start New');
+
+    return `<div class="tsl-wrap">
+      <div class="tsl-hero">
+        <div class="tsl-hero-top">
+          <div class="tsl-hero-title">🗺️ ${esc(s.packTitle)}</div>
+          <span class="tsl-depth-pill">${depthLabel}</span>
+        </div>
+        <div class="tsl-stats-row">
+          <span><span class="tsl-stats-strong">${st.done}</span>/${st.total} Done${st.skipped ? ` · ${st.skipped} Skipped` : ''}</span>
+          <span class="tsl-stats-strong">${genCount} PYQs in Pack</span>
+        </div>
+        <div class="tsl-bar-track"><div class="tsl-bar-fill" style="width:${Math.max(st.resolved ? 6 : 0, st.pct)}%;"></div></div>
       </div>
-      <div class="ts-scale-track"><div class="ts-scale-fill" style="width:${Math.max(4, pct)}%;"></div></div>
-      <div class="ts-node-pills">${pills}</div>
-      <div style="font-size:0.78rem; color:var(--ink-hi); line-height:1.45;">${promptMsg}</div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        ${!isComplete ? `<button type="button" class="ctrl-btn btn-primary" id="${compact ? 'btn-ts-float-next' : 'btn-ts-next-sprint'}" style="flex:1; justify-content:center; font-weight:800;">⚡ Next Sprint (${done + 1}/${total})</button>` : ''}
-        <button type="button" class="ctrl-btn ${isComplete ? 'btn-primary' : ''}" id="${compact ? 'btn-ts-float-open' : 'btn-ts-open-pack'}" style="flex:1; justify-content:center; font-weight:800;">🚀 Open Pack (${genCount})</button>
-        ${!compact ? `<button type="button" class="ctrl-btn" id="btn-ts-reset-session" title="Start a different topic">↺ New</button>` : ''}
+      ${completeHtml}
+      <div class="tsl-chapters">${chaptersHtml}</div>
+      <div class="tsl-footer">
+        ${genCount > 0 ? `<button type="button" class="ctrl-btn btn-primary" id="btn-ts-open-pack" style="flex:1; justify-content:center; font-weight:800; min-width:130px;">🚀 Open Pack (${genCount})</button>
+        <button type="button" class="tsl-export-btn" id="btn-ts-export-json" title="Download unified JSON pack">⬇ JSON</button>` : ''}
+        <button type="button" class="tsl-close-btn ${tsCloseConfirmPending ? 'is-confirm' : ''}" id="btn-ts-reset-session" ${tsBusy ? 'disabled' : ''}>${closeBtnLabel}</button>
       </div>
     </div>`;
   }
 
   function renderSessionCard() {
     const s = loadSession();
-    if (s && Array.isArray(s.sprints) && s.sprints.length > 0) {
+    if (s && Array.isArray(s.chapters) && s.chapters.length > 0) {
       sessionBox.style.display = 'block';
-      sessionBox.innerHTML = buildCoverageScaleHtml(s, false);
+      sessionBox.innerHTML = buildLadderHtml(s);
+      if (formWrap) formWrap.style.display = 'none';
     } else {
+      tsCloseConfirmPending = false;
       sessionBox.style.display = 'none';
       sessionBox.innerHTML = '';
+      if (formWrap) formWrap.style.display = 'flex';
     }
   }
 
@@ -25505,9 +26134,10 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
       miniPill.classList.remove('open');
       floatDock.innerHTML = `<div class="dpyq-mission-card">
         <div class="dpyq-mission-top">
-          <span class="dpyq-mission-pill">🎯 v13.0 AGENTIC SNIPER</span>
+          <span class="dpyq-mission-pill">🎯 SYLLABUS LADDER ENGINE</span>
           <div style="display:flex; align-items:center; gap:6px;">
             <span class="dpyq-mission-timer" id="ts-mission-timer">⏱️ ${mm}:${ss}</span>
+            ${tsAutoChapIdx !== null ? `<button type="button" class="dpyq-float-min-btn" id="btn-ts-float-autostop" style="color:#EF4444;border-color:rgba(239,68,68,0.4);">⏹ Stop</button>` : ''}
             <button type="button" class="dpyq-float-min-btn" id="btn-ts-minimize">— Min</button>
           </div>
         </div>
@@ -25525,25 +26155,29 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
     }
 
     if (s && s._showFloatReady) {
-      const done = Math.min(s.completedSprints || 0, s.sprints.length);
-      const total = s.sprints.length;
-      const pct = Math.round((done / total) * 100);
+      const st = getLadderStats(s);
       if (tsMinimized) {
         floatDock.classList.remove('open');
         floatDock.innerHTML = '';
         miniPill.className = 'dpyq-mini-pill no-print open is-ready';
-        miniPill.textContent = done < total
-          ? `✅ Sprint ${done}/${total} (${pct}%) · +Next ↗`
-          : `🏁 100% Sniper Pack Ready (${s.generatedCount} Qs) ↗`;
+        miniPill.textContent = st.isComplete
+          ? `🏁 Ladder Complete (${s.generatedCount} PYQs) ↗`
+          : `✅ ${st.done}/${st.total} Topics (${s.generatedCount} Qs) ↗`;
         return;
       }
       miniPill.classList.remove('open');
       floatDock.innerHTML = `<div class="dpyq-mission-card" style="border-color:#10B981;">
         <div class="dpyq-mission-top">
-          <span class="dpyq-mission-pill" style="background:rgba(16,185,129,0.14); color:#059669;">✅ SPRINT ${done}/${total} READY</span>
+          <span class="dpyq-mission-pill" style="background:rgba(16,185,129,0.14); color:#059669;">✅ ${st.isComplete ? 'LADDER 100% COMPLETE' : `TOPIC DONE (+${s._lastAdded || 10} PYQs)`}</span>
           <button type="button" class="dpyq-float-min-btn" id="btn-ts-dismiss-float">✕</button>
         </div>
-        ${buildCoverageScaleHtml(s, true)}
+        <div style="font-size:0.82rem; font-weight:700; color:var(--ink); margin:4px 0 8px; line-height:1.4;">
+          ${s._lastMinedTitle ? `✓ <b>${esc(s._lastMinedTitle)}</b> saved! ` : ''}Total <b>${s.generatedCount || 0} PYQs</b> (${st.done}/${st.total} topics done).
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="ctrl-btn btn-primary" id="btn-ts-float-ladder" style="flex:1; justify-content:center; font-weight:800;">🗺️ Open Ladder</button>
+          ${(s.generatedCount || 0) > 0 ? `<button type="button" class="ctrl-btn" id="btn-ts-float-open" style="flex:1; justify-content:center; font-weight:800;">🚀 Open Pack (${s.generatedCount})</button>` : ''}
+        </div>
       </div>`;
       floatDock.classList.add('open');
       return;
@@ -25566,7 +26200,157 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
     }
   }
 
+  // Modal delegated click handler
+  modal.addEventListener('click', (e) => {
+    const seg = e.target.closest('.ts-seg-btn');
+    if (seg) {
+      const row = seg.closest('.ts-seg-row');
+      if (row) {
+        row.querySelectorAll('.ts-seg-btn').forEach(b => b.classList.remove('active'));
+        seg.classList.add('active');
+      }
+      return;
+    }
+    const chip = e.target.closest('[data-ts-exam]');
+    if (chip) {
+      const inp = document.getElementById('ts-exam');
+      if (inp) inp.value = chip.getAttribute('data-ts-exam');
+      modal.querySelectorAll('[data-ts-exam]').forEach(c => c.classList.toggle('active', c === chip));
+      return;
+    }
+    const toggleBtn = e.target.closest('[data-tsl-toggle]');
+    if (toggleBtn) {
+      const s = loadSession();
+      const ci = Number(toggleBtn.getAttribute('data-tsl-toggle'));
+      if (s && s.chapters && s.chapters[ci]) {
+        s.chapters[ci].expanded = (s.chapters[ci].expanded === false);
+        saveSession(s);
+        renderSessionCard();
+      }
+      return;
+    }
+    const mineBtn = e.target.closest('[data-tsl-mine]');
+    if (mineBtn) {
+      const [ci, ti] = mineBtn.getAttribute('data-tsl-mine').split(':').map(Number);
+      tsCloseConfirmPending = false;
+      mineTopicNode(ci, ti, false);
+      return;
+    }
+    const moreBtn = e.target.closest('[data-tsl-more]');
+    if (moreBtn) {
+      const [ci, ti] = moreBtn.getAttribute('data-tsl-more').split(':').map(Number);
+      tsCloseConfirmPending = false;
+      mineTopicNode(ci, ti, true);
+      return;
+    }
+    const autoBtn = e.target.closest('[data-tsl-autochap]');
+    if (autoBtn) {
+      const ci = Number(autoBtn.getAttribute('data-tsl-autochap'));
+      tsCloseConfirmPending = false;
+      runAutoMineChapter(ci);
+      return;
+    }
+    if (e.target.closest('[data-tsl-autostop]')) {
+      tsAutoStopRequested = true;
+      renderSessionCard();
+      if (typeof showToast === 'function') showToast('⏹ Current topic पूरा होते ही Auto-Mine रुक जाएगा।');
+      return;
+    }
+    const addOpen = e.target.closest('[data-tsl-add-open]');
+    if (addOpen) {
+      tsAddingChapIdx = Number(addOpen.getAttribute('data-tsl-add-open'));
+      renderSessionCard();
+      setTimeout(() => document.getElementById('tsl-custom-topic-input')?.focus(), 30);
+      return;
+    }
+    if (e.target.closest('[data-tsl-add-cancel]')) {
+      tsAddingChapIdx = null;
+      renderSessionCard();
+      return;
+    }
+    const addSave = e.target.closest('[data-tsl-add-save]');
+    if (addSave) {
+      const ci = Number(addSave.getAttribute('data-tsl-add-save'));
+      const inp = document.getElementById('tsl-custom-topic-input');
+      const val = (inp && inp.value || '').trim();
+      if (!val) { if (inp) inp.focus(); return; }
+      const s = loadSession();
+      if (s && s.chapters && s.chapters[ci]) {
+        s.chapters[ci].topics.push({
+          id: `tp_${ci}_${Date.now().toString(36)}`,
+          title: val,
+          focus: 'Custom user-added high-yield topic',
+          status: 'pending',
+          qCount: 0
+        });
+        tsAddingChapIdx = null;
+        saveSession(s);
+        renderSessionCard();
+        if (typeof showToast === 'function') showToast(`➕ "${val}" Ladder में जुड़ गया!`);
+      }
+      return;
+    }
+    if (e.target.closest('#btn-ts-export-json')) {
+      exportLadderPackJson();
+      return;
+    }
+    const skipBtn = e.target.closest('[data-tsl-skip]');
+    if (skipBtn) {
+      const s = loadSession();
+      const [ci, ti] = skipBtn.getAttribute('data-tsl-skip').split(':').map(Number);
+      if (s && s.chapters[ci] && s.chapters[ci].topics[ti]) {
+        s.chapters[ci].topics[ti].status = 'skipped';
+        tsCloseConfirmPending = false;
+        saveSession(s);
+        renderSessionCard();
+      }
+      return;
+    }
+    const undoBtn = e.target.closest('[data-tsl-undo]');
+    if (undoBtn) {
+      const s = loadSession();
+      const [ci, ti] = undoBtn.getAttribute('data-tsl-undo').split(':').map(Number);
+      if (s && s.chapters[ci] && s.chapters[ci].topics[ti]) {
+        s.chapters[ci].topics[ti].status = 'pending';
+        tsCloseConfirmPending = false;
+        saveSession(s);
+        renderSessionCard();
+      }
+      return;
+    }
+    if (e.target.closest('#btn-ts-open-pack')) {
+      const s = loadSession();
+      modal.classList.remove('open');
+      if (s && s.packId) openSniperPackInVault(s);
+      return;
+    }
+    if (e.target.closest('#btn-ts-reset-session')) {
+      if (tsBusy) return;
+      const s = loadSession();
+      const st = getLadderStats(s);
+      if (!st.isComplete && !tsCloseConfirmPending) {
+        tsCloseConfirmPending = true;
+        renderSessionCard();
+        return;
+      }
+      tsCloseConfirmPending = false;
+      saveSession(null);
+      const tInp = document.getElementById('ts-topic');
+      if (tInp) tInp.value = '';
+      renderSessionCard();
+      renderTsFloatingDock();
+      if (typeof showToast === 'function') showToast('✨ Ladder closed (Pack safe in Vault). नया Subject या Topic डालें!');
+    }
+  });
+
   if (floatDock) floatDock.addEventListener('click', (e) => {
+    if (e.target.closest('#btn-ts-float-autostop')) {
+      tsAutoStopRequested = true;
+      renderSessionCard();
+      renderTsFloatingDock();
+      if (typeof showToast === 'function') showToast('⏹ Current topic पूरा होते ही Auto-Mine रुक जाएगा।');
+      return;
+    }
     if (e.target.closest('#btn-ts-minimize')) {
       tsMinimized = true;
       renderTsFloatingDock();
@@ -25574,8 +26358,12 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
       const s = loadSession();
       if (s) { s._showFloatReady = false; saveSession(s); }
       renderTsFloatingDock();
-    } else if (e.target.closest('#btn-ts-float-next')) {
-      runNextSniperSprint();
+    } else if (e.target.closest('#btn-ts-float-ladder')) {
+      const s = loadSession();
+      if (s) { s._showFloatReady = false; saveSession(s); }
+      renderTsFloatingDock();
+      renderSessionCard();
+      modal.classList.add('open');
     } else if (e.target.closest('#btn-ts-float-open')) {
       openSniperPackInVault(loadSession());
     }
@@ -25609,7 +26397,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
     throw new Error('Invalid JSON');
   }
 
-  async function saveSprintQuestionsToVault(session, newQs) {
+  async function saveSprintQuestionsToVault(session, newQs, topicLabel) {
     const vaultId = session.vaultId || 'default';
     const packId = session.packId;
     let existingPacks = [];
@@ -25635,7 +26423,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
       existingNorms.add(nk);
       mergedQs.push({
         id: mergedQs.length + 1,
-        topic: String(q.topic || session.topic || session.subject).trim(),
+        topic: String(q.topic || topicLabel || session.topic || session.subject).trim(),
         exam: String(q.exam || session.exam || 'Expected').trim(),
         en: String(q.en).trim(),
         hi: String(q.hi || '').trim(),
@@ -25669,7 +26457,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
     if (typeof clearDeletedPackTombstone === 'function') clearDeletedPackTombstone(vaultId, packId, freshTs);
     if (typeof writePackToAnyVaultIDB === 'function') await writePackToAnyVaultIDB(vaultId, entry);
 
-    // Migrate activeRoundPool if appending Sprint 2+
+    // Migrate activeRoundPool if appending Topic 2+
     if (oldStateKey && mergedQs.length > oldLen && typeof hashCode === 'function') {
       const newStateKey = 'brahmastra_titan_v10_' + mergedQs.length + '_' + hashCode(session.packTitle + '|' + (mergedQs[0]?.en || 'empty'));
       if (oldStateKey !== newStateKey) {
@@ -25716,7 +26504,22 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
     return { added, totalCount: mergedQs.length, coveredStems: mergedQs.map(q => q.en) };
   }
 
-  async function startNewSniperMission() {
+  function startTimerLoop() {
+    if (tsTick) clearInterval(tsTick);
+    tsTick = setInterval(() => {
+      if (!tsBusy || !tsMissionState) return;
+      const elapsed = Math.floor((Date.now() - tsMissionState.startedAt) / 1000);
+      const mm = String(Math.floor(elapsed / 60)).padStart(2, '0');
+      const ss = String(elapsed % 60).padStart(2, '0');
+      const tEl = document.getElementById('ts-mission-timer');
+      if (tEl) tEl.textContent = `⏱️ ${mm}:${ss}`;
+      if (tsMinimized && miniPill && miniPill.classList.contains('open')) {
+        miniPill.textContent = `🎯 Sniper · ${tsMissionState.phaseShort} · ${mm}:${ss} ↗`;
+      }
+    }, 1000);
+  }
+
+  async function buildSyllabusLadder() {
     if (tsBusy) return;
     const api = window.__titanBatchApi;
     if (!api || !api.hasKey || !api.hasKey()) {
@@ -25739,122 +26542,201 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
 
     const packTitle = topic ? `${subject} — ${topic}` : `${subject} Master PYQ Pack`;
     const vaultId = (typeof currentVaultId !== 'undefined' && currentVaultId && (typeof DOC_PYQ_VAULT_ID === 'undefined' || currentVaultId !== DOC_PYQ_VAULT_ID)) ? currentVaultId : 'default';
-    const packId = 'sniper_' + (typeof hashCode === 'function' ? hashCode(packTitle + '|' + exam) : Date.now().toString(36));
+    const packId = 'sniper_' + (typeof hashCode === 'function' ? hashCode(packTitle + '|' + exam + '|' + Date.now()) : Date.now().toString(36));
 
     modal.classList.remove('open');
     tsBusy = true;
     tsMinimized = false;
     tsMissionState = {
-      phaseShort: 'Mapping',
-      phaseTitle: 'Agent 1: Mapping 4-Level Syllabus...',
+      phaseShort: 'Ladder',
+      phaseTitle: 'Building Hierarchical Syllabus Ladder...',
       title: packTitle,
-      subline: `Analyzing ${curYear - 1}–${curYear} Latest PYQ Trends`,
+      subline: `Mapping Chapters & Micro-Topics (${curYear - 1}–${curYear} Exam Syllabus)`,
       startedAt: Date.now()
     };
     renderTsFloatingDock();
-    if (tsTick) clearInterval(tsTick);
-    tsTick = setInterval(() => {
-      if (!tsBusy || !tsMissionState) return;
-      const elapsed = Math.floor((Date.now() - tsMissionState.startedAt) / 1000);
-      const mm = String(Math.floor(elapsed / 60)).padStart(2, '0');
-      const ss = String(elapsed % 60).padStart(2, '0');
-      const tEl = document.getElementById('ts-mission-timer');
-      if (tEl) tEl.textContent = `⏱️ ${mm}:${ss}`;
-      if (tsMinimized && miniPill && miniPill.classList.contains('open')) {
-        miniPill.textContent = `🎯 Sniper · ${tsMissionState.phaseShort} · ${mm}:${ss} ↗`;
-      }
-    }, 1000);
+    startTimerLoop();
 
     try {
-      const mapPrompt = `You are a 4-Level Indian Competitive Exam Syllabus Strategist (${curYear - 1}–${curYear} Latest Exam Trends).
-Subject: ${subject}
-Chapter/Topic: ${topic || 'Complete High-Yield Core Syllabus'}
-Exam Category: ${category}
-Target Exam: ${exam || 'All-India One-Day Competitive Exams (SSC JE, RRB JE, UPPCL, DDA, DSSSB, State AE/JE, SSC CGL)'}
-Stage/Tier: ${stage}
+      const mapPrompt = `You are an Elite Indian Competitive Exam Syllabus Ladder Architect (${curYear - 1}–${curYear} Latest Syllabus).
+User Input:
+- Subject: "${subject}"
+- Chapter / Topic: "${topic || '(Not specified — full Subject requested)'}"
+- Exam Category: ${category}
+- Target Exam: ${exam || 'All-India One-Day Competitive Exams (SSC JE, RRB JE, UPPCL, DDA, State AE/JE, SSC CGL)'}
+- Stage/Tier: ${stage}
 
-DYNAMIC ZERO-CAP SYLLABUS ANALYSIS (NEVER USE A FIXED SPRINT COUNT!):
-First deeply analyze the TRUE breadth & exam weightage of this exact Subject + Topic:
-- Narrow micro-topic (e.g., Vicat Apparatus, Slump Test): plan ONLY 1–2 sprints (~12–22 genuine PYQs, ZERO filler).
-- Standard full chapter (e.g., Cement, Concrete Tech, Shear & Bond): plan 5–10 sprints (~55–110 PYQs covering EVERY sub-topic, IS code clause, test, exception & numerical).
-- Massive broad subject (e.g., Full Civil Engineering, Full RCC, Full Indian Polity): plan 15–30+ sprints (~180–350+ PYQs) — DO NOT artificially shrink or cap a big chapter/subject!
-Prioritize latest ${curYear - 1}–${curYear} recurring exam-hall patterns across All-India one-day exams.
-Return STRICT JSON ONLY:
+STRICT DESCENDING GRANULARITY LAW (STOP AT TOPIC LEVEL — NO OVER-SPLITTING!):
+1. If user gave a BROAD SUBJECT (Chapter/Topic is empty, OR Chapter/Topic is itself a broad subject):
+   - Set "depth": "subject".
+   - Break the Subject down into its REAL Chapters (5 to 16 chapters in logical study sequence).
+   - Inside EACH Chapter, list its crisp Micro-Topics (3 to 6 high-yield topics per chapter).
+2. If user gave a CHAPTER (e.g., "Cement", "Shear & Bond", "Human Digestive System", "Parliament"):
+   - Set "depth": "chapter".
+   - Return 1 chapter named after that Chapter, containing 4 to 10 crisp Micro-Topics inside it.
+3. If user gave a SINGLE SPECIFIC MICRO-TOPIC (e.g., "Vicat Apparatus", "Slump Test", "Mitosis"):
+   - Set "depth": "topic".
+   - Return 1 chapter containing ONLY 1 to 2 laser-focused topic nodes (STOP at topic level, zero artificial bloat).
+
+Return STRICT JSON ONLY (no markdown fences, no prose):
 {
-  "estimatedTotal": 40,
-  "sprints": [
-    { "title": "Short 2-4 word sub-topic", "focus": "Key IS codes / articles / formulas / traps to cover" }
+  "depth": "subject",
+  "chapters": [
+    {
+      "title": "Chapter Name",
+      "topics": [
+        { "title": "Crisp 2-5 word Micro-Topic", "focus": "Key concepts, IS codes, formulas or traps" }
+      ]
+    }
   ]
 }`;
       const rawMap = await api.callText(
         [{ text: mapPrompt }],
-        'Return ONLY valid JSON with estimatedTotal and sprints array. Zero markdown fences.',
+        'Return ONLY valid JSON with depth and chapters array. Zero markdown fences.',
         null,
-        { maxOutputTokens: 4096, temperature: 0.3, thinkingLevel: 'low' }
+        { maxOutputTokens: 6144, temperature: 0.25, thinkingLevel: 'low' }
       );
       const plan = parseJsonRobust(rawMap, false);
-      const sprints = (Array.isArray(plan?.sprints) && plan.sprints.length > 0)
-        ? plan.sprints.slice(0, 35).map(sp => ({ title: String(sp.title || 'Core Concepts').trim(), focus: String(sp.focus || '').trim() }))
-        : [{ title: topic || subject, focus: 'Core high-yield PYQs & traps' }];
+      const rawChaps = Array.isArray(plan?.chapters) && plan.chapters.length > 0
+        ? plan.chapters.slice(0, 18)
+        : [{ title: topic || subject, topics: [{ title: topic || subject, focus: 'Core high-yield PYQs & traps' }] }];
+
+      const chapters = rawChaps.map((ch, ci) => {
+        const rawTps = Array.isArray(ch.topics) && ch.topics.length > 0
+          ? ch.topics.slice(0, 12)
+          : [{ title: ch.title || 'Core Concepts', focus: 'High-yield PYQs' }];
+        return {
+          id: 'ch_' + ci,
+          title: String(ch.title || `Chapter ${ci + 1}`).trim(),
+          expanded: ci === 0,
+          topics: rawTps.map((tp, ti) => ({
+            id: `tp_${ci}_${ti}`,
+            title: String(tp.title || 'Core Topic').trim(),
+            focus: String(tp.focus || '').trim(),
+            status: 'pending',
+            qCount: 0
+          }))
+        };
+      });
+
+      const depth = (plan?.depth === 'subject' || plan?.depth === 'chapter' || plan?.depth === 'topic')
+        ? plan.depth
+        : (chapters.length > 1 ? 'subject' : (topic ? 'chapter' : 'subject'));
 
       const session = {
+        version: 14,
         packId, packTitle, vaultId, subject, topic, category, exam, stage, qLang, optLang,
-        estimatedTotal: Number(plan?.estimatedTotal) || (sprints.length * 10),
-        sprints,
-        completedSprints: 0,
+        depth,
+        chapters,
         generatedCount: 0,
         coveredStems: [],
-        _showFloatReady: false
+        _showFloatReady: false,
+        _lastMinedTitle: '',
+        _lastAdded: 0
       };
       saveSession(session);
       tsBusy = false;
-      await runNextSniperSprint();
+      tsMissionState = null;
+      if (tsTick) { clearInterval(tsTick); tsTick = null; }
+      renderTsFloatingDock();
+      renderSessionCard();
+      modal.classList.add('open');
+      if (typeof playFeedbackSound === 'function') playFeedbackSound('correct');
+      const st = getLadderStats(session);
+      if (typeof showToast === 'function') showToast(`🗺️ Syllabus Ladder Ready (${chapters.length} Chapters · ${st.total} Topics)! किसी भी Topic पर tap करें।`);
     } catch (err) {
       tsBusy = false;
       tsMissionState = null;
       if (tsTick) { clearInterval(tsTick); tsTick = null; }
       renderTsFloatingDock();
-      if (typeof showToast === 'function') showToast('⚠️ Syllabus mapping failed — कृपया दोबारा ट्राई करें।');
+      if (typeof showToast === 'function') showToast('⚠️ Syllabus Ladder नहीं बन पाया — कृपया दोबारा try करें।');
     }
   }
 
-  async function runNextSniperSprint() {
-    if (tsBusy) return;
+  async function exportLadderPackJson() {
+    const s = loadSession();
+    if (!s || !s.packId) return;
+    try {
+      let packs = [];
+      if (typeof readPacksFromAnyVaultIDB === 'function') packs = await readPacksFromAnyVaultIDB(s.vaultId || 'default');
+      const found = (packs || []).find(p => p && p.id === s.packId);
+      if (!found || !found.payload || !Array.isArray(found.payload.questions) || !found.payload.questions.length) {
+        if (typeof showToast === 'function') showToast('⚠️ Export करने के लिए अभी कोई PYQ नहीं है।');
+        return;
+      }
+      const blob = new Blob([JSON.stringify(found.payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const fname = (s.packTitle || 'sniper_pack').replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '') + '.json';
+      a.href = url;
+      a.download = fname;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 400);
+      if (typeof showToast === 'function') showToast(`⬇ ${fname} (${found.payload.questions.length} PYQs) exported!`);
+    } catch (_) {
+      if (typeof showToast === 'function') showToast('⚠️ JSON export failed.');
+    }
+  }
+
+  async function runAutoMineChapter(chapIdx) {
+    if (tsBusy || tsAutoChapIdx !== null) return;
+    tsAutoChapIdx = chapIdx;
+    tsAutoStopRequested = false;
+    renderSessionCard();
+    try {
+      while (!tsAutoStopRequested) {
+        const s = loadSession();
+        if (!s || !s.chapters || !s.chapters[chapIdx]) break;
+        const nextTi = s.chapters[chapIdx].topics.findIndex(t => t.status === 'pending');
+        if (nextTi < 0) break;
+        const ok = await mineTopicNode(chapIdx, nextTi, false);
+        if (!ok) break;
+      }
+    } finally {
+      tsAutoChapIdx = null;
+      tsAutoStopRequested = false;
+      renderSessionCard();
+      renderTsFloatingDock();
+    }
+  }
+
+  async function mineTopicNode(chapIdx, topicIdx, isMore) {
+    if (tsBusy) {
+      if (typeof showToast === 'function') showToast('⏳ एक Topic अभी generate हो रहा है — कृपया थोड़ा रुकें।');
+      return false;
+    }
     const session = loadSession();
-    if (!session || !Array.isArray(session.sprints) || session.completedSprints >= session.sprints.length) return;
+    if (!session || !session.chapters || !session.chapters[chapIdx] || !session.chapters[chapIdx].topics[topicIdx]) return false;
+    const chapter = session.chapters[chapIdx];
+    const tp = chapter.topics[topicIdx];
+    if (tp.status === 'done' && !isMore) return false;
+    const prevStatus = tp.status;
+    const prevQCount = Number(tp.qCount || 0);
+
     const api = window.__titanBatchApi;
     if (!api || !api.hasKey || !api.hasKey()) {
       if (api && api.openKeyModal) api.openKeyModal();
       return;
     }
 
-    const sprintIdx = session.completedSprints;
-    const sprint = session.sprints[sprintIdx];
-    const totalSprints = session.sprints.length;
     const curYear = new Date().getFullYear();
-
+    tp.status = 'running';
+    saveSession(session);
     tsBusy = true;
+    tsMinimized = false;
     tsMissionState = {
-      phaseShort: `Sprint ${sprintIdx + 1}/${totalSprints}`,
-      phaseTitle: `Agentic Sprint ${sprintIdx + 1}/${totalSprints} Running...`,
-      title: session.packTitle,
-      subline: `Mining: ${sprint.title} (${curYear - 1}–${curYear} Trends)`,
-      startedAt: Date.now()
+      phaseShort: tp.title.slice(0, 14),
+      phaseTitle: `Mining PYQs: ${tp.title}`,
+      title: `${chapter.title}`,
+      subline: `Deep Research · ${curYear - 1}–${curYear} Exam-Grade PYQs`,
+      startedAt: Date.now(),
+      chapIdx,
+      topicIdx
     };
+    renderSessionCard();
     renderTsFloatingDock();
-    if (!tsTick) {
-      tsTick = setInterval(() => {
-        if (!tsBusy || !tsMissionState) return;
-        const elapsed = Math.floor((Date.now() - tsMissionState.startedAt) / 1000);
-        const mm = String(Math.floor(elapsed / 60)).padStart(2, '0');
-        const ss = String(elapsed % 60).padStart(2, '0');
-        const tEl = document.getElementById('ts-mission-timer');
-        if (tEl) tEl.textContent = `⏱️ ${mm}:${ss}`;
-        if (tsMinimized && miniPill && miniPill.classList.contains('open')) {
-          miniPill.textContent = `🎯 Sniper · ${tsMissionState.phaseShort} · ${mm}:${ss} ↗`;
-        }
-      }, 1000);
-    }
+    startTimerLoop();
 
     try {
       const qLangRule = session.qLang === 'English'
@@ -25869,18 +26751,19 @@ Return STRICT JSON ONLY:
           : 'Write all 4 "opts" in Pure Technical English.');
 
       const coveredBlock = (session.coveredStems && session.coveredStems.length)
-        ? `\nALREADY GENERATED QUESTIONS (DO NOT repeat or test the same fact again):\n` + session.coveredStems.slice(-50).map((st, i) => `${i + 1}. ${st}`).join('\n') + '\n'
+        ? `\nALREADY GENERATED QUESTIONS IN THIS PACK (DO NOT repeat or test the same fact again):\n` + session.coveredStems.slice(-80).map((st, i) => `${i + 1}. ${st}`).join('\n') + '\n'
         : '';
 
       const sprintPrompt = `You are the Elite Council of 5 Indian Competitive Exam Grandmasters (v13.0 Pure JSON PYQ-Sniper Engine).
-TARGET CONTEXT:
+TARGET MICRO-TOPIC CONTEXT:
 - Subject: ${session.subject}
-- Chapter/Topic: ${session.topic || session.subject}
-- CURRENT SPRINT (${sprintIdx + 1}/${totalSprints}): "${sprint.title}" — Focus: ${sprint.focus || 'High-yield PYQs, formulas, limits, exceptions & sister traps'}
-- Exam Category: ${session.category} | Target Exam: ${session.exam || 'All-India One-Day Exams (SSC JE, RRB JE, UPPCL, DDA, DSSSB, State AE/JE)'} | Stage: ${session.stage}
-- LATEST TREND PRIORITY: Prioritize real PYQs & latest ${curYear - 1}–${curYear} recurring exam-hall patterns across Indian one-day exams (85-95% authentic PYQs + 5-15% high-probability Expected).
+- Chapter: ${chapter.title}
+- EXACT MICRO-TOPIC TO MINE: "${tp.title}"
+- Micro-Focus: ${tp.focus || 'High-yield PYQs, formulas, limits, IS codes, exceptions & sister traps'}${isMore ? '\n- DEEP-DIVE ROUND 2+ MODE: Skip surface basics already covered above — mine deeper numericals, IS code clause exceptions, assertion-reason, and ultra-tricky sister traps!' : ''}
+- Exam Category: ${session.category} | Target Exam: ${session.exam || 'All-India One-Day Exams (SSC JE, RRB JE, UPPCL, DDA, DSSSB, State AE/JE, SSC CGL)'} | Stage: ${session.stage}
+- LATEST TREND PRIORITY: Prioritize authentic PYQs & latest ${curYear - 1}–${curYear} recurring exam-hall patterns (85-95% authentic PYQs + 5-15% high-probability Expected).
 ${coveredBlock}
-Generate 10 to 12 peak-strength, sniper-sharp MCQs for THIS sprint with ZERO filler and Q1 === QN energy parity!
+Generate 10 to 12 peak-strength, sniper-sharp MCQs laser-focused ONLY on "${tp.title}" with ZERO filler and Q1 === QN energy parity!
 MANDATORY v13.0 IRON LAWS:
 1. Question Language: ${qLangRule}
 2. Option Language: ${optLangRule}
@@ -25890,14 +26773,14 @@ MANDATORY v13.0 IRON LAWS:
 6. Visual Micro-Flowchart ("flowHtml"): Use exact classes:
    <span class=\\"fc-node\\">[Clause/Topic]</span> <span class=\\"fc-arrow\\">➔</span> <span class=\\"fc-ans\\">🎯 [Exact Answer]</span> <span class=\\"fc-sub\\">⚡ Trap Diff: [Distractor 1 ➔ Fact] | [Distractor 2 ➔ Fact]</span>
 7. STRICT DEVANAGARI HINDI + LATIN TECHNICAL TERM LAW (FOR "hi", "flowHtml" notes & "hook"):
-   - Write ALL Hindi words STRICTLY in PURE DEVANAGARI SCRIPT (देवनागरी हिंदी) — HARD BAN on Roman Hinglish (NEVER write Hindi in English letters like "yeh grade hota hai", "iska matlab hai", "yaad rakho"!).
-   - Keep ALL English technical terms, IS Codes, formulas, material/test names strictly in English Latin script (e.g., "IS 456 के अनुसार Mild Exposure में Minimum Grade M20 होता है" — NEVER transliterate English terms into Devanagari like "माइल्ड एक्सपोज़र"!).
+   - Write ALL Hindi words STRICTLY in PURE DEVANAGARI SCRIPT (देवनागरी हिंदी) — HARD BAN on Roman Hinglish.
+   - Keep ALL English technical terms, IS Codes, formulas, material/test names strictly in English Latin script.
    - "hook" (Khan Sir Patna + Gorakhpuri Desi Brain-Weld): Write 2–3 punchy, unforgettable Devanagari Hindi sentences rotating phonetic, number-code, visual action scene, confusion-killer pair & street-smart desi logic — zero robotic clichés, zero meta-labels!
 
 Return STRICT JSON array ONLY (no markdown fences, no prose):
 [
   {
-    "topic": "${sprint.title}",
+    "topic": "${tp.title}",
     "exam": "SSC JE 2024",
     "en": "Crisp 1-2 line question?",
     "hi": "Clean Hindi translation (or empty if English Only)",
@@ -25917,19 +26800,33 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
         { maxOutputTokens: 12288, temperature: 0.35, thinkingLevel: 'medium' }
       );
       const arr = parseJsonRobust(rawQs, true);
-      if (!Array.isArray(arr) || !arr.length) throw new Error('Empty sprint');
+      if (!Array.isArray(arr) || !arr.length) throw new Error('Empty topic result');
 
-      const saved = await saveSprintQuestionsToVault(session, arr);
-      session.completedSprints = sprintIdx + 1;
+      const saved = await saveSprintQuestionsToVault(session, arr, `${chapter.title} · ${tp.title}`);
+      tp.status = 'done';
+      tp.qCount = prevQCount + saved.added;
       session.generatedCount = saved.totalCount;
-      session.coveredStems = saved.coveredStems.slice(-80);
-      session._showFloatReady = true;
-      saveSession(session);
+      session.coveredStems = saved.coveredStems.slice(-120);
+      session._lastMinedTitle = tp.title;
+      session._lastAdded = saved.added;
+      session._showFloatReady = !modal.classList.contains('open');
 
+      // Auto-expand next incomplete chapter if current chapter is now 100% done
+      const chapAllDone = chapter.topics.every(t => t.status === 'done' || t.status === 'skipped');
+      if (chapAllDone) {
+        const nextCh = session.chapters.find(c => c.topics.some(t => t.status === 'pending'));
+        if (nextCh) nextCh.expanded = true;
+      }
+
+      saveSession(session);
       if (typeof playFeedbackSound === 'function') playFeedbackSound('correct');
-      if (typeof showToast === 'function') showToast(`🎯 Sprint ${session.completedSprints}/${totalSprints} complete (+${saved.added} PYQs saved)!`);
+      if (typeof showToast === 'function') showToast(`✅ "${tp.title}" Done (+${saved.added} PYQs · Pack Total: ${saved.totalCount})!`);
+      return true;
     } catch (err) {
-      if (typeof showToast === 'function') showToast('⚠️ Sprint generation failed — दोबारा ट्राई करें।');
+      tp.status = prevStatus === 'done' ? 'done' : 'pending';
+      saveSession(session);
+      if (typeof showToast === 'function') showToast('⚠️ Topic PYQ generation failed — कृपया दोबारा try करें।');
+      return false;
     } finally {
       tsBusy = false;
       tsMissionState = null;
@@ -25940,12 +26837,19 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
   }
 
   openBtn.addEventListener('click', () => {
+    tsCloseConfirmPending = false;
     renderSessionCard();
     modal.classList.add('open');
   });
+  modal.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target && e.target.id === 'tsl-custom-topic-input') {
+      e.preventDefault();
+      modal.querySelector('[data-tsl-add-save]')?.click();
+    }
+  });
   if (closeBtn) closeBtn.addEventListener('click', () => modal.classList.remove('open'));
   modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
-  if (startBtn) startBtn.addEventListener('click', startNewSniperMission);
+  if (startBtn) startBtn.addEventListener('click', buildSyllabusLadder);
 
   window.__titanOnPackDeletedForSniper = function(deletedPackId) {
     const s = loadSession();
@@ -25954,6 +26858,14 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
       renderSessionCard();
       renderTsFloatingDock();
     }
+  };
+
+  // Expose safe inspection hook for QA/testing
+  window.__titanSniperLadderApi = {
+    loadSession,
+    saveSession,
+    renderSessionCard,
+    getLadderStats: () => getLadderStats(loadSession())
   };
 
   updateLaunchDot();
@@ -26738,6 +27650,79 @@ body.theme-night .pm-chat-pod-btn {
   box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
 }
 
+
+/* Animated Podcast Studio Production Loader */
+.pm-studio-loader {
+  position: relative;
+  width: 86px;
+  height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pm-orbit-a, .pm-orbit-b {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+}
+.pm-orbit-a {
+  border-top-color: #FBBF24;
+  border-right-color: rgba(251, 191, 36, 0.35);
+  animation: pmSpin 1.3s linear infinite;
+}
+.pm-orbit-b {
+  inset: 9px;
+  border-bottom-color: #C084FC;
+  border-left-color: rgba(192, 132, 252, 0.35);
+  animation: pmSpin 1.9s linear infinite reverse;
+}
+.pm-loader-eq {
+  display: flex;
+  align-items: center;
+  gap: 3.5px;
+  height: 28px;
+}
+.pm-loader-bar {
+  width: 4px;
+  height: 16px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #FDE68A 0%, #C084FC 100%);
+  animation: pmWave 0.72s ease-in-out infinite;
+}
+.pm-loader-bar:nth-child(2) { animation-delay: 0.12s; height: 24px; }
+.pm-loader-bar:nth-child(3) { animation-delay: 0.24s; height: 28px; }
+.pm-loader-bar:nth-child(4) { animation-delay: 0.36s; height: 22px; }
+.pm-loader-bar:nth-child(5) { animation-delay: 0.18s; height: 14px; }
+.pm-step-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+.pm-step-pill {
+  font-size: 0.70rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(226, 232, 240, 0.56);
+  transition: all 0.25s ease;
+}
+.pm-step-pill.active {
+  background: rgba(251, 191, 36, 0.18);
+  border-color: rgba(251, 191, 36, 0.55);
+  color: #FEF3C7;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.24);
+}
+.pm-step-pill.done {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #A7F3D0;
+}
+
 </style>
 
 <!-- Doc Reader Podcast Mode Popover -->
@@ -26956,11 +27941,25 @@ body.theme-night .pm-chat-pod-btn {
       </div>
     </div>
 
-    <!-- State 1: Connecting -->
+    <!-- State 1: Connecting / Studio Production Mission Loader -->
     <div class="pm-state-box hidden" id="pm-state-connecting">
-      <div class="pm-spinner"></div>
-      <div style="font-weight:800;font-size:0.95rem;color:#F8FAFC;" id="pm-connecting-msg">Guru और Sona स्टूडियो में जुड़ रहे हैं...</div>
-      <div style="font-size:0.78rem;color:rgba(226,232,240,0.65);">Full-Batch Autonomous Dual-AI Audio Studio</div>
+      <div class="pm-studio-loader" aria-hidden="true">
+        <div class="pm-orbit-a"></div>
+        <div class="pm-orbit-b"></div>
+        <div class="pm-loader-eq">
+          <span class="pm-loader-bar"></span>
+          <span class="pm-loader-bar"></span>
+          <span class="pm-loader-bar"></span>
+          <span class="pm-loader-bar"></span>
+          <span class="pm-loader-bar"></span>
+        </div>
+      </div>
+      <div style="font-weight:800;font-size:0.94rem;color:#F8FAFC;max-width:340px;" id="pm-connecting-msg">Studio तैयार हो रहा है...</div>
+      <div class="pm-step-pills" id="pm-step-pills">
+        <span class="pm-step-pill active" data-pm-step="0">1. Content Scan</span>
+        <span class="pm-step-pill" data-pm-step="1">2. Deep Research &amp; Traps</span>
+        <span class="pm-step-pill" data-pm-step="2">3. Guru &amp; Sona Live</span>
+      </div>
     </div>
 
     <!-- State 2: Error / Reconnect / Key Needed -->
@@ -27687,11 +28686,18 @@ ULTRA-HUMANIZED REALISM & AUTONOMOUS FLOW RULES:
   }
 
   function getDocReaderMeta() {
-    const titleEl = document.getElementById('pdf-doc-title') || document.getElementById('pdf-file-name');
-    const pgEl = document.getElementById('pdf-page-num') || document.getElementById('pdf-page-indicator');
-    const docName = (titleEl && titleEl.textContent.trim()) || 'Study Document';
-    const pgMatch = pgEl ? String(pgEl.textContent || '').match(/\d+/) : null;
-    const pageNum = pgMatch ? Number(pgMatch[0]) : 1;
+    const selEl = document.getElementById('pdf-library-select');
+    const pgInput = document.getElementById('pdf-page-input');
+    let rawName = '';
+    if (selEl && selEl.selectedIndex >= 0 && selEl.options[selEl.selectedIndex]) {
+      const opt = selEl.options[selEl.selectedIndex];
+      if (opt.value && !/^Saved\s*\(/i.test(opt.textContent.trim())) {
+        rawName = opt.textContent.trim().replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF\s]+/u, '').replace(/\.pdf$/i, '').trim();
+      }
+    }
+    const docName = rawName || 'Study Document';
+    const pgVal = pgInput ? Number(pgInput.value) : 1;
+    const pageNum = (Number.isFinite(pgVal) && pgVal >= 1) ? Math.floor(pgVal) : 1;
     return { docName, pageNum };
   }
 
@@ -27913,11 +28919,24 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     if (continuityWatchdog) { clearTimeout(continuityWatchdog); continuityWatchdog = null; }
   }
 
+  function setLoaderStep(stepIdx) {
+    document.querySelectorAll('#pm-step-pills .pm-step-pill').forEach(el => {
+      const idx = Number(el.getAttribute('data-pm-step'));
+      el.classList.toggle('done', idx < stepIdx);
+      el.classList.toggle('active', idx === stepIdx);
+    });
+  }
+
+  function hasNaturalWrapCue(text) {
+    const s = String(text || '').toLowerCase();
+    return /(कोई डाउट|कोई सवाल|मन में डाउट|फिर मिलते|अलविदा|अगले सेशन|अगले एपिसोड|चलो अब चलते|सारे कॉन्सेप्ट|पूरा बैच|यहीं पर हैं|see you next|next session|goodbye|bye\b|wrap up)/i.test(s);
+  }
+
   function scheduleContinuityWatchdog(myGen) {
     clearWatchdog();
     if (!activeCtx || !episodeMem) return;
     // Only auto-nudge while there are still uncovered concepts AND user isn't speaking
-    if (episodeMem.coveredIndices.length >= activeCtx.items.length) return;
+    if (wrapPhase >= 1 || episodeMem.coveredIndices.length >= activeCtx.items.length) return;
     continuityWatchdog = setTimeout(() => {
       if (myGen !== sessionGen || isListening) return;
       const target = getActiveWs();
@@ -28043,16 +29062,22 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         const speakerTag = role === 'male' ? 'GURU' : 'SONA';
         const remainingCount = activeCtx.items.length - episodeMem.coveredIndices.length;
 
-        // If wrapPhase === 2, both hosts have now wrapped up & said goodbye -> gracefully auto-stop!
+        const coveredRatio = activeCtx.items.length > 0 ? (episodeMem.coveredIndices.length / activeCtx.items.length) : 1;
+        const spokenWrapCue = coveredRatio >= 0.55 && hasNaturalWrapCue(bufText);
+
+        // If wrapPhase >= 2 (both hosts wrapped up & said goodbye), gracefully AUTO-END the session!
         if (wrapPhase >= 2) {
           clearWatchdog();
-          const waitMs = playCtx ? Math.max(800, Math.ceil((nextStartTime - playCtx.currentTime) * 1000) + 600) : 1000;
+          episodeMem.coveredIndices = activeCtx.items.map(it => it.idx);
+          saveEpisodeMemory(activeCtx, episodeMem);
+          renderProgressStrip();
+          const waitMs = playCtx ? Math.max(700, Math.ceil((nextStartTime - playCtx.currentTime) * 1000) + 450) : 900;
           if (autoCloseTimer) clearTimeout(autoCloseTimer);
           autoCloseTimer = setTimeout(() => {
             if (myGen !== sessionGen) return;
             teardownSessions();
             if (errorTitle) errorTitle.textContent = 'Episode Complete';
-            if (errorDesc) errorDesc.textContent = `सभी ${activeCtx.count} कॉन्सेप्ट्स पूरे हो गए। कोई डाउट पूछना हो तो नीचे Continue दबाएँ।`;
+            if (errorDesc) errorDesc.textContent = `सभी ${activeCtx.count} Concepts कवर हो गए हैं। कोई Doubt पूछना हो या Restart करना हो तो नीचे चुनें।`;
             if (btnRetryLabel) btnRetryLabel.textContent = 'Ask a Doubt';
             if (btnErrRestart) btnErrRestart.classList.remove('hidden');
             if (liveText) liveText.textContent = 'Done';
@@ -28067,13 +29092,16 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         else lastFemaleActivity = Date.now();
 
         let flowHint = '';
-        if (remainingCount === 0) {
+        if (remainingCount === 0 || spokenWrapCue || wrapPhase >= 1) {
+          clearWatchdog();
           if (wrapPhase === 0) {
-            wrapPhase = 1;
-            flowHint = `\n[INTERNAL FLOW]: All concepts are now complete. Warmly ask the listener if any doubt or question is still left on their mind, and share a brief friendly closing thought with your partner (2 natural sentences).`;
+            wrapPhase = spokenWrapCue ? 2 : 1;
+            flowHint = spokenWrapCue
+              ? `\n[INTERNAL FLOW]: Your partner just wrapped up and invited doubts. Give a crisp, warm 1–2 sentence final goodbye and close the episode cleanly. Do NOT pick up any old or new topic.`
+              : `\n[INTERNAL FLOW]: All concepts are now complete. Warmly ask the listener if any doubt is left, and share a brief closing thought with your partner (2 sentences). Do NOT start any old topic.`;
           } else {
             wrapPhase = 2;
-            flowHint = `\n[INTERNAL FLOW]: Give a short, warm, natural goodbye (1–2 sentences) wrapping up the episode cleanly. Do not start any new topic.`;
+            flowHint = `\n[INTERNAL FLOW]: Give a crisp, warm 1–2 sentence final goodbye to end the episode cleanly. Do NOT start any topic.`;
           }
         } else {
           const nextUncovered = activeCtx.items.find(it => !episodeMem.coveredIndices.includes(it.idx));
@@ -28088,7 +29116,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
             turnComplete: true
           }
         });
-        if (remainingCount > 0) scheduleContinuityWatchdog(myGen);
+        if (remainingCount > 0 && wrapPhase === 0) scheduleContinuityWatchdog(myGen);
       }
     };
 
@@ -28105,7 +29133,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     if (keepAliveTimer) clearInterval(keepAliveTimer);
     // SAFEGUARD 6: Smart 30s Idle KeepAlive (>120s idle ONLY, never interrupts active speaker)
     keepAliveTimer = setInterval(() => {
-      if (myGen !== sessionGen) return;
+      if (myGen !== sessionGen || wrapPhase >= 1) return;
       const now = Date.now();
       if (maleWs && maleWs.readyState === WebSocket.OPEN && activeAI !== 'male' && (now - lastMaleActivity > 120000)) {
         sendJson(maleWs, { realtimeInput: { mediaChunks: [{ mimeType: 'audio/pcm;rate=16000', data: SILENT_PCM_16K_B64 }] } });
@@ -28196,7 +29224,15 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     const myGen = sessionGen;
     modelIdx = typeof tryIdx === 'number' ? tryIdx : 0;
 
-    activeCtx = collectDynamicBatchContext(currentScope);
+    if (currentUniverseMode === 'doc' || currentUniverseMode === 'topic') {
+      if (!customEpisodeCtx || !Array.isArray(customEpisodeCtx.items) || !customEpisodeCtx.items.length) {
+        launchCurrentUniverseMehfil(false);
+        return;
+      }
+      activeCtx = customEpisodeCtx;
+    } else {
+      activeCtx = collectDynamicBatchContext(currentScope);
+    }
     episodeMem = loadEpisodeMemory(activeCtx);
     if (contextSub) contextSub.textContent = `${activeCtx.chapterTitle} · ${activeCtx.scopeLabel}`;
 
@@ -28217,10 +29253,11 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
     const doneCount = episodeMem.coveredIndices.length;
     setUiState('connecting');
+    setLoaderStep(2);
     if (connectingMsg) {
       connectingMsg.textContent = doneCount > 0 && doneCount < activeCtx.count
-        ? `मेमोरी लोड हो गई (${doneCount}/${activeCtx.count}) — वहीं से जुड़ रहे हैं...`
-        : `Guru & Sona स्टूडियो में जुड़ रहे हैं (${activeCtx.scopeLabel})...`;
+        ? `Saved Context लोड हो गया (${doneCount}/${activeCtx.count}) — Guru & Sona जुड़ रहे हैं...`
+        : `Guru & Sona Studio में जुड़ रहे हैं (${activeCtx.scopeLabel})...`;
     }
 
     if (!preserveTranscript && transcriptEl) {
@@ -28271,9 +29308,9 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         }
         const saved = episodeMem ? episodeMem.coveredIndices.length : 0;
         teardownSessions();
-        if (errorTitle) errorTitle.textContent = 'कनेक्शन रुक गया — मेमोरी सुरक्षित है';
+        if (errorTitle) errorTitle.textContent = 'Connection Paused · Progress Saved';
         if (errorDesc) errorDesc.textContent = saved > 0
-          ? `${saved}/${activeCtx.count} कॉन्सेप्ट्स याद हैं। Reconnect दबाते ही गुरु और सोना ठीक वहीं से आगे बढ़ेंगे।`
+          ? `${saved}/${activeCtx.count} Concepts सेव हैं। Reconnect दबाते ही Guru & Sona वहीं से आगे बढ़ेंगे।`
           : 'कृपया इंटरनेट या API Key जांचकर Reconnect करें।';
         if (btnRetryLabel) btnRetryLabel.textContent = saved > 0 ? `Reconnect & Continue (#${saved + 1})` : 'Reconnect';
         if (btnErrRestart) btnErrRestart.classList.toggle('hidden', saved === 0);
@@ -28288,9 +29325,9 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         if (didKickoff) {
           const saved = episodeMem ? episodeMem.coveredIndices.length : 0;
           teardownSessions();
-          if (errorTitle) errorTitle.textContent = 'सत्र की समय-सीमा पूरी हुई';
+          if (errorTitle) errorTitle.textContent = 'Session Limit Reached · Progress Saved';
           if (errorDesc) errorDesc.textContent = saved > 0
-            ? `घबराएँ नहीं — ${saved}/${activeCtx.count} तक का पूरा संदर्भ सुरक्षित है। Reconnect दबाते ही महफ़िल ठीक वहीं से आगे बढ़ेगी!`
+            ? `${saved}/${activeCtx.count} Concepts का Context सुरक्षित है। Reconnect दबाते ही Session वहीं से आगे बढ़ेगा।`
             : 'दोबारा जुड़ने के लिए Reconnect दबाएँ।';
           if (btnRetryLabel) btnRetryLabel.textContent = saved > 0 ? `Reconnect & Continue (#${saved + 1})` : 'Reconnect & Continue';
           if (btnErrRestart) btnErrRestart.classList.toggle('hidden', saved === 0);
@@ -28395,7 +29432,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   const btnChatPod = document.getElementById('btn-chat-podcast');
   if (btnChatPod) {
     btnChatPod.addEventListener('click', () => {
-      const chatInputEl = document.getElementById('chat-input');
+      const chatInputEl = document.getElementById('chat-text-input');
       const prefill = (chatInputEl && chatInputEl.value.trim()) ? chatInputEl.value.trim() : '';
       openPodcastMehfil('batch', { universe: 'topic', prefillTopic: prefill });
     });
@@ -28429,7 +29466,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     if (currentUniverseMode === 'topic') {
       const rawTopic = (topicInput && topicInput.value.trim()) || '';
       if (!rawTopic) {
-        if (typeof showToast === 'function') showToast('कृपया पहले कोई टॉपिक लिखें।');
+        if (typeof showToast === 'function') showToast('कृपया पहले कोई Topic लिखें।');
         if (topicInput) topicInput.focus();
         return;
       }
@@ -28438,14 +29475,15 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       const key = 'topic_' + rawTopic.toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 48);
       if (forceFreshResearch && typeof safeRemoveStorage === 'function') safeRemoveStorage(MEM_PREFIX + 'bp::' + key);
       setUiState('connecting');
-      if (connectingMsg) connectingMsg.textContent = `"${rawTopic}" पर डीप रिसर्च और एपिसोड तैयार हो रहा है...`;
+      setLoaderStep(1);
+      if (connectingMsg) connectingMsg.textContent = `"${rawTopic}" पर Deep Research & Episode Blueprint तैयार हो रहा है...`;
       try {
         customEpisodeCtx = await synthesizeBlueprintCtx('topic', {
           key, topicTitle: rawTopic, subjectContext: subjCtx, scopeLabel: 'Custom Deep-Dive'
         });
         connectDualLiveSessions(0, false);
       } catch (e) {
-        if (errorTitle) errorTitle.textContent = 'रिसर्च पूरी नहीं हो पाई';
+        if (errorTitle) errorTitle.textContent = 'Deep Research पूरा नहीं हो पाया';
         if (errorDesc) errorDesc.textContent = 'कृपया इंटरनेट या API Key जांचकर दोबारा कोशिश करें।';
         setUiState('error');
       }
@@ -28456,7 +29494,9 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       const key = 'doc_' + (customDocData.docName + '_p' + customDocData.pageNum + '_' + customDocData.mode).toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 52);
       if (forceFreshResearch && typeof safeRemoveStorage === 'function') safeRemoveStorage(MEM_PREFIX + 'bp::' + key);
       setUiState('connecting');
-      if (connectingMsg) connectingMsg.textContent = `Page ${customDocData.pageNum} (${customDocData.mode === 'pointer' ? 'Pointer' : 'Full Page'}) पढ़कर कॉन्सेप्ट्स निकाले जा रहे हैं...`;
+      setLoaderStep(0);
+      setTimeout(() => setLoaderStep(1), 900);
+      if (connectingMsg) connectingMsg.textContent = `Page ${customDocData.pageNum} (${customDocData.mode === 'pointer' ? 'Pointer Area' : 'Full Page'}) का Deep Analysis चल रहा है...`;
       try {
         customEpisodeCtx = await synthesizeBlueprintCtx('doc', {
           key,
@@ -28468,7 +29508,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         });
         connectDualLiveSessions(0, false);
       } catch (e) {
-        if (errorTitle) errorTitle.textContent = 'पेज एनालिसिस पूरा नहीं हो पाया';
+        if (errorTitle) errorTitle.textContent = 'Page Analysis पूरा नहीं हो पाया';
         if (errorDesc) errorDesc.textContent = 'कृपया इंटरनेट या API Key जांचकर दोबारा कोशिश करें।';
         setUiState('error');
       }
@@ -28655,8 +29695,13 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       cachedCreature.style.transform = `translate3d(0, ${by.toFixed(2)}px, 0) scale(${b.toFixed(4)})`;
     }
 
-    // 6. Podcast Mehfil Active Speaker Audio-Wave Bars (runs ONLY when modal is open)
+    // 6. Podcast Mehfil Active Speaker + Studio Production Loader (60fps rAF, Android-immune)
     if (pmModalEl && pmModalEl.classList.contains('open')) {
+      const loaderBars = pmModalEl.querySelectorAll('#pm-state-connecting:not(.hidden) .pm-loader-bar');
+      for (let lb = 0; lb < loaderBars.length; lb++) {
+        const sy = 0.45 + Math.abs(Math.sin(t * 7.5 + lb * 0.95)) * 1.15;
+        loaderBars[lb].style.transform = `scaleY(${sy.toFixed(2)})`;
+      }
       const speakingCol = pmModalEl.querySelector('.pm-host-col.is-speaking');
       if (speakingCol) {
         const bars = speakingCol.querySelectorAll('.pm-mouth-bar');
