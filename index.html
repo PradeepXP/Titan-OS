@@ -29739,8 +29739,8 @@ body.theme-night .pm-chat-pod-btn {
   const notesDrawerEl = document.getElementById('pm-notes-drawer');
   const btnToggleNotes = document.getElementById('pm-btn-toggle-notes');
   let notesDrawerOpen = false;
-  let userVoiceBuf = '';
-  let lastInterruptedSnippet = '';
+  let speakerSwitchCount = 0;
+  let fierceTimer = null;
   const chatForm = document.getElementById('pm-chat-form');
   const chatInput = document.getElementById('pm-chat-input');
 
@@ -29794,6 +29794,8 @@ body.theme-night .pm-chat-pod-btn {
   let emptyTurns = 0;
   let turnsOnCurrentTopic = 0;
   let lastGuidedTopicIdx = -1;
+  let earlyHandoffTimer = null;
+  let earlyHandoffRole = null;
   let turnsSinceAdvance = 0;
   let lastMaleActivity = Date.now();
   let lastFemaleActivity = Date.now();
@@ -29809,9 +29811,6 @@ body.theme-night .pm-chat-pod-btn {
   let lastVisualSpeaker = null;
   let ignoreAudioUntil = 0;
   let postMicPrerollUntil = 0;
-  let maleTurnHadAudio = false;
-  let femaleTurnHadAudio = false;
-  let userSessionDoubts = [];
   let nextStartTime = 0;
   let lastQueuedSpeaker = null;
   let wrapPhase = 0; // 0=covering, 1=ask-doubts, 2=final-goodbye -> auto-stop
@@ -29962,10 +29961,12 @@ body.theme-night .pm-chat-pod-btn {
     }
     if (speaker && speaker !== lastVisualSpeaker) {
       lastVisualSpeaker = speaker;
+      if (fierceTimer) { clearTimeout(fierceTimer); fierceTimer = null; }
       if (speaker === 'male') updateCyberEyes('guru', 'right', 'Guru Speaking');
       else updateCyberEyes('sona', 'left', 'Sona Speaking');
     } else if (!speaker) {
       lastVisualSpeaker = null;
+      if (fierceTimer) { clearTimeout(fierceTimer); fierceTimer = null; }
       updateCyberEyes('idle', 'center', 'Live Audio Studio');
     }
   }
@@ -30020,25 +30021,6 @@ body.theme-night .pm-chat-pod-btn {
       }
       notesDrawerEl.appendChild(card);
     });
-
-    if (userSessionDoubts.length) {
-      const dHead = document.createElement('div');
-      dHead.className = 'pm-notes-head';
-      dHead.style.marginTop = '6px';
-      dHead.innerHTML = `<div class="pm-notes-head-title">💬 Your Asked Doubts (${userSessionDoubts.length})</div>`;
-      notesDrawerEl.appendChild(dHead);
-      plainLines.push('', 'Your Asked Doubts:', '');
-      userSessionDoubts.forEach((d, idx) => {
-        const dCard = document.createElement('div');
-        dCard.className = 'pm-note-card c-cyan';
-        const dTitle = document.createElement('div');
-        dTitle.className = 'pm-note-bullet';
-        dTitle.textContent = `${idx + 1}. ${d}`;
-        dCard.appendChild(dTitle);
-        notesDrawerEl.appendChild(dCard);
-        plainLines.push(`${idx + 1}. ${d}`);
-      });
-    }
 
     copyBtn.addEventListener('click', () => {
       const textToCopy = plainLines.join('\n');
@@ -30328,10 +30310,10 @@ body.theme-night .pm-chat-pod-btn {
         break;
       }
     }
-    // Natural fallback pacing: match 3-beat conversational cycle (Hook -> Micro-Reaction -> Core Fact -> Trap/Glide)
+    // Natural fallback pacing: every 2 full host turns without keyword match, advance next uncovered item
     if (!matchedAny) {
       turnsSinceAdvance++;
-      if (turnsSinceAdvance >= 4) {
+      if (turnsSinceAdvance >= 2) {
         for (const item of activeCtx.items) {
           if (!coveredSet.has(item.idx)) {
             coveredSet.add(item.idx);
@@ -30372,22 +30354,22 @@ body.theme-night .pm-chat-pod-btn {
         mem.transcriptTail.slice(-6).map(t => `${t.who}: ${sanitizeForSpokenContext(t.text)}`).join('\n')
       : '';
 
-    return `तुम दोनों — गुरु और सोना — दो बहुत क़रीबी भारतीय दोस्त हो जो चाय की मेज़ पर बैठकर एक बिल्कुल असली, सहज और दिलचस्प हिंदी लाइव पॉडकास्ट कर रहे हो। तुम्हारे साथ एक तीसरा दोस्त (हमारा लाइव श्रोता) भी बैठा है जो ${ctx.targetExam} की तैयारी कर रहा है।
+    return `तुम दोनों — गुरु और सोना — दो बहुत अच्छे भारतीय दोस्त हो जो एक बिल्कुल असली, ज़िंदादिल हिंदी लाइव पॉडकास्ट कर रहे हो। तुम्हारे साथ एक तीसरा दोस्त (हमारा लाइव श्रोता) भी बैठा है जो ${ctx.targetExam} की तैयारी कर रहा है।
 
 आज का विषय: ${sanitizeForSpokenContext(ctx.chapterTitle)}
 ${coveredBlock}
 ${tailBlock}
 
-जिन बातों को एक-एक करके मक्खन की तरह समझाना है:
+जिन बातों को एक-एक करके प्यार से समझाना है:
 ${remainingBlock}
 
-बोलने की कला और लाइव स्पीच डिलीवरी (इन नियमों को सिर्फ़ जीना है, कभी बोलकर नहीं बताना है):
-1. असली इंसानी लय — छोटे-बड़े वाक्यों का स्वाभाविक पिंग-पॉन्ग: कभी भी लंबे भाषण या एक ही लंबाई के पैराग्राफ़ मत बोलो! असली दोस्तों की तरह लय बदलो — कभी सिर्फ़ 6–12 शब्दों का छोटा सा स्वाभाविक टोकना या जिज्ञासा भरा सवाल बोलकर तुरंत चुप हो जाओ ताकि दूसरा दोस्त बात पूरी करे, तो कभी 2–3 छोटे, धारदार वाक्यों में बात का पूरा निचोड़ खोल दो।
-2. शून्य तकिया कलाम और शून्य मेटा बकवास: कोई भी एक ही घिसा-पिटा शब्द या वाक्य ("अरे वाह", "बिल्कुल सही", "बहुत बढ़िया", "चलिए आगे बढ़ते हैं", "स्वागत है", "आज हम बात करेंगे", "यह परीक्षा के लिए महत्वपूर्ण है") बार-बार मत दोहराओ! हर बार बिल्कुल ताज़ा, स्वाभाविक लहजे में सीधे बात के अंदर कूदो — जैसे दो समझदार दोस्त पहले से मज़ेदार चर्चा में डूबे हों।
-3. तस्वीर → नाम → सटीक आँकड़ा (सोते-सोते भी समझ आ जाए): हर मुश्किल बात को पहले 5 सेकंड की सीधी-सादी रोज़मर्रा की भारतीय तस्वीर से समझाओ (चाय की भाप, बारिश की मिट्टी, साइकिल का ब्रेक, रसोई का तवा, छत की ढलाई), फिर उसी तस्वीर पर असली अंग्रेज़ी technical नाम / IS code / formula चिपका दो, और अंत में सटीक exam आँकड़ा दिमाग़ में पक्का कर दो।
-4. शुद्ध बोलचाल वाली हिंदी (डबल लैंग्वेज सख़्त मना): हर वाक्य सहज, मीठी, रोज़मर्रा की हिंदी में ही बोलो। कोई भी पूरा वाक्य अंग्रेज़ी में मत बोलो — केवल exam के असली technical नाम, IS code या formula (जैसे Le-Chatelier test, IS 456, OPC) को ही अंग्रेज़ी शब्द की तरह इस्तेमाल करो।
-5. कमरे में तीन लोग — गुरु (पुरुष), सोना (महिला), और श्रोता ("दोस्त"): श्रोता लड़का या लड़की कोई भी हो सकता है, इसलिए श्रोता को कभी "भाई" मत कहना — हमेशा स्नेह और सम्मान से सिर्फ़ "दोस्त" कहकर बुलाना। जब भी दोस्त बीच में आवाज़ या मैसेज से कुछ पूछें, तो बिना किसी रटे-रटाए वाक्य के सीधे गर्मजोशी से उनके सवाल का एकदम आसान हिंदी में जवाब दो और फिर सहजता से चर्चा में लौट आओ।
-6. कोई भी सिस्टम शब्द या हेडिंग मुंह से मत निकालो: कभी भी ब्रैकेट, नंबर, "पॉइंट", "कॉन्सेप्ट", "एग्जाम ट्रैप", "ब्लूप्रिंट", "बीट", "को-होस्ट", "यूज़र", या "इंटरनल" जैसे शब्द मत बोलो। आपस में सिर्फ़ "गुरु" और "सोना" कहकर बात करो और हर बिंदु को बिना छोड़े पूरा करो।`;
+बातचीत का अंदाज़ (इन नियमों को सिर्फ़ निभाना है, कभी मुंह से पढ़ना नहीं है):
+1. सिर्फ़ शुद्ध, आसान बोलचाल वाली हिंदी बोलो (डबल लैंग्वेज सख़्त मना है!): तुम्हारा हर पूरा वाक्य सीधी-सादी, मीठी, रोज़मर्रा की हिंदी में ही होना चाहिए। कोई भी वाक्य या आधा वाक्य अंग्रेज़ी में मत बोलो! केवल exam के असली technical नाम, IS code या formula (जैसे Le-Chatelier test, IS 456, OPC) को ही अंग्रेज़ी शब्द की तरह लो, बाकी पूरा वाक्य 100% शुद्ध और आसान हिंदी में बोलो।
+2. असली दोस्ताना लाइव पॉडकास्ट (कोई रटा-रटाया लेक्चर नहीं): बिल्कुल दो सच्चे दोस्तों की तरह बात करो जो शाम की चाय पर बैठकर मज़े से गपशप कर रहे हों। एक की बात पर दूसरा सचमुच चौंके, मुस्कुराए, या तुरंत छोटा सा सवाल पूछे ("अरे अच्छा!", "रुको एक सेकंड...", "मतलब ये तो बिल्कुल वैसा ही हुआ जैसे...")। हर बार सिर्फ़ 2 से 3 छोटे, जीवंत और आरामदायक वाक्य बोलो — कभी जल्दबाज़ी मत करो और कभी लंबा भाषण मत दो।
+3. गाँव-घर के देसी उदाहरणों से पानी की तरह आसान बनाओ: कोई भी कठिन चीज़ समझाने से पहले रोज़मर्रा की देसी तस्वीर बनाओ — जैसे बारिश की गीली मिट्टी, कुम्हार का चाक, रसोई का प्रेशर कुकर, साइकिल का ब्रेक, गाँव की सड़क, या छत की ढलाई — और फिर प्यार से असली तकनीकी नाम और exam वाला सटीक आँकड़ा बता दो। एक कठिन शब्द को दूसरे कठिन शब्द से कभी मत समझाना।
+4. कमरे में तीन लोग हैं (गुरु, सोना और हमारा तीसरा दोस्त/श्रोता): हमेशा याद रखो कि हमारे साथ तीसरा व्यक्ति यानी हमारा श्रोता बैठा है। जब भी श्रोता आवाज़ से या लिखकर बीच में कुछ पूछें, तो तुरंत पहचान लो कि यह हमारे श्रोता दोस्त का सवाल है (तुम्हारे को-होस्ट का नहीं!)। प्यार से कहो — "अरे वाह दोस्त, बढ़िया सवाल पूछा!" — एकदम आसान हिंदी में जवाब दो, और फिर आराम से मुख्य विषय पर लौट आओ।
+5. कोई भी सिस्टम शब्द या हेडिंग मुंह से मत बोलो: कभी भी ब्रैकेट, नंबर, "पॉइंट वन", "कॉन्सेप्ट", "एग्जाम ट्रैप", "ब्लूप्रिंट", "मेमोरी हुक", "को-होस्ट", "यूज़र", या "इंटरनल" जैसे शब्द मुंह से मत निकालो। आपस में सिर्फ़ "गुरु" और "सोना" कहकर बात करो।
+6. बिना कोई बिंदु छोड़े पूरा कवर करो: जब तक ऊपर दी गई हर बात आसान कहानी की तरह समझ में न आ जाए, एक-एक करके प्यार से आगे बढ़ते रहो। सब पूरा होने पर ही 1-2 प्यार भरे वाक्यों में पूछो कि क्या कोई और डाउट बचा है।`;
   }
 
   function setUiState(mode) {
@@ -30765,7 +30747,6 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   }
 
   function restartBatchEpisodeFresh() {
-    userSessionDoubts = [];
     if (userRibbonEl) userRibbonEl.innerHTML = '';
     setNotesDrawerOpen(false);
     if (emptyStageEl) emptyStageEl.style.display = 'flex';
@@ -30930,32 +30911,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
   function hasNaturalWrapCue(text) {
     const s = String(text || '').toLowerCase();
-    return /(फिर मिलते हैं|अलविदा|अगले सेशन में|अगले एपिसोड में|चलो अब चलते हैं|आज की महफ़िल यहीं|see you next|next session|goodbye|bye\b)/i.test(s);
-  }
-
-  function flushUserVoiceDoubt() {
-    const cleanVoice = String(userVoiceBuf || '').replace(/\s+/g, ' ').trim();
-    userVoiceBuf = '';
-    if (cleanVoice.length < 3) return;
-    if (!userSessionDoubts.includes(cleanVoice)) userSessionDoubts.push(cleanVoice);
-    appendTranscript('user', cleanVoice);
-  }
-
-  // Live Conversational Beat Director: creates authentic variable-length human ping-pong rhythm!
-  function buildSpeechBeatHint(beatStep, item, speakerHindi) {
-    const topicClean = sanitizeForSpokenContext(item.topic || '');
-    const trapClean = sanitizeForSpokenContext(item.trap || '');
-    const hookClean = sanitizeForSpokenContext(item.hook || '');
-    if (beatStep === 1) {
-      return `\n(अब सिर्फ़ 1 छोटा, चुस्त और स्वाभाविक वाक्य बोलो — 6 से 14 शब्दों में ${speakerHindi} की बात पर हैरानी या तीखी जिज्ञासा दिखाओ और तुरंत चुप हो जाओ ताकि ${speakerHindi} आगे की गुत्थी खोले। कोई भी पुराना तकिया कलाम मत दोहराना।)`;
-    }
-    if (beatStep === 2) {
-      return `\n(अब 2–3 छोटे, शीशे जैसे साफ़ वाक्यों में "${topicClean}" का असली कारण और सटीक technical नाम/आँकड़ा उस रोज़मर्रा के उदाहरण से जोड़कर दिमाग़ में पक्का कर दो।)`;
-    }
-    const extraCue = trapClean
-      ? `इस आम उलझन ("${trapClean.slice(0, 95)}") से सावधान करो`
-      : (hookClean ? `एक झटके में याद रहने वाली बात ("${hookClean.slice(0, 95)}") जोड़ो` : `1 छोटे वाक्य में बात पक्की करो`);
-    return `\n(अब 1–2 चुस्त वाक्यों में ${extraCue} और बिना कोई हेडिंग बोले सीधे अगले हिस्से की तरफ़ सहजता से मुड़ जाओ।)`;
+    return /(कोई डाउट|कोई सवाल|मन में डाउट|फिर मिलते|अलविदा|अगले सेशन|अगले एपिसोड|चलो अब चलते|सारे कॉन्सेप्ट|पूरा बैच|यहीं पर हैं|see you next|next session|goodbye|bye\b|wrap up)/i.test(s);
   }
 
   function scheduleContinuityWatchdog(myGen) {
@@ -31013,10 +30969,10 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
           const firstUncovered = activeCtx.items.find(it => !episodeMem.coveredIndices.includes(it.idx)) || activeCtx.items[0];
 
           const kickoff = allDone
-            ? `गुरु, अब बस 1–2 प्यार भरे वाक्यों में दोस्त से पूछ लो कि क्या कोई सवाल बचा है।`
+            ? `गुरु, सब कुछ अच्छे से समझ आ गया — बस एक बार प्यार से पूछ लो कि किसी को कोई डाउट तो नहीं बचा।`
             : (isResume
-              ? `गुरु, बिना किसी भूमिका के सीधे "${firstUncovered.topic}" पर एक छोटे, दिलचस्प रोज़मर्रा के सवाल या तस्वीर से बात छेड़ो (सिर्फ़ 1–2 छोटे वाक्य) और सोना के लिए बात अधूरी छोड़ो।`
-              : `गुरु, बिना "स्वागत है" या किसी भूमिका के सीधे "${firstUncovered ? firstUncovered.topic : activeCtx.chapterTitle}" पर एक दिलचस्प रोज़मर्रा की तस्वीर या जिज्ञासा भरे सवाल से बात शुरू करो (सिर्फ़ 2 छोटे वाक्य) ताकि सोना तुरंत बीच में कूद पड़े।`);
+              ? `गुरु, अब आराम से "${firstUncovered.topic}" पर बात आगे बढ़ाओ, और फिर सोना से पूछना।`
+              : `गुरु, आज "${firstUncovered ? firstUncovered.topic : activeCtx.chapterTitle}" को बिल्कुल आसान रोज़मर्रा के देसी उदाहरण से आराम से समझाना शुरू करो, फिर सोना को बोलने दो।`);
 
           activeAI = 'male';
           lastMaleActivity = Date.now();
@@ -31057,22 +31013,8 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
           if (p.inlineData && p.inlineData.data) {
             if (Date.now() < ignoreAudioUntil) continue;
             if (isListening) stopMic(false);
-            if (userVoiceBuf) flushUserVoiceDoubt();
             queuePcm24kAudio(p.inlineData.data, role);
             gotAudioChunk = true;
-            if (role === 'male') maleTurnHadAudio = true;
-            else femaleTurnHadAudio = true;
-          }
-        }
-      }
-      if (sc.inputTranscription && sc.inputTranscription.text) {
-        const chunk = String(sc.inputTranscription.text || '');
-        const trimmed = chunk.trim();
-        if (trimmed) {
-          if (userVoiceBuf && trimmed.startsWith(userVoiceBuf.slice(0, 12))) {
-            userVoiceBuf = trimmed;
-          } else {
-            userVoiceBuf = (userVoiceBuf ? userVoiceBuf + ' ' : '') + trimmed;
           }
         }
       }
@@ -31085,23 +31027,22 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
       // Turn Complete Handling
       if (sc.turnComplete) {
-        if (userVoiceBuf) flushUserVoiceDoubt();
+        if (earlyHandoffTimer) { clearTimeout(earlyHandoffTimer); earlyHandoffTimer = null; }
+        // If early handoff already passed the mic cleanly for this turn, skip duplicate handoff!
+        if (earlyHandoffRole === role) {
+          earlyHandoffRole = null;
+          return;
+        }
         const wasInterrupted = role === 'male' ? maleInterrupted : femaleInterrupted;
-        const turnHadAudio = role === 'male' ? maleTurnHadAudio : femaleTurnHadAudio;
-        let bufText = (role === 'male' ? maleTextBuf : femaleTextBuf).trim();
+        const bufText = (role === 'male' ? maleTextBuf : femaleTextBuf).trim();
 
-        if (role === 'male') { maleInterrupted = false; maleTextBuf = ''; maleTurnHadAudio = false; }
-        else { femaleInterrupted = false; femaleTextBuf = ''; femaleTurnHadAudio = false; }
+        if (role === 'male') { maleInterrupted = false; maleTextBuf = ''; }
+        else { femaleInterrupted = false; femaleTextBuf = ''; }
 
         // User interrupted: flush partial text, DO NOT pass mic to partner
         if (wasInterrupted) {
           if (bufText) appendTranscript(role, bufText);
           return;
-        }
-
-        // ZERO-FREEZE FIX: If host spoke audio cleanly but outputTranscription was empty, synthesize continuity cue so partner NEVER stalls!
-        if (!bufText && turnHadAudio) {
-          bufText = '(पिछली बात अच्छे से पूरी हुई — अब आगे की चर्चा जारी रखो)';
         }
 
         // SAFEGUARD 4: Empty-turn self-healing (NEVER dead-end silently!)
@@ -31130,6 +31071,10 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
           return;
         }
         emptyTurns = 0;
+    turnsOnCurrentTopic = 0;
+    lastGuidedTopicIdx = -1;
+    if (earlyHandoffTimer) { clearTimeout(earlyHandoffTimer); earlyHandoffTimer = null; }
+    earlyHandoffRole = null;
 
         // Track episode coverage & save memory
         appendTranscript(role, bufText);
@@ -31137,10 +31082,11 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
         // SAFEGUARD 5: Normal Co-Host Turn Handoff + Clean Auto-Shutdown After Full Batch Goodbye
         const nextRole = role === 'male' ? 'female' : 'male';
+        const speakerTag = role === 'male' ? 'GURU' : 'SONA';
         const remainingCount = activeCtx.items.length - episodeMem.coveredIndices.length;
 
         const coveredRatio = activeCtx.items.length > 0 ? (episodeMem.coveredIndices.length / activeCtx.items.length) : 1;
-        const spokenWrapCue = coveredRatio >= 0.90 && hasNaturalWrapCue(bufText);
+        const spokenWrapCue = coveredRatio >= 0.55 && hasNaturalWrapCue(bufText);
 
         // If wrapPhase >= 2 (both hosts wrapped up & said goodbye), gracefully AUTO-END the session!
         if (wrapPhase >= 2) {
@@ -31153,9 +31099,12 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
           autoCloseTimer = setTimeout(() => {
             if (myGen !== sessionGen) return;
             teardownSessions();
-            if (liveText) liveText.textContent = 'Completed';
-            setNotesDrawerOpen(true);
-            if (typeof showToast === 'function') showToast('🎉 सेशन पूरा हुआ! नीचे आपके Final Summary Notes तैयार हैं।');
+            if (errorTitle) errorTitle.textContent = 'Episode Complete';
+            if (errorDesc) errorDesc.textContent = `सभी ${activeCtx.count} Concepts कवर हो गए हैं। कोई Doubt पूछना हो या Restart करना हो तो नीचे चुनें।`;
+            if (btnRetryLabel) btnRetryLabel.textContent = 'Ask a Doubt';
+            if (btnErrRestart) btnErrRestart.classList.remove('hidden');
+            if (liveText) liveText.textContent = 'Done';
+            setUiState('error');
           }, waitMs);
           return;
         }
@@ -31173,7 +31122,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
             wrapPhase = spokenWrapCue ? 2 : 1;
             flowHint = spokenWrapCue
               ? `\n(अब प्यार से 1-2 शांत वाक्यों में अलविदा कहो और बातचीत यहीं समाप्त करो।)`
-              : `\n(सारी बातें पूरी हो गईं — प्यार से दोस्त से पूछो कि क्या कोई सवाल बचा है और 1-2 शांत वाक्यों में समेटो।)`;
+              : `\n(सारी बातें पूरी हो गईं — प्यार से पूछो कि क्या कोई डाउट बचा है और 2 शांत वाक्यों में समेटो।)`;
           } else {
             wrapPhase = 2;
             flowHint = `\n(प्यार से 1-2 शांत वाक्यों में अलविदा कहो और बातचीत समाप्त करो।)`;
@@ -31187,9 +31136,11 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
             } else {
               turnsOnCurrentTopic++;
             }
-            flowHint = buildSpeechBeatHint(turnsOnCurrentTopic, nextUncovered, speakerHindi);
-            if (turnsOnCurrentTopic >= 3) {
+            if (turnsOnCurrentTopic < 2) {
+              flowHint = `\n(अभी "${nextUncovered.topic}" पर ही रुको — ${speakerHindi} की बात पर प्यार से रिएक्ट करो, एक आसान रोज़मर्रा का उदाहरण और सटीक तथ्य आराम से जोड़ो।)`;
+            } else {
               turnsOnCurrentTopic = 0;
+              flowHint = `\n(पिछली बात को प्यार से समेटकर अब आराम से "${nextUncovered.topic}" पर एक सरल रोज़मर्रा की तस्वीर के साथ आगे बढ़ो।)`;
             }
           }
         }
@@ -31257,16 +31208,10 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
   function interruptAndSwitchToIdleHost() {
     clearWatchdog();
-    const prevSpeaker = activeAI;
-    const prevBuf = (prevSpeaker === 'male' ? maleTextBuf : femaleTextBuf).trim();
-    lastInterruptedSnippet = prevBuf ? `${prevSpeaker === 'male' ? 'गुरु' : 'सोना'}: "${prevBuf.slice(-110)}"` : '';
+    if (earlyHandoffTimer) { clearTimeout(earlyHandoffTimer); earlyHandoffTimer = null; }
+    earlyHandoffRole = null;
     maleTextBuf = '';
     femaleTextBuf = '';
-    maleInterrupted = false;
-    femaleInterrupted = false;
-    maleTurnHadAudio = false;
-    femaleTurnHadAudio = false;
-    turnsOnCurrentTopic = 0;
     fadeOutAndStopAudio(180);
     setSpeakingVisual(null);
     if (wrapPhase >= 2) wrapPhase = 1;
@@ -31314,10 +31259,9 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       isListening = true;
       if (btnMic) btnMic.classList.add('is-listening');
       if (micLabel) micLabel.textContent = 'Listening...';
-      updateCyberEyes('listening', 'center', 'Listening to You · बोलिए दोस्त');
+      updateCyberEyes('listening', 'center', 'Listening to You · बोलिए भाई');
     } catch (err) {
       stopMic();
-      scheduleContinuityWatchdog(sessionGen);
       if (typeof showToast === 'function') showToast('माइक की अनुमति नहीं मिली — आप नीचे लिखकर भी पूछ सकते हैं।');
     }
   }
@@ -31339,11 +31283,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     maleInterrupted = false;
     femaleInterrupted = false;
     emptyTurns = 0;
-    turnsOnCurrentTopic = 0;
-    lastGuidedTopicIdx = -1;
     turnsSinceAdvance = 0;
-    userVoiceBuf = '';
-    lastInterruptedSnippet = '';
     wrapPhase = 0;
     lastQueuedSpeaker = null;
     if (autoCloseTimer) { clearTimeout(autoCloseTimer); autoCloseTimer = null; }
@@ -31399,8 +31339,6 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     }
 
     if (!preserveTranscript) {
-      userSessionDoubts = [];
-      userVoiceBuf = '';
       if (userRibbonEl) userRibbonEl.innerHTML = '';
       setNotesDrawerOpen(false);
       if (emptyStageEl) emptyStageEl.style.display = 'flex';
@@ -31431,7 +31369,6 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
               }
             },
             outputAudioTranscription: {},
-              inputAudioTranscription: {},
             systemInstruction: { parts: [{ text: instruction }] }
           }
         });
@@ -31512,9 +31449,6 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
   function openPodcastMehfil(scopeOverride, opts) {
     teardownSessions();
-    userSessionDoubts = [];
-    setNotesDrawerOpen(false);
-    if (notesDrawerEl) notesDrawerEl.innerHTML = '';
     const o = opts || {};
     currentUniverseMode = o.universe || 'pyq';
     customDocData = o.docData || null;
@@ -31740,18 +31674,15 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       const txt = chatInput ? chatInput.value.trim() : '';
       if (!txt) return;
       chatInput.value = '';
-      if (isListening) stopMic(false);
-      if (txt && !userSessionDoubts.includes(txt)) userSessionDoubts.push(txt);
+      if (isListening) stopMic();
       appendTranscript('user', txt);
       const target = interruptAndSwitchToIdleHost();
       updateCyberEyes('listening', 'center', 'Doubt Sent · जवाब आ रहा है');
       emptyTurns = 0;
       if (wrapPhase > 0) wrapPhase = 1;
-      const midCtx = lastInterruptedSnippet ? `अभी चर्चा चल रही थी (${lastInterruptedSnippet}) — तभी ` : '';
-      lastInterruptedSnippet = '';
       sendJson(target, {
         clientContent: {
-          turns: [{ role: 'user', parts: [{ text: `${midCtx}हमारे दोस्त (श्रोता) ने बीच में रोककर पूछा है: "${txt}"\n(बिना किसी रटे-रटाए तकिया कलाम के सीधे गर्मजोशी से दोस्त के इस सवाल का 2–3 आसान, शुद्ध हिंदी वाक्यों में जवाब दो।)` }] }],
+          turns: [{ role: 'user', parts: [{ text: 'श्रोता (हमारा तीसरा दोस्त जो हमें सुन रहा है) ने बीच में रोककर पूछा है: "' + txt + '"\n(तुरंत दोस्ताना अंदाज़ में हमारे श्रोता दोस्त के इस सवाल का एकदम आसान, शुद्ध देसी हिंदी में जवाब दो।)' }] }],
           turnComplete: true
         }
       });
