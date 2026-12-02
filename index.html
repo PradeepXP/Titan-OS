@@ -8557,6 +8557,51 @@ body.theme-night .tsl-vault-polish-btn {
   border-color: rgba(251,191,36,0.46) !important;
   background: linear-gradient(135deg, rgba(245,158,11,0.25), rgba(139,92,246,0.22)) !important;
 }
+.ts-vault-mem-tag {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--muted);
+  opacity: 0.85;
+}
+.ts-new-vault-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+.ts-new-vault-row .ts-input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  font-size: 0.82rem;
+}
+.ts-new-vault-row .tsl-mine-btn {
+  padding: 7px 11px;
+  flex-shrink: 0;
+}
+.ts-new-vault-row .tsl-skip-btn {
+  padding: 7px 9px;
+  flex-shrink: 0;
+}
+.tsl-vault-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--bg-soft, rgba(15,23,42,0.05));
+  border: 1px solid var(--border);
+  padding: 2px 7px;
+  border-radius: 999px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.theme-night .tsl-vault-chip {
+  background: rgba(255,255,255,0.06);
+}
 .tsl-vault-polish-btn.is-polishing {
   border-color: rgba(239,68,68,0.55) !important;
   background: rgba(239,68,68,0.14) !important;
@@ -24279,6 +24324,16 @@ ${chosenLens}
           </div>
         </div>
 
+        <div class="ts-field" id="ts-vault-field">
+          <label for="ts-target-vault"><span>Save to Vault</span><span class="ts-vault-mem-tag">Remembers choice</span></label>
+          <select class="ts-select" id="ts-target-vault" aria-label="Select destination vault"></select>
+          <div class="ts-new-vault-row" id="ts-new-vault-row" style="display:none;">
+            <input type="text" class="ts-input" id="ts-new-vault-name" placeholder="New vault name (e.g., BMC, RCC, Polity)">
+            <button type="button" class="tsl-mine-btn" id="btn-ts-create-vault">✓ Create</button>
+            <button type="button" class="tsl-skip-btn" id="btn-ts-cancel-vault" title="Cancel">✕</button>
+          </div>
+        </div>
+
         <div style="display:flex; gap:8px; margin-top:6px;">
           <button type="button" class="ctrl-btn btn-primary" id="btn-ts-start" style="flex:1; justify-content:center; padding:11px; font-weight:800; gap:7px;">
             <svg class="ui-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>
@@ -26058,6 +26113,41 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
 (function initStandaloneTopicSniperEngine() {
   const SESSION_KEY = 'brahmastra_topic_sniper_session_v14';
   const LEGACY_SESSION_KEY = 'brahmastra_topic_sniper_session_v13';
+  const TS_LAST_VAULT_KEY = 'brahmastra_ts_last_vault_v1';
+
+  function getStoredTsVaultId() {
+    try { return (typeof safeGetStorage === 'function' ? safeGetStorage(TS_LAST_VAULT_KEY) : localStorage.getItem(TS_LAST_VAULT_KEY)) || ''; } catch (_) { return ''; }
+  }
+  function setStoredTsVaultId(vid) {
+    if (!vid || vid === '__CREATE_NEW__') return;
+    try {
+      if (typeof safeSetStorage === 'function') safeSetStorage(TS_LAST_VAULT_KEY, vid);
+      else localStorage.setItem(TS_LAST_VAULT_KEY, vid);
+    } catch (_) {}
+  }
+  function getVaultDisplayNameById(vid) {
+    const profiles = (typeof getVaultProfilesList === 'function') ? getVaultProfilesList() : [{ id: 'default', name: 'Main Vault (Default)' }];
+    const hit = profiles.find(p => p.id === (vid || 'default'));
+    return hit ? hit.name : 'Main Vault (Default)';
+  }
+  function populateTsVaultSelect(preferredId) {
+    const sel = document.getElementById('ts-target-vault');
+    const newRow = document.getElementById('ts-new-vault-row');
+    if (!sel) return;
+    const profiles = (typeof getVaultProfilesList === 'function') ? getVaultProfilesList() : [{ id: 'default', name: 'Main Vault (Default)' }];
+    const remembered = preferredId || getStoredTsVaultId();
+    const fallbackActive = (typeof currentVaultId !== 'undefined' && currentVaultId && (typeof DOC_PYQ_VAULT_ID === 'undefined' || currentVaultId !== DOC_PYQ_VAULT_ID)) ? currentVaultId : 'default';
+    let targetId = remembered && profiles.some(p => p.id === remembered)
+      ? remembered
+      : (profiles.some(p => p.id === fallbackActive) ? fallbackActive : 'default');
+
+    sel.innerHTML = profiles.map(pr =>
+      `<option value="${esc(pr.id)}" ${pr.id === targetId ? 'selected' : ''}>🗂️ ${esc(pr.name)}</option>`
+    ).join('') + `<option value="__CREATE_NEW__">➕ Create New Vault...</option>`;
+    sel.value = targetId;
+    sel.dataset.prevVault = targetId;
+    if (newRow) newRow.style.display = 'none';
+  }
   const modal = document.getElementById('topic-sniper-modal');
   const openBtn = document.getElementById('btn-open-topic-sniper');
   const closeBtn = document.getElementById('btn-close-topic-sniper');
@@ -26360,6 +26450,9 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
         <div class="tsl-hero-top">
           <div class="tsl-hero-title">🗺️ ${esc(s.packTitle)}</div>
           <span class="tsl-depth-pill">${depthLabel}</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <span class="tsl-vault-chip" title="Destination Study Vault">🗂️ ${esc(getVaultDisplayNameById(s.vaultId))}</span>
         </div>
         <div class="tsl-stats-row">
           <span><span class="tsl-stats-strong">${st.done}</span>/${st.total} Done${st.skipped ? ` · ${st.skipped} Skipped` : ''}</span>
@@ -26920,7 +27013,12 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
     const curYear = new Date().getFullYear();
 
     const packTitle = topic ? `${subject} — ${topic}` : `${subject} Master PYQ Pack`;
-    const vaultId = (typeof currentVaultId !== 'undefined' && currentVaultId && (typeof DOC_PYQ_VAULT_ID === 'undefined' || currentVaultId !== DOC_PYQ_VAULT_ID)) ? currentVaultId : 'default';
+    const selVaultEl = document.getElementById('ts-target-vault');
+    const rawSelVault = selVaultEl ? selVaultEl.value : '';
+    const vaultId = (rawSelVault && rawSelVault !== '__CREATE_NEW__')
+      ? rawSelVault
+      : ((selVaultEl && selVaultEl.dataset.prevVault) || getStoredTsVaultId() || (typeof currentVaultId !== 'undefined' && currentVaultId && (typeof DOC_PYQ_VAULT_ID === 'undefined' || currentVaultId !== DOC_PYQ_VAULT_ID) ? currentVaultId : 'default'));
+    setStoredTsVaultId(vaultId);
     const packId = 'sniper_' + (typeof hashCode === 'function' ? hashCode(packTitle + '|' + exam + '|' + Date.now()) : Date.now().toString(36));
 
     modal.classList.remove('open');
@@ -27773,9 +27871,67 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
 
   openBtn.addEventListener('click', () => {
     tsCloseConfirmPending = false;
+    populateTsVaultSelect();
     renderSessionCard();
     modal.classList.add('open');
   });
+
+  const tsVaultSelEl = document.getElementById('ts-target-vault');
+  const tsNewVaultRowEl = document.getElementById('ts-new-vault-row');
+  const tsNewVaultInpEl = document.getElementById('ts-new-vault-name');
+  const tsCreateVaultBtnEl = document.getElementById('btn-ts-create-vault');
+  const tsCancelVaultBtnEl = document.getElementById('btn-ts-cancel-vault');
+
+  function handleTsCreateNewVault() {
+    const rawName = (tsNewVaultInpEl && tsNewVaultInpEl.value || '').trim();
+    if (!rawName) { if (tsNewVaultInpEl) tsNewVaultInpEl.focus(); return; }
+    const profiles = (typeof getVaultProfilesList === 'function') ? getVaultProfilesList() : [{ id: 'default', name: 'Main Vault (Default)' }];
+    const existing = profiles.find(p => String(p.name || '').trim().toLowerCase() === rawName.toLowerCase());
+    if (existing) {
+      setStoredTsVaultId(existing.id);
+      populateTsVaultSelect(existing.id);
+      if (tsNewVaultInpEl) tsNewVaultInpEl.value = '';
+      if (typeof showToast === 'function') showToast(`🗂️ "${existing.name}" पहले से मौजूद है — select हो गया!`);
+      return;
+    }
+    const slug = (typeof slugifyVaultName === 'function' ? slugifyVaultName(rawName) : rawName.toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 28)) || 'vault';
+    const newId = 'v_' + slug + '_' + Date.now().toString(36).slice(-4);
+    profiles.push({ id: newId, name: rawName });
+    if (typeof saveVaultProfilesList === 'function') saveVaultProfilesList(profiles);
+    if (typeof refreshVaultProfileSelect === 'function') refreshVaultProfileSelect();
+    if (typeof updateVaultHeroBanner === 'function') updateVaultHeroBanner();
+    setStoredTsVaultId(newId);
+    populateTsVaultSelect(newId);
+    if (tsNewVaultInpEl) tsNewVaultInpEl.value = '';
+    if (typeof showToast === 'function') showToast(`🗂️ "${rawName}" Vault बन गया और select हो गया!`);
+  }
+
+  if (tsVaultSelEl) {
+    tsVaultSelEl.addEventListener('change', () => {
+      if (tsVaultSelEl.value === '__CREATE_NEW__') {
+        if (tsNewVaultRowEl) tsNewVaultRowEl.style.display = 'flex';
+        setTimeout(() => tsNewVaultInpEl?.focus(), 30);
+      } else {
+        if (tsNewVaultRowEl) tsNewVaultRowEl.style.display = 'none';
+        tsVaultSelEl.dataset.prevVault = tsVaultSelEl.value;
+        setStoredTsVaultId(tsVaultSelEl.value);
+      }
+    });
+  }
+  if (tsCreateVaultBtnEl) tsCreateVaultBtnEl.addEventListener('click', handleTsCreateNewVault);
+  if (tsCancelVaultBtnEl) {
+    tsCancelVaultBtnEl.addEventListener('click', () => {
+      if (tsNewVaultRowEl) tsNewVaultRowEl.style.display = 'none';
+      if (tsNewVaultInpEl) tsNewVaultInpEl.value = '';
+      if (tsVaultSelEl) tsVaultSelEl.value = tsVaultSelEl.dataset.prevVault || 'default';
+    });
+  }
+  if (tsNewVaultInpEl) {
+    tsNewVaultInpEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); handleTsCreateNewVault(); }
+    });
+  }
+  populateTsVaultSelect();
   modal.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && e.target && e.target.id === 'tsl-custom-topic-input') {
       e.preventDefault();
@@ -28657,6 +28813,86 @@ body.theme-night .pm-chat-pod-btn {
   border-color: rgba(52, 211, 153, 0.45);
   color: #A7F3D0;
 }
+.pm-step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pm-step-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.45);
+  flex-shrink: 0;
+}
+.pm-step-pill.active .pm-step-dot {
+  width: 10px;
+  height: 10px;
+  background: transparent;
+  border: 2px solid rgba(251, 191, 36, 0.3);
+  border-top-color: #FBBF24;
+  animation: pmStepSpin 0.85s linear infinite;
+}
+.pm-step-pill.done .pm-step-dot {
+  width: auto;
+  height: auto;
+  background: transparent;
+  color: #34D399;
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+.pm-step-pill.done .pm-step-dot::before { content: '✓'; }
+@keyframes pmStepSpin { to { transform: rotate(360deg); } }
+.pm-meter-wrap {
+  width: min(330px, 92%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 2px;
+}
+.pm-meter-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.72rem;
+}
+.pm-meter-ticker {
+  color: rgba(226, 232, 240, 0.86);
+  font-weight: 600;
+  text-align: left;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: opacity 0.25s ease;
+}
+.pm-meter-stats {
+  flex-shrink: 0;
+  font-weight: 800;
+  color: #FCD34D;
+  font-variant-numeric: tabular-nums;
+}
+.pm-meter-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.10);
+  overflow: hidden;
+  position: relative;
+}
+.pm-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38BDF8, #818CF8, #FBBF24);
+  background-size: 200% 100%;
+  animation: pmMeterShimmer 1.8s linear infinite;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes pmMeterShimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
 
 </style>
 
@@ -28890,10 +29126,19 @@ body.theme-night .pm-chat-pod-btn {
         </div>
       </div>
       <div style="font-weight:800;font-size:0.94rem;color:#F8FAFC;max-width:340px;" id="pm-connecting-msg">Studio तैयार हो रहा है...</div>
+      <div class="pm-meter-wrap" id="pm-meter-wrap">
+        <div class="pm-meter-meta">
+          <span class="pm-meter-ticker" id="pm-loader-ticker">🔍 Topic का syllabus और core depth scan हो रहा है...</span>
+          <span class="pm-meter-stats"><span id="pm-loader-pct">12%</span> · <span id="pm-loader-timer">00:00</span></span>
+        </div>
+        <div class="pm-meter-track">
+          <div class="pm-meter-fill" id="pm-loader-meter-fill" style="width:12%;"></div>
+        </div>
+      </div>
       <div class="pm-step-pills" id="pm-step-pills">
-        <span class="pm-step-pill active" data-pm-step="0">1. Content Scan</span>
-        <span class="pm-step-pill" data-pm-step="1">2. Deep Research &amp; Traps</span>
-        <span class="pm-step-pill" data-pm-step="2">3. Guru &amp; Sona Live</span>
+        <span class="pm-step-pill active" data-pm-step="0"><span class="pm-step-dot"></span>1. Content Scan</span>
+        <span class="pm-step-pill" data-pm-step="1"><span class="pm-step-dot"></span>2. Deep Research &amp; Traps</span>
+        <span class="pm-step-pill" data-pm-step="2"><span class="pm-step-dot"></span>3. Guru &amp; Sona Live</span>
       </div>
     </div>
 
@@ -29582,6 +29827,8 @@ INTERNAL TEACHING PHILOSOPHY & NATURAL CONVERSATION RULES (SILENT LOGIC ONLY —
   }
 
   function setUiState(mode) {
+    if (mode === 'connecting') startLoaderAnimations();
+    else { stopLoaderAnimations(); pmLoaderStartedAt = 0; }
     if (stateReady) stateReady.classList.toggle('hidden', mode !== 'ready');
     if (stateConnecting) stateConnecting.classList.toggle('hidden', mode !== 'connecting');
     if (stateError) stateError.classList.toggle('hidden', mode !== 'error');
@@ -29703,32 +29950,80 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       });
     }
 
-    const rawResp = await window.__titanBatchApi.callText(parts, sysPrompt, [], { temperature: 0.25, maxOutputTokens: 12288, thinkingLevel: 'high' });
-    let txt = String(rawResp || '').trim();
-    const fenced = txt.match(/```(?:json)?\s*([\s\S]*?)```/i);
-    if (fenced) txt = fenced[1].trim();
-    const firstBrace = txt.indexOf('{');
-    const lastBrace = txt.lastIndexOf('}');
-    if (firstBrace !== -1 && lastBrace > firstBrace) txt = txt.slice(firstBrace, lastBrace + 1);
-    let parsed = null;
-    try {
-      parsed = JSON.parse(txt);
-    } catch (_) {
-      // Truncation recovery: salvage all complete item objects if response hit token ceiling
-      const itemsIdx = txt.indexOf('"items"');
-      const arrStart = itemsIdx >= 0 ? txt.indexOf('[', itemsIdx) : -1;
+    function parseBlueprintRobust(rawText) {
+      let txt = String(rawText || '').trim();
+      const fenced = txt.match(/```(?:json)?\s*([\s\S]*?)```/i);
+      if (fenced) txt = fenced[1].trim();
+      const firstBrace = txt.indexOf('{');
+      const lastBrace = txt.lastIndexOf('}');
+      if (firstBrace !== -1 && lastBrace > firstBrace) txt = txt.slice(firstBrace, lastBrace + 1);
+      const cleaned = txt
+        .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, ' ')
+        .replace(/,\s*([}\]])/g, '$1');
+      try {
+        const p = JSON.parse(cleaned);
+        if (p && Array.isArray(p.items) && p.items.length) return p;
+      } catch (_) {}
+      const itemsIdx = cleaned.indexOf('"items"');
+      const arrStart = itemsIdx >= 0 ? cleaned.indexOf('[', itemsIdx) : cleaned.indexOf('[');
       if (arrStart >= 0) {
-        let cut = txt.lastIndexOf('}');
+        let cut = cleaned.lastIndexOf('}');
         while (cut > arrStart) {
           try {
-            parsed = JSON.parse(txt.slice(0, cut + 1) + ']}');
-            if (parsed && Array.isArray(parsed.items) && parsed.items.length) break;
+            const cand = JSON.parse(cleaned.slice(0, cut + 1).replace(/,\s*$/, '') + ']}');
+            if (cand && Array.isArray(cand.items) && cand.items.length) return cand;
           } catch (__) {}
-          cut = txt.lastIndexOf('}', cut - 1);
+          cut = cleaned.lastIndexOf('}', cut - 1);
+        }
+        const salvaged = [];
+        let depth = 0, start = -1, inStr = false, escCh = false;
+        for (let i = arrStart + 1; i < cleaned.length; i++) {
+          const ch = cleaned[i];
+          if (escCh) { escCh = false; continue; }
+          if (ch === '\\' && inStr) { escCh = true; continue; }
+          if (ch === '"') { inStr = !inStr; continue; }
+          if (inStr) continue;
+          if (ch === '{') { if (depth === 0) start = i; depth++; }
+          else if (ch === '}') {
+            depth--;
+            if (depth === 0 && start !== -1) {
+              try {
+                const obj = JSON.parse(cleaned.slice(start, i + 1).replace(/,\s*([}\]])/g, '$1'));
+                if (obj && (obj.topic || obj.ans || obj.qText)) salvaged.push(obj);
+              } catch (__) {}
+              start = -1;
+            }
+          }
+        }
+        if (salvaged.length) {
+          const tMatch = cleaned.match(/"episodeTitle"\s*:\s*"([^"]+)"/);
+          return { episodeTitle: tMatch ? tMatch[1] : (meta.topicTitle || meta.docName || 'Deep-Dive Mehfil'), items: salvaged };
         }
       }
-      if (!parsed) throw new Error('BLUEPRINT_JSON_PARSE_FAILED');
+      return null;
     }
+
+    let parsed = null;
+    const attemptsCfg = [
+      { temperature: 0.25, maxOutputTokens: 12288, thinkingLevel: 'high' },
+      { temperature: 0.3, maxOutputTokens: 8192, thinkingLevel: 'medium' }
+    ];
+    let lastErr = null;
+    for (let att = 0; att < attemptsCfg.length && !parsed; att++) {
+      try {
+        if (att > 0) {
+          const tkEl = document.getElementById('pm-loader-ticker');
+          if (tkEl) tkEl.textContent = '↻ Smart Retry — Deep Blueprint को stabilize किया जा रहा है...';
+          await new Promise(r => setTimeout(r, 1200));
+        }
+        const rawResp = await window.__titanBatchApi.callText(parts, sysPrompt, [], attemptsCfg[att]);
+        parsed = parseBlueprintRobust(rawResp);
+        if (!parsed) throw new Error('BLUEPRINT_JSON_PARSE_FAILED');
+      } catch (err) {
+        lastErr = err;
+      }
+    }
+    if (!parsed) throw (lastErr || new Error('BLUEPRINT_JSON_PARSE_FAILED'));
     const rawItems = Array.isArray(parsed.items) ? parsed.items : [];
     const items = rawItems.slice(0, 24).map((it, idx) => ({
       idx,
@@ -29891,12 +30186,94 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     if (continuityWatchdog) { clearTimeout(continuityWatchdog); continuityWatchdog = null; }
   }
 
+  let pmLoaderTimer = null;
+  let pmLoaderTickerTimer = null;
+  let pmLoaderStartedAt = 0;
+  let pmLoaderPct = 8;
+  let pmLoaderStepNow = 0;
+  let pmAutoReconnectAttempts = 0;
+
+  const PM_TICKER_LINES = {
+    0: [
+      '🔍 Content structure और key concepts scan हो रहे हैं...',
+      '📑 Important headings, formulas और clauses map हो रहे हैं...'
+    ],
+    1: [
+      '🧠 Deep Research चल रही है — zero-omission checkpoints बन रहे हैं...',
+      '⚡ High-yield exam traps और sister confusions निकाले जा रहे हैं...',
+      '🎬 Everyday Indian analogies और desi memory hooks जुड़ रहे हैं...',
+      '🎙️ Guru & Sona का natural fireside Mehfil script सेट हो रहा है...'
+    ],
+    2: [
+      '🎧 Dual-AI Audio Studio से Guru और Sona जुड़ रहे हैं...',
+      '✨ Voice calibration और warm fireside audio ready हो रहा है...'
+    ]
+  };
+
+  function paintLoaderMeter() {
+    const fillEl = document.getElementById('pm-loader-meter-fill');
+    const pctEl = document.getElementById('pm-loader-pct');
+    const timEl = document.getElementById('pm-loader-timer');
+    if (fillEl) fillEl.style.width = `${Math.min(99, Math.round(pmLoaderPct))}%`;
+    if (pctEl) pctEl.textContent = `${Math.min(99, Math.round(pmLoaderPct))}%`;
+    if (timEl && pmLoaderStartedAt) {
+      const sec = Math.max(0, Math.floor((Date.now() - pmLoaderStartedAt) / 1000));
+      timEl.textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+    }
+  }
+
+  function stopLoaderAnimations() {
+    if (pmLoaderTimer) { clearInterval(pmLoaderTimer); pmLoaderTimer = null; }
+    if (pmLoaderTickerTimer) { clearInterval(pmLoaderTickerTimer); pmLoaderTickerTimer = null; }
+  }
+
+  function startLoaderAnimations() {
+    const keepClock = Boolean(pmLoaderStartedAt);
+    stopLoaderAnimations();
+    if (!keepClock) {
+      pmLoaderStartedAt = Date.now();
+      pmLoaderPct = pmLoaderStepNow === 2 ? 84 : (pmLoaderStepNow === 1 ? 34 : 10);
+    } else {
+      const floor = pmLoaderStepNow === 2 ? 84 : (pmLoaderStepNow === 1 ? 34 : 10);
+      if (pmLoaderPct < floor) pmLoaderPct = floor;
+    }
+    let tickIdx = 0;
+    const updateTicker = () => {
+      const lines = PM_TICKER_LINES[pmLoaderStepNow] || PM_TICKER_LINES[1];
+      const tkEl = document.getElementById('pm-loader-ticker');
+      if (tkEl) {
+        tkEl.style.opacity = '0.35';
+        setTimeout(() => {
+          tkEl.textContent = lines[tickIdx % lines.length];
+          tkEl.style.opacity = '1';
+        }, 160);
+      }
+      tickIdx++;
+    };
+    updateTicker();
+    paintLoaderMeter();
+    pmLoaderTimer = setInterval(() => {
+      const cap = pmLoaderStepNow === 0 ? 32 : (pmLoaderStepNow === 1 ? 82 : 97);
+      const rem = Math.max(0.3, cap - pmLoaderPct);
+      pmLoaderPct = Math.min(cap, pmLoaderPct + Math.max(0.45, rem * 0.08));
+      paintLoaderMeter();
+    }, 350);
+    pmLoaderTickerTimer = setInterval(updateTicker, 2600);
+  }
+
   function setLoaderStep(stepIdx) {
+    pmLoaderStepNow = stepIdx;
+    const floor = stepIdx === 0 ? 10 : (stepIdx === 1 ? 36 : 85);
+    if (pmLoaderPct < floor) pmLoaderPct = floor;
     document.querySelectorAll('#pm-step-pills .pm-step-pill').forEach(el => {
       const idx = Number(el.getAttribute('data-pm-step'));
       el.classList.toggle('done', idx < stepIdx);
       el.classList.toggle('active', idx === stepIdx);
     });
+    const lines = PM_TICKER_LINES[stepIdx] || PM_TICKER_LINES[1];
+    const tkEl = document.getElementById('pm-loader-ticker');
+    if (tkEl) tkEl.textContent = lines[0];
+    paintLoaderMeter();
   }
 
   function hasNaturalWrapCue(text) {
@@ -30260,6 +30637,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   function teardownSessions() {
     sessionGen++;
     clearWatchdog();
+    stopLoaderAnimations();
     if (keepAliveTimer) { clearInterval(keepAliveTimer); keepAliveTimer = null; }
     stopMic();
     stopAllAudioPlayback();
@@ -30387,12 +30765,34 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         }
         if (didKickoff) {
           const saved = episodeMem ? episodeMem.coveredIndices.length : 0;
+          if (pmAutoReconnectAttempts < 1 && (!activeCtx || saved < activeCtx.count)) {
+            pmAutoReconnectAttempts++;
+            teardownSessions();
+            const rcGen = sessionGen;
+            setLoaderStep(2);
+            setUiState('connecting');
+            if (connectingMsg) connectingMsg.textContent = 'Audio link refresh हो रहा है — Guru & Sona वहीं से आगे बढ़ेंगे...';
+            if (typeof showToast === 'function') showToast('↻ Audio link refresh हो रहा है — Mehfil वहीं से continue होगी...');
+            setTimeout(() => {
+              if (rcGen !== sessionGen || !modal.classList.contains('open')) return;
+              connectDualLiveSessions(0, true);
+            }, 900);
+            return;
+          }
           teardownSessions();
           if (errorTitle) errorTitle.textContent = 'Session Limit Reached · Progress Saved';
           if (errorDesc) errorDesc.textContent = saved > 0
             ? `${saved}/${activeCtx.count} Concepts का Context सुरक्षित है। Reconnect दबाते ही Session वहीं से आगे बढ़ेगा।`
             : 'दोबारा जुड़ने के लिए Reconnect दबाएँ।';
           if (btnRetryLabel) btnRetryLabel.textContent = saved > 0 ? `Reconnect & Continue (#${saved + 1})` : 'Reconnect & Continue';
+          if (btnErrRestart) btnErrRestart.classList.toggle('hidden', saved === 0);
+          setUiState('error');
+        } else {
+          const saved = episodeMem ? episodeMem.coveredIndices.length : 0;
+          teardownSessions();
+          if (errorTitle) errorTitle.textContent = 'Audio Studio से Connection नहीं हो पाया';
+          if (errorDesc) errorDesc.textContent = 'कृपया इंटरनेट या API Key जांचकर Reconnect दबाएँ।';
+          if (btnRetryLabel) btnRetryLabel.textContent = saved > 0 ? `Reconnect & Continue (#${saved + 1})` : 'Reconnect';
           if (btnErrRestart) btnErrRestart.classList.toggle('hidden', saved === 0);
           setUiState('error');
         }
@@ -30515,6 +30915,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   if (btnClose) btnClose.addEventListener('click', closePodcastMehfil);
 
   async function launchCurrentUniverseMehfil(forceFreshResearch) {
+    pmAutoReconnectAttempts = 0;
     if (currentUniverseMode === 'pyq') {
       connectDualLiveSessions(0, false);
       return;
@@ -30537,15 +30938,24 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       const subjCtx = activeSubjBtn ? activeSubjBtn.getAttribute('data-subj') : 'Competitive Exams';
       const key = 'topic_' + rawTopic.toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 48);
       if (forceFreshResearch && typeof safeRemoveStorage === 'function') safeRemoveStorage(MEM_PREFIX + 'bp_v2::' + key);
+      teardownSessions();
+      const launchGen = sessionGen;
+      setLoaderStep(0);
       setUiState('connecting');
-      setLoaderStep(1);
+      setTimeout(() => {
+        if (launchGen === sessionGen && pmLoaderStepNow === 0 && stateConnecting && !stateConnecting.classList.contains('hidden')) {
+          setLoaderStep(1);
+        }
+      }, 750);
       if (connectingMsg) connectingMsg.textContent = `"${rawTopic}" पर Deep Research & Episode Blueprint तैयार हो रहा है...`;
       try {
         customEpisodeCtx = await synthesizeBlueprintCtx('topic', {
           key, topicTitle: rawTopic, subjectContext: subjCtx, scopeLabel: 'Custom Deep-Dive'
         });
+        if (launchGen !== sessionGen || !modal.classList.contains('open')) return;
         connectDualLiveSessions(0, false);
       } catch (e) {
+        if (launchGen !== sessionGen || !modal.classList.contains('open')) return;
         if (errorTitle) errorTitle.textContent = 'Deep Research पूरा नहीं हो पाया';
         if (errorDesc) errorDesc.textContent = 'कृपया इंटरनेट या API Key जांचकर दोबारा कोशिश करें।';
         setUiState('error');
@@ -30556,9 +30966,15 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     if (currentUniverseMode === 'doc' && customDocData) {
       const key = 'doc_' + (customDocData.docName + '_p' + customDocData.pageNum + '_' + customDocData.mode).toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 52);
       if (forceFreshResearch && typeof safeRemoveStorage === 'function') safeRemoveStorage(MEM_PREFIX + 'bp_v2::' + key);
-      setUiState('connecting');
+      teardownSessions();
+      const launchGen = sessionGen;
       setLoaderStep(0);
-      setTimeout(() => setLoaderStep(1), 900);
+      setUiState('connecting');
+      setTimeout(() => {
+        if (launchGen === sessionGen && pmLoaderStepNow === 0 && stateConnecting && !stateConnecting.classList.contains('hidden')) {
+          setLoaderStep(1);
+        }
+      }, 900);
       if (connectingMsg) connectingMsg.textContent = `Page ${customDocData.pageNum} (${customDocData.mode === 'pointer' ? 'Pointer Area' : 'Full Page'}) का Deep Analysis चल रहा है...`;
       try {
         customEpisodeCtx = await synthesizeBlueprintCtx('doc', {
@@ -30569,8 +30985,10 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
           imgB64: customDocData.imgB64,
           scopeLabel: `Page ${customDocData.pageNum} · ${customDocData.mode === 'pointer' ? 'Pointer Area' : 'Entire Page'}`
         });
+        if (launchGen !== sessionGen || !modal.classList.contains('open')) return;
         connectDualLiveSessions(0, false);
       } catch (e) {
+        if (launchGen !== sessionGen || !modal.classList.contains('open')) return;
         if (errorTitle) errorTitle.textContent = 'Page Analysis पूरा नहीं हो पाया';
         if (errorDesc) errorDesc.textContent = 'कृपया इंटरनेट या API Key जांचकर दोबारा कोशिश करें।';
         setUiState('error');
@@ -30586,13 +31004,17 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   if (btnRestartFresh) btnRestartFresh.addEventListener('click', restartBatchEpisodeFresh);
   if (btnErrRestart) btnErrRestart.addEventListener('click', restartBatchEpisodeFresh);
   if (btnRetry) btnRetry.addEventListener('click', () => {
+    pmAutoReconnectAttempts = 0;
     if (currentUniverseMode !== 'pyq' && !customEpisodeCtx) {
       launchCurrentUniverseMehfil(false);
     } else {
       connectDualLiveSessions(0, true);
     }
   });
-  if (btnLiveReconnect) btnLiveReconnect.addEventListener('click', () => connectDualLiveSessions(0, true));
+  if (btnLiveReconnect) btnLiveReconnect.addEventListener('click', () => {
+    pmAutoReconnectAttempts = 0;
+    connectDualLiveSessions(0, true);
+  });
 
   if (btnSetKey) btnSetKey.addEventListener('click', () => {
     closePodcastMehfil();
