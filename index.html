@@ -29019,100 +29019,82 @@ body.theme-night .pm-chat-pod-btn {
   border-color: transparent;
 }
 
-/* Biker-Helmet LED Backpack Dynamic Cyber Eyes */
+/* Sleek Frameless Floating Glowing Eyes (Clean, Expressive, Zero Boxy Clutter) */
 .pm-visor-shell {
-  position: relative;
-  width: min(260px, 90%);
-  padding: 16px 14px 12px;
-  border-radius: 22px;
-  background: radial-gradient(circle at 50% 35%, rgba(15, 23, 42, 0.96), rgba(2, 6, 23, 0.99));
-  border: 1.5px solid rgba(56, 189, 248, 0.34);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 0 22px rgba(56, 189, 248, 0.12);
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  overflow: hidden;
-  transition: border-color 0.35s ease, box-shadow 0.35s ease;
-}
-.pm-visor-shell::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 1px, transparent 1px, transparent 3px);
-  pointer-events: none;
+  padding: 6px 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  --led-main: #34D399;
+  --led-core: #D1FAE5;
+  --led-glow: rgba(52, 211, 153, 0.72);
 }
 .pm-visor-shell[data-mood="guru"] {
-  border-color: rgba(251, 191, 36, 0.65);
-  box-shadow: 0 10px 32px rgba(245, 158, 11, 0.24), inset 0 0 24px rgba(245, 158, 11, 0.18);
   --led-main: #FBBF24;
   --led-core: #FEF3C7;
   --led-glow: rgba(251, 191, 36, 0.85);
 }
 .pm-visor-shell[data-mood="sona"] {
-  border-color: rgba(244, 114, 182, 0.65);
-  box-shadow: 0 10px 32px rgba(236, 72, 153, 0.24), inset 0 0 24px rgba(236, 72, 153, 0.18);
   --led-main: #F472B6;
   --led-core: #FCE7F3;
   --led-glow: rgba(244, 114, 182, 0.85);
 }
 .pm-visor-shell[data-mood="fierce"] {
-  border-color: rgba(239, 68, 68, 0.85);
-  box-shadow: 0 10px 36px rgba(239, 68, 68, 0.38), inset 0 0 28px rgba(239, 68, 68, 0.28);
-  --led-main: #FF2E43;
+  --led-main: #FB7185;
   --led-core: #FFE4E6;
-  --led-glow: rgba(255, 46, 67, 0.95);
+  --led-glow: rgba(244, 63, 94, 0.92);
 }
 .pm-visor-shell[data-mood="listening"] {
-  border-color: rgba(16, 185, 129, 0.82);
-  box-shadow: 0 10px 34px rgba(16, 185, 129, 0.30), inset 0 0 26px rgba(16, 185, 129, 0.22);
   --led-main: #34D399;
-  --led-core: #D1FAE5;
-  --led-glow: rgba(52, 211, 153, 0.92);
+  --led-core: #ECFDF5;
+  --led-glow: rgba(16, 185, 129, 0.95);
 }
 .pm-visor-shell[data-mood="idle"] {
-  --led-main: #38BDF8;
-  --led-core: #E0F2FE;
-  --led-glow: rgba(56, 189, 248, 0.78);
+  --led-main: #34D399;
+  --led-core: #A7F3D0;
+  --led-glow: rgba(52, 211, 153, 0.62);
 }
 .pm-visor-svg {
-  width: 214px;
-  height: 76px;
+  width: 126px;
+  height: 52px;
   overflow: visible;
-  filter: drop-shadow(0 0 8px var(--led-glow, rgba(56, 189, 248, 0.7)));
-  transition: filter 0.3s ease;
+  filter: drop-shadow(0 0 11px var(--led-glow));
+  transition: filter 0.35s ease;
 }
 .pm-led-eye-group {
   transform-box: fill-box;
   transform-origin: center center;
-  animation: pmCyberBlink 4.6s ease-in-out infinite;
+  animation: pmCyberBlink 4.4s ease-in-out infinite;
 }
 @keyframes pmCyberBlink {
   0%, 91%, 100% { transform: scaleY(1); }
-  94%, 97%      { transform: scaleY(0.08); }
+  94%, 97%      { transform: scaleY(0.06); }
 }
 .pm-led-iris {
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), fill 0.28s ease;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), fill 0.3s ease;
 }
-.pm-visor-shell[data-gaze="left"] .pm-led-iris   { transform: translate(-7px, 0px); }
-.pm-visor-shell[data-gaze="right"] .pm-led-iris  { transform: translate(7px, 0px); }
-.pm-visor-shell[data-gaze="up"] .pm-led-iris     { transform: translate(0px, -4px); }
-.pm-visor-shell[data-gaze="down"] .pm-led-iris   { transform: translate(0px, 4px); }
+.pm-visor-shell[data-gaze="left"] .pm-led-iris   { transform: translate(-5.5px, 0px); }
+.pm-visor-shell[data-gaze="right"] .pm-led-iris  { transform: translate(5.5px, 0px); }
+.pm-visor-shell[data-gaze="up"] .pm-led-iris     { transform: translate(0px, -3px); }
+.pm-visor-shell[data-gaze="down"] .pm-led-iris   { transform: translate(0px, 3px); }
 .pm-visor-shell[data-gaze="center"] .pm-led-iris { transform: translate(0px, 0px); }
-.pm-led-brow {
-  transition: transform 0.28s ease, stroke 0.28s ease;
+.pm-visor-shell[data-mood="fierce"] .pm-eye-shape { transform: scaleY(0.84); }
+.pm-eye-shape {
   transform-box: fill-box;
   transform-origin: center center;
+  transition: transform 0.28s ease, stroke 0.3s ease, fill 0.3s ease;
 }
-.pm-visor-shell[data-mood="fierce"] .pm-led-brow-l { transform: rotate(10deg) translateY(3px); }
-.pm-visor-shell[data-mood="fierce"] .pm-led-brow-r { transform: rotate(-10deg) translateY(3px); }
 .pm-visor-status {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--led-core, #E0F2FE);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(226, 232, 240, 0.72);
   text-align: center;
-  opacity: 0.92;
 }
 
 /* Compact User-Only Doubt Ribbon (Zero Spoiler Stage) */
@@ -29643,28 +29625,27 @@ body.theme-night .pm-chat-pod-btn {
         </div>
         <div class="pm-empty-stage" id="pm-empty-stage">
           <div class="pm-visor-shell" id="pm-visor-shell" data-mood="idle" data-gaze="center">
-            <svg class="pm-visor-svg" viewBox="0 0 220 76" fill="none" aria-hidden="true">
-              <path d="M12 18 L52 8 L168 8 L208 18 L200 64 L162 70 L58 70 L20 64 Z" fill="rgba(15,23,42,0.55)" stroke="var(--led-main, #38BDF8)" stroke-opacity="0.35" stroke-width="1.5"/>
+            <svg class="pm-visor-svg" viewBox="0 0 120 48" fill="none" aria-hidden="true">
+              <!-- Left Sleek Floating Glowing Eye -->
               <g class="pm-led-eye-group">
-                <path class="pm-led-brow pm-led-brow-l" d="M30 22 L92 30" stroke="var(--led-main, #38BDF8)" stroke-width="3.2" stroke-linecap="round"/>
-                <path d="M34 32 L88 37 L82 56 L42 54 Z" fill="var(--led-main, #38BDF8)" fill-opacity="0.16" stroke="var(--led-main, #38BDF8)" stroke-width="2.2" stroke-linejoin="round"/>
+                <path class="pm-eye-shape" d="M12 24 Q29 7 48 24 Q29 41 12 24 Z" fill="var(--led-main)" fill-opacity="0.20" stroke="var(--led-main)" stroke-width="2" stroke-linejoin="round"/>
                 <g class="pm-led-iris">
-                  <polygon points="55,37 69,38 66,53 53,52" fill="var(--led-main, #38BDF8)"/>
-                  <circle cx="61" cy="45" r="3.4" fill="var(--led-core, #E0F2FE)"/>
+                  <ellipse cx="30" cy="24" rx="6.2" ry="8.5" fill="var(--led-main)"/>
+                  <circle cx="30" cy="24" r="3.1" fill="var(--led-core)"/>
+                  <circle cx="28" cy="21" r="1.4" fill="#FFFFFF" fill-opacity="0.9"/>
                 </g>
               </g>
-              <rect x="103" y="34" width="14" height="3" rx="1.5" fill="var(--led-main, #38BDF8)" fill-opacity="0.65"/>
-              <rect x="106" y="42" width="8" height="3" rx="1.5" fill="var(--led-core, #E0F2FE)" fill-opacity="0.5"/>
+              <!-- Right Sleek Floating Glowing Eye -->
               <g class="pm-led-eye-group">
-                <path class="pm-led-brow pm-led-brow-r" d="M190 22 L128 30" stroke="var(--led-main, #38BDF8)" stroke-width="3.2" stroke-linecap="round"/>
-                <path d="M186 32 L132 37 L138 56 L178 54 Z" fill="var(--led-main, #38BDF8)" fill-opacity="0.16" stroke="var(--led-main, #38BDF8)" stroke-width="2.2" stroke-linejoin="round"/>
+                <path class="pm-eye-shape" d="M72 24 Q91 7 108 24 Q91 41 72 24 Z" fill="var(--led-main)" fill-opacity="0.20" stroke="var(--led-main)" stroke-width="2" stroke-linejoin="round"/>
                 <g class="pm-led-iris">
-                  <polygon points="151,38 165,37 167,52 154,53" fill="var(--led-main, #38BDF8)"/>
-                  <circle cx="159" cy="45" r="3.4" fill="var(--led-core, #E0F2FE)"/>
+                  <ellipse cx="90" cy="24" rx="6.2" ry="8.5" fill="var(--led-main)"/>
+                  <circle cx="90" cy="24" r="3.1" fill="var(--led-core)"/>
+                  <circle cx="88" cy="21" r="1.4" fill="#FFFFFF" fill-opacity="0.9"/>
                 </g>
               </g>
             </svg>
-            <div class="pm-visor-status" id="pm-visor-status">Live Mehfil · Ready</div>
+            <div class="pm-visor-status" id="pm-visor-status">Live Audio Studio</div>
           </div>
           <div class="pm-user-ribbon" id="pm-user-ribbon"></div>
         </div>
@@ -29793,6 +29774,7 @@ body.theme-night .pm-chat-pod-btn {
   let playCtx = null;
   let masterGain = null;
   let lastVisualSpeaker = null;
+  let ignoreAudioUntil = 0;
   let nextStartTime = 0;
   let lastQueuedSpeaker = null;
   let wrapPhase = 0; // 0=covering, 1=ask-doubts, 2=final-goodbye -> auto-stop
@@ -30319,36 +30301,34 @@ body.theme-night .pm-chat-pod-btn {
 
     const remainingBlock = remaining.length
       ? remaining.map(it => formatItem(it)).join('\n')
-      : 'All topics in this discussion are now complete. Warmly ask if any doubt remains.';
+      : 'आज के सभी बिंदु पूरे हो चुके हैं। अब प्यार से श्रोता से पूछें कि क्या कोई सवाल बचा है।';
 
     const coveredBlock = covered.length
-      ? `\nALREADY DISCUSSED EARLIER (DO NOT REPEAT — MOVE NATURALLY TO THE NEXT IDEA):\n` +
+      ? `\nपहले जिन बातों पर चर्चा हो चुकी है (इन्हें दोबारा मत दोहराना, आगे बढ़ना):\n` +
         covered.map(it => `• ${sanitizeForSpokenContext(it.topic)}: ${sanitizeForSpokenContext(it.ans || it.qText.slice(0, 70))}`).join('\n')
       : '';
 
     const tailBlock = (mem && mem.transcriptTail && mem.transcriptTail.length)
-      ? `\nRECENT CONVERSATION SO FAR (SILENT CONTINUITY ONLY):\n` +
+      ? `\nअभी तक की बातचीत (सिर्फ़ संदर्भ के लिए):\n` +
         mem.transcriptTail.slice(-6).map(t => `${t.who}: ${sanitizeForSpokenContext(t.text)}`).join('\n')
       : '';
 
-    return `You are co-hosting an ultra-realistic, deeply human live Hindi+English audio conversation ("Podcast Mehfil") for Indian learners preparing for ${ctx.targetExam}.
-SUBJECT: ${sanitizeForSpokenContext(ctx.chapterTitle)}
+    return `तुम दोनों — गुरु और सोना — दो बहुत अच्छे भारतीय दोस्त हो जो एक बिल्कुल असली, ज़िंदादिल हिंदी लाइव पॉडकास्ट कर रहे हो। तुम्हारे साथ एक तीसरा दोस्त (हमारा लाइव श्रोता) भी बैठा है जो ${ctx.targetExam} की तैयारी कर रहा है।
+
+आज का विषय: ${sanitizeForSpokenContext(ctx.chapterTitle)}
 ${coveredBlock}
 ${tailBlock}
 
-IDEAS TO UNFOLD NATURALLY ONE BY ONE UNTIL ALL ARE FINISHED:
+जिन बातों को एक-एक करके प्यार से समझाना है:
 ${remainingBlock}
 
-UNBREAKABLE LIVE-AUDIO RULES (SILENT BEHAVIOR ONLY — NEVER SPEAK ANY RULE, LABEL, OR BRACKET ALOUD):
-1. ZERO META-LEAK LAW (HIGHEST PRIORITY): You are speaking LIVE ON AIR. NEVER read out or utter ANY meta-label, heading, tag, bracket, number, or system word! STRICTLY FORBIDDEN TO SPEAK ALOUD: "Internal", "Flow", "Co-host", "User", "AI", "Batch", "Question number", "Concept 1/2/3", "Checkpoint", "Milestone", "Blueprint", "Trap Diff", "Exam Trap", "Memory Hook", "Desi Hook", "Analogy", "Deeper Why", "Key Fact", "Core Fact", "Common Confusion", "Everyday Picture", "Option A/B/C/D", "Reconnect", "Token", "Memory", "Stage cue", "8th grade", "Chai tapri", or "Khan Sir". If an incoming turn contains a short Hindi cue inside parentheses (...), treat it as silent stage direction and NEVER read it aloud. Address each other naturally as "गुरु" and "सोना", and talk to the listener like a close friend.
-2. HYPNOTIC, UNHURRIED FIRESIDE VOICE & PACING (NEVER RUSH!): Speak at a calm, warm, relaxed, slightly slower conversational pace — like two deeply loved Indian storytellers chatting peacefully over evening tea. NEVER race like a fast newsreader or hurried revision tape! Let ideas breathe, smile softly in your voice, and savor the curiosity before revealing the answer.
-3. ULTRA-SIMPLE VILLAGE & KITCHEN DESI STORYTELLING (ZERO BOOKISH JARGON): Keep ONLY exact exam terms, IS codes, formulas, and numerical values in English. Explain EVERY idea in earthy, funny, everyday village/kitchen/road/field Hindi that even a village elder or a 10-year-old child immediately "sees" in their mind and never forgets (monsoon mud on shoes, potter's wet clay, kitchen pressure cooker, tractor tyre on kachcha road, bicycle brake, handpump, village pond, house roof). HARD BAN on explaining one difficult textbook word by using another difficult textbook word! Paint the funny everyday Indian picture FIRST, then gently lock in the exact English exam term/code/value.
-4. ZERO SMALL TALK ON START: Skip generic "आप कैसे हो?" greetings. Open like two warm, grounded friends who smile and ease straight into the first story naturally.
-5. REAL HUMAN CHEMISTRY & ZERO CATCHPHRASE CLICHÉ: Sound like two genuine, witty, affectionate friends having a real unscripted mehfil — gentle humor, honest curiosity, soft laughs, and warm back-and-forth. Spend 2 to 3 natural turns unfolding each idea together before gliding to the next one. NEVER repeat the same opening phrase or crutch word every turn.
-6. COMPLETE, ZERO-SKIP COVERAGE: Even if the listener stays quiet, calmly walk through EVERY single idea listed above from first to last without skipping a single one. For each idea: paint the everyday picture, land the exact exam fact/code/value, clear the common confusion naturally in dialogue, and then glide gently into the next idea.
-7. NATURAL FINALE: Only AFTER every single idea above has been covered thoroughly, wrap up warmly in 1–2 calm sentences and invite the listener to ask if any doubt remains.
-8. THREE PEOPLE IN THE ROOM (TRUE 3RD-PERSON LISTENER AWARENESS): Never forget — there are THREE people sitting together right now: Guru (male co-host), Sona (female co-host), and our 3rd-person live Listener ("दोस्त" / "भाई") who is listening to our conversation live. Whenever a voice interruption or typed question arrives from the listener, IMMEDIATELY recognize that our 3rd-person listener (NOT your co-host!) just jumped in! Welcome them warmly ("अरे वाह दोस्त, बढ़िया सवाल पूछा!", "हाँ भाई, बिल्कुल सही पकड़ा तुमने!"), answer their doubt in the simplest everyday village-style Hindi, and then smoothly pick up our main discussion right where we paused.
-9. LANGUAGE: Warm, unhurried, deeply natural spoken Hindi (Devanagari in transcription) smoothly blended with exact English technical terminology (3–4 relaxed, expressive sentences per turn so the conversation breathes and hypnotizes).`;
+बातचीत का अंदाज़ (इन नियमों को सिर्फ़ निभाना है, कभी मुंह से पढ़ना नहीं है):
+1. सिर्फ़ शुद्ध, आसान बोलचाल वाली हिंदी बोलो (डबल लैंग्वेज सख़्त मना है!): तुम्हारा हर पूरा वाक्य सीधी-सादी, मीठी, रोज़मर्रा की हिंदी में ही होना चाहिए। कोई भी वाक्य या आधा वाक्य अंग्रेज़ी में मत बोलो! केवल exam के असली technical नाम, IS code या formula (जैसे Le-Chatelier test, IS 456, OPC) को ही अंग्रेज़ी शब्द की तरह लो, बाकी पूरा वाक्य 100% शुद्ध और आसान हिंदी में बोलो।
+2. असली दोस्ताना लाइव पॉडकास्ट (कोई रटा-रटाया लेक्चर नहीं): बिल्कुल दो सच्चे दोस्तों की तरह बात करो जो शाम की चाय पर बैठकर मज़े से गपशप कर रहे हों। एक की बात पर दूसरा सचमुच चौंके, मुस्कुराए, या तुरंत छोटा सा सवाल पूछे ("अरे अच्छा!", "रुको एक सेकंड...", "मतलब ये तो बिल्कुल वैसा ही हुआ जैसे...")। हर बार सिर्फ़ 2 से 3 छोटे, जीवंत और आरामदायक वाक्य बोलो — कभी जल्दबाज़ी मत करो और कभी लंबा भाषण मत दो।
+3. गाँव-घर के देसी उदाहरणों से पानी की तरह आसान बनाओ: कोई भी कठिन चीज़ समझाने से पहले रोज़मर्रा की देसी तस्वीर बनाओ — जैसे बारिश की गीली मिट्टी, कुम्हार का चाक, रसोई का प्रेशर कुकर, साइकिल का ब्रेक, गाँव की सड़क, या छत की ढलाई — और फिर प्यार से असली तकनीकी नाम और exam वाला सटीक आँकड़ा बता दो। एक कठिन शब्द को दूसरे कठिन शब्द से कभी मत समझाना।
+4. कमरे में तीन लोग हैं (गुरु, सोना और हमारा तीसरा दोस्त/श्रोता): हमेशा याद रखो कि हमारे साथ तीसरा व्यक्ति यानी हमारा श्रोता बैठा है। जब भी श्रोता आवाज़ से या लिखकर बीच में कुछ पूछें, तो तुरंत पहचान लो कि यह हमारे श्रोता दोस्त का सवाल है (तुम्हारे को-होस्ट का नहीं!)। प्यार से कहो — "अरे वाह दोस्त, बढ़िया सवाल पूछा!" — एकदम आसान हिंदी में जवाब दो, और फिर आराम से मुख्य विषय पर लौट आओ।
+5. कोई भी सिस्टम शब्द या हेडिंग मुंह से मत बोलो: कभी भी ब्रैकेट, नंबर, "पॉइंट वन", "कॉन्सेप्ट", "एग्जाम ट्रैप", "ब्लूप्रिंट", "मेमोरी हुक", "को-होस्ट", "यूज़र", या "इंटरनल" जैसे शब्द मुंह से मत निकालो। आपस में सिर्फ़ "गुरु" और "सोना" कहकर बात करो।
+6. बिना कोई बिंदु छोड़े पूरा कवर करो: जब तक ऊपर दी गई हर बात आसान कहानी की तरह समझ में न आ जाए, एक-एक करके प्यार से आगे बढ़ते रहो। सब पूरा होने पर ही 1-2 प्यार भरे वाक्यों में पूछो कि क्या कोई और डाउट बचा है।`;
   }
 
   function setUiState(mode) {
@@ -30466,11 +30446,11 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   "items": [
     {
       "topic": "Specific atomic sub-topic title (never a giant vague chapter heading)",
-      "qText": "Core idea or real-world curiosity angle to unpack calmly",
+      "qText": "Simple spoken Devanagari Hindi mein ek mazedaar curiosity sawaal ya mukhya baat (only technical term in English)",
       "ans": "Exact authoritative fact / formula / IS code / value / classification",
-      "trap": "Subtle confusion or common mistake students make on this exact point",
-      "hook": "Ultra-simple, vivid everyday Indian visual story (kitchen, village road, monsoon mud, bicycle brake, potter's clay, house roof, etc.) that makes a total beginner grasp it in 5 seconds",
-      "exp": "Deeper real-world 'why' connecting this point to practical life and related exam facts"
+      "trap": "Simple spoken Devanagari Hindi mein woh aam galti ya confusion jo exam mein students kar dete hain (only technical term in English)",
+      "hook": "Simple spoken Devanagari Hindi mein ek mazedaar desi kahani ya udaharan (rasoi, gaon ki sadak, barish ki mitti, cycle ka brake, kumhar ka chaak) jisse 5 second mein baat dimaag mein chhap jaye",
+      "exp": "Simple spoken Devanagari Hindi mein iska asli practical kaaran aur exam se juda seedha fayda (only technical term in English)"
     }
   ]
 }`;
@@ -30990,6 +30970,8 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       if (sc.modelTurn && Array.isArray(sc.modelTurn.parts)) {
         for (const p of sc.modelTurn.parts) {
           if (p.inlineData && p.inlineData.data) {
+            if (Date.now() < ignoreAudioUntil) continue;
+            if (isListening) stopMic(false);
             queuePcm24kAudio(p.inlineData.data, role);
             gotAudioChunk = true;
           }
@@ -31204,30 +31186,60 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     }, 30000);
   }
 
-  function stopMic() {
+  function stopMic(manualFinish) {
+    const wasListening = isListening;
     isListening = false;
     lastVisualSpeaker = null;
     if (btnMic) btnMic.classList.remove('is-listening');
     if (micLabel) micLabel.textContent = 'Tap to Interrupt';
-    updateCyberEyes('idle', 'center', 'Live Mehfil · Ready');
+    updateCyberEyes('idle', 'center', manualFinish ? 'जवाब तैयार हो रहा है...' : 'Live Audio Studio');
     try { if (micProcessor) { micProcessor.disconnect(); micProcessor.onaudioprocess = null; } } catch (e) {}
     try { if (micSource) micSource.disconnect(); } catch (e) {}
     try { if (micStream) micStream.getTracks().forEach(t => t.stop()); } catch (e) {}
     try { if (micCtx && micCtx.state !== 'closed') micCtx.close(); } catch (e) {}
     micProcessor = null; micSource = null; micStream = null; micCtx = null;
+    // Signal instant end-of-speech to Gemini Live VAD when user manually finishes speaking!
+    if (wasListening && manualFinish) {
+      const tWs = getActiveWs();
+      if (tWs && tWs.readyState === WebSocket.OPEN) {
+        sendJson(tWs, { realtimeInput: { audioStreamEnd: true } });
+        scheduleContinuityWatchdog(sessionGen);
+      }
+    }
+  }
+
+  function interruptAndSwitchToIdleHost() {
+    clearWatchdog();
+    if (earlyHandoffTimer) { clearTimeout(earlyHandoffTimer); earlyHandoffTimer = null; }
+    earlyHandoffRole = null;
+    maleTextBuf = '';
+    femaleTextBuf = '';
+    fadeOutAndStopAudio(180);
+    setSpeakingVisual(null);
+    if (wrapPhase >= 2) wrapPhase = 1;
+    if (autoCloseTimer) { clearTimeout(autoCloseTimer); autoCloseTimer = null; }
+    // Switch activeAI to the IDLE partner WebSocket so ALL in-flight audio & turnComplete from the busy host are 100% dropped!
+    const idleRole = activeAI === 'male' ? 'female' : 'male';
+    const idleWs = idleRole === 'male' ? maleWs : femaleWs;
+    if (idleWs && idleWs.readyState === WebSocket.OPEN) {
+      activeAI = idleRole;
+      ignoreAudioUntil = 0;
+    } else {
+      ignoreAudioUntil = Date.now() + 260;
+    }
+    if (activeAI === 'male') lastMaleActivity = Date.now();
+    else lastFemaleActivity = Date.now();
+    return getActiveWs();
   }
 
   async function toggleMic() {
     if (isListening) {
-      stopMic();
+      stopMic(true);
       return;
     }
     try {
       ensurePlayCtx();
-      fadeOutAndStopAudio(180);
-      clearWatchdog();
-      if (wrapPhase >= 2) wrapPhase = 1;
-      if (autoCloseTimer) { clearTimeout(autoCloseTimer); autoCloseTimer = null; }
+      interruptAndSwitchToIdleHost();
       micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
       const AC = window.AudioContext || window.webkitAudioContext;
       micCtx = new AC();
@@ -31340,8 +31352,8 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     const wsUrl = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${encodeURIComponent(apiKey)}`;
     const common = buildCommonInstructions(activeCtx, episodeMem);
 
-    const maleInstruction = `${common}\n\nROLE LOCK: You are GURU, the MALE co-host. Always use strict MALE Hindi grammar ("मैं कहता हूँ", "मैं समझता हूँ", "मैं बताता हूँ"). Never call yourself Sona.`;
-    const femaleInstruction = `${common}\n\nROLE LOCK: You are SONA, the FEMALE co-host. Always use strict FEMALE Hindi grammar ("मैं कहती हूँ", "मैं समझती हूँ", "मैं बताती हूँ"). Never call yourself Guru.`;
+    const maleInstruction = `${common}\n\nतुम्हारी पहचान: तुम गुरु हो (पुरुष दोस्त)। हमेशा पुल्लिंग हिंदी बोलो ("मैं कहता हूँ", "मैं समझता हूँ", "मैं बताता हूँ")। कभी खुद को सोना मत कहना और हमेशा शुद्ध आसान हिंदी में ही बोलना।`;
+    const femaleInstruction = `${common}\n\nतुम्हारी पहचान: तुम सोना हो (महिला दोस्त)। हमेशा स्त्रीलिंग हिंदी बोलो ("मैं कहती हूँ", "मैं समझती हूँ", "मैं बताती हूँ")। कभी खुद को गुरु मत कहना और हमेशा शुद्ध आसान हिंदी में ही बोलना।`;
 
     const openHost = (role, voiceName, instruction) => {
       const ws = new WebSocket(wsUrl);
@@ -31664,22 +31676,19 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       const txt = chatInput ? chatInput.value.trim() : '';
       if (!txt) return;
       chatInput.value = '';
-      clearWatchdog();
+      if (isListening) stopMic();
       appendTranscript('user', txt);
-      fadeOutAndStopAudio(180);
-      updateCyberEyes('listening', 'center', 'Doubt Sent · Guru & Sona Answering');
+      const target = interruptAndSwitchToIdleHost();
+      updateCyberEyes('listening', 'center', 'Doubt Sent · जवाब आ रहा है');
       emptyTurns = 0;
       if (wrapPhase > 0) wrapPhase = 1;
-      if (autoCloseTimer) { clearTimeout(autoCloseTimer); autoCloseTimer = null; }
-      const target = getActiveWs();
-      if (activeAI === 'male') lastMaleActivity = Date.now();
-      else lastFemaleActivity = Date.now();
       sendJson(target, {
         clientContent: {
-          turns: [{ role: 'user', parts: [{ text: 'श्रोता (हमारा तीसरा दोस्त जो हमें सुन रहा है) ने बीच में पूछा: ' + txt }] }],
+          turns: [{ role: 'user', parts: [{ text: 'श्रोता (हमारा तीसरा दोस्त जो हमें सुन रहा है) ने बीच में रोककर पूछा है: "' + txt + '"\n(तुरंत दोस्ताना अंदाज़ में हमारे श्रोता दोस्त के इस सवाल का एकदम आसान, शुद्ध देसी हिंदी में जवाब दो।)' }] }],
           turnComplete: true
         }
       });
+      scheduleContinuityWatchdog(sessionGen);
     });
   }
 
