@@ -26825,35 +26825,81 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
   }
 
   function parseJsonRobust(raw, wantArray) {
-    let txt = String(raw || '').replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+    let txt = String(raw || '').trim();
+    const fenced = txt.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    if (fenced) txt = fenced[1].trim();
+    else txt = txt.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+
+    function cleanBasicJson(s) {
+      return String(s || '')
+        .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, ' ')
+        .replace(/,\s*([}\]])/g, '$1');
+    }
+
+    function healJsonStr(s) {
+      return cleanBasicJson(s)
+        // Heal ONLY single unescaped LaTeX backslashes (never double already-escaped \\text / \\frac!)
+        .replace(/(?<!\\)\\(?!["\\\/bfnrtu])/g, '\\\\')
+        .replace(/(?<!\\)\\(text|frac|sqrt|times|tau|theta|beta|bar|begin|nu|neq|nabla|rho|right|rightarrow|footnotesize)\b/g, '\\\\$1');
+    }
+
+    function tryParse(s) {
+      if (!s) return null;
+      try { return JSON.parse(s); } catch (_) {}
+      try { return JSON.parse(cleanBasicJson(s)); } catch (_) {}
+      try { return JSON.parse(healJsonStr(s)); } catch (_) {}
+      return null;
+    }
+
     const openCh = wantArray ? '[' : '{';
     const closeCh = wantArray ? ']' : '}';
     const re = wantArray ? /\[[\s\S]*\]/ : /\{[\s\S]*\}/;
     const m = txt.match(re);
     if (m) {
-      try { return JSON.parse(m[0]); } catch (_) {}
-    }
-    if (wantArray) {
-      const si = txt.indexOf('[');
-      const lo = txt.lastIndexOf('}');
-      if (si >= 0 && lo > si) {
-        try { return JSON.parse(txt.slice(si, lo + 1) + ']'); } catch (_) {}
-      }
+      const p = tryParse(m[0]);
+      if (p) return p;
     }
     const si = txt.indexOf(openCh);
     const ei = txt.lastIndexOf(closeCh);
     if (si >= 0 && ei > si) {
-      try { return JSON.parse(txt.slice(si, ei + 1)); } catch (_) {}
+      const p = tryParse(txt.slice(si, ei + 1));
+      if (p) return p;
+    }
+    if (wantArray && si >= 0) {
+      const lo = txt.lastIndexOf('}');
+      if (lo > si) {
+        const p = tryParse(txt.slice(si, lo + 1).replace(/,\s*$/, '') + ']');
+        if (Array.isArray(p) && p.length) return p;
+      }
+      // Balanced-brace per-object salvage so 1 malformed MCQ never kills the whole topic!
+      const healed = healJsonStr(txt.slice(si));
+      const salvaged = [];
+      let depth = 0, start = -1, inStr = false, escCh = false;
+      for (let i = 0; i < healed.length; i++) {
+        const ch = healed[i];
+        if (escCh) { escCh = false; continue; }
+        if (ch === '\\' && inStr) { escCh = true; continue; }
+        if (ch === '"') { inStr = !inStr; continue; }
+        if (inStr) continue;
+        if (ch === '{') { if (depth === 0) start = i; depth++; }
+        else if (ch === '}') {
+          depth--;
+          if (depth === 0 && start !== -1) {
+            const obj = tryParse(healed.slice(start, i + 1));
+            if (obj && typeof obj === 'object' && (obj.en || obj.hi || obj.id != null)) salvaged.push(obj);
+            start = -1;
+          }
+        }
+      }
+      if (salvaged.length) return salvaged;
     }
     if (!wantArray && si >= 0 && txt.indexOf('"chapters"') >= 0) {
       let cut = txt.lastIndexOf('}');
       while (cut > si) {
         const sub = txt.slice(si, cut + 1);
         for (const suffix of [']}]}', ']}', '}]}']) {
-          try {
-            const obj = JSON.parse(sub + suffix);
-            if (obj && Array.isArray(obj.chapters) && obj.chapters.length) return obj;
-          } catch (_) {}
+          const obj = tryParse(sub + suffix);
+          if (obj && Array.isArray(obj.chapters) && obj.chapters.length) return obj;
         }
         cut = txt.lastIndexOf('}', cut - 1);
       }
@@ -27389,14 +27435,27 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
   }
 ]`;
 
-      const rawQs = await api.callText(
-        [{ text: sprintPrompt }],
-        'Return ONLY a valid RFC 8259 JSON array of 10-12 Stage-1 PYQ objects (topic, exam, en, hi, opts, ans) with double-escaped LaTeX. Zero markdown fences, zero prose.',
-        null,
-        { maxOutputTokens: 8192, temperature: 0.35, thinkingLevel: 'medium' }
-      );
-      const arr = parseJsonRobust(rawQs, true);
-      if (!Array.isArray(arr) || !arr.length) throw new Error('Empty topic result');
+      let arr = null;
+      let mineErr = null;
+      const mineCfgs = [
+        { maxOutputTokens: 8192, temperature: 0.35, thinkingLevel: 'medium' },
+        { maxOutputTokens: 8192, temperature: 0.2, thinkingLevel: 'low' }
+      ];
+      for (let mAtt = 0; mAtt < mineCfgs.length && (!Array.isArray(arr) || !arr.length); mAtt++) {
+        try {
+          if (mAtt > 0) await new Promise(r => setTimeout(r, 900));
+          const rawQs = await api.callText(
+            [{ text: sprintPrompt }],
+            'Return ONLY a valid RFC 8259 JSON array of 10-12 Stage-1 PYQ objects (topic, exam, en, hi, opts, ans) with double-escaped LaTeX. Zero markdown fences, zero prose.',
+            null,
+            mineCfgs[mAtt]
+          );
+          arr = parseJsonRobust(rawQs, true);
+        } catch (e) {
+          mineErr = e;
+        }
+      }
+      if (!Array.isArray(arr) || !arr.length) throw (mineErr || new Error('Empty topic result'));
 
       const saved = await saveSprintQuestionsToVault(session, arr, `${chapter.title} · ${tp.title}`);
       tp.status = 'done';
@@ -29456,6 +29515,7 @@ body.theme-night .pm-chat-pod-btn {
   let wrapPhase = 0; // 0=covering, 1=ask-doubts, 2=final-goodbye -> auto-stop
   let autoCloseTimer = null;
   const activeSources = new Set();
+  const visualTimers = new Set();
 
   // Mic Input Engine (16kHz Int16 PCM)
   let isListening = false;
@@ -29475,6 +29535,8 @@ body.theme-night .pm-chat-pod-btn {
   }
 
   function stopAllAudioPlayback() {
+    visualTimers.forEach(t => clearTimeout(t));
+    visualTimers.clear();
     activeSources.forEach(src => {
       try { src.stop(); } catch (e) {}
       try { src.disconnect(); } catch (e) {}
@@ -29524,7 +29586,17 @@ body.theme-night .pm-chat-pod-btn {
       src.start(startAt);
       nextStartTime = startAt + audioBuf.duration;
       activeSources.add(src);
-      setSpeakingVisual(speaker);
+      const visGen = sessionGen;
+      const delayMs = Math.max(0, Math.round((startAt - now) * 1000));
+      if (delayMs <= 25) {
+        setSpeakingVisual(speaker);
+      } else {
+        const vt = setTimeout(() => {
+          visualTimers.delete(vt);
+          if (visGen === sessionGen && activeSources.has(src)) setSpeakingVisual(speaker);
+        }, delayMs);
+        visualTimers.add(vt);
+      }
       src.onended = () => {
         activeSources.delete(src);
         if (activeSources.size === 0) setSpeakingVisual(null);
@@ -29934,7 +30006,8 @@ UNBREAKABLE LIVE-AUDIO RULES (SILENT BEHAVIOR ONLY — NEVER SPEAK ANY RULE, LAB
             ans: sanitizeForSpokenContext(it.ans || ''),
             trap: sanitizeForSpokenContext(it.trap || ''),
             hook: sanitizeForSpokenContext(it.hook || ''),
-            exp: sanitizeForSpokenContext(it.exp || '')
+            exp: sanitizeForSpokenContext(it.exp || ''),
+            keywords: Array.isArray(it.keywords) ? it.keywords : extractKeywords((it.topic || '') + ' ' + (it.qText || '') + ' ' + (it.ans || '') + ' ' + (it.trap || ''))
           }));
           return parsed;
         }
@@ -30102,14 +30175,50 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     if (scopeBarEl) scopeBarEl.classList.toggle('hidden', currentUniverseMode !== 'pyq');
     if (topicBox) topicBox.classList.toggle('hidden', currentUniverseMode !== 'topic');
 
-    if (currentUniverseMode === 'topic') {
+    function syncTopicCacheControls() {
+      if (currentUniverseMode !== 'topic') return;
       const tVal = (topicInput && topicInput.value.trim()) || '';
-      if (contextSub) contextSub.textContent = 'Ask Guru · Custom Topic Deep-Dive';
       if (lobbyTitle) lobbyTitle.textContent = tVal || 'Topic Deep-Dive Mehfil';
-      if (lobbyMeta) lobbyMeta.textContent = 'AI Research + Live Dual-Host Studio';
-      if (resumeBanner) resumeBanner.classList.add('hidden');
-      if (btnStartLabel) btnStartLabel.textContent = 'Research & Start Mehfil';
-      if (btnRestartFresh) btnRestartFresh.classList.add('hidden');
+      let cachedTopicBp = null;
+      if (tVal) {
+        const tKey = 'topic_' + tVal.toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 48);
+        try {
+          const rawBp = (typeof safeGetStorage === 'function') ? safeGetStorage(MEM_PREFIX + 'bp_v2::' + tKey) : null;
+          if (rawBp) cachedTopicBp = JSON.parse(rawBp);
+        } catch (_) {}
+      }
+      if (cachedTopicBp && Array.isArray(cachedTopicBp.items) && cachedTopicBp.items.length) {
+        const mem = loadEpisodeMemory(cachedTopicBp);
+        const doneCount = mem.coveredIndices.length;
+        if (lobbyMeta) lobbyMeta.textContent = `Cached Deep Research · ${cachedTopicBp.count} Concepts`;
+        if (resumeBanner) {
+          resumeBanner.textContent = doneCount > 0
+            ? `Saved Progress: ${doneCount}/${cachedTopicBp.count} covered`
+            : `Saved Deep Research Ready (${cachedTopicBp.count} Concepts)`;
+          resumeBanner.classList.remove('hidden');
+        }
+        if (btnStartLabel) btnStartLabel.textContent = doneCount > 0 && doneCount < cachedTopicBp.count ? `Resume from #${doneCount + 1}` : 'Start Saved Mehfil';
+        if (btnRestartFresh) {
+          btnRestartFresh.textContent = '🔄 Hard Refresh · Fresh Research';
+          btnRestartFresh.classList.remove('hidden');
+        }
+      } else {
+        if (lobbyMeta) lobbyMeta.textContent = 'AI Research + Live Dual-Host Studio';
+        if (resumeBanner) resumeBanner.classList.add('hidden');
+        if (btnStartLabel) btnStartLabel.textContent = 'Research & Start Mehfil';
+        if (btnRestartFresh) btnRestartFresh.classList.add('hidden');
+      }
+    }
+
+    if (currentUniverseMode === 'topic') {
+      if (contextSub) contextSub.textContent = 'Ask Guru · Custom Topic Deep-Dive';
+      syncTopicCacheControls();
+      if (topicInput && !topicInput.dataset.cacheSyncBound) {
+        topicInput.dataset.cacheSyncBound = '1';
+        topicInput.addEventListener('input', () => {
+          if (currentUniverseMode === 'topic') syncTopicCacheControls();
+        });
+      }
       setUiState('ready');
       setTimeout(() => { if (topicInput) topicInput.focus(); }, 120);
       return;
@@ -30138,8 +30247,11 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
           else if (isPart) { resumeBanner.textContent = `Saved Progress: ${doneCount}/${cachedBp.count} covered`; resumeBanner.classList.remove('hidden'); }
           else resumeBanner.classList.add('hidden');
         }
-        if (btnStartLabel) btnStartLabel.textContent = isDone ? 'Ask a Doubt' : (isPart ? `Resume from #${doneCount + 1}` : 'Start Mehfil');
-        if (btnRestartFresh) btnRestartFresh.classList.toggle('hidden', !(isPart || isDone));
+        if (btnStartLabel) btnStartLabel.textContent = isDone ? 'Ask a Doubt' : (isPart ? `Resume from #${doneCount + 1}` : 'Start Saved Mehfil');
+        if (btnRestartFresh) {
+          btnRestartFresh.textContent = '🔄 Hard Refresh · Re-Analyze Page';
+          btnRestartFresh.classList.remove('hidden');
+        }
       } else {
         customEpisodeCtx = null;
         if (lobbyMeta) lobbyMeta.textContent = `${modeLbl} · Deep-Dive Studio`;
@@ -30184,13 +30296,34 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   }
 
   function restartBatchEpisodeFresh() {
-    activeCtx = (currentUniverseMode === 'pyq' || !customEpisodeCtx) ? collectDynamicBatchContext(currentScope) : customEpisodeCtx;
-    clearEpisodeMemory(activeCtx);
-    episodeMem = { fingerprint: activeCtx.fingerprint, coveredIndices: [], transcriptTail: [], updatedAt: Date.now() };
     if (transcriptEl) {
       transcriptEl.querySelectorAll('.pm-msg').forEach(n => n.remove());
       if (emptyStageEl) emptyStageEl.style.display = 'flex';
     }
+    if (currentUniverseMode === 'topic' || currentUniverseMode === 'doc') {
+      if (activeCtx) clearEpisodeMemory(activeCtx);
+      if (currentUniverseMode === 'topic' && topicInput && topicInput.value.trim()) {
+        const tKey = 'topic_' + topicInput.value.trim().toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 48);
+        if (typeof safeRemoveStorage === 'function') {
+          safeRemoveStorage(MEM_PREFIX + 'bp_v2::' + tKey);
+          safeRemoveStorage(MEM_PREFIX + 'ep::' + tKey);
+        }
+      } else if (currentUniverseMode === 'doc' && customDocData) {
+        const dKey = 'doc_' + (customDocData.docName + '_p' + customDocData.pageNum + '_' + customDocData.mode).toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 52);
+        if (typeof safeRemoveStorage === 'function') {
+          safeRemoveStorage(MEM_PREFIX + 'bp_v2::' + dKey);
+          safeRemoveStorage(MEM_PREFIX + 'ep::' + dKey);
+        }
+      }
+      customEpisodeCtx = null;
+      activeCtx = null;
+      episodeMem = null;
+      launchCurrentUniverseMehfil(true);
+      return;
+    }
+    activeCtx = collectDynamicBatchContext(currentScope);
+    clearEpisodeMemory(activeCtx);
+    episodeMem = { fingerprint: activeCtx.fingerprint, coveredIndices: [], transcriptTail: [], updatedAt: Date.now() };
     connectDualLiveSessions(0, false);
   }
 
@@ -30239,6 +30372,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   let pmLoaderPct = 8;
   let pmLoaderStepNow = 0;
   let pmAutoReconnectAttempts = 0;
+  let pmSilentReconnectPending = false;
 
   const PM_TICKER_LINES = {
     0: [
@@ -30439,6 +30573,9 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       // audio stream pauses for 420ms, wake partner BEFORE slow server turnComplete arrives!
       if (gotAudioChunk && wrapPhase === 0 && !isListening) {
         if (earlyHandoffTimer) clearTimeout(earlyHandoffTimer);
+        const queuedAudioMs = (playCtx && nextStartTime > playCtx.currentTime)
+          ? Math.round((nextStartTime - playCtx.currentTime) * 1000) : 0;
+        const handoffWaitMs = Math.max(550, Math.min(9000, queuedAudioMs - 950));
         earlyHandoffTimer = setTimeout(() => {
           if (myGen !== sessionGen || activeAI !== role || isListening || wrapPhase >= 1) return;
           const partial = (role === 'male' ? maleTextBuf : femaleTextBuf).trim();
@@ -30477,7 +30614,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
             }
           });
           if (remCnt > 0 && wrapPhase === 0) scheduleContinuityWatchdog(myGen);
-        }, 420);
+        }, handoffWaitMs);
       }
 
       // Turn Complete Handling
@@ -30686,6 +30823,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
   function teardownSessions() {
     sessionGen++;
+    pmSilentReconnectPending = false;
     clearWatchdog();
     stopLoaderAnimations();
     if (keepAliveTimer) { clearInterval(keepAliveTimer); keepAliveTimer = null; }
@@ -30710,7 +30848,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     femaleWs = null;
   }
 
-  function connectDualLiveSessions(tryIdx, preserveTranscript) {
+  function connectDualLiveSessions(tryIdx, preserveTranscript, silentReconnect) {
     teardownSessions();
     const myGen = sessionGen;
     modelIdx = typeof tryIdx === 'number' ? tryIdx : 0;
@@ -30743,12 +30881,16 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     if (btnSetKey) btnSetKey.classList.add('hidden');
 
     const doneCount = episodeMem.coveredIndices.length;
-    setUiState('connecting');
-    setLoaderStep(2);
-    if (connectingMsg) {
-      connectingMsg.textContent = doneCount > 0 && doneCount < activeCtx.count
-        ? `Saved Context लोड हो गया (${doneCount}/${activeCtx.count}) — Guru & Sona जुड़ रहे हैं...`
-        : `Guru & Sona Studio में जुड़ रहे हैं (${activeCtx.scopeLabel})...`;
+    if (silentReconnect) {
+      if (liveText) liveText.textContent = 'Syncing...';
+    } else {
+      setUiState('connecting');
+      setLoaderStep(2);
+      if (connectingMsg) {
+        connectingMsg.textContent = doneCount > 0 && doneCount < activeCtx.count
+          ? `Saved Context लोड हो गया (${doneCount}/${activeCtx.count}) — Guru & Sona जुड़ रहे हैं...`
+          : `Guru & Sona Studio में जुड़ रहे हैं (${activeCtx.scopeLabel})...`;
+      }
     }
 
     if (!preserveTranscript && transcriptEl) {
@@ -30792,7 +30934,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       };
       ws.onmessage = (evt) => handleSessionMessage(role, evt.data, myGen);
       ws.onerror = () => {
-        if (myGen !== sessionGen) return;
+        if (myGen !== sessionGen || pmSilentReconnectPending) return;
         if (!didKickoff && modelIdx + 1 < LIVE_MODELS.length) {
           connectDualLiveSessions(modelIdx + 1, preserveTranscript);
           return;
@@ -30808,7 +30950,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         setUiState('error');
       };
       ws.onclose = () => {
-        if (myGen !== sessionGen) return;
+        if (myGen !== sessionGen || pmSilentReconnectPending) return;
         if (!didKickoff && modelIdx + 1 < LIVE_MODELS.length) {
           connectDualLiveSessions(modelIdx + 1, preserveTranscript);
           return;
@@ -30817,16 +30959,16 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
           const saved = episodeMem ? episodeMem.coveredIndices.length : 0;
           if (pmAutoReconnectAttempts < 1 && (!activeCtx || saved < activeCtx.count)) {
             pmAutoReconnectAttempts++;
-            teardownSessions();
-            const rcGen = sessionGen;
-            setLoaderStep(2);
-            setUiState('connecting');
-            if (connectingMsg) connectingMsg.textContent = 'Audio link refresh हो रहा है — Guru & Sona वहीं से आगे बढ़ेंगे...';
+            pmSilentReconnectPending = true;
+            const remainMs = (playCtx && nextStartTime > playCtx.currentTime)
+              ? Math.min(3500, Math.round((nextStartTime - playCtx.currentTime) * 1000)) : 0;
+            if (liveText) liveText.textContent = 'Syncing...';
             if (typeof showToast === 'function') showToast('↻ Audio link refresh हो रहा है — Mehfil वहीं से continue होगी...');
+            const rcGen = sessionGen;
             setTimeout(() => {
               if (rcGen !== sessionGen || !modal.classList.contains('open')) return;
-              connectDualLiveSessions(0, true);
-            }, 900);
+              connectDualLiveSessions(0, true, true);
+            }, Math.max(400, remainMs));
             return;
           }
           teardownSessions();
