@@ -8443,15 +8443,20 @@ body.theme-night .tsl-close-btn.is-confirm {
   border: 1px solid rgba(59,130,246,0.34);
   background: rgba(59,130,246,0.09);
   color: #2563EB;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 800;
-  padding: 5px 10px;
-  border-radius: 9px;
+  padding: 7px 12px;
+  border-radius: 10px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
-  white-space: nowrap;
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
 }
 body.theme-night .tsl-auto-btn {
   background: rgba(96,165,250,0.14);
@@ -8531,6 +8536,57 @@ body.theme-night .tsl-more-btn {
   align-items: center;
   gap: 5px;
   white-space: nowrap;
+}
+
+/* === DRAGGABLE FLOATING CIRCULAR LIVE ORB FOR MINIMIZED TOPIC SNIPER === */
+#ts-mini-pill {
+  position: fixed !important;
+  right: 16px;
+  bottom: 84px;
+  width: 56px !important;
+  height: 56px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 1px !important;
+  font-size: 0.65rem !important;
+  font-weight: 800 !important;
+  line-height: 1.05 !important;
+  touch-action: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  cursor: grab !important;
+  z-index: 9997 !important;
+  overflow: visible !important;
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.42), inset 0 1px 1px rgba(255,255,255,0.45) !important;
+}
+#ts-mini-pill:active { cursor: grabbing !important; }
+#ts-mini-pill::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: rgba(96, 165, 250, 0.95);
+  border-right-color: rgba(147, 197, 253, 0.55);
+  animation: tsOrbSpin 1.25s linear infinite;
+  pointer-events: none;
+}
+#ts-mini-pill.is-ready::before {
+  border-color: rgba(52, 211, 153, 0.75);
+  animation: tsOrbPulse 1.6s ease-in-out infinite;
+}
+#ts-mini-pill .ts-orb-ic { font-size: 0.95rem; line-height: 1; }
+#ts-mini-pill .ts-orb-lbl { font-size: 0.62rem; font-weight: 900; letter-spacing: 0.01em; opacity: 0.96; }
+@keyframes tsOrbSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes tsOrbPulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.1); opacity: 0.35; }
 }
 </style>
 </head>
@@ -25298,7 +25354,7 @@ STRICT TOP-TO-BOTTOM SEQUENTIAL ORDER LAW (MANDATORY):
 
 INTERNAL 5-AGENT RED-TEAM SELF-VERIFICATION GATE (MANDATORY BEFORE OUTPUT):
 1. Exam-Appearing Filter: Only output genuine exam-hall PYQ facts that real SSC JE / RRB JE / State AE examiners ask. Skip trivial filler.
-2. 6-Point Adversarial Equal-Length Distractors (±15% max length variance): All 4 options MUST have nearly identical word length, identical unit/format, zero lexical echo, zero extreme-word tells, and tempting sister-concept traps. Distribute "ans" (0,1,2,3) unpredictably.
+2. Real Exam-Hall Options & Adversarial Distractors: Write numbers, decimals, percentages, ranges, units & formulas in crisp exam-hall digits/symbols/LaTeX (e.g., "0.1% – 4%", "$0.7\\sqrt{f_{ck}}$", "$30\\text{ min}$", "M20") — HARD BAN on spelling numbers in words ("Zero-point-one to four percent") or padding with filler tail words ("limit", "range", "concentration", "proportion")! For text/concept options keep parallel phrasing and balanced length, zero lexical echo, zero extreme-word tells, and tempting sister-concept traps. Distribute "ans" (0,1,2,3) evenly.
 3. 100% Fact-Key Alignment: Verify "ans" matches "flowHtml", "ankiFact", and "hook" with ZERO contradictions.
 4. Textbook LaTeX Lock: Wrap ALL math formulas, fractions, roots, exponents & chemical notations in clean $...$ LaTeX with double-escaped backslashes (e.g., "$\\frac{wL^2}{8}$", "$0.7\\sqrt{f_{ck}}$", "$H_2O$", "$C_3A$").
 5. Clean Bilingual + Latin Technical Term Lock: Write "hi" in natural Devanagari Hindi, keeping English technical terms, IS codes & test names strictly in English Latin script (ZERO ugly Devanagari transliteration of English words, ZERO flag emojis, ZERO meta-labels like "Explanation:" or "Memory Hook:").
@@ -26097,8 +26153,8 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
             if (isAutoHere) {
               return `<div class="tsl-chap-toolbar"><button type="button" class="tsl-auto-btn is-stop" data-tsl-autostop="1">${tsAutoStopRequested ? '⏳ Stopping after current...' : '⏹ Stop Auto-Mine'}</button></div>`;
             }
-            if (pendCnt >= 2) {
-              return `<div class="tsl-chap-toolbar"><button type="button" class="tsl-auto-btn" data-tsl-autochap="${ci}" ${tsBusy || tsAutoAllActive ? 'disabled' : ''}>⚡ Auto-Mine Chapter (${pendCnt} left)</button></div>`;
+            if (s.chapters.length > 1 && pendCnt >= 2) {
+              return `<div class="tsl-chap-toolbar"><button type="button" class="tsl-auto-btn" data-tsl-autochap="${ci}" ${tsBusy || tsAutoAllActive ? 'disabled' : ''}>⚡ Auto-Mine (${pendCnt})</button></div>`;
             }
             return '';
           })()}
@@ -26136,7 +26192,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
         <div class="tsl-bar-track"><div class="tsl-bar-fill" style="width:${Math.max(st.resolved ? 6 : 0, st.pct)}%;"></div></div>
         ${tsAutoAllActive
           ? `<button type="button" class="tsl-auto-btn is-stop" data-tsl-autostop="1" style="width:100%; justify-content:center; padding:8px 10px; margin-top:2px;">${tsAutoStopRequested ? '⏳ Stopping after current topic...' : `⏹ Stop Auto-All (${st.done}/${st.total} Done)`}</button>`
-          : (st.pending >= 2 ? `<button type="button" class="tsl-auto-btn" data-tsl-autoall="1" ${tsBusy || tsAutoChapIdx !== null ? 'disabled' : ''} style="width:100%; justify-content:center; padding:8px 10px; margin-top:2px;">⚡ Generate All Remaining (${st.pending} Topics · Peak Accuracy)</button>` : '')}
+          : (st.pending >= 2 ? `<button type="button" class="tsl-auto-btn" data-tsl-autoall="1" ${tsBusy || tsAutoChapIdx !== null ? 'disabled' : ''} style="width:100%; margin-top:2px;">⚡ Generate All (${st.pending})</button>` : '')}
       </div>
       ${completeHtml}
       <div class="tsl-chapters">${chaptersHtml}</div>
@@ -26174,7 +26230,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
         floatDock.classList.remove('open');
         floatDock.innerHTML = '';
         miniPill.className = 'dpyq-mini-pill no-print open';
-        miniPill.textContent = `🎯 Sniper · ${ms.phaseShort} · ${mm}:${ss} ↗`;
+        miniPill.innerHTML = `<span class="ts-orb-ic">🎯</span><span class="ts-orb-lbl">${mm}:${ss}</span>`;
         return;
       }
       miniPill.classList.remove('open');
@@ -26206,9 +26262,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
         floatDock.classList.remove('open');
         floatDock.innerHTML = '';
         miniPill.className = 'dpyq-mini-pill no-print open is-ready';
-        miniPill.textContent = st.isComplete
-          ? `🏁 Ladder Complete (${s.generatedCount} PYQs) ↗`
-          : `✅ ${st.done}/${st.total} Topics (${s.generatedCount} Qs) ↗`;
+        miniPill.innerHTML = `<span class="ts-orb-ic">${st.isComplete ? '🏁' : '✅'}</span><span class="ts-orb-lbl">${st.done}/${st.total}</span>`;
         return;
       }
       miniPill.classList.remove('open');
@@ -26419,10 +26473,44 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
       openSniperPackInVault(loadSession());
     }
   });
-  if (miniPill) miniPill.addEventListener('click', () => {
-    tsMinimized = false;
-    renderTsFloatingDock();
-  });
+  if (miniPill) {
+    let orbDrag = null;
+    let orbDidDrag = false;
+    miniPill.addEventListener('pointerdown', (e) => {
+      const rect = miniPill.getBoundingClientRect();
+      orbDrag = { startX: e.clientX, startY: e.clientY, origL: rect.left, origT: rect.top, pid: e.pointerId };
+      orbDidDrag = false;
+      try { miniPill.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    miniPill.addEventListener('pointermove', (e) => {
+      if (!orbDrag || e.pointerId !== orbDrag.pid) return;
+      const dx = e.clientX - orbDrag.startX;
+      const dy = e.clientY - orbDrag.startY;
+      if (!orbDidDrag && Math.hypot(dx, dy) >= 6) orbDidDrag = true;
+      if (orbDidDrag) {
+        const w = miniPill.offsetWidth || 56;
+        const h = miniPill.offsetHeight || 56;
+        const nl = Math.max(8, Math.min(window.innerWidth - w - 8, orbDrag.origL + dx));
+        const nt = Math.max(8, Math.min(window.innerHeight - h - 8, orbDrag.origT + dy));
+        miniPill.style.left = nl + 'px';
+        miniPill.style.top = nt + 'px';
+        miniPill.style.right = 'auto';
+        miniPill.style.bottom = 'auto';
+      }
+    });
+    const endOrbDrag = (e) => {
+      if (!orbDrag || e.pointerId !== orbDrag.pid) return;
+      try { miniPill.releasePointerCapture(e.pointerId); } catch (_) {}
+      const wasDrag = orbDidDrag;
+      orbDrag = null;
+      if (!wasDrag) {
+        tsMinimized = false;
+        renderTsFloatingDock();
+      }
+    };
+    miniPill.addEventListener('pointerup', endOrbDrag);
+    miniPill.addEventListener('pointercancel', endOrbDrag);
+  }
 
   function parseJsonRobust(raw, wantArray) {
     let txt = String(raw || '').replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
@@ -26578,7 +26666,9 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
       const tEl = document.getElementById('ts-mission-timer');
       if (tEl) tEl.textContent = `⏱️ ${mm}:${ss}`;
       if (tsMinimized && miniPill && miniPill.classList.contains('open')) {
-        miniPill.textContent = `🎯 Sniper · ${tsMissionState.phaseShort} · ${mm}:${ss} ↗`;
+        const lbl = miniPill.querySelector('.ts-orb-lbl');
+        if (lbl) lbl.textContent = `${mm}:${ss}`;
+        else miniPill.innerHTML = `<span class="ts-orb-ic">🎯</span><span class="ts-orb-lbl">${mm}:${ss}</span>`;
       }
     }, 1000);
   }
@@ -26907,14 +26997,17 @@ TARGET MICRO-TOPIC CONTEXT:
 - EXACT MICRO-TOPIC TO MINE: "${tp.title}"
 - Micro-Focus: ${tp.focus || 'High-yield PYQs, formulas, limits, IS codes, exceptions & sister traps'}${isMore ? '\n- DEEP-DIVE ROUND 2+ MODE: Skip surface basics already covered above — mine deeper numericals, IS code clause exceptions, assertion-reason, and ultra-tricky sister traps!' : ''}
 - Exam Category: ${session.category} | Target Exam: ${session.exam || 'All-India One-Day Exams (SSC JE, RRB JE, UPPCL, DDA, DSSSB, State AE/JE, SSC CGL)'} | Stage: ${session.stage}
-- LATEST TREND PRIORITY: Prioritize authentic PYQs & latest ${curYear - 1}–${curYear} recurring exam-hall patterns (85-95% authentic PYQs + 5-15% high-probability Expected).
+- 100% AUTHENTIC PYQ PRIORITY: Prioritize real, historically asked Indian exam PYQs (${curYear - 2}–${curYear} & classic recurring SSC JE, RRB JE, UPPCL JE, DDA JE, State AE/JE, GATE/ESE, SSC CGL/NTPC questions). Avoid filler "Expected" questions unless a micro-topic genuinely has fewer than 10 historical PYQs.
 ${coveredBlock}
-Generate 10 to 12 peak-strength, sniper-sharp MCQs laser-focused ONLY on "${tp.title}" with ZERO filler and Q1 === QN energy parity!
+Generate 10 to 12 peak-strength, real exam-paper MCQs laser-focused ONLY on "${tp.title}" with ZERO filler and Q1 === QN energy parity!
 MANDATORY v13.0 IRON LAWS:
 1. Question Language: ${qLangRule}
 2. Option Language: ${optLangRule}
-3. 6-Point Adversarial Distractors: All 4 "opts" MUST have equal length (±15%), identical unit/class, zero lexical echo, zero extreme-word tells, tempting sister-concept traps. Balance "ans" (0,1,2,3) evenly.
-4. Honest Exam Stamp: Authentic "exam" (e.g., "SSC JE 2024", "RRB JE / SSC JE PYQ", "Expected"). NEVER fabricate fake years!
+3. REAL EXAM-HALL OPTION & NOTATION LAW (CRITICAL):
+   - ALWAYS write numbers, decimals, percentages, ranges, ratios, temperatures, formulas & units in crisp exam-paper digits/symbols/LaTeX (e.g., "0.1% – 4%", "17% – 25%", "$1450^\\circ\\text{C}$", "$0.7\\sqrt{f_{ck}}$", "M20", "IS 456:2000").
+   - HARD BAN on spelling numbers out in English words (NEVER write "Zero-point-one to four percent limit" or "Three to eight percent proportion"!) and HARD BAN on adding artificial filler tail words ("limit", "concentration", "range", "proportion", "duration") just to pad option length!
+   - Match unit/class cleanly across all 4 options, zero lexical echo, zero extreme-word tells, tempting sister-concept traps, and balance "ans" (0,1,2,3) evenly.
+4. Honest Exam Stamp: Use authentic PYQ tags ("SSC JE PYQ", "RRB JE / SSC JE PYQ", "State AE/JE PYQ", or exact year ONLY when 100% verified — NEVER fabricate fake years!).
 5. Textbook LaTeX Lock: Wrap ALL math/chemical formulas in $...$ with double-escaped backslashes ("$\\\\frac{wL^2}{8}$", "$0.7\\\\sqrt{f_{ck}}$", "$H_2O$").
 6. Visual Micro-Flowchart ("flowHtml"): Use exact classes:
    <span class=\\"fc-node\\">[Clause/Topic]</span> <span class=\\"fc-arrow\\">➔</span> <span class=\\"fc-ans\\">🎯 [Exact Answer]</span> <span class=\\"fc-sub\\">⚡ Trap Diff: [Distractor 1 ➔ Fact] | [Distractor 2 ➔ Fact]</span>
@@ -28404,6 +28497,8 @@ body.theme-night .pm-chat-pod-btn {
   let emptyTurns = 0;
   let turnsOnCurrentTopic = 0;
   let lastGuidedTopicIdx = -1;
+  let earlyHandoffTimer = null;
+  let earlyHandoffRole = null;
   let turnsSinceAdvance = 0;
   let lastMaleActivity = Date.now();
   let lastFemaleActivity = Date.now();
@@ -28480,8 +28575,8 @@ body.theme-night .pm-chat-pod-btn {
       const now = ctx.currentTime;
       // Seamless studio handoff: trim 280ms of trailing dead-air when speaker switches (no awkward pause!)
       let targetStart = nextStartTime;
-      if (isSpeakerSwitch && targetStart > now + 0.30) {
-        targetStart = Math.max(now + 0.01, targetStart - 0.28);
+      if (isSpeakerSwitch && targetStart > now + 0.34) {
+        targetStart = Math.max(now + 0.01, targetStart - 0.32);
       }
       lastQueuedSpeaker = speaker;
       const startAt = Math.max(now + 0.006, targetStart);
@@ -28752,12 +28847,8 @@ body.theme-night .pm-chat-pod-btn {
     const covered = ctx.items.filter(it => coveredSet.has(it.idx));
 
     const formatItem = (it, pos) => {
-      let line = `${pos}. ${it.topic} — ${it.qText}`;
-      if (it.ans) line += ` | Key Fact: ${it.ans}`;
-      if (it.trap) line += ` | Common Confusion: ${it.trap}`;
-      if (it.hook) line += ` | Everyday Picture: ${it.hook}`;
-      if (it.exp) line += ` | Deeper Why: ${it.exp}`;
-      return line;
+      const bits = [it.topic, it.qText, it.ans, it.hook, it.trap, it.exp].filter(Boolean);
+      return `${pos}. ${bits.join(' — ')}`;
     };
 
     const remainingBlock = remaining.length
@@ -28789,7 +28880,7 @@ INTERNAL TEACHING PHILOSOPHY & NATURAL CONVERSATION RULES (SILENT LOGIC ONLY —
 4. REAL HUMAN CHEMISTRY & ZERO CATCHPHRASE CLICHÉ: Sound like two genuine, witty, affectionate friends having a real unscripted mehfil — gentle humor, honest curiosity ("अरे रुकना, एक बात बताओ — गांव में बारिश के बाद काली मिट्टी में इतनी गहरी दरारें क्यों पड़ जाती हैं?"), soft laughs, and warm back-and-forth. Spend 2 to 3 natural turns unfolding each idea together before moving to the next one. NEVER repeat the same opening phrase or crutch word every turn.
 5. COMPLETE, ZERO-SKIP COVERAGE: Even if the listener stays quiet, calmly walk through EVERY single item listed above from first to last without skipping a single one. For each item: paint the everyday picture, land the exact exam fact/code/value, clear the common confusion naturally in dialogue, and then glide gently into the next idea.
 6. NATURAL FINALE: Only AFTER every single item above has been covered thoroughly, wrap up warmly in 1–2 calm sentences and invite the listener to ask if any doubt remains.
-7. IRONCLAD ZERO META-LEAK SHIELD: Incoming messages contain internal routing tags like [USER]: or [CO-HOST GURU]: / [CO-HOST SONA]: — NEVER utter ANY internal/meta words out loud: NEVER say "User", "Co-host", "AI", "Batch", "Question number", "Concept 3", "Checkpoint", "Milestone", "Analogy", "Memory hook", "Exam trap label", "8th grade", "Chai tapri", "Khan Sir", "Reconnect", "Token", or "Memory"! Address each other naturally as "गुरु" and "सोना", and talk to the listener warmly like a close friend.
+7. IRONCLAD ZERO META-LEAK SHIELD: Incoming messages contain internal routing tags like [USER]: or [CO-HOST GURU]: / [CO-HOST SONA]: — NEVER utter ANY internal/meta words out loud: NEVER say "User", "Co-host", "AI", "Batch", "Question number", "Concept 3", "Checkpoint", "Milestone", "Analogy", "Memory hook", "Exam trap label", "8th grade", "Chai tapri", "Khan Sir", "Deeper Why", "Key Fact", "Common Confusion", "Everyday Picture", "Reconnect", "Token", or "Memory"! Address each other naturally as "गुरु" and "सोना", and talk to the listener warmly like a close friend.
 8. NATURAL INTERRUPTION: If the listener jumps in by voice or text, pause immediately, answer their doubt in the simplest, calmest everyday way, and then smoothly pick up where you left off.
 9. LANGUAGE: Warm, unhurried, deeply natural spoken Hindi (Devanagari in transcription) smoothly blended with exact English technical terminology (3–4 relaxed, expressive sentences per turn so the conversation breathes and hypnotizes).`;
   }
@@ -29120,16 +29211,21 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   function scheduleContinuityWatchdog(myGen) {
     clearWatchdog();
     if (!activeCtx || !episodeMem) return;
-    // Only auto-nudge while there are still uncovered concepts AND user isn't speaking
     if (wrapPhase >= 1 || episodeMem.coveredIndices.length >= activeCtx.items.length) return;
     continuityWatchdog = setTimeout(() => {
       if (myGen !== sessionGen || isListening) return;
-      const target = getActiveWs();
+      // If active host stalled for 5.5s, flip to partner so conversation NEVER freezes!
+      const altRole = activeAI === 'male' ? 'female' : 'male';
+      const altWs = altRole === 'male' ? maleWs : femaleWs;
+      const curWs = getActiveWs();
+      const useAlt = altWs && altWs.readyState === WebSocket.OPEN;
+      const target = useAlt ? altWs : curWs;
       if (!target || target.readyState !== WebSocket.OPEN) return;
+      if (useAlt) activeAI = altRole;
       const coveredSet = new Set(episodeMem.coveredIndices);
       const nextItem = activeCtx.items.find(it => !coveredSet.has(it.idx));
       if (!nextItem) return;
-      const nudge = `[INTERNAL FLOW]: Smoothly pick up the conversation naturally and explain this next concept without saying any numbers or meta words: ${nextItem.topic} — ${nextItem.qText} (Exact fact: ${nextItem.ans || ''}). Keep it warm, human, 2–3 sentences, then pass to your co-host.`;
+      const nudge = `[INTERNAL FLOW]: Smoothly continue the warm fireside conversation on ${nextItem.topic} (${nextItem.ans || nextItem.qText}) in a relaxed everyday Indian style without any labels or meta words, then pass naturally to your partner.`;
       if (activeAI === 'male') lastMaleActivity = Date.now();
       else lastFemaleActivity = Date.now();
       sendJson(target, {
@@ -29138,7 +29234,8 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
           turnComplete: true
         }
       });
-    }, 8500);
+      scheduleContinuityWatchdog(myGen);
+    }, 5500);
   }
 
   function handleSessionMessage(role, rawData, myGen) {
@@ -29203,10 +29300,12 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       }
 
       // SAFEGUARD 2: Audio + Live Output Transcription
+      let gotAudioChunk = false;
       if (sc.modelTurn && Array.isArray(sc.modelTurn.parts)) {
         for (const p of sc.modelTurn.parts) {
           if (p.inlineData && p.inlineData.data) {
             queuePcm24kAudio(p.inlineData.data, role);
+            gotAudioChunk = true;
           }
         }
       }
@@ -29215,8 +29314,58 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         else femaleTextBuf += sc.outputTranscription.text;
       }
 
+      // EARLY HANDOFF PRE-TRIGGER: If speaker has produced substantial text (>=48 chars) and
+      // audio stream pauses for 420ms, wake partner BEFORE slow server turnComplete arrives!
+      if (gotAudioChunk && wrapPhase === 0 && !isListening) {
+        if (earlyHandoffTimer) clearTimeout(earlyHandoffTimer);
+        earlyHandoffTimer = setTimeout(() => {
+          if (myGen !== sessionGen || activeAI !== role || isListening || wrapPhase >= 1) return;
+          const partial = (role === 'male' ? maleTextBuf : femaleTextBuf).trim();
+          if (partial.length < 48) return;
+          const nextR = role === 'male' ? 'female' : 'male';
+          const pWs = nextR === 'male' ? maleWs : femaleWs;
+          if (!pWs || pWs.readyState !== WebSocket.OPEN) return;
+          earlyHandoffRole = role;
+          if (role === 'male') maleTextBuf = '';
+          else femaleTextBuf = '';
+          appendTranscript(role, partial);
+          updateCoverageFromSpeech(partial);
+          activeAI = nextR;
+          if (nextR === 'male') lastMaleActivity = Date.now();
+          else lastFemaleActivity = Date.now();
+          const sTag = role === 'male' ? 'GURU' : 'SONA';
+          const remCnt = activeCtx.items.length - episodeMem.coveredIndices.length;
+          const nextUnc = activeCtx.items.find(it => !episodeMem.coveredIndices.includes(it.idx));
+          let fHint = '';
+          if (remCnt === 0) {
+            wrapPhase = 1;
+            fHint = `\n[INTERNAL FLOW]: All topics are covered. Warmly invite any listener doubt in 2 calm sentences.`;
+          } else if (nextUnc) {
+            if (lastGuidedTopicIdx !== nextUnc.idx) { lastGuidedTopicIdx = nextUnc.idx; turnsOnCurrentTopic = 1; }
+            else { turnsOnCurrentTopic++; }
+            fHint = turnsOnCurrentTopic < 2
+              ? `\n[INTERNAL FLOW]: Stay calmly on ${nextUnc.topic} — react warmly to ${sTag} with a curious everyday question or vivid real-life picture in an unhurried fireside tone.`
+              : `\n[INTERNAL FLOW]: Calmly glide into ${nextUnc.topic} with a simple everyday Indian picture in a relaxed, unhurried voice.`;
+            if (turnsOnCurrentTopic >= 2) turnsOnCurrentTopic = 0;
+          }
+          sendJson(pWs, {
+            clientContent: {
+              turns: [{ role: 'user', parts: [{ text: `[CO-HOST ${sTag}]: ${partial}${fHint}` }] }],
+              turnComplete: true
+            }
+          });
+          if (remCnt > 0 && wrapPhase === 0) scheduleContinuityWatchdog(myGen);
+        }, 420);
+      }
+
       // Turn Complete Handling
       if (sc.turnComplete) {
+        if (earlyHandoffTimer) { clearTimeout(earlyHandoffTimer); earlyHandoffTimer = null; }
+        // If early handoff already passed the mic cleanly for this turn, skip duplicate handoff!
+        if (earlyHandoffRole === role) {
+          earlyHandoffRole = null;
+          return;
+        }
         const wasInterrupted = role === 'male' ? maleInterrupted : femaleInterrupted;
         const bufText = (role === 'male' ? maleTextBuf : femaleTextBuf).trim();
 
@@ -29229,16 +29378,36 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
           return;
         }
 
-        // SAFEGUARD 4: Empty-turn ping-pong deadlock guard
+        // SAFEGUARD 4: Empty-turn self-healing (NEVER dead-end silently!)
         if (!bufText) {
           emptyTurns++;
-          if (emptyTurns >= 2) return;
-          scheduleContinuityWatchdog(myGen);
+          if (emptyTurns < 3) {
+            scheduleContinuityWatchdog(myGen);
+          } else {
+            emptyTurns = 0;
+            const altR = role === 'male' ? 'female' : 'male';
+            const altW = altR === 'male' ? maleWs : femaleWs;
+            if (altW && altW.readyState === WebSocket.OPEN && wrapPhase === 0) {
+              activeAI = altR;
+              const nextU = activeCtx.items.find(it => !episodeMem.coveredIndices.includes(it.idx));
+              if (nextU) {
+                sendJson(altW, {
+                  clientContent: {
+                    turns: [{ role: 'user', parts: [{ text: `[INTERNAL FLOW]: Continue the warm fireside chat naturally on ${nextU.topic} without any meta words.` }] }],
+                    turnComplete: true
+                  }
+                });
+                scheduleContinuityWatchdog(myGen);
+              }
+            }
+          }
           return;
         }
         emptyTurns = 0;
     turnsOnCurrentTopic = 0;
     lastGuidedTopicIdx = -1;
+    if (earlyHandoffTimer) { clearTimeout(earlyHandoffTimer); earlyHandoffTimer = null; }
+    earlyHandoffRole = null;
 
         // Track episode coverage & save memory
         appendTranscript(role, bufText);
