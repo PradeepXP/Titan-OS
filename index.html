@@ -1558,10 +1558,7 @@ sub { bottom: -0.24em; }
   0%, 100% { box-shadow: 0 4px 14px rgba(234, 88, 12, 0.30); }
   50% { box-shadow: 0 6px 22px rgba(225, 29, 72, 0.50); }
 }
-@media (prefers-reduced-motion: reduce) {
-  #btn-open-srs.has-due, .srs-cta-live,
-  #btn-open-srs.has-due::after, .srs-cta-live::after { animation: none !important; }
-}
+/* Android-Independent Motion Enabled */
 .srs-modal-box {
   max-width: 740px !important;
   width: 96% !important;
@@ -3874,25 +3871,7 @@ body.theme-night .sticky-toggle-btn,
   }
   .sticky-goal-cup { font-size: 1.38rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .biome-particle,
-  #living-creature > div,
-  #sticky-living-creature > div,
-  .cr-eye-blink,
-  .genie-lamp-svg,
-  .lamp-spout-wisp,
-  .sticky-creature-bar.is-visible.is-zen-awake::before,
-  #floating-pill.floating-pill.genie-drawer-open { animation: none !important; }
-  /* Never hide Genie when reduced-motion is enabled: crisp instant opacity-only fade! */
-  #genie-spirit-toast.genie-spirit-stage {
-    transition: opacity 0.12s ease !important;
-  }
-  #genie-spirit-toast.genie-spirit-stage.is-visible {
-    opacity: 1 !important;
-    visibility: visible !important;
-    transform: scale(1) translate(0px, 0px) rotate(0deg) !important;
-  }
-}
+/* Android-Independent Motion Enabled */
 
 /* =====================================================================
    TITAN OS v5.0 — LEFT-EDGE ROYAL MAHARAJA SCROLL + 3D GOLDEN LAMP VOICE GENIE
@@ -5087,20 +5066,7 @@ body.theme-night .gv-actor svg {
   50%      { opacity: 0.92; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .titan-tap-mote,
-  .gv-sound-ring,
-  .gv-sound-ring-2,
-  .gv-mist-vortex,
-  .gv-actor,
-  .gv-head-group,
-  .gv-pupils,
-  .gv-arm-l,
-  .gv-arm-r,
-  .gv-tail-group,
-  .gv-mouth-open,
-  .gv-stardust { animation: none !important; }
-}
+/* Android-Independent Motion Enabled */
 
 /* =====================================================================
    ASK GURU v5.3 — FULL-SCREEN GEMINI / CHATGPT-GRADE RESPONSIVE STUDIO
@@ -7663,90 +7629,173 @@ body.theme-night .dna-insight-banner {
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
 
 <style id="titan-liquid-glass-v5">
-/* === 2026 SELECTIVE LIQUID GLASS CHROME (Matte Study Cards + Glossy Floating Surfaces) === */
+/* === 2026 LIQUID WATER-DROP GLASS BUTTONS + CRISP MATTE MODALS & STUDY SURFACES === */
 :root {
-  --lg-bg: rgba(255, 255, 255, 0.62);
-  --lg-bg-strong: rgba(255, 255, 255, 0.78);
-  --lg-border: rgba(255, 255, 255, 0.72);
-  --lg-stroke: rgba(15, 23, 42, 0.08);
-  --lg-rim: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(15, 23, 42, 0.04);
-  --lg-shadow: 0 8px 26px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
+  --wd-btn-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 247, 252, 0.80) 52%, rgba(255, 255, 255, 0.88) 100%);
+  --wd-btn-border: rgba(148, 163, 184, 0.34);
+  --wd-btn-rim: inset 0 1.5px 0 rgba(255, 255, 255, 0.98), inset 0 -1.5px 2px rgba(15, 23, 42, 0.07);
+  --wd-btn-shadow: 0 3px 10px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --wd-blue-bg: linear-gradient(180deg, rgba(59, 130, 246, 0.92) 0%, rgba(37, 99, 235, 0.98) 54%, rgba(29, 78, 216, 0.96) 100%);
+  --wd-blue-rim: inset 0 1.5px 1px rgba(255, 255, 255, 0.56), inset 0 -2px 3px rgba(15, 23, 42, 0.22);
+  --wd-blue-shadow: 0 6px 16px rgba(37, 99, 235, 0.32), 0 1px 3px rgba(37, 99, 235, 0.18);
+  --wd-green-bg: linear-gradient(180deg, rgba(34, 197, 94, 0.92) 0%, rgba(22, 163, 74, 0.98) 54%, rgba(21, 128, 61, 0.96) 100%);
+  --wd-green-shadow: 0 6px 16px rgba(22, 163, 74, 0.30), 0 1px 3px rgba(22, 163, 74, 0.16);
 }
 body.theme-night {
-  --lg-bg: rgba(23, 34, 54, 0.64);
-  --lg-bg-strong: rgba(21, 31, 49, 0.82);
-  --lg-border: rgba(255, 255, 255, 0.14);
-  --lg-stroke: rgba(148, 163, 184, 0.16);
-  --lg-rim: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
-  --lg-shadow: 0 10px 30px rgba(0, 0, 0, 0.42), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --wd-btn-bg: linear-gradient(180deg, rgba(51, 65, 85, 0.72) 0%, rgba(30, 41, 59, 0.84) 55%, rgba(38, 52, 74, 0.78) 100%);
+  --wd-btn-border: rgba(148, 163, 184, 0.26);
+  --wd-btn-rim: inset 0 1.5px 0 rgba(255, 255, 255, 0.22), inset 0 -1.5px 2px rgba(0, 0, 0, 0.42);
+  --wd-btn-shadow: 0 4px 12px rgba(0, 0, 0, 0.36), 0 1px 2px rgba(0, 0, 0, 0.28);
 }
 
-/* 1. Universe Switcher Pill — Frosted Liquid Glass */
+/* A. CRISP, CLEAN, SOLID MATTE MODALS, CARDS & POPOVERS (Zero Blurry/Muddy Backgrounds) */
+.modal-box,
+#topic-sniper-modal .modal-box,
+.vault-hero-card,
+.dpyq-mode-popover,
+.dpyq-mission-card,
+.q-card {
+  background: var(--card) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--border) !important;
+}
+.modal-box {
+  border-radius: 22px !important;
+  box-shadow: 0 22px 54px rgba(15, 23, 42, 0.20), 0 4px 12px rgba(15, 23, 42, 0.08) !important;
+}
+body.theme-night .modal-box {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.56), 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+}
+#topic-sniper-modal .modal-box {
+  padding: 0 !important;
+  overflow: hidden !important;
+  display: flex;
+  flex-direction: column;
+}
+#topic-sniper-modal .ts-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+}
+#topic-sniper-modal .ts-modal-scroll {
+  padding: 14px 16px 16px;
+  overflow-y: auto;
+  max-height: calc(88vh - 58px);
+  background: var(--card);
+}
+.modal-head {
+  gap: 10px !important;
+  align-items: center !important;
+}
+#btn-vault-add-new {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  padding: 7px 13px !important;
+}
+.vault-hero-card {
+  border-radius: 18px !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important;
+  transition: transform 0.16s ease, box-shadow 0.2s ease !important;
+}
+.vault-hero-card:active { transform: scale(0.988); }
+.dpyq-mode-popover,
+.dpyq-mission-card {
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18) !important;
+}
+.q-card {
+  border-radius: 18px !important;
+  box-shadow: 0 3px 14px rgba(15, 23, 42, 0.05) !important;
+}
+body.theme-night .q-card {
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.32) !important;
+}
+
+/* Clean Solid Track for Universe Switcher */
 .pg-universe-bar {
-  background: var(--lg-bg) !important;
-  backdrop-filter: blur(18px) saturate(170%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(170%) !important;
-  border: 1px solid var(--lg-stroke) !important;
-  box-shadow: var(--lg-rim), var(--lg-shadow) !important;
+  background: var(--card) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06) !important;
   border-radius: 16px !important;
   padding: 5px !important;
 }
+
+/* B. APPLE LIQUID WATER-DROP GLASS — STRICTLY ON BUTTONS & INTERACTIVE PILLS */
+.ctrl-btn,
+.bsn-pill-btn,
+.ts-seg-btn,
+.ts-chip,
+.studio-drawer-toggle,
+.doc-pill-btn,
+.modal-close,
+.bsn-close {
+  position: relative;
+  background: var(--wd-btn-bg) !important;
+  border: 1px solid var(--wd-btn-border) !important;
+  box-shadow: var(--wd-btn-rim), var(--wd-btn-shadow) !important;
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background 0.18s ease !important;
+}
+.ctrl-btn { border-radius: 13px !important; }
+.ctrl-btn:active,
+.bsn-pill-btn:active,
+.pg-uni-btn:active,
+.ts-seg-btn:active,
+.ts-chip:active,
+.ts-launch-btn:active,
+.vault-hero-cta:active,
+.studio-drawer-toggle:active {
+  transform: scale(0.955) !important;
+}
+
 .pg-uni-btn {
   border-radius: 12px !important;
-  transition: transform 0.16s ease, background 0.2s ease, box-shadow 0.2s ease !important;
-}
-.pg-uni-btn:active { transform: scale(0.96); }
-.pg-uni-btn.active {
-  background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 4px 14px rgba(37, 99, 235, 0.34) !important;
-}
-body.theme-sage .pg-uni-btn.active {
-  background: linear-gradient(135deg, #15803D 0%, #22C55E 100%) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 14px rgba(21, 128, 61, 0.3) !important;
-}
-body.theme-stage .pg-uni-btn.active {
-  background: linear-gradient(135deg, #6B8226 0%, #84CC16 100%) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 14px rgba(107, 130, 38, 0.3) !important;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, box-shadow 0.2s ease !important;
 }
 
-/* 2. Vault Hero Command Card — Specular Frosted Glass */
-.vault-hero-card {
-  background: linear-gradient(135deg, var(--lg-bg-strong) 0%, var(--lg-bg) 100%) !important;
-  backdrop-filter: blur(18px) saturate(165%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
-  border: 1px solid var(--lg-stroke) !important;
-  box-shadow: var(--lg-rim), var(--lg-shadow) !important;
-  border-radius: 18px !important;
-  transition: transform 0.16s ease, box-shadow 0.2s ease !important;
-}
-.vault-hero-card:active { transform: scale(0.985); }
-.vault-hero-icon {
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 4px 12px rgba(37, 99, 235, 0.24) !important;
-}
-.vault-hero-cta {
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 3px 10px rgba(37, 99, 235, 0.26) !important;
-}
-
-/* 3. Refined Tactile Glass Buttons */
-.ctrl-btn {
-  border-radius: 12px !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 1px 3px rgba(15,23,42,0.05) !important;
-  transition: transform 0.14s ease, box-shadow 0.18s ease, background 0.18s ease !important;
-}
-body.theme-night .ctrl-btn {
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), 0 2px 6px rgba(0,0,0,0.28) !important;
-}
-.ctrl-btn:active { transform: scale(0.96); }
-.ctrl-btn.btn-primary {
-  background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.34), 0 4px 12px rgba(37,99,235,0.28) !important;
+/* Jewel-Clear Liquid Water-Drop Primary / Active Buttons */
+.ctrl-btn.btn-primary,
+.pg-uni-btn.active,
+.ts-seg-btn.active,
+.ts-chip.active,
+.ts-launch-btn,
+.vault-hero-cta,
+.dpyq-mini-pill,
+.ts-mini-pill {
+  background: var(--wd-blue-bg) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(147, 197, 253, 0.55) !important;
+  box-shadow: var(--wd-blue-rim), var(--wd-blue-shadow) !important;
+  backdrop-filter: blur(14px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(185%) !important;
 }
 .ctrl-btn.btn-success {
-  background: linear-gradient(135deg, #16A34A 0%, #22C55E 100%) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.32), 0 4px 12px rgba(22,163,74,0.26) !important;
+  background: var(--wd-green-bg) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(134, 239, 172, 0.52) !important;
+  box-shadow: var(--wd-blue-rim), var(--wd-green-shadow) !important;
+}
+body.theme-sage .pg-uni-btn.active {
+  background: var(--wd-green-bg) !important;
+  border-color: rgba(134, 239, 172, 0.5) !important;
+  box-shadow: var(--wd-blue-rim), var(--wd-green-shadow) !important;
+}
+body.theme-stage .pg-uni-btn.active {
+  background: linear-gradient(180deg, rgba(132, 204, 22, 0.92) 0%, rgba(101, 163, 13, 0.98) 60%, rgba(77, 124, 15, 0.96) 100%) !important;
+  border-color: rgba(217, 249, 157, 0.5) !important;
+  box-shadow: var(--wd-blue-rim), 0 6px 16px rgba(101, 163, 13, 0.30) !important;
+}
+.vault-hero-icon {
+  box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.52), 0 4px 12px rgba(37, 99, 235, 0.24) !important;
 }
 
-/* 4. Collapsible Studio Modes & Themes Drawer (Clean Above-the-Fold Mobile) */
+/* Collapsible Studio Modes & Themes Drawer Trigger (Liquid Water-Drop Pill) */
 .studio-drawer-toggle {
   width: 100%;
   display: flex;
@@ -7755,19 +7804,12 @@ body.theme-night .ctrl-btn {
   gap: 8px;
   padding: 9px 13px;
   margin-top: 2px;
-  border-radius: 13px;
-  background: var(--lg-bg);
-  backdrop-filter: blur(14px) saturate(160%);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
-  border: 1px solid var(--lg-stroke);
-  box-shadow: var(--lg-rim), 0 2px 10px rgba(15,23,42,0.05);
+  border-radius: 14px;
   color: var(--ink-hi);
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
-  transition: transform 0.15s ease, background 0.18s ease;
 }
-.studio-drawer-toggle:active { transform: scale(0.985); }
 .studio-drawer-toggle .sd-chev {
   font-size: 0.78rem;
   opacity: 0.75;
@@ -7784,45 +7826,17 @@ body.theme-night .ctrl-btn {
   display: none !important;
 }
 
-/* 5. Floating Modals, Popovers, Mission Dock & Mini Pill — Liquid Glass */
-.modal-box {
-  background: var(--lg-bg-strong) !important;
-  backdrop-filter: blur(22px) saturate(175%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(175%) !important;
-  border: 1px solid var(--lg-border) !important;
-  box-shadow: var(--lg-rim), 0 20px 50px rgba(15, 23, 42, 0.24) !important;
-  border-radius: 22px !important;
+/* Podcast Batch Pill Accent — Subtle Warm Gold Water-Drop */
+#btn-open-podcast {
+  background: linear-gradient(180deg, rgba(254, 243, 199, 0.92) 0%, rgba(253, 230, 138, 0.78) 56%, rgba(254, 249, 195, 0.90) 100%) !important;
+  border: 1px solid rgba(245, 158, 11, 0.45) !important;
+  color: #92400E !important;
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.92), inset 0 -1.5px 2px rgba(180,83,9,0.12), 0 3px 10px rgba(245, 158, 11, 0.18) !important;
 }
-.modal-head {
-  gap: 10px !important;
-  align-items: center !important;
-}
-#btn-vault-add-new {
-  white-space: nowrap !important;
-  flex-shrink: 0 !important;
-  padding: 7px 13px !important;
-}
-.dpyq-mode-popover,
-.dpyq-mission-card {
-  background: var(--lg-bg-strong) !important;
-  backdrop-filter: blur(20px) saturate(175%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(175%) !important;
-  border: 1px solid var(--lg-border) !important;
-  box-shadow: var(--lg-rim), 0 14px 36px rgba(15, 23, 42, 0.2) !important;
-}
-.dpyq-mini-pill {
-  backdrop-filter: blur(18px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 10px 26px rgba(37, 99, 235, 0.34) !important;
-}
-
-/* 6. Study Question Cards — Crisp Matte High-Contrast Paper (Zero Eye Fatigue) */
-.q-card {
-  border-radius: 18px !important;
-  box-shadow: 0 3px 16px rgba(15, 23, 42, 0.05) !important;
-}
-body.theme-night .q-card {
-  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.32) !important;
+body.theme-night #btn-open-podcast {
+  background: linear-gradient(180deg, rgba(180, 83, 9, 0.44) 0%, rgba(120, 53, 15, 0.56) 60%, rgba(146, 64, 14, 0.48) 100%) !important;
+  border: 1px solid rgba(251, 191, 36, 0.38) !important;
+  color: #FDE68A !important;
 }
 </style>
 
@@ -7881,10 +7895,11 @@ body.theme-night .q-card {
 .ts-opt-tag { font-size: 0.68rem; font-weight: 600; color: var(--muted); }
 .ts-input, .ts-select {
   width: 100%;
-  padding: 9px 11px;
-  border-radius: 11px;
-  border: 1px solid var(--border);
-  background: var(--opt-bg);
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+  background: color-mix(in srgb, var(--opt-bg) 88%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.65);
   color: var(--ink);
   font-size: 0.86rem;
   font-family: inherit;
@@ -8051,15 +8066,15 @@ body.theme-night .q-card {
 
     <!-- 3-Universe Navigation Switcher -->
     <nav class="pg-universe-bar no-print" id="pg-universe-bar" aria-label="Study Universes">
-      <button type="button" class="pg-uni-btn active" data-uni="mcq" id="btn-uni-mcq">🧪 PYQ Vault</button>
-      <button type="button" class="pg-uni-btn" data-uni="pdf" id="btn-uni-pdf">📄 Doc Reader</button>
-      <button type="button" class="pg-uni-btn" data-uni="chat" id="btn-uni-chat">💬 Ask Guru</button>
+      <button type="button" class="pg-uni-btn active" data-uni="mcq" id="btn-uni-mcq"><svg class="ui-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg><span>PYQ Vault</span></button>
+      <button type="button" class="pg-uni-btn" data-uni="pdf" id="btn-uni-pdf"><svg class="ui-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg><span>Doc Reader</span></button>
+      <button type="button" class="pg-uni-btn" data-uni="chat" id="btn-uni-chat"><svg class="ui-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9.5 10h.01"/><path d="M14.5 10h.01"/></svg><span>Ask Guru</span></button>
     </nav>
 
     <!-- Prominent Study Vault Manager Command Card -->
     <button type="button" class="vault-hero-card mcq-only-el" id="btn-open-vault" title="Switch Vaults, Manage Subjects & Packs, Reorder, Rename or Delete">
       <div class="vault-hero-left">
-        <span class="vault-hero-icon" aria-hidden="true">🏛️</span>
+        <span class="vault-hero-icon" aria-hidden="true"><svg class="ui-svg-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M6 10v11"/><path d="M10 10v11"/><path d="M14 10v11"/><path d="M18 10v11"/></svg></span>
         <div class="vault-hero-text">
           <span class="vault-hero-eyebrow">Study Vault Manager</span>
           <span class="vault-hero-title" id="vault-hero-name">Main Vault (Default)</span>
@@ -8069,25 +8084,25 @@ body.theme-night .q-card {
           </span>
         </div>
       </div>
-      <span class="vault-hero-cta">🗂️ Vaults ▾</span>
+      <span class="vault-hero-cta"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span>Vaults ▾</span></span>
     </button>
 
     <div class="controls-bar mcq-only-el">
       <div class="ctrl-rows-top-wrap">
         <div class="ctrl-row-primary">
-          <button type="button" class="ctrl-btn btn-primary" id="btn-open-loader">📥 Load JSON</button>
-          <button type="button" class="ctrl-btn" id="btn-open-cloudsync" title="Anki-Style Auto Cloud Progress Sync (iPad & Android)">☁️ Sync</button>
-          <button type="button" class="ctrl-btn" id="btn-open-srs" title="Titan SRS Spaced Repetition (1→3→7→15→30 Days · Midnight Auto-Unlock)">🧠 SRS: 0</button>
-          <button type="button" class="ctrl-btn" id="btn-open-heatmap" title="Daily Study Streak & 90-Day Activity Heatmap">🔥 0d</button>
+          <button type="button" class="ctrl-btn btn-primary" id="btn-open-loader"><svg class="ui-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Load JSON</span></button>
+          <button type="button" class="ctrl-btn" id="btn-open-cloudsync" title="Anki-Style Auto Cloud Progress Sync (iPad & Android)"><svg class="ui-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span>Sync</span></button>
+          <button type="button" class="ctrl-btn" id="btn-open-srs" title="Titan SRS Spaced Repetition (1→3→7→15→30 Days · Midnight Auto-Unlock)"><svg class="ui-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M12 5v13"/></svg><span id="srs-btn-text">SRS: 0</span></button>
+          <button type="button" class="ctrl-btn" id="btn-open-heatmap" title="Daily Study Streak & 90-Day Activity Heatmap"><svg class="ui-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span id="heatmap-btn-text">0d</span></button>
         </div>
       </div>
       <div class="studio-quick-bar">
         <button type="button" class="ts-launch-btn" id="btn-open-topic-sniper" title="Standalone v13.0 Agentic PYQ Sniper (No PDF Needed)">
-          <span>🎯 Topic Sniper</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;"><svg class="ui-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg><span>Topic Sniper</span></span>
           <span class="ts-live-dot" aria-hidden="true"></span>
         </button>
         <button type="button" class="studio-drawer-toggle" id="btn-studio-drawer-toggle" aria-expanded="false" style="margin-top:0;">
-          <span id="studio-drawer-label">🎛️ Modes &amp; Themes</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;"><svg class="ui-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><span id="studio-drawer-label">Modes &amp; Themes</span></span>
           <span class="sd-chev">▾</span>
         </button>
       </div>
@@ -8289,23 +8304,23 @@ body.theme-night .q-card {
     <div class="batch-smart-bar no-print" id="batch-smart-bar">
       <div class="bsn-bar-group">
         <button type="button" class="bsn-pill-btn bsn-warmup-btn bsn-compact-btn" id="btn-bsn-warmup" title="Quiz से पहले इस Batch का Zero-Spoiler Story Warmup पढ़ें">
-          <span>🌱</span>
+          <svg class="ui-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
           <span id="bsn-warmup-label">Warmup (Q1–Q10)</span>
         </button>
         <button type="button" class="bsn-pill-btn bsn-notes-btn bsn-compact-btn" id="btn-bsn-notebook" title="इस JSON Pack के ऑटो-सेव्ड Batch Smart Notes खोलें">
           <span class="bsn-live-dot" id="bsn-live-dot"></span>
-          <span>📒</span>
+          <svg class="ui-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/><line x1="9" y1="11" x2="14" y2="11"/></svg>
           <span>Notes</span>
           <span class="bsn-count-badge" id="bsn-notes-count">0</span>
         </button>
       </div>
       <div class="bsn-bar-group">
         <button type="button" class="bsn-pill-btn bsn-compact-btn" id="btn-open-podcast" title="Hands-Free Active Recall Audio Podcast सुनें">
-          <span>🎧</span>
+          <svg class="ui-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/><path d="M4.5 7.5a9.5 9.5 0 0 0 0 7"/><path d="M19.5 7.5a9.5 9.5 0 0 1 0 7"/></svg>
           <span>Podcast</span>
         </button>
         <button type="button" class="bsn-pill-btn bsn-compact-btn" id="btn-open-dna" title="Mistake DNA Radar — जानें नंबर क्यों कट रहे हैं">
-          <span>🧬</span>
+          <svg class="ui-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="M17 6l-2.5-2.5"/><path d="M14 8l-1-1"/><path d="M7 18l2.5 2.5"/><path d="M3.5 14.5l.5.5"/><path d="M20 9l.5.5"/></svg>
           <span>DNA</span>
         </button>
       </div>
@@ -9081,8 +9096,33 @@ body.theme-night .q-card {
       </defs>
       <!-- Airy Floating Ground Shadow -->
       <ellipse cx="45" cy="54.5" rx="22" ry="3.8" fill="url(#lampShadow)"/>
-      <!-- Delicate Enchanted Spout Mist Wisp -->
-      <path class="lamp-spout-wisp" d="M10 21 C6 15 11 9 16 7.5 C12.5 11.5 12.2 15.5 14.5 19 Z" fill="url(#lampSpoutMist)"/>
+      <!-- Ethereal Curling Mystical Smoke Plume Emerging from Spout (rAF 60fps Android-Immune) -->
+      <defs>
+        <radialGradient id="gmSmokePuffA" cx="45%" cy="45%" r="55%">
+          <stop offset="0%" stop-color="#E9D5FF" stop-opacity="0.92"/>
+          <stop offset="52%" stop-color="#A78BFA" stop-opacity="0.46"/>
+          <stop offset="100%" stop-color="#67E8F9" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="gmSmokePuffB" cx="50%" cy="50%" r="55%">
+          <stop offset="0%" stop-color="#CFFAFE" stop-opacity="0.88"/>
+          <stop offset="55%" stop-color="#C084FC" stop-opacity="0.40"/>
+          <stop offset="100%" stop-color="#FDE68A" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="gmRibbonGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+          <stop offset="0%" stop-color="#C084FC" stop-opacity="0.72"/>
+          <stop offset="48%" stop-color="#67E8F9" stop-opacity="0.48"/>
+          <stop offset="100%" stop-color="#FEF08A" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g id="genie-spout-smoke" pointer-events="none">
+        <path id="gm-wisp-ribbon" d="M9 22 C4 14 14 7 9 -2 C6 -7 12 -13 10 -18" fill="none" stroke="url(#gmRibbonGrad)" stroke-width="2.4" stroke-linecap="round" opacity="0.72"/>
+        <circle id="gm-puff-0" cx="9" cy="20" r="4.2" fill="url(#gmSmokePuffA)" opacity="0"/>
+        <circle id="gm-puff-1" cx="9" cy="20" r="5.0" fill="url(#gmSmokePuffB)" opacity="0"/>
+        <circle id="gm-puff-2" cx="9" cy="20" r="4.6" fill="url(#gmSmokePuffA)" opacity="0"/>
+        <circle id="gm-puff-3" cx="9" cy="20" r="5.4" fill="url(#gmSmokePuffB)" opacity="0"/>
+        <path id="gm-spark-0" d="M0 -3.2 L0.8 -0.8 L3.2 0 L0.8 0.8 L0 3.2 L-0.8 0.8 L-3.2 0 L-0.8 -0.8 Z" fill="#FEF08A" opacity="0"/>
+        <path id="gm-spark-1" d="M0 -2.6 L0.7 -0.7 L2.6 0 L0.7 0.7 L0 2.6 L-0.7 0.7 L-2.6 0 L-0.7 -0.7 Z" fill="#67E8F9" opacity="0"/>
+      </g>
       <!-- Sculpted 3D Pedestal Foot -->
       <ellipse cx="45" cy="50.5" rx="14.5" ry="3.4" fill="url(#lamp3dRim)" stroke="#78350F" stroke-width="0.9"/>
       <path d="M36.5 48.2 C38.5 44.5 40 42.5 40 40.5 L50 40.5 C50 42.5 51.5 44.5 53.5 48.2 Z" fill="url(#lamp3dRim)" stroke="#78350F" stroke-width="0.8"/>
@@ -11541,7 +11581,7 @@ window.playMagicSfx = function(kind) {
 window.__lastTapXY = null;
 window.spawnTitanSparkles = function(x, y, palette) {
   try {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    /* Android-Independent Motion Enabled */
     const colors = palette === 'heart'
       ? ['#FB7185', '#F43F5E', '#FDE047', '#F9A8D4']
       : ['#34D399', '#FBBF24', '#38BDF8', '#A78BFA', '#FEF08A'];
@@ -11864,19 +11904,20 @@ function updateSrsUiBadges() {
   const globalDue = curDue + Number(__globalSrsSnapshot.otherDue || 0);
   const btn = document.getElementById('btn-open-srs');
   if (!btn) return;
+  const srsTxt = document.getElementById('srs-btn-text') || btn;
   if (globalDue > 0) {
     btn.classList.remove('is-paused');
     btn.classList.add('has-due');
-    btn.textContent = (curDue > 0 && globalDue > curDue)
-      ? `🔥 SRS: ${curDue}/${globalDue}`
-      : `🔥 SRS: ${globalDue}`;
+    srsTxt.textContent = (curDue > 0 && globalDue > curDue)
+      ? `SRS: ${curDue}/${globalDue}`
+      : `SRS: ${globalDue}`;
     btn.title = `Global SRS Due across all Vaults: ${globalDue} (Current Subject: ${curDue})`;
   } else if (appState.srsPaused) {
-    btn.textContent = '⏸️ SRS: Anki';
+    srsTxt.textContent = 'SRS: Paused';
     btn.classList.remove('has-due');
     btn.classList.add('is-paused');
   } else {
-    btn.textContent = '🧠 SRS: 0';
+    srsTxt.textContent = 'SRS: 0';
     btn.classList.remove('has-due', 'is-paused');
   }
   const cntBadge = document.getElementById('gsrs-tab-global-cnt');
@@ -12775,7 +12816,8 @@ function updateStreakPill() {
   const btn = document.getElementById('btn-open-heatmap');
   if (!btn) return;
   const st = computeStreakStats(getHeatmapData());
-  btn.textContent = `🔥 ${st.curStreak}d`;
+  const hmTxt = document.getElementById('heatmap-btn-text') || btn;
+  hmTxt.textContent = `${st.curStreak}d`;
   btn.title = `Daily Streak: ${st.curStreak} days | Today: ${st.todayCnt} Qs | Best: ${st.bestStreak} days`;
 }
 
@@ -18459,7 +18501,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   let pdfCurrentDocNotes = [], docAudioState = 'idle', docLastReplyText = '';
   let __pdfMemVault = [];
 
-  window.__titanBatchApi = { callText: callTitanMultimodal, callStream: callTitanMultimodalStream, renderRich: renderColorfulGuruCard, hasKey: () => { try { return !!sanitizeTitanApiKey((getVoiceConfig() || {}).apiKey); } catch (e) { return false; } }, openKeyModal: () => { try { if (typeof openVoiceModal === 'function') openVoiceModal(); } catch (e) {} } };
+  window.__titanBatchApi = { callText: callTitanMultimodal, callStream: callTitanMultimodalStream, renderRich: renderColorfulGuruCard, hasKey: () => { try { return !!sanitizeTitanApiKey((getVoiceConfig() || {}).apiKey); } catch (e) { return false; } }, getApiKey: () => { try { return sanitizeTitanApiKey((getVoiceConfig() || {}).apiKey) || ''; } catch (e) { return ''; } }, openKeyModal: () => { try { if (typeof openVoiceModal === 'function') openVoiceModal(); } catch (e) {} } };
 
   function openPdfDB() {
     return new Promise((resolve, reject) => {
@@ -23457,87 +23499,85 @@ ${chosenLens}
 
 <!-- Standalone v13.0 Agentic Topic Sniper Modal -->
 <div class="modal-backdrop" id="topic-sniper-modal">
-  <div class="modal-box" style="max-width:560px; max-height:90vh; overflow-y:auto;">
-    <div class="modal-head">
-      <h3 style="margin:0; font-size:1.02rem;">🎯 Topic Sniper · v13.0 Agentic Engine</h3>
-      <button type="button" class="ctrl-btn" id="btn-close-topic-sniper">✕</button>
+  <div class="modal-box" style="max-width:520px; max-height:88vh;">
+    <div class="ts-modal-head">
+      <h3 style="margin:0; font-size:1rem; font-weight:800;">🎯 Topic Sniper</h3>
+      <button type="button" class="ctrl-btn" id="btn-close-topic-sniper" style="padding:5px 10px;">✕</button>
     </div>
 
-    <div id="ts-active-session-box" style="display:none; margin-bottom:12px;"></div>
+    <div class="ts-modal-scroll">
+      <div id="ts-active-session-box" style="display:none; margin-bottom:12px;"></div>
 
-    <div class="ts-form-grid" id="ts-form-wrap">
-      <div class="ts-field">
-        <label for="ts-subject"><span>Subject <span class="ts-req-tag">*</span></span><span class="ts-opt-tag">Required</span></label>
-        <input type="text" class="ts-input" id="ts-subject" placeholder="e.g., Civil Engineering, RCC Design, Indian Polity, Reasoning">
-      </div>
-
-      <div class="ts-field">
-        <label for="ts-topic"><span>Chapter / Topic</span><span class="ts-opt-tag">Optional · Smart Syllabus if blank</span></label>
-        <input type="text" class="ts-input" id="ts-topic" placeholder="e.g., IS 456:2000 Concrete Tech, Shear &amp; Bond, Parliament">
-      </div>
-
-      <div class="ts-row-2">
+      <div class="ts-form-grid" id="ts-form-wrap">
         <div class="ts-field">
-          <label for="ts-category"><span>Exam Category</span><span class="ts-opt-tag">Optional</span></label>
-          <select class="ts-select" id="ts-category">
-            <option value="Auto-Detect">✨ Auto-Detect (Smart)</option>
-            <option value="Recruitment Competitive Exam">🏛️ Recruitment / Govt Exam</option>
-            <option value="Academic Semester Exam">🎓 Academic / Semester Exam</option>
-            <option value="Entrance Exam">🚀 Entrance Exam (GATE / JEE / GPAT)</option>
-          </select>
+          <label for="ts-subject"><span>Subject <span class="ts-req-tag">*</span></span></label>
+          <input type="text" class="ts-input" id="ts-subject" placeholder="e.g., Civil Engineering, RCC Design, Polity">
         </div>
-        <div class="ts-field">
-          <label for="ts-stage"><span>Stage / Tier</span><span class="ts-opt-tag">Optional</span></label>
-          <select class="ts-select" id="ts-stage">
-            <option value="Auto">✨ Auto / All Stages</option>
-            <option value="CBT-1">CBT-1</option>
-            <option value="CBT-2">CBT-2</option>
-            <option value="Both CBT-1 & CBT-2">Both CBT-1 &amp; CBT-2</option>
-            <option value="Prelims">Prelims</option>
-            <option value="Mains">Mains</option>
-          </select>
-        </div>
-      </div>
 
-      <div class="ts-field">
-        <label for="ts-exam"><span>Target Exam Name</span><span class="ts-opt-tag">Optional · Latest 2026–27 Trends</span></label>
-        <input type="text" class="ts-input" id="ts-exam" placeholder="e.g., SSC JE, RRB JE, UPPCL JE, DDA JE, UPPSC AE">
-        <div class="ts-chip-row" id="ts-exam-chips">
-          <button type="button" class="ts-chip" data-ts-exam="SSC JE / RRB JE">SSC JE / RRB JE</button>
-          <button type="button" class="ts-chip" data-ts-exam="UPPCL JE / DDA JE">UPPCL / DDA JE</button>
-          <button type="button" class="ts-chip" data-ts-exam="UPPSC AE / State AE">State AE</button>
-          <button type="button" class="ts-chip" data-ts-exam="SSC CGL / NTPC">SSC CGL / NTPC</button>
-          <button type="button" class="ts-chip" data-ts-exam="GATE / ESE">GATE / ESE</button>
-        </div>
-      </div>
-
-      <div class="ts-row-2">
         <div class="ts-field">
-          <label><span>Question Language</span><span class="ts-opt-tag">Optional</span></label>
-          <div class="ts-seg-row" data-ts-seg="qLang">
-            <button type="button" class="ts-seg-btn" data-val="English">English</button>
-            <button type="button" class="ts-seg-btn" data-val="Hindi">Hindi</button>
-            <button type="button" class="ts-seg-btn active" data-val="Bilingual">Mix (EN+HI)</button>
+          <label for="ts-topic"><span>Chapter / Topic</span></label>
+          <input type="text" class="ts-input" id="ts-topic" placeholder="e.g., Cement, Shear &amp; Bond, Parliament">
+        </div>
+
+        <div class="ts-row-2">
+          <div class="ts-field">
+            <label for="ts-category"><span>Exam Category</span></label>
+            <select class="ts-select" id="ts-category">
+              <option value="Auto-Detect">✨ Auto</option>
+              <option value="Recruitment Competitive Exam">🏛️ Govt / Competitive</option>
+              <option value="Academic Semester Exam">🎓 Semester / Academic</option>
+              <option value="Entrance Exam">🚀 Entrance (GATE / JEE)</option>
+            </select>
+          </div>
+          <div class="ts-field">
+            <label for="ts-stage"><span>Stage / Tier</span></label>
+            <select class="ts-select" id="ts-stage">
+              <option value="Auto">✨ Auto</option>
+              <option value="CBT-1">CBT-1</option>
+              <option value="CBT-2">CBT-2</option>
+              <option value="Both CBT-1 & CBT-2">CBT-1 &amp; CBT-2</option>
+              <option value="Prelims">Prelims</option>
+              <option value="Mains">Mains</option>
+            </select>
           </div>
         </div>
+
         <div class="ts-field">
-          <label><span>Option Language</span><span class="ts-opt-tag">Optional</span></label>
-          <div class="ts-seg-row" data-ts-seg="optLang">
-            <button type="button" class="ts-seg-btn active" data-val="English">English</button>
-            <button type="button" class="ts-seg-btn" data-val="Hindi">Hindi</button>
-            <button type="button" class="ts-seg-btn" data-val="Bilingual">Mix (EN+HI)</button>
+          <label for="ts-exam"><span>Target Exam</span></label>
+          <input type="text" class="ts-input" id="ts-exam" placeholder="e.g., SSC JE, RRB JE, UPPCL JE, DDA JE">
+          <div class="ts-chip-row" id="ts-exam-chips">
+            <button type="button" class="ts-chip" data-ts-exam="SSC JE / RRB JE">SSC / RRB JE</button>
+            <button type="button" class="ts-chip" data-ts-exam="UPPCL JE / DDA JE">UPPCL / DDA</button>
+            <button type="button" class="ts-chip" data-ts-exam="UPPSC AE / State AE">State AE</button>
+            <button type="button" class="ts-chip" data-ts-exam="SSC CGL / NTPC">CGL / NTPC</button>
+            <button type="button" class="ts-chip" data-ts-exam="GATE / ESE">GATE / ESE</button>
           </div>
         </div>
-      </div>
 
-      <div class="ts-note-strip">
-        ⚡ <b>Default Brain-Weld Mode:</b> Visual Micro-Flowchart + ⚡ Trap Diff + Khan Sir/Gorakhpuri Desi Hindi Memory Hook + Textbook <code>$LaTeX$</code> ऑटो-इनेबल्ड रहेंगे। सटीक टोकन-इकोनॉमी के लिए ऐप <b>Progressive Sprints</b> में पूरा सिलेबस निचोड़ेगा — आप इसे Minimize करके बैकग्राउंड में भी चला सकते हैं।
-      </div>
+        <div class="ts-row-2">
+          <div class="ts-field">
+            <label><span>Question Language</span></label>
+            <div class="ts-seg-row" data-ts-seg="qLang">
+              <button type="button" class="ts-seg-btn" data-val="English">English</button>
+              <button type="button" class="ts-seg-btn" data-val="Hindi">Hindi</button>
+              <button type="button" class="ts-seg-btn active" data-val="Bilingual">Mix</button>
+            </div>
+          </div>
+          <div class="ts-field">
+            <label><span>Option Language</span></label>
+            <div class="ts-seg-row" data-ts-seg="optLang">
+              <button type="button" class="ts-seg-btn active" data-val="English">English</button>
+              <button type="button" class="ts-seg-btn" data-val="Hindi">Hindi</button>
+              <button type="button" class="ts-seg-btn" data-val="Bilingual">Mix</button>
+            </div>
+          </div>
+        </div>
 
-      <div style="display:flex; gap:8px; margin-top:4px;">
-        <button type="button" class="ctrl-btn btn-primary" id="btn-ts-start" style="flex:1; justify-content:center; padding:11px; font-weight:800;">
-          🚀 Launch Agentic Sniper (Sprint 1)
-        </button>
+        <div style="display:flex; gap:8px; margin-top:6px;">
+          <button type="button" class="ctrl-btn btn-primary" id="btn-ts-start" style="flex:1; justify-content:center; padding:11px; font-weight:800;">
+            ⚡ Start Sniper
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -24732,7 +24772,7 @@ INTERNAL 5-AGENT RED-TEAM SELF-VERIFICATION GATE (MANDATORY BEFORE OUTPUT):
 VISUAL MICRO-FLOWCHART ("flowHtml") & KHAN SIR + GORAKHPURI DESI MEMORY HOOK ("hook"):
 - "flowHtml": Ultra-scannable 0.5-sec pill-chain using exact classes:
   <span class=\"fc-node\">[Clause/Topic]</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-ans\">🎯 [Exact Answer]</span> <span class=\"fc-sub\">⚡ Trap Diff: [Close Distractor 1 ➔ Real Fact] | [Close Distractor 2 ➔ Real Fact]</span>
-- "hook": 2 punchy, vivid sentences in natural Devanagari Hindi (Khan Sir Patna + Gorakhpuri desi warmth, keeping English technical terms in Latin script) rotating phonetic, number-code, visual-scene, confusion-killer & street-smart desi logic — NEVER repeating the same cliché opener!
+- "hook": 2–3 punchy, unforgettable sentences in PURE DEVANAGARI HINDI (देवनागरी हिंदी — HARD BAN on Roman Hinglish like "yeh hota hai" or "yaad rakho"!) with Khan Sir Patna + Gorakhpuri desi warmth, keeping ALL English technical terms, IS codes & test names strictly in English Latin script — rotating phonetic, number-code, visual-scene, confusion-killer & street-smart desi logic with ZERO robotic cliché openers!
 
 Return STRICT JSON array ONLY (no markdown fences, no prose):
 [
@@ -25296,7 +25336,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
     if (/\bON\b/i.test(a)) active.push('Auto');
     lbl.textContent = active.length
       ? ('🎛️ Studio Modes · ' + active.join(' · ') + ' ON')
-      : '🎛️ Modes & Themes';
+      : 'Modes & Themes';
   }
   ['btn-toggle-recall', 'btn-toggle-cbt', 'btn-toggle-autonext'].forEach(id => {
     const el = document.getElementById(id);
@@ -25730,7 +25770,12 @@ Exam Category: ${category}
 Target Exam: ${exam || 'All-India One-Day Competitive Exams (SSC JE, RRB JE, UPPCL, DDA, DSSSB, State AE/JE, SSC CGL)'}
 Stage/Tier: ${stage}
 
-Decompose this Subject/Topic into an optimal sequence of 2 to 6 focused high-yield PYQ Sprints (Dynamic Sweet Spot: narrow topic = 2–3 sprints of ~10 Qs; broad chapter/subject = 4–6 sprints of ~10–12 Qs). Prioritize latest ${curYear - 1}–${curYear} recurring exam patterns and cross-exam high-yield sub-topics.
+DYNAMIC ZERO-CAP SYLLABUS ANALYSIS (NEVER USE A FIXED SPRINT COUNT!):
+First deeply analyze the TRUE breadth & exam weightage of this exact Subject + Topic:
+- Narrow micro-topic (e.g., Vicat Apparatus, Slump Test): plan ONLY 1–2 sprints (~12–22 genuine PYQs, ZERO filler).
+- Standard full chapter (e.g., Cement, Concrete Tech, Shear & Bond): plan 5–10 sprints (~55–110 PYQs covering EVERY sub-topic, IS code clause, test, exception & numerical).
+- Massive broad subject (e.g., Full Civil Engineering, Full RCC, Full Indian Polity): plan 15–30+ sprints (~180–350+ PYQs) — DO NOT artificially shrink or cap a big chapter/subject!
+Prioritize latest ${curYear - 1}–${curYear} recurring exam-hall patterns across All-India one-day exams.
 Return STRICT JSON ONLY:
 {
   "estimatedTotal": 40,
@@ -25742,11 +25787,11 @@ Return STRICT JSON ONLY:
         [{ text: mapPrompt }],
         'Return ONLY valid JSON with estimatedTotal and sprints array. Zero markdown fences.',
         null,
-        { maxOutputTokens: 2048, temperature: 0.3, thinkingLevel: 'low' }
+        { maxOutputTokens: 4096, temperature: 0.3, thinkingLevel: 'low' }
       );
       const plan = parseJsonRobust(rawMap, false);
       const sprints = (Array.isArray(plan?.sprints) && plan.sprints.length > 0)
-        ? plan.sprints.slice(0, 8).map(sp => ({ title: String(sp.title || 'Core Concepts').trim(), focus: String(sp.focus || '').trim() }))
+        ? plan.sprints.slice(0, 35).map(sp => ({ title: String(sp.title || 'Core Concepts').trim(), focus: String(sp.focus || '').trim() }))
         : [{ title: topic || subject, focus: 'Core high-yield PYQs & traps' }];
 
       const session = {
@@ -25841,7 +25886,10 @@ MANDATORY v13.0 IRON LAWS:
 5. Textbook LaTeX Lock: Wrap ALL math/chemical formulas in $...$ with double-escaped backslashes ("$\\\\frac{wL^2}{8}$", "$0.7\\\\sqrt{f_{ck}}$", "$H_2O$").
 6. Visual Micro-Flowchart ("flowHtml"): Use exact classes:
    <span class=\\"fc-node\\">[Clause/Topic]</span> <span class=\\"fc-arrow\\">➔</span> <span class=\\"fc-ans\\">🎯 [Exact Answer]</span> <span class=\\"fc-sub\\">⚡ Trap Diff: [Distractor 1 ➔ Fact] | [Distractor 2 ➔ Fact]</span>
-7. Khan Sir (Patna) + Gorakhpuri Desi Memory Hook ("hook"): ALWAYS write 2–3 vivid, non-repetitive Devanagari Hindi sentences keeping ALL English technical terms strictly in English Latin script (ZERO ugly Devanagari transliteration of English words, ZERO meta-labels).
+7. STRICT DEVANAGARI HINDI + LATIN TECHNICAL TERM LAW (FOR "hi", "flowHtml" notes & "hook"):
+   - Write ALL Hindi words STRICTLY in PURE DEVANAGARI SCRIPT (देवनागरी हिंदी) — HARD BAN on Roman Hinglish (NEVER write Hindi in English letters like "yeh grade hota hai", "iska matlab hai", "yaad rakho"!).
+   - Keep ALL English technical terms, IS Codes, formulas, material/test names strictly in English Latin script (e.g., "IS 456 के अनुसार Mild Exposure में Minimum Grade M20 होता है" — NEVER transliterate English terms into Devanagari like "माइल्ड एक्सपोज़र"!).
+   - "hook" (Khan Sir Patna + Gorakhpuri Desi Brain-Weld): Write 2–3 punchy, unforgettable Devanagari Hindi sentences rotating phonetic, number-code, visual action scene, confusion-killer pair & street-smart desi logic — zero robotic clichés, zero meta-labels!
 
 Return STRICT JSON array ONLY (no markdown fences, no prose):
 [
@@ -25906,6 +25954,2035 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
   };
 
   updateLaunchDot();
+})();
+</script>
+
+
+<!-- ===================================================================== -->
+<!-- LIVE DUAL-AI VOICE "PODCAST MEHFIL" STUDIO V2.0 (AUTONOMOUS + RESUME) -->
+<!-- ===================================================================== -->
+<style id="podcast-mehfil-styles">
+.ui-svg-ic {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: -2px;
+}
+.pg-uni-btn,
+.ctrl-btn,
+.vault-hero-cta,
+.bsn-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+#pm-fab-btn {
+  position: fixed;
+  bottom: 18px;
+  left: 16px;
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.46);
+  background: linear-gradient(180deg, rgba(24, 24, 38, 0.90) 0%, rgba(12, 13, 24, 0.96) 55%, rgba(28, 22, 42, 0.92) 100%);
+  color: #FEF3C7;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.28), inset 0 -1.5px 2px rgba(0, 0, 0, 0.45), 0 8px 24px rgba(15, 23, 42, 0.32), 0 0 18px rgba(245, 158, 11, 0.18);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+#pm-fab-btn:hover {
+  border-color: rgba(251, 191, 36, 0.82);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.36), 0 10px 28px rgba(15, 23, 42, 0.42), 0 0 24px rgba(245, 158, 11, 0.36);
+}
+#pm-fab-btn:active { transform: scale(0.95); }
+#pm-fab-btn .pm-fab-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #F59E0B;
+  box-shadow: 0 0 10px #F59E0B;
+  animation: pmPulse 2s ease-in-out infinite;
+}
+@media (max-width: 768px) {
+  #pm-fab-btn { display: none; }
+}
+
+/* Full-Screen Dark Starry Studio Modal */
+#podcast-mehfil-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: none;
+  flex-direction: column;
+  background: radial-gradient(ellipse at 50% 0%, #151230 0%, #070812 58%, #04050a 100%);
+  color: #F8FAFC;
+  overflow: hidden;
+  font-family: inherit;
+}
+#podcast-mehfil-modal.open {
+  display: flex;
+  animation: pmFadeIn 0.24s ease-out;
+}
+@keyframes pmFadeIn {
+  from { opacity: 0; transform: scale(0.985); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Starfield + Breathing Orbs */
+.pm-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.pm-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.4;
+  animation: pmTwinkle var(--dur, 4s) ease-in-out infinite var(--delay, 0s);
+}
+@keyframes pmTwinkle {
+  0%, 100% { opacity: 0.18; transform: translateY(0) scale(0.9); }
+  50% { opacity: 0.85; transform: translateY(-4px) scale(1.25); }
+}
+.pm-orb-sona {
+  position: absolute;
+  left: -12%;
+  top: 16%;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.28) 0%, rgba(126, 34, 206, 0.08) 52%, transparent 72%);
+  filter: blur(46px);
+  animation: pmOrbBreathe 7s ease-in-out infinite;
+}
+.pm-orb-guru {
+  position: absolute;
+  right: -12%;
+  top: 18%;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.26) 0%, rgba(217, 119, 6, 0.08) 52%, transparent 72%);
+  filter: blur(46px);
+  animation: pmOrbBreathe 7s ease-in-out infinite 3.5s;
+}
+@keyframes pmOrbBreathe {
+  0%, 100% { transform: scale(0.94); opacity: 0.72; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+
+/* Studio Shell */
+.pm-shell {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 820px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 14px 14px 16px;
+  box-sizing: border-box;
+}
+
+/* Header */
+.pm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  flex-shrink: 0;
+}
+.pm-head-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.pm-radio-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.28), rgba(168, 85, 247, 0.24));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.28);
+  flex-shrink: 0;
+}
+.pm-title-wrap { min-width: 0; }
+.pm-title {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.pm-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  color: #6EE7B7;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.pm-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34D399;
+  animation: pmPulse 1.4s ease-in-out infinite;
+}
+.pm-context-sub {
+  margin: 2px 0 0;
+  font-size: 0.72rem;
+  color: rgba(226, 232, 240, 0.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pm-head-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.pm-head-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(241, 245, 249, 0.90);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.20);
+  transition: background 0.15s ease, transform 0.14s ease;
+}
+.pm-head-pill-btn:hover { background: rgba(255, 255, 255, 0.16); }
+.pm-head-pill-btn:active { transform: scale(0.95); }
+.pm-head-pill-btn.hidden { display: none !important; }
+.pm-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.10);
+  color: #F8FAFC;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.28);
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+}
+.pm-close-btn:hover {
+  background: rgba(239, 68, 68, 0.32);
+  border-color: rgba(248, 113, 113, 0.72);
+}
+.pm-close-btn:active { transform: scale(0.93); }
+
+/* Scope Switcher Bar */
+.pm-scope-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.pm-scope-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(226, 232, 240, 0.82);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.pm-scope-pill.active {
+  background: linear-gradient(180deg, rgba(251, 191, 36, 0.32), rgba(217, 119, 6, 0.28));
+  border-color: rgba(251, 191, 36, 0.65);
+  color: #FEF3C7;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 4px 12px rgba(245,158,11,0.22);
+}
+
+/* Episode Progress Strip (Live Coverage Tracker) */
+.pm-progress-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  flex-shrink: 0;
+}
+.pm-progress-strip.hidden { display: none !important; }
+.pm-prog-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #FDE68A;
+  white-space: nowrap;
+}
+.pm-prog-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.pm-prog-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  transition: all 0.25s ease;
+}
+.pm-prog-dot.done {
+  background: #34D399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.65);
+}
+.pm-prog-dot.now {
+  background: #FBBF24;
+  transform: scale(1.25);
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.8);
+}
+
+/* Ready / Lobby State Card */
+.pm-lobby-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 22px 20px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 20px 50px rgba(0,0,0,0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.pm-lobby-avatars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.pm-lobby-title {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+.pm-lobby-meta {
+  font-size: 0.78rem;
+  color: #FDE68A;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.34);
+}
+.pm-lobby-desc {
+  margin: 0;
+  font-size: 0.80rem;
+  line-height: 1.5;
+  color: rgba(226, 232, 240, 0.78);
+}
+.pm-resume-banner {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 13px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: #A7F3D0;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+.pm-resume-banner.hidden { display: none !important; }
+.pm-lobby-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  width: 100%;
+}
+
+/* State Views */
+.pm-state-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  padding: 18px 12px;
+}
+.pm-state-box.hidden { display: none !important; }
+.pm-spinner {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.14);
+  border-top-color: #F59E0B;
+  border-right-color: #A855F7;
+  animation: pmSpin 0.85s linear infinite;
+}
+@keyframes pmSpin { to { transform: rotate(360deg); } }
+.pm-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.65);
+  background: linear-gradient(180deg, rgba(251, 191, 36, 0.95) 0%, rgba(217, 119, 6, 0.98) 100%);
+  color: #1E1B4B;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.56), 0 8px 22px rgba(245, 158, 11, 0.36);
+  transition: transform 0.15s ease, box-shadow 0.18s ease;
+}
+.pm-action-btn:active { transform: scale(0.96); }
+.pm-action-btn.blue {
+  border-color: rgba(147, 197, 253, 0.55);
+  background: linear-gradient(180deg, rgba(59,130,246,0.92), rgba(37,99,235,0.96));
+  color: #fff;
+  box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.48), 0 6px 18px rgba(37,99,235,0.34);
+}
+.pm-action-btn.secondary {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #F8FAFC;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22);
+}
+.pm-action-btn.hidden { display: none !important; }
+
+/* Connected Studio Layout */
+.pm-connected {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pm-connected.hidden { display: none !important; }
+
+/* 3-Way Interactive Visualizer Stage */
+.pm-stage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 10px 4px;
+  flex-shrink: 0;
+}
+.pm-host-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.pm-avatar-wrap {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pm-avatar-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.pm-host-col.is-speaking .pm-avatar-ring {
+  opacity: 1;
+  animation: pmPing 1.45s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.pm-host-col.sona .pm-avatar-ring {
+  border: 2px solid rgba(192, 132, 252, 0.85);
+  box-shadow: 0 0 24px rgba(168, 85, 247, 0.55);
+}
+.pm-host-col.guru .pm-avatar-ring {
+  border: 2px solid rgba(251, 191, 36, 0.85);
+  box-shadow: 0 0 24px rgba(245, 158, 11, 0.55);
+}
+@keyframes pmPing {
+  0% { transform: scale(0.92); opacity: 0.9; }
+  80%, 100% { transform: scale(1.26); opacity: 0; }
+}
+.pm-host-name { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.02em; }
+.pm-host-col.sona .pm-host-name { color: #D8B4FE; }
+.pm-host-col.guru .pm-host-name { color: #FDE68A; }
+.pm-host-tag { font-size: 0.63rem; color: rgba(226, 232, 240, 0.58); margin-top: -3px; }
+
+.pm-eye { transform-box: fill-box; transform-origin: center; animation: pmBlink 4.6s ease-in-out infinite; }
+@keyframes pmBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+.pm-mouth-bar { transform-box: fill-box; transform-origin: center; transition: transform 0.14s ease; }
+.pm-host-col.is-speaking .pm-mouth-bar:nth-child(1) { animation: pmWave 0.42s ease-in-out infinite 0.0s; }
+.pm-host-col.is-speaking .pm-mouth-bar:nth-child(2) { animation: pmWave 0.42s ease-in-out infinite 0.1s; }
+.pm-host-col.is-speaking .pm-mouth-bar:nth-child(3) { animation: pmWave 0.42s ease-in-out infinite 0.2s; }
+.pm-host-col.is-speaking .pm-mouth-bar:nth-child(4) { animation: pmWave 0.42s ease-in-out infinite 0.12s; }
+.pm-host-col.is-speaking .pm-mouth-bar:nth-child(5) { animation: pmWave 0.42s ease-in-out infinite 0.05s; }
+@keyframes pmWave {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1.65); }
+}
+
+/* Center User Mic Control */
+.pm-mic-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin-top: 12px;
+}
+.pm-mic-btn {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.08) 100%);
+  color: #FFFFFF;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.36), 0 8px 24px rgba(0,0,0,0.36);
+  transition: all 0.18s ease;
+}
+.pm-mic-btn.is-listening {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.92), rgba(5, 150, 105, 0.96));
+  border-color: rgba(110, 231, 183, 0.8);
+  box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.45), 0 0 28px rgba(16, 185, 129, 0.52);
+}
+.pm-mic-btn.is-listening::before,
+.pm-mic-btn.is-listening::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid rgba(52, 211, 153, 0.65);
+  animation: pmPing 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+.pm-mic-btn.is-listening::after { animation-delay: 0.7s; }
+.pm-mic-label { font-size: 0.68rem; font-weight: 700; color: rgba(226, 232, 240, 0.72); }
+
+/* Live Transcript Feed */
+.pm-transcript {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  scroll-behavior: smooth;
+}
+.pm-empty-stage {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 18px 12px;
+  color: rgba(226, 232, 240, 0.72);
+  font-size: 0.82rem;
+}
+.pm-msg {
+  max-width: 85%;
+  padding: 9px 13px;
+  border-radius: 16px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: pmFadeIn 0.2s ease-out;
+}
+.pm-msg.user {
+  align-self: flex-end;
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(52, 211, 153, 0.36);
+  color: #ECFDF5;
+  border-bottom-right-radius: 5px;
+}
+.pm-msg.guru {
+  align-self: flex-start;
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(251, 191, 36, 0.34);
+  color: #FEF3C7;
+  border-bottom-left-radius: 5px;
+}
+.pm-msg.sona {
+  align-self: flex-start;
+  background: rgba(168, 85, 247, 0.17);
+  border: 1px solid rgba(192, 132, 252, 0.36);
+  color: #F3E8FF;
+  border-bottom-left-radius: 5px;
+}
+.pm-msg-who {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+  opacity: 0.86;
+}
+.pm-msg.user .pm-msg-who { color: #6EE7B7; }
+.pm-msg.guru .pm-msg-who { color: #FCD34D; }
+.pm-msg.sona .pm-msg-who { color: #D8B4FE; }
+
+/* Bottom Glassmorphic Pill Input Dock */
+.pm-dock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 7px 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 28px rgba(0, 0, 0, 0.36);
+  flex-shrink: 0;
+}
+.pm-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #FFFFFF;
+  font-size: 0.86rem;
+  font-family: inherit;
+}
+.pm-input::placeholder { color: rgba(226, 232, 240, 0.48); }
+.pm-send-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.58);
+  background: linear-gradient(180deg, rgba(251, 191, 36, 0.94), rgba(217, 119, 6, 0.98));
+  color: #1E1B4B;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.52), 0 4px 14px rgba(245,158,11,0.34);
+  transition: transform 0.14s ease;
+}
+.pm-send-btn:active { transform: scale(0.95); }
+@keyframes pmPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.86); }
+}
+@media (max-width: 480px) {
+  .pm-avatar-wrap { width: 68px; height: 68px; }
+  .pm-mic-btn { width: 58px; height: 58px; }
+}
+</style>
+
+<!-- Desktop Floating Podcast Mehfil Trigger (Custom SVG) -->
+<button type="button" id="pm-fab-btn" class="no-print" title="Live Dual-AI Podcast Mehfil (Guru & Sona)">
+  <span class="pm-fab-dot"></span>
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FCD34D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+    <path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/>
+    <path d="M4.5 7.5a9.5 9.5 0 0 0 0 7"/><path d="M19.5 7.5a9.5 9.5 0 0 1 0 7"/>
+  </svg>
+  <span class="pm-fab-label">Podcast Mehfil</span>
+</button>
+
+<!-- Full-Screen Live Dual-AI Podcast Mehfil Studio -->
+<div id="podcast-mehfil-modal" class="no-print" role="dialog" aria-modal="true" aria-labelledby="pm-studio-title">
+  <div class="pm-backdrop" id="pm-stars-bg">
+    <div class="pm-orb-sona"></div>
+    <div class="pm-orb-guru"></div>
+  </div>
+  <div class="pm-shell">
+    <div class="pm-header">
+      <div class="pm-head-left">
+        <div class="pm-radio-badge" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FCD34D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/>
+            <circle cx="12" cy="12" r="2" fill="#FCD34D"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/>
+            <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>
+          </svg>
+        </div>
+        <div class="pm-title-wrap">
+          <h3 class="pm-title" id="pm-studio-title">
+            <span>Podcast Mehfil</span>
+            <span class="pm-live-pill" id="pm-live-badge"><span class="pm-live-dot"></span><span id="pm-live-text">Studio</span></span>
+          </h3>
+          <p class="pm-context-sub" id="pm-context-sub">Guru &amp; Sona · Active Batch</p>
+        </div>
+      </div>
+      <div class="pm-head-right">
+        <button type="button" class="pm-head-pill-btn hidden" id="pm-btn-live-reconnect" title="Reconnect seamlessly from where it left off">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          <span>Continue</span>
+        </button>
+        <button type="button" class="pm-head-pill-btn" id="pm-btn-offline-tts" title="Classic Offline Revision TTS">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+          <span>Offline</span>
+        </button>
+        <button type="button" class="pm-close-btn" id="pm-btn-close" aria-label="Close Podcast Mehfil">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="pm-scope-bar" id="pm-scope-bar">
+      <button type="button" class="pm-scope-pill active" data-pm-scope="batch">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <span>Current Batch</span>
+      </button>
+      <button type="button" class="pm-scope-pill" data-pm-scope="wrong">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>Wrong &amp; Star</span>
+      </button>
+      <button type="button" class="pm-scope-pill" data-pm-scope="pack">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Full Pack</span>
+      </button>
+    </div>
+
+    <!-- Live Episode Progress Strip -->
+    <div class="pm-progress-strip hidden" id="pm-progress-strip">
+      <span class="pm-prog-label" id="pm-prog-label">Episode Flow · 0 / 10 Covered</span>
+      <div class="pm-prog-dots" id="pm-prog-dots"></div>
+    </div>
+
+    <!-- State 0: Ready / Episode Lobby (User clicks Start or Resume!) -->
+    <div class="pm-state-box" id="pm-state-ready">
+      <div class="pm-lobby-card">
+        <div class="pm-lobby-avatars">
+          <svg width="58" height="58" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <circle cx="40" cy="40" r="36" fill="#2E1065" stroke="#C084FC" stroke-width="2"/>
+            <rect x="15" y="25" width="50" height="24" rx="12" fill="#0F172A" stroke="#A855F7" stroke-width="1.5"/>
+            <ellipse class="pm-eye" cx="30" cy="37" rx="4.5" ry="5.5" fill="#E879F9"/>
+            <ellipse class="pm-eye" cx="50" cy="37" rx="4.5" ry="5.5" fill="#E879F9"/>
+            <path d="M30 57 Q40 63 50 57" stroke="#D8B4FE" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <svg width="58" height="58" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <circle cx="40" cy="40" r="36" fill="#451A03" stroke="#FBBF24" stroke-width="2"/>
+            <rect x="15" y="25" width="50" height="24" rx="12" fill="#0F172A" stroke="#F59E0B" stroke-width="1.5"/>
+            <ellipse class="pm-eye" cx="30" cy="37" rx="4.5" ry="5.5" fill="#FBBF24"/>
+            <ellipse class="pm-eye" cx="50" cy="37" rx="4.5" ry="5.5" fill="#FBBF24"/>
+            <path d="M30 57 Q40 63 50 57" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h4 class="pm-lobby-title" id="pm-lobby-title">Active Batch Episode</h4>
+        <div class="pm-lobby-meta" id="pm-lobby-meta">Batch 1/1 · 10 Concepts</div>
+        <p class="pm-lobby-desc">
+          <strong>Guru</strong> और <strong>Sona</strong> इस पूरे बैच के हर कॉन्सेप्ट, ट्रैप और देसी उदाहरण को आपस में असली दोस्तों की तरह कवर करेंगे। आप बस सुनें — और जब मन करे बीच में बोलें या लिखें।
+        </p>
+        <div class="pm-resume-banner hidden" id="pm-resume-banner"></div>
+        <div class="pm-lobby-actions">
+          <button type="button" class="pm-action-btn" id="pm-btn-start">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span id="pm-btn-start-label">Start Mehfil</span>
+          </button>
+          <button type="button" class="pm-action-btn secondary hidden" id="pm-btn-restart-fresh">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            <span>Start Fresh</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- State 1: Connecting -->
+    <div class="pm-state-box hidden" id="pm-state-connecting">
+      <div class="pm-spinner"></div>
+      <div style="font-weight:800;font-size:0.95rem;color:#F8FAFC;" id="pm-connecting-msg">Guru और Sona स्टूडियो में जुड़ रहे हैं...</div>
+      <div style="font-size:0.78rem;color:rgba(226,232,240,0.65);">Full-Batch Autonomous Dual-AI Audio Studio</div>
+    </div>
+
+    <!-- State 2: Error / Reconnect / Key Needed -->
+    <div class="pm-state-box hidden" id="pm-state-error">
+      <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/></svg>
+      <div style="font-weight:800;font-size:0.96rem;color:#FDE68A;" id="pm-error-title">सत्र रुक गया है</div>
+      <div style="font-size:0.80rem;color:rgba(226,232,240,0.78);max-width:360px;" id="pm-error-desc">मेमोरी सुरक्षित है — Reconnect करते ही गुरु और सोना ठीक वहीं से आगे बढ़ेंगे।</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px;">
+        <button type="button" class="pm-action-btn" id="pm-btn-retry">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          <span id="pm-btn-retry-label">Reconnect &amp; Continue</span>
+        </button>
+        <button type="button" class="pm-action-btn blue hidden" id="pm-btn-set-key">Set Gemini API Key</button>
+        <button type="button" class="pm-action-btn secondary" id="pm-btn-fallback-tts">Offline TTS</button>
+      </div>
+    </div>
+
+    <!-- State 3: Connected Live Studio -->
+    <div class="pm-connected hidden" id="pm-state-connected">
+      <div class="pm-stage">
+        <!-- Left: Sona Avatar (Purple) -->
+        <div class="pm-host-col sona" id="pm-col-sona">
+          <div class="pm-avatar-wrap">
+            <div class="pm-avatar-ring"></div>
+            <svg width="74" height="74" viewBox="0 0 80 80" fill="none" aria-label="Sona Co-host">
+              <defs>
+                <radialGradient id="pmSonaGrad" cx="50%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#3B0764"/>
+                  <stop offset="100%" stop-color="#1E1B4B"/>
+                </radialGradient>
+              </defs>
+              <circle cx="40" cy="40" r="36" fill="url(#pmSonaGrad)" stroke="#C084FC" stroke-width="2"/>
+              <rect x="15" y="25" width="50" height="24" rx="12" fill="#0F172A" stroke="#A855F7" stroke-width="1.5"/>
+              <ellipse class="pm-eye" cx="30" cy="37" rx="4.5" ry="5.5" fill="#E879F9"/>
+              <ellipse class="pm-eye" cx="50" cy="37" rx="4.5" ry="5.5" fill="#E879F9"/>
+              <circle cx="31.5" cy="35" r="1.4" fill="#FFFFFF"/>
+              <circle cx="51.5" cy="35" r="1.4" fill="#FFFFFF"/>
+              <g fill="#D8B4FE">
+                <rect class="pm-mouth-bar" x="28" y="56" width="3" height="6" rx="1.5"/>
+                <rect class="pm-mouth-bar" x="33.5" y="54" width="3" height="10" rx="1.5"/>
+                <rect class="pm-mouth-bar" x="39" y="53" width="3" height="12" rx="1.5"/>
+                <rect class="pm-mouth-bar" x="44.5" y="54" width="3" height="10" rx="1.5"/>
+                <rect class="pm-mouth-bar" x="50" y="56" width="3" height="6" rx="1.5"/>
+              </g>
+            </svg>
+          </div>
+          <div class="pm-host-name">Sona</div>
+          <div class="pm-host-tag">Co-Host · Kore</div>
+        </div>
+
+        <!-- Center: User Interactive Mic -->
+        <div class="pm-mic-col">
+          <button type="button" class="pm-mic-btn" id="pm-btn-mic" title="Mic On/Off — बीच में कभी भी बोलें">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/>
+            </svg>
+          </button>
+          <div class="pm-mic-label" id="pm-mic-label">Tap to Interrupt</div>
+        </div>
+
+        <!-- Right: Guru Avatar (Gold) -->
+        <div class="pm-host-col guru" id="pm-col-guru">
+          <div class="pm-avatar-wrap">
+            <div class="pm-avatar-ring"></div>
+            <svg width="74" height="74" viewBox="0 0 80 80" fill="none" aria-label="Guru Co-host">
+              <defs>
+                <radialGradient id="pmGuruGrad" cx="50%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#451A03"/>
+                  <stop offset="100%" stop-color="#1C1917"/>
+                </radialGradient>
+              </defs>
+              <circle cx="40" cy="40" r="36" fill="url(#pmGuruGrad)" stroke="#FBBF24" stroke-width="2"/>
+              <rect x="15" y="25" width="50" height="24" rx="12" fill="#0F172A" stroke="#F59E0B" stroke-width="1.5"/>
+              <ellipse class="pm-eye" cx="30" cy="37" rx="4.5" ry="5.5" fill="#FBBF24"/>
+              <ellipse class="pm-eye" cx="50" cy="37" rx="4.5" ry="5.5" fill="#FBBF24"/>
+              <circle cx="31.5" cy="35" r="1.4" fill="#FFFFFF"/>
+              <circle cx="51.5" cy="35" r="1.4" fill="#FFFFFF"/>
+              <g fill="#FDE68A">
+                <rect class="pm-mouth-bar" x="28" y="56" width="3" height="6" rx="1.5"/>
+                <rect class="pm-mouth-bar" x="33.5" y="54" width="3" height="10" rx="1.5"/>
+                <rect class="pm-mouth-bar" x="39" y="53" width="3" height="12" rx="1.5"/>
+                <rect class="pm-mouth-bar" x="44.5" y="54" width="3" height="10" rx="1.5"/>
+                <rect class="pm-mouth-bar" x="50" y="56" width="3" height="6" rx="1.5"/>
+              </g>
+            </svg>
+          </div>
+          <div class="pm-host-name">Guru</div>
+          <div class="pm-host-tag">Co-Host · Fenrir</div>
+        </div>
+      </div>
+
+      <!-- Live Auto-Scrolling Transcript -->
+      <div class="pm-transcript" id="pm-transcript">
+        <div class="pm-empty-stage" id="pm-empty-stage">
+          <svg width="74" height="34" viewBox="0 0 80 38" fill="none" aria-hidden="true">
+            <ellipse class="pm-eye" cx="24" cy="19" rx="11" ry="8" fill="#10B981" fill-opacity="0.24" stroke="#34D399" stroke-width="1.6"/>
+            <ellipse class="pm-eye" cx="56" cy="19" rx="11" ry="8" fill="#10B981" fill-opacity="0.24" stroke="#34D399" stroke-width="1.6"/>
+            <ellipse cx="24" cy="19" rx="3.2" ry="6.2" fill="#6EE7B7"/>
+            <ellipse cx="56" cy="19" rx="3.2" ry="6.2" fill="#6EE7B7"/>
+          </svg>
+          <div>गुरु और सोना अभी शुरू कर रहे हैं — आराम से सुनें।</div>
+        </div>
+      </div>
+
+      <!-- Bottom Glassmorphic Pill Input Dock -->
+      <form class="pm-dock" id="pm-chat-form" autocomplete="off">
+        <input type="text" class="pm-input" id="pm-chat-input" placeholder="कोई डाउट आए तो बीच में यहाँ लिखें या माइक दबाएँ..." />
+        <button type="submit" class="pm-send-btn" id="pm-btn-send">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          <span>Send</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script id="podcast-mehfil-engine">
+(function() {
+  'use strict';
+
+  const modal = document.getElementById('podcast-mehfil-modal');
+  const fabBtn = document.getElementById('pm-fab-btn');
+  const starsBg = document.getElementById('pm-stars-bg');
+  const contextSub = document.getElementById('pm-context-sub');
+  const liveText = document.getElementById('pm-live-text');
+  const progressStrip = document.getElementById('pm-progress-strip');
+  const progLabel = document.getElementById('pm-prog-label');
+  const progDots = document.getElementById('pm-prog-dots');
+
+  const stateReady = document.getElementById('pm-state-ready');
+  const lobbyTitle = document.getElementById('pm-lobby-title');
+  const lobbyMeta = document.getElementById('pm-lobby-meta');
+  const resumeBanner = document.getElementById('pm-resume-banner');
+  const btnStart = document.getElementById('pm-btn-start');
+  const btnStartLabel = document.getElementById('pm-btn-start-label');
+  const btnRestartFresh = document.getElementById('pm-btn-restart-fresh');
+
+  const stateConnecting = document.getElementById('pm-state-connecting');
+  const stateError = document.getElementById('pm-state-error');
+  const stateConnected = document.getElementById('pm-state-connected');
+  const connectingMsg = document.getElementById('pm-connecting-msg');
+  const errorTitle = document.getElementById('pm-error-title');
+  const errorDesc = document.getElementById('pm-error-desc');
+
+  const colSona = document.getElementById('pm-col-sona');
+  const colGuru = document.getElementById('pm-col-guru');
+  const btnMic = document.getElementById('pm-btn-mic');
+  const micLabel = document.getElementById('pm-mic-label');
+  const transcriptEl = document.getElementById('pm-transcript');
+  const emptyStageEl = document.getElementById('pm-empty-stage');
+  const chatForm = document.getElementById('pm-chat-form');
+  const chatInput = document.getElementById('pm-chat-input');
+
+  const btnClose = document.getElementById('pm-btn-close');
+  const btnLiveReconnect = document.getElementById('pm-btn-live-reconnect');
+  const btnOfflineTts = document.getElementById('pm-btn-offline-tts');
+  const btnSetKey = document.getElementById('pm-btn-set-key');
+  const btnRetry = document.getElementById('pm-btn-retry');
+  const btnRetryLabel = document.getElementById('pm-btn-retry-label');
+  const btnFallbackTts = document.getElementById('pm-btn-fallback-tts');
+  const scopeBtns = document.querySelectorAll('.pm-scope-pill');
+
+  if (!modal) return;
+
+  // Populate 48 twinkling stars once
+  if (starsBg) {
+    for (let i = 0; i < 48; i++) {
+      const s = document.createElement('div');
+      s.className = 'pm-star';
+      const sz = (1 + (i % 3) * 0.8).toFixed(1);
+      s.style.cssText = `width:${sz}px;height:${sz}px;left:${(i * 19.7) % 100}%;top:${(i * 29.3) % 100}%;--dur:${(3 + (i % 5) * 0.9).toFixed(1)}s;--delay:${((i % 7) * 0.55).toFixed(2)}s;`;
+      starsBg.appendChild(s);
+    }
+  }
+
+  const LIVE_MODELS = [
+    'models/gemini-2.5-flash-native-audio-preview-12-2025',
+    'models/gemini-3.1-flash-live-preview'
+  ];
+  const MEM_PREFIX = 'titan_pm_mem_v2::';
+
+  // Runtime state
+  let currentScope = 'batch';
+  let activeCtx = null;
+  let sessionGen = 0;
+  let maleWs = null;
+  let femaleWs = null;
+  let maleReady = false;
+  let femaleReady = false;
+  let activeAI = 'male';
+  let maleTextBuf = '';
+  let femaleTextBuf = '';
+  let maleInterrupted = false;
+  let femaleInterrupted = false;
+  let emptyTurns = 0;
+  let turnsSinceAdvance = 0;
+  let lastMaleActivity = Date.now();
+  let lastFemaleActivity = Date.now();
+  let keepAliveTimer = null;
+  let continuityWatchdog = null;
+  let modelIdx = 0;
+  let didKickoff = false;
+  let episodeMem = null;
+
+  // Mobile-Safe Web Audio Playback Engine (Native Hardware Sample Rate)
+  let playCtx = null;
+  let nextStartTime = 0;
+  const activeSources = new Set();
+
+  // Mic Input Engine (16kHz Int16 PCM)
+  let isListening = false;
+  let micStream = null;
+  let micCtx = null;
+  let micSource = null;
+  let micProcessor = null;
+
+  function ensurePlayCtx() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!playCtx || playCtx.state === 'closed') {
+      playCtx = new AC();
+      nextStartTime = playCtx.currentTime;
+    }
+    if (playCtx.state === 'suspended') playCtx.resume().catch(() => {});
+    return playCtx;
+  }
+
+  function stopAllAudioPlayback() {
+    activeSources.forEach(src => {
+      try { src.stop(); } catch (e) {}
+      try { src.disconnect(); } catch (e) {}
+    });
+    activeSources.clear();
+    if (playCtx) nextStartTime = playCtx.currentTime;
+  }
+
+  function queuePcm24kAudio(base64Str, speaker) {
+    if (!base64Str) return;
+    try {
+      const ctx = ensurePlayCtx();
+      const bin = atob(base64Str);
+      const byteLen = bin.length;
+      const sampleCount = Math.floor(byteLen / 2);
+      if (sampleCount <= 0) return;
+      const bytes = new Uint8Array(byteLen);
+      for (let i = 0; i < byteLen; i++) bytes[i] = bin.charCodeAt(i);
+      const view = new DataView(bytes.buffer);
+      const float32 = new Float32Array(sampleCount);
+      for (let i = 0; i < sampleCount; i++) {
+        float32[i] = view.getInt16(i * 2, true) / 32768.0;
+      }
+      const audioBuf = ctx.createBuffer(1, float32.length, 24000);
+      audioBuf.copyToChannel(float32, 0);
+      const src = ctx.createBufferSource();
+      src.buffer = audioBuf;
+      src.connect(ctx.destination);
+      const now = ctx.currentTime;
+      const startAt = Math.max(now + 0.015, nextStartTime);
+      src.start(startAt);
+      nextStartTime = startAt + audioBuf.duration;
+      activeSources.add(src);
+      setSpeakingVisual(speaker);
+      src.onended = () => {
+        activeSources.delete(src);
+        if (activeSources.size === 0) setSpeakingVisual(null);
+      };
+    } catch (e) {}
+  }
+
+  function setSpeakingVisual(speaker) {
+    if (colGuru) colGuru.classList.toggle('is-speaking', speaker === 'male');
+    if (colSona) colSona.classList.toggle('is-speaking', speaker === 'female');
+  }
+
+  function arrayBufferToBase64(buffer) {
+    const bytes = new Uint8Array(buffer);
+    let binary = '';
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(binary);
+  }
+
+  function downsampleToInt16Base64(float32Input, inputRate) {
+    const targetRate = 16000;
+    const ratio = inputRate / targetRate;
+    const outLen = Math.max(1, Math.floor(float32Input.length / ratio));
+    const buf = new ArrayBuffer(outLen * 2);
+    const view = new DataView(buf);
+    for (let i = 0; i < outLen; i++) {
+      const idx = Math.min(float32Input.length - 1, Math.floor(i * ratio));
+      const s = Math.max(-1, Math.min(1, float32Input[idx]));
+      view.setInt16(i * 2, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+    }
+    return arrayBufferToBase64(buf);
+  }
+
+  const SILENT_PCM_16K_B64 = (function() {
+    let b = '';
+    for (let i = 0; i < 320; i++) b += String.fromCharCode(0);
+    return btoa(b);
+  })();
+
+  function stripHtml(s) {
+    return String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function extractKeywords(text) {
+    const stop = new Set(['what','which','when','where','with','from','that','this','have','been','were','into','than','then','their','there','about','between','following','correct','option','value','used']);
+    const words = stripHtml(text).toLowerCase().match(/[a-z0-9]{3,}/g) || [];
+    const out = [];
+    for (const w of words) {
+      if (!stop.has(w) && out.indexOf(w) === -1) out.push(w);
+      if (out.length >= 6) break;
+    }
+    return out;
+  }
+
+  // Dynamic Active Batch / Pack Context Extractor (Schema-Accurate for ID Slices + en/hi/opts/ans/flowHtml)
+  function collectDynamicBatchContext(scope) {
+    const payload = (typeof currentPayload !== 'undefined' && currentPayload) ? currentPayload : {};
+    const chapterTitle = payload.chapterTitle || 'Civil Engineering Practice';
+    const targetExam = payload.targetExam || 'SSC JE / RRB JE';
+    const storageKey = (typeof STORAGE_KEY !== 'undefined' && STORAGE_KEY) ? STORAGE_KEY : chapterTitle;
+    const allQs = (typeof QUIZ_DATA !== 'undefined' && Array.isArray(QUIZ_DATA)) ? QUIZ_DATA : [];
+    const qById = new Map();
+    allQs.forEach(q => { if (q && q.id != null) qById.set(Number(q.id), q); });
+
+    let selectedQs = [];
+    let scopeLabel = 'Current Batch';
+    let batchKey = 'b0';
+
+    try {
+      if (scope === 'batch' && typeof getActiveBatchSlice === 'function') {
+        const info = getActiveBatchSlice();
+        if (info && Array.isArray(info.slice) && info.slice.length) {
+          selectedQs = info.slice
+            .map(entry => (entry && typeof entry === 'object') ? entry : qById.get(Number(entry)))
+            .filter(Boolean);
+          batchKey = 'b' + (info.batchIdx || 0);
+          scopeLabel = `Batch ${(info.batchIdx || 0) + 1}/${info.totalBatches || 1} (Q${info.startNum || 1}–Q${info.endNum || selectedQs.length})`;
+        }
+      } else if (scope === 'wrong' && typeof appState !== 'undefined' && appState) {
+        const hist = (typeof getActiveHist === 'function') ? (getActiveHist() || {}) : {};
+        const everW = new Set((Array.isArray(appState.everWrongSet) ? appState.everWrongSet : []).map(Number));
+        const bmSet = new Set((Array.isArray(appState.bookmarks) ? appState.bookmarks : []).map(Number));
+        const starObj = (appState.starredInCurrentRound && typeof appState.starredInCurrentRound === 'object') ? appState.starredInCurrentRound : {};
+        const starSet = new Set(Object.keys(starObj).filter(k => starObj[k]).map(Number));
+        selectedQs = allQs.filter(q => {
+          const nid = Number(q.id);
+          return everW.has(nid) || bmSet.has(nid) || starSet.has(nid) || (hist[q.id] && hist[q.id].status === 'wrong');
+        });
+        batchKey = 'wrong_' + selectedQs.length;
+        scopeLabel = `Wrong & Starred (${selectedQs.length} Qs)`;
+      } else if (scope === 'pack') {
+        selectedQs = allQs.slice(0, 15);
+        batchKey = 'pack_' + selectedQs.length;
+        scopeLabel = `Full Pack (${allQs.length} Qs)`;
+      }
+    } catch (e) {}
+
+    if (!selectedQs.length) {
+      selectedQs = allQs.slice(0, 15);
+      batchKey = scope === 'pack' ? 'pack_' + selectedQs.length : 'active_' + selectedQs.length;
+      scopeLabel = scope === 'wrong'
+        ? `No Wrong/Star Yet · Active (${selectedQs.length} Qs)`
+        : (scope === 'pack' ? `Full Pack (${allQs.length} Qs)` : `Active Pack (${selectedQs.length} Qs)`);
+    }
+
+    const items = [];
+    const topics = [];
+    const limit = Math.min(selectedQs.length, 15);
+    for (let i = 0; i < limit; i++) {
+      const q = selectedQs[i] || {};
+      const topic = stripHtml(q.topic || '');
+      if (topic && topics.indexOf(topic) === -1) topics.push(topic);
+      const qEn = stripHtml(q.en || q.question || q.q || '');
+      const qHi = stripHtml(q.hi || '');
+      const qText = (qEn || qHi).slice(0, 190);
+      const opts = Array.isArray(q.opts) ? q.opts : (Array.isArray(q.options) ? q.options : []);
+      const ansIdx = typeof q.ans === 'number' ? q.ans : (typeof q.correctIndex === 'number' ? q.correctIndex : -1);
+      const ans = (ansIdx >= 0 && opts[ansIdx] != null) ? stripHtml(opts[ansIdx]).slice(0, 110) : '';
+      const flowPlain = stripHtml(q.flowHtml || '');
+      let trap = stripHtml(q.trapDiff || q.trap || '');
+      if (!trap && flowPlain) {
+        const m = flowPlain.match(/Trap\s*Diff\s*:?\s*(.+)$/i);
+        if (m) trap = m[1].trim();
+      }
+      trap = trap.slice(0, 150);
+      const hook = stripHtml(q.hook || q.memoryHook || '').slice(0, 140);
+      const exp = stripHtml(q.exp || q.explanation || flowPlain || '').slice(0, 180);
+      items.push({
+        idx: i,
+        id: q.id,
+        topic: topic || `Concept ${i + 1}`,
+        qText,
+        ans,
+        trap,
+        hook,
+        exp,
+        keywords: extractKeywords(topic + ' ' + qText + ' ' + ans + ' ' + trap)
+      });
+    }
+
+    const memKey = MEM_PREFIX + storageKey + '::' + scope + '::' + batchKey;
+    const fingerprint = items.map(it => (it.id || '') + ':' + it.qText.slice(0, 22)).join('|');
+
+    return {
+      chapterTitle,
+      targetExam,
+      scopeLabel,
+      memKey,
+      fingerprint,
+      count: items.length,
+      topics: topics.slice(0, 8),
+      items
+    };
+  }
+
+  // Zero-Amnesia Persistent Episode Memory
+  function loadEpisodeMemory(ctx) {
+    try {
+      const raw = (typeof safeGetStorage === 'function') ? safeGetStorage(ctx.memKey) : localStorage.getItem(ctx.memKey);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.fingerprint === ctx.fingerprint) {
+          return {
+            fingerprint: ctx.fingerprint,
+            coveredIndices: Array.isArray(parsed.coveredIndices) ? parsed.coveredIndices : [],
+            transcriptTail: Array.isArray(parsed.transcriptTail) ? parsed.transcriptTail : [],
+            updatedAt: parsed.updatedAt || Date.now()
+          };
+        }
+      }
+    } catch (e) {}
+    return { fingerprint: ctx.fingerprint, coveredIndices: [], transcriptTail: [], updatedAt: Date.now() };
+  }
+
+  function saveEpisodeMemory(ctx, mem) {
+    if (!ctx || !mem) return;
+    mem.updatedAt = Date.now();
+    if (mem.transcriptTail.length > 10) mem.transcriptTail = mem.transcriptTail.slice(-10);
+    try {
+      const s = JSON.stringify(mem);
+      if (typeof safeSetStorage === 'function') safeSetStorage(ctx.memKey, s);
+      else localStorage.setItem(ctx.memKey, s);
+    } catch (e) {}
+  }
+
+  function clearEpisodeMemory(ctx) {
+    if (!ctx) return;
+    try {
+      if (typeof safeRemoveStorage === 'function') safeRemoveStorage(ctx.memKey);
+      else localStorage.removeItem(ctx.memKey);
+    } catch (e) {}
+  }
+
+  function renderProgressStrip() {
+    if (!progressStrip || !activeCtx || !episodeMem) return;
+    const total = activeCtx.items.length;
+    const coveredSet = new Set(episodeMem.coveredIndices);
+    const doneCount = coveredSet.size;
+    if (progLabel) {
+      progLabel.textContent = doneCount >= total && total > 0
+        ? `All ${total} Concepts Covered · Q&A Open`
+        : `Episode Flow · ${doneCount} / ${total} Covered`;
+    }
+    if (progDots) {
+      progDots.innerHTML = '';
+      let firstUncovered = -1;
+      for (let i = 0; i < total; i++) {
+        if (!coveredSet.has(i) && firstUncovered === -1) firstUncovered = i;
+      }
+      for (let i = 0; i < total; i++) {
+        const d = document.createElement('span');
+        d.className = 'pm-prog-dot' + (coveredSet.has(i) ? ' done' : (i === firstUncovered ? ' now' : ''));
+        d.title = `Concept ${i + 1}: ${activeCtx.items[i].topic}`;
+        progDots.appendChild(d);
+      }
+    }
+  }
+
+  function updateCoverageFromSpeech(spokenText) {
+    if (!activeCtx || !episodeMem) return;
+    const low = String(spokenText || '').toLowerCase();
+    const coveredSet = new Set(episodeMem.coveredIndices);
+    let matchedAny = false;
+    for (const item of activeCtx.items) {
+      if (coveredSet.has(item.idx)) continue;
+      let hits = 0;
+      for (const kw of item.keywords) {
+        if (low.includes(kw)) hits++;
+      }
+      if (hits >= 2) {
+        coveredSet.add(item.idx);
+        matchedAny = true;
+        turnsSinceAdvance = 0;
+        break;
+      }
+    }
+    // Natural fallback pacing: every 2 full host turns without keyword match, advance next uncovered item
+    if (!matchedAny) {
+      turnsSinceAdvance++;
+      if (turnsSinceAdvance >= 2) {
+        for (const item of activeCtx.items) {
+          if (!coveredSet.has(item.idx)) {
+            coveredSet.add(item.idx);
+            turnsSinceAdvance = 0;
+            break;
+          }
+        }
+      }
+    }
+    episodeMem.coveredIndices = Array.from(coveredSet).sort((a, b) => a - b);
+    saveEpisodeMemory(activeCtx, episodeMem);
+    renderProgressStrip();
+  }
+
+  function buildCommonInstructions(ctx, mem) {
+    const coveredSet = new Set((mem && mem.coveredIndices) || []);
+    const remaining = ctx.items.filter(it => !coveredSet.has(it.idx));
+    const covered = ctx.items.filter(it => coveredSet.has(it.idx));
+
+    const formatItem = (it, pos) => {
+      let line = `[Concept ${pos}] Topic: ${it.topic} | Core Question: ${it.qText}`;
+      if (it.ans) line += ` | Exact Answer/Fact: ${it.ans}`;
+      if (it.trap) line += ` | Exam Trap: ${it.trap}`;
+      if (it.hook) line += ` | Analogy/Hook: ${it.hook}`;
+      if (it.exp) line += ` | Depth: ${it.exp}`;
+      return line;
+    };
+
+    const remainingBlock = remaining.length
+      ? remaining.map((it, i) => formatItem(it, i + 1)).join('\n')
+      : 'All concepts in this episode have been covered! Now smoothly invite the listener to ask any lingering doubts.';
+
+    const coveredBlock = covered.length
+      ? `\nALREADY COVERED EARLIER (DO NOT REPEAT THESE — PICK UP SMOOTHLY FROM THE NEXT CONCEPT):\n` +
+        covered.map(it => `- ${it.topic}: ${it.ans || it.qText.slice(0, 70)}`).join('\n')
+      : '';
+
+    const tailBlock = (mem && mem.transcriptTail && mem.transcriptTail.length)
+      ? `\nRECENT CONVERSATION CONTINUITY (INTERNAL MEMORY ONLY — NEVER MENTION RECONNECTING):\n` +
+        mem.transcriptTail.slice(-6).map(t => `${t.who}: ${t.text}`).join('\n')
+      : '';
+
+    return `You are co-hosting an ultra-realistic, deeply human live Hindi+English audio podcast ("Podcast Mehfil") for Indian aspirants preparing for ${ctx.targetExam}.
+EPISODE SUBJECT: ${ctx.chapterTitle} (${ctx.scopeLabel})
+${coveredBlock}
+${tailBlock}
+
+CONCEPTS TO COVER AUTONOMOUSLY IN FULL DEPTH (ONE BY ONE UNTIL ALL ARE FINISHED):
+${remainingBlock}
+
+ULTRA-HUMANIZED REALISM & AUTONOMOUS FLOW RULES:
+1. ZERO SMALL TALK ON START: Do NOT ask "आप कैसे हो?", "खाना खाया?", or generic filler greetings. Open like two real, sharp best friends sitting in a cozy studio who immediately smile and dive straight into today's topic ("चलो आ गए, आराम से बैठो — आज ये सारे कॉन्सेप्ट्स ऐसे खोलते हैं कि सीधे दिमाग में छप जाएं...").
+2. ZERO REPETITIVE CATCHPHRASES (NO तकिया कलाम): Never repeat the same opening phrase every turn. Speak with natural human variety — genuine curiosity, occasional brief chuckle, crisp 1-line reactions ("हाँ, ये पॉइंट बहुत लोग मिस कर देते हैं!"), relatable everyday Indian analogies (चाय की टपरी, गाँव का घर, सड़क-पुल, क्रिकेट, रोज़मर्रा के किस्से) woven organically into exam-accurate facts, IS codes, and formulas.
+3. AUTONOMOUS END-TO-END COVERAGE: Even if the listener stays completely silent, YOU TWO must drive the entire episode forward smoothly from the first uncovered concept all the way to the very last one! After explaining a concept (meaning + exact value/IS code + examiner trap + everyday analogy), naturally bridge to the next concept ("अच्छा इसी से जुड़ी एक और दिलचस्प बात...") and pass the flow to your partner.
+4. NATURAL FINALE: Only AFTER every single concept above has been covered, do a warm brief wrap-up and ask the listener if any doubt or question is still left on their mind.
+5. STRICT ZERO META-LEAK: Incoming messages use internal routing tags like [USER]: or [CO-HOST GURU]: / [CO-HOST SONA]: — NEVER speak the words "User", "Co-host", "AI", "Batch", "Question number", "Concept 3", "Reconnect", "Token", or "Memory" out loud! Address each other naturally as "गुरु" and "सोना", and address the listener warmly as a close friend.
+6. NATURAL INTERRUPTION: If the listener interrupts by voice or text, immediately stop the planned flow, answer their exact question warmly and clearly, and then smoothly resume the remaining uncovered concepts.
+7. LANGUAGE & PACING: Warm, unhurried spoken Hindi (Devanagari in transcription) mixed naturally with exact English engineering terminology. Keep each turn crisp (2–4 natural spoken sentences) so the back-and-forth feels alive like two real humans in a room.`;
+  }
+
+  function setUiState(mode) {
+    if (stateReady) stateReady.classList.toggle('hidden', mode !== 'ready');
+    if (stateConnecting) stateConnecting.classList.toggle('hidden', mode !== 'connecting');
+    if (stateError) stateError.classList.toggle('hidden', mode !== 'error');
+    if (stateConnected) stateConnected.classList.toggle('hidden', mode !== 'connected');
+    if (progressStrip) progressStrip.classList.toggle('hidden', mode !== 'connected');
+    if (btnLiveReconnect) btnLiveReconnect.classList.toggle('hidden', mode !== 'connected');
+    if (btnOfflineTts) btnOfflineTts.classList.toggle('hidden', mode === 'connected');
+    if (liveText) {
+      liveText.textContent = mode === 'connected' ? 'LIVE'
+        : (mode === 'connecting' ? 'Joining'
+        : (mode === 'ready' ? 'Ready' : 'Paused'));
+    }
+  }
+
+  function renderLobby() {
+    activeCtx = collectDynamicBatchContext(currentScope);
+    episodeMem = loadEpisodeMemory(activeCtx);
+    if (contextSub) contextSub.textContent = `${activeCtx.chapterTitle} · ${activeCtx.scopeLabel}`;
+    if (lobbyTitle) lobbyTitle.textContent = activeCtx.chapterTitle;
+    if (lobbyMeta) lobbyMeta.textContent = `${activeCtx.scopeLabel} · ${activeCtx.count} Concepts`;
+
+    const doneCount = episodeMem.coveredIndices.length;
+    const hasProgress = doneCount > 0 && doneCount < activeCtx.count;
+    if (resumeBanner) {
+      if (hasProgress) {
+        resumeBanner.textContent = `पिछला सत्र ${doneCount}/${activeCtx.count} कॉन्सेप्ट्स तक कवर हुआ था — वहीं से बिना दोहराए आगे बढ़ें!`;
+        resumeBanner.classList.remove('hidden');
+      } else {
+        resumeBanner.classList.add('hidden');
+      }
+    }
+    if (btnStartLabel) {
+      btnStartLabel.textContent = hasProgress ? `Resume from #${doneCount + 1}` : 'Start Mehfil';
+    }
+    if (btnRestartFresh) {
+      btnRestartFresh.classList.toggle('hidden', !hasProgress);
+    }
+    setUiState('ready');
+  }
+
+  function appendTranscript(speaker, text, skipMemSave) {
+    const clean = String(text || '').trim();
+    if (!clean || !transcriptEl) return;
+    if (emptyStageEl) emptyStageEl.style.display = 'none';
+    const msg = document.createElement('div');
+    msg.className = 'pm-msg ' + (speaker === 'male' ? 'guru' : (speaker === 'female' ? 'sona' : 'user'));
+    const who = document.createElement('span');
+    who.className = 'pm-msg-who';
+    who.textContent = speaker === 'male' ? 'Guru' : (speaker === 'female' ? 'Sona' : 'You');
+    const body = document.createElement('div');
+    body.textContent = clean;
+    msg.appendChild(who);
+    msg.appendChild(body);
+    transcriptEl.appendChild(msg);
+    transcriptEl.scrollTop = transcriptEl.scrollHeight;
+
+    if (!skipMemSave && episodeMem && activeCtx) {
+      episodeMem.transcriptTail.push({ who: who.textContent, text: clean.slice(0, 260) });
+      saveEpisodeMemory(activeCtx, episodeMem);
+    }
+  }
+
+  function sendJson(ws, obj) {
+    if (ws && ws.readyState === WebSocket.OPEN) {
+      ws.send(JSON.stringify(obj));
+    }
+  }
+
+  function getActiveWs() {
+    return activeAI === 'male' ? maleWs : femaleWs;
+  }
+
+  function clearWatchdog() {
+    if (continuityWatchdog) { clearTimeout(continuityWatchdog); continuityWatchdog = null; }
+  }
+
+  function scheduleContinuityWatchdog(myGen) {
+    clearWatchdog();
+    if (!activeCtx || !episodeMem) return;
+    // Only auto-nudge while there are still uncovered concepts AND user isn't speaking
+    if (episodeMem.coveredIndices.length >= activeCtx.items.length) return;
+    continuityWatchdog = setTimeout(() => {
+      if (myGen !== sessionGen || isListening) return;
+      const target = getActiveWs();
+      if (!target || target.readyState !== WebSocket.OPEN) return;
+      const coveredSet = new Set(episodeMem.coveredIndices);
+      const nextItem = activeCtx.items.find(it => !coveredSet.has(it.idx));
+      if (!nextItem) return;
+      const nudge = `[INTERNAL FLOW]: Smoothly pick up the conversation naturally and explain this next concept without saying any numbers or meta words: ${nextItem.topic} — ${nextItem.qText} (Exact fact: ${nextItem.ans || ''}). Keep it warm, human, 2–3 sentences, then pass to your co-host.`;
+      if (activeAI === 'male') lastMaleActivity = Date.now();
+      else lastFemaleActivity = Date.now();
+      sendJson(target, {
+        clientContent: {
+          turns: [{ role: 'user', parts: [{ text: nudge }] }],
+          turnComplete: true
+        }
+      });
+    }, 8500);
+  }
+
+  function handleSessionMessage(role, rawData, myGen) {
+    if (myGen !== sessionGen) return;
+    const processText = (txt) => {
+      if (myGen !== sessionGen) return;
+      let msg;
+      try { msg = JSON.parse(txt); } catch (e) { return; }
+
+      if (role === 'male') lastMaleActivity = Date.now();
+      else lastFemaleActivity = Date.now();
+
+      // Setup complete handshake
+      if (msg.setupComplete) {
+        if (role === 'male') maleReady = true;
+        else femaleReady = true;
+        if (maleReady && femaleReady && !didKickoff) {
+          didKickoff = true;
+          setUiState('connected');
+          renderProgressStrip();
+          const doneCount = episodeMem ? episodeMem.coveredIndices.length : 0;
+          const isResume = doneCount > 0 && doneCount < activeCtx.count;
+          const firstUncovered = activeCtx.items.find(it => !episodeMem.coveredIndices.includes(it.idx)) || activeCtx.items[0];
+
+          const kickoff = isResume
+            ? `[USER]: चलो वहीं से आगे बढ़ते हैं। (Internal: Pick up smoothly and naturally right into "${firstUncovered.topic}" without ever mentioning disconnecting, resuming, or numbers. 2–3 crisp natural sentences, then hand off to Sona.)`
+            : `[USER]: चलो शुरू करते हैं! (Internal: Skip small talk completely. Open warmly like two close friends starting a rich podcast episode on "${activeCtx.chapterTitle}" and dive straight into the first concept "${firstUncovered ? firstUncovered.topic : activeCtx.chapterTitle}" in 2–3 crisp natural sentences, then pass naturally to Sona.)`;
+
+          activeAI = 'male';
+          lastMaleActivity = Date.now();
+          sendJson(maleWs, {
+            clientContent: {
+              turns: [{ role: 'user', parts: [{ text: kickoff }] }],
+              turnComplete: true
+            }
+          });
+          scheduleContinuityWatchdog(myGen);
+        }
+        return;
+      }
+
+      // SAFEGUARD 1: Strict activeAI overlap lock
+      if (activeAI !== role) return;
+
+      const sc = msg.serverContent;
+      if (!sc) return;
+
+      // Cancel watchdog as soon as active host produces output
+      clearWatchdog();
+
+      // SAFEGUARD 3: Human Interruption Handling
+      if (sc.interrupted) {
+        if (role === 'male') maleInterrupted = true;
+        else femaleInterrupted = true;
+        stopAllAudioPlayback();
+        setSpeakingVisual(null);
+      }
+
+      // SAFEGUARD 2: Audio + Live Output Transcription
+      if (sc.modelTurn && Array.isArray(sc.modelTurn.parts)) {
+        for (const p of sc.modelTurn.parts) {
+          if (p.inlineData && p.inlineData.data) {
+            queuePcm24kAudio(p.inlineData.data, role);
+          }
+        }
+      }
+      if (sc.outputTranscription && sc.outputTranscription.text) {
+        if (role === 'male') maleTextBuf += sc.outputTranscription.text;
+        else femaleTextBuf += sc.outputTranscription.text;
+      }
+
+      // Turn Complete Handling
+      if (sc.turnComplete) {
+        const wasInterrupted = role === 'male' ? maleInterrupted : femaleInterrupted;
+        const bufText = (role === 'male' ? maleTextBuf : femaleTextBuf).trim();
+
+        if (role === 'male') { maleInterrupted = false; maleTextBuf = ''; }
+        else { femaleInterrupted = false; femaleTextBuf = ''; }
+
+        // User interrupted: flush partial text, DO NOT pass mic to partner
+        if (wasInterrupted) {
+          if (bufText) appendTranscript(role, bufText);
+          return;
+        }
+
+        // SAFEGUARD 4: Empty-turn ping-pong deadlock guard
+        if (!bufText) {
+          emptyTurns++;
+          if (emptyTurns >= 2) return;
+          scheduleContinuityWatchdog(myGen);
+          return;
+        }
+        emptyTurns = 0;
+
+        // Track episode coverage & save memory
+        appendTranscript(role, bufText);
+        updateCoverageFromSpeech(bufText);
+
+        // SAFEGUARD 5: Normal Co-Host Turn Handoff
+        const nextRole = role === 'male' ? 'female' : 'male';
+        const speakerTag = role === 'male' ? 'GURU' : 'SONA';
+        activeAI = nextRole;
+        const partnerWs = nextRole === 'male' ? maleWs : femaleWs;
+        if (nextRole === 'male') lastMaleActivity = Date.now();
+        else lastFemaleActivity = Date.now();
+
+        const remainingCount = activeCtx.items.length - episodeMem.coveredIndices.length;
+        const nextUncovered = activeCtx.items.find(it => !episodeMem.coveredIndices.includes(it.idx));
+        const flowHint = remainingCount === 0
+          ? `\n[INTERNAL FLOW]: All concepts are now covered. Give a warm brief closing thought and gently ask the listener if any doubt or question is still left on their mind, then pause naturally for them.`
+          : (nextUncovered ? `\n[INTERNAL FLOW]: React naturally to ${speakerTag} and keep progressing smoothly toward "${nextUncovered.topic}" (do not speak meta words).` : '');
+
+        sendJson(partnerWs, {
+          clientContent: {
+            turns: [{ role: 'user', parts: [{ text: `[CO-HOST ${speakerTag}]: ${bufText}${flowHint}` }] }],
+            turnComplete: true
+          }
+        });
+        if (remainingCount > 0) scheduleContinuityWatchdog(myGen);
+      }
+    };
+
+    if (typeof rawData === 'string') {
+      processText(rawData);
+    } else if (rawData instanceof Blob) {
+      rawData.text().then(processText).catch(() => {});
+    } else if (rawData instanceof ArrayBuffer) {
+      processText(new TextDecoder().decode(rawData));
+    }
+  }
+
+  function startKeepAlive(myGen) {
+    if (keepAliveTimer) clearInterval(keepAliveTimer);
+    // SAFEGUARD 6: Smart 30s Idle KeepAlive (>120s idle ONLY, never interrupts active speaker)
+    keepAliveTimer = setInterval(() => {
+      if (myGen !== sessionGen) return;
+      const now = Date.now();
+      if (maleWs && maleWs.readyState === WebSocket.OPEN && activeAI !== 'male' && (now - lastMaleActivity > 120000)) {
+        sendJson(maleWs, { realtimeInput: { mediaChunks: [{ mimeType: 'audio/pcm;rate=16000', data: SILENT_PCM_16K_B64 }] } });
+        lastMaleActivity = now;
+      }
+      if (femaleWs && femaleWs.readyState === WebSocket.OPEN && activeAI !== 'female' && (now - lastFemaleActivity > 120000)) {
+        sendJson(femaleWs, { realtimeInput: { mediaChunks: [{ mimeType: 'audio/pcm;rate=16000', data: SILENT_PCM_16K_B64 }] } });
+        lastFemaleActivity = now;
+      }
+    }, 30000);
+  }
+
+  function stopMic() {
+    isListening = false;
+    if (btnMic) btnMic.classList.remove('is-listening');
+    if (micLabel) micLabel.textContent = 'Tap to Interrupt';
+    try { if (micProcessor) { micProcessor.disconnect(); micProcessor.onaudioprocess = null; } } catch (e) {}
+    try { if (micSource) micSource.disconnect(); } catch (e) {}
+    try { if (micStream) micStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+    try { if (micCtx && micCtx.state !== 'closed') micCtx.close(); } catch (e) {}
+    micProcessor = null; micSource = null; micStream = null; micCtx = null;
+  }
+
+  async function toggleMic() {
+    if (isListening) {
+      stopMic();
+      return;
+    }
+    try {
+      ensurePlayCtx();
+      clearWatchdog();
+      micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+      const AC = window.AudioContext || window.webkitAudioContext;
+      micCtx = new AC();
+      micSource = micCtx.createMediaStreamSource(micStream);
+      micProcessor = micCtx.createScriptProcessor(4096, 1, 1);
+      micProcessor.onaudioprocess = (ev) => {
+        if (!isListening) return;
+        const target = getActiveWs();
+        if (!target || target.readyState !== WebSocket.OPEN) return;
+        const input = ev.inputBuffer.getChannelData(0);
+        const b64 = downsampleToInt16Base64(input, micCtx.sampleRate || 48000);
+        if (activeAI === 'male') lastMaleActivity = Date.now();
+        else lastFemaleActivity = Date.now();
+        emptyTurns = 0;
+        sendJson(target, { realtimeInput: { mediaChunks: [{ mimeType: 'audio/pcm;rate=16000', data: b64 }] } });
+      };
+      micSource.connect(micProcessor);
+      micProcessor.connect(micCtx.destination);
+      isListening = true;
+      if (btnMic) btnMic.classList.add('is-listening');
+      if (micLabel) micLabel.textContent = 'Listening...';
+    } catch (err) {
+      stopMic();
+      if (typeof showToast === 'function') showToast('माइक की अनुमति नहीं मिली — आप नीचे लिखकर भी पूछ सकते हैं।');
+    }
+  }
+
+  function teardownSessions() {
+    sessionGen++;
+    clearWatchdog();
+    if (keepAliveTimer) { clearInterval(keepAliveTimer); keepAliveTimer = null; }
+    stopMic();
+    stopAllAudioPlayback();
+    setSpeakingVisual(null);
+    maleReady = false;
+    femaleReady = false;
+    didKickoff = false;
+    maleTextBuf = '';
+    femaleTextBuf = '';
+    maleInterrupted = false;
+    femaleInterrupted = false;
+    emptyTurns = 0;
+    turnsSinceAdvance = 0;
+    try { if (maleWs) { maleWs.onclose = null; maleWs.onerror = null; maleWs.onmessage = null; maleWs.close(); } } catch (e) {}
+    try { if (femaleWs) { femaleWs.onclose = null; femaleWs.onerror = null; femaleWs.onmessage = null; femaleWs.close(); } } catch (e) {}
+    maleWs = null;
+    femaleWs = null;
+  }
+
+  function connectDualLiveSessions(tryIdx, preserveTranscript) {
+    teardownSessions();
+    const myGen = sessionGen;
+    modelIdx = typeof tryIdx === 'number' ? tryIdx : 0;
+
+    activeCtx = collectDynamicBatchContext(currentScope);
+    episodeMem = loadEpisodeMemory(activeCtx);
+    if (contextSub) contextSub.textContent = `${activeCtx.chapterTitle} · ${activeCtx.scopeLabel}`;
+
+    const apiKey = (window.__titanBatchApi && typeof window.__titanBatchApi.getApiKey === 'function')
+      ? window.__titanBatchApi.getApiKey()
+      : '';
+
+    if (!apiKey) {
+      if (errorTitle) errorTitle.textContent = 'Gemini API Key आवश्यक है';
+      if (errorDesc) errorDesc.textContent = 'Guru और Sona की लाइव ड्यूल-AI वॉयस महफ़िल चलाने के लिए पहले अपनी Gemini API Key सेट करें, या Offline TTS सुनें।';
+      if (btnSetKey) btnSetKey.classList.remove('hidden');
+      if (btnRetryLabel) btnRetryLabel.textContent = 'Retry';
+      setUiState('error');
+      return;
+    }
+    if (btnSetKey) btnSetKey.classList.add('hidden');
+
+    const doneCount = episodeMem.coveredIndices.length;
+    setUiState('connecting');
+    if (connectingMsg) {
+      connectingMsg.textContent = doneCount > 0 && doneCount < activeCtx.count
+        ? `मेमोरी लोड हो गई (${doneCount}/${activeCtx.count}) — वहीं से जुड़ रहे हैं...`
+        : `Guru & Sona स्टूडियो में जुड़ रहे हैं (${activeCtx.scopeLabel})...`;
+    }
+
+    if (!preserveTranscript && transcriptEl) {
+      transcriptEl.querySelectorAll('.pm-msg').forEach(n => n.remove());
+      if (episodeMem.transcriptTail.length) {
+        episodeMem.transcriptTail.slice(-4).forEach(t => {
+          const sp = t.who === 'Guru' ? 'male' : (t.who === 'Sona' ? 'female' : 'user');
+          appendTranscript(sp, t.text, true);
+        });
+      } else if (emptyStageEl) {
+        emptyStageEl.style.display = 'flex';
+      }
+    }
+
+    const modelName = LIVE_MODELS[modelIdx] || LIVE_MODELS[0];
+    const wsUrl = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${encodeURIComponent(apiKey)}`;
+    const common = buildCommonInstructions(activeCtx, episodeMem);
+
+    const maleInstruction = `${common}\n\nROLE LOCK: You are GURU, the MALE co-host. Always use strict MALE Hindi grammar ("मैं कहता हूँ", "मैं समझता हूँ", "मैं बताता हूँ"). Never call yourself Sona.`;
+    const femaleInstruction = `${common}\n\nROLE LOCK: You are SONA, the FEMALE co-host. Always use strict FEMALE Hindi grammar ("मैं कहती हूँ", "मैं समझती हूँ", "मैं बताती हूँ"). Never call yourself Guru.`;
+
+    const openHost = (role, voiceName, instruction) => {
+      const ws = new WebSocket(wsUrl);
+      ws.onopen = () => {
+        if (myGen !== sessionGen) { ws.close(); return; }
+        sendJson(ws, {
+          setup: {
+            model: modelName,
+            generationConfig: {
+              responseModalities: ['AUDIO'],
+              speechConfig: {
+                voiceConfig: {
+                  prebuiltVoiceConfig: { voiceName }
+                }
+              }
+            },
+            outputAudioTranscription: {},
+            systemInstruction: { parts: [{ text: instruction }] }
+          }
+        });
+      };
+      ws.onmessage = (evt) => handleSessionMessage(role, evt.data, myGen);
+      ws.onerror = () => {
+        if (myGen !== sessionGen) return;
+        if (!didKickoff && modelIdx + 1 < LIVE_MODELS.length) {
+          connectDualLiveSessions(modelIdx + 1, preserveTranscript);
+          return;
+        }
+        const saved = episodeMem ? episodeMem.coveredIndices.length : 0;
+        teardownSessions();
+        if (errorTitle) errorTitle.textContent = 'कनेक्शन रुक गया — मेमोरी सुरक्षित है';
+        if (errorDesc) errorDesc.textContent = saved > 0
+          ? `${saved}/${activeCtx.count} कॉन्सेप्ट्स याद हैं। Reconnect दबाते ही गुरु और सोना ठीक वहीं से आगे बढ़ेंगे।`
+          : 'कृपया इंटरनेट या API Key जांचकर Reconnect करें, या Offline TTS सुनें।';
+        if (btnRetryLabel) btnRetryLabel.textContent = saved > 0 ? `Reconnect & Continue (#${saved + 1})` : 'Reconnect';
+        setUiState('error');
+      };
+      ws.onclose = () => {
+        if (myGen !== sessionGen) return;
+        if (!didKickoff && modelIdx + 1 < LIVE_MODELS.length) {
+          connectDualLiveSessions(modelIdx + 1, preserveTranscript);
+          return;
+        }
+        if (didKickoff) {
+          const saved = episodeMem ? episodeMem.coveredIndices.length : 0;
+          teardownSessions();
+          if (errorTitle) errorTitle.textContent = 'सत्र की समय-सीमा पूरी हुई';
+          if (errorDesc) errorDesc.textContent = saved > 0
+            ? `घबराएँ नहीं — ${saved}/${activeCtx.count} तक का पूरा संदर्भ सुरक्षित है। Reconnect दबाते ही महफ़िल ठीक वहीं से आगे बढ़ेगी!`
+            : 'दोबारा जुड़ने के लिए Reconnect दबाएँ।';
+          if (btnRetryLabel) btnRetryLabel.textContent = saved > 0 ? `Reconnect & Continue (#${saved + 1})` : 'Reconnect & Continue';
+          setUiState('error');
+        }
+      };
+      return ws;
+    };
+
+    try {
+      ensurePlayCtx();
+      lastMaleActivity = Date.now();
+      lastFemaleActivity = Date.now();
+      maleWs = openHost('male', 'Fenrir', maleInstruction);
+      femaleWs = openHost('female', 'Kore', femaleInstruction);
+      startKeepAlive(myGen);
+    } catch (e) {
+      if (errorTitle) errorTitle.textContent = 'WebSocket शुरू नहीं हो सका';
+      if (errorDesc) errorDesc.textContent = e && e.message ? e.message : 'कृपया Reconnect करें।';
+      setUiState('error');
+    }
+  }
+
+  function openPodcastMehfil(scopeOverride) {
+    teardownSessions();
+    if (scopeOverride) currentScope = scopeOverride;
+    scopeBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-pm-scope') === currentScope));
+    if (typeof window.pauseFocusMusicForGenie === 'function') {
+      try { window.pauseFocusMusicForGenie(); } catch (e) {}
+    }
+    document.body.style.overflow = 'hidden';
+    modal.classList.add('open');
+    renderLobby();
+  }
+
+  function closePodcastMehfil(skipMusicResume) {
+    teardownSessions();
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    if (!skipMusicResume && typeof window.resumeFocusMusicAfterGenie === 'function') {
+      try { window.resumeFocusMusicAfterGenie(); } catch (e) {}
+    }
+  }
+
+  function openOfflineTtsFallback() {
+    closePodcastMehfil(true);
+    const oldPodModal = document.getElementById('podcast-modal');
+    if (oldPodModal) oldPodModal.classList.add('open');
+  }
+
+  // Wire triggers
+  if (fabBtn) fabBtn.addEventListener('click', () => openPodcastMehfil('batch'));
+  if (btnClose) btnClose.addEventListener('click', closePodcastMehfil);
+  if (btnOfflineTts) btnOfflineTts.addEventListener('click', openOfflineTtsFallback);
+  if (btnFallbackTts) btnFallbackTts.addEventListener('click', openOfflineTtsFallback);
+
+  if (btnStart) btnStart.addEventListener('click', () => connectDualLiveSessions(0, false));
+  if (btnRestartFresh) btnRestartFresh.addEventListener('click', () => {
+    if (activeCtx) clearEpisodeMemory(activeCtx);
+    connectDualLiveSessions(0, false);
+  });
+  if (btnRetry) btnRetry.addEventListener('click', () => connectDualLiveSessions(0, true));
+  if (btnLiveReconnect) btnLiveReconnect.addEventListener('click', () => connectDualLiveSessions(0, true));
+
+  if (btnSetKey) btnSetKey.addEventListener('click', () => {
+    closePodcastMehfil();
+    if (window.__titanBatchApi && typeof window.__titanBatchApi.openKeyModal === 'function') {
+      window.__titanBatchApi.openKeyModal();
+    }
+  });
+  if (btnMic) btnMic.addEventListener('click', toggleMic);
+
+  scopeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const next = btn.getAttribute('data-pm-scope') || 'batch';
+      if (next === currentScope) return;
+      currentScope = next;
+      scopeBtns.forEach(b => b.classList.toggle('active', b === btn));
+      teardownSessions();
+      renderLobby();
+    });
+  });
+
+  if (chatForm) {
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const txt = chatInput ? chatInput.value.trim() : '';
+      if (!txt) return;
+      chatInput.value = '';
+      clearWatchdog();
+      appendTranscript('user', txt);
+      stopAllAudioPlayback();
+      emptyTurns = 0;
+      const target = getActiveWs();
+      if (activeAI === 'male') lastMaleActivity = Date.now();
+      else lastFemaleActivity = Date.now();
+      sendJson(target, {
+        clientContent: {
+          turns: [{ role: 'user', parts: [{ text: '[USER]: ' + txt }] }],
+          turnComplete: true
+        }
+      });
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closePodcastMehfil();
+  });
+
+  // Capture-phase override so clicking Batch Bar Podcast opens ONLY Live Podcast Mehfil (never old TTS modal behind it!)
+  function bindBatchPodcastBtn() {
+    const batchPodBtn = document.getElementById('btn-open-podcast');
+    if (!batchPodBtn || batchPodBtn.dataset.pmBound) return;
+    batchPodBtn.dataset.pmBound = '1';
+    batchPodBtn.title = 'Live Dual-AI Podcast Mehfil (Guru & Sona)';
+    batchPodBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const oldPod = document.getElementById('podcast-modal');
+      if (oldPod) oldPod.classList.remove('open');
+      openPodcastMehfil('batch');
+    }, true);
+  }
+  bindBatchPodcastBtn();
+  document.addEventListener('DOMContentLoaded', bindBatchPodcastBtn);
+
+  window.openPodcastMehfil = openPodcastMehfil;
+  window.closePodcastMehfil = closePodcastMehfil;
+  window.__auditCollectPodcastCtx = collectDynamicBatchContext;
+})();
+</script>
+
+
+<!-- ===================================================================== -->
+<!-- ANDROID-IMMUNE 60FPS rAF MOTION ENGINE (WORKS EVEN WITH OS ANIM OFF)  -->
+<!-- ===================================================================== -->
+<style id="titan-raf-motion-styles">
+.genie-lamp-btn,
+.genie-lamp-svg {
+  overflow: visible !important;
+}
+#genie-spout-smoke {
+  will-change: transform, opacity;
+}
+</style>
+<script id="titan-raf-motion-engine">
+(function() {
+  'use strict';
+
+  const puffs = [0, 1, 2, 3].map(i => document.getElementById('gm-puff-' + i));
+  const sparks = [0, 1].map(i => document.getElementById('gm-spark-' + i));
+  const ribbon = document.getElementById('gm-wisp-ribbon');
+  const lampSvg = document.querySelector('#btn-genie-lamp .genie-lamp-svg');
+
+  // Smooth, battery-safe 60fps VSync loop (immune to Android Animator Duration Scale = Off)
+  let rafId = null;
+  let startTs = 0;
+
+  function tick(ts) {
+    if (!startTs) startTs = ts;
+    const t = (ts - startTs) * 0.001; // seconds
+
+    // 1. Gentle Magical Lamp Hover (2.4px silky levitation)
+    if (lampSvg) {
+      const floatY = Math.sin(t * 2.15) * 2.4;
+      const tilt = Math.sin(t * 1.35) * 1.6;
+      lampSvg.style.transform = `translate3d(0, ${floatY.toFixed(2)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
+    }
+
+    // 2. Cute Curling Mystical Smoke Ribbon from Spout Tip (8.8, 22.4)
+    if (ribbon) {
+      const sway1 = Math.sin(t * 2.4) * 3.6;
+      const sway2 = Math.cos(t * 1.9) * 4.4;
+      const sway3 = Math.sin(t * 2.8 + 1.1) * 3.8;
+      const d = `M8.8 22.2 C${(4.5 + sway1).toFixed(1)} 14.5 ${(13.2 + sway2).toFixed(1)} 7.2 ${(8.6 + sway3).toFixed(1)} -1.5 C${(5.8 - sway1 * 0.7).toFixed(1)} -7.8 ${(11.5 + sway2 * 0.6).toFixed(1)} -13.5 ${(9.2 + sway3 * 0.8).toFixed(1)} -18.5`;
+      ribbon.setAttribute('d', d);
+      ribbon.setAttribute('opacity', (0.48 + Math.sin(t * 2.0) * 0.18).toFixed(2));
+    }
+
+    // 3. 4 Continuous Pearlescent Rising Smoke Puffs from Spout
+    const cycleSec = 3.6;
+    for (let i = 0; i < puffs.length; i++) {
+      const el = puffs[i];
+      if (!el) continue;
+      const phase = ((t / cycleSec) + i * 0.25) % 1; // 0 -> 1
+      const y = 21.5 - phase * 38.0; // rises 38 SVG units cleanly above spout
+      const x = 8.6 + Math.sin(phase * Math.PI * 2.3 + i * 1.5) * (2.6 + phase * 4.2) - phase * 2.2;
+      const r = 2.6 + phase * 5.2;
+      // Smooth bell opacity curve: quick emerge, soft float, gentle dissolve
+      const op = phase < 0.16
+        ? (phase / 0.16) * 0.78
+        : (1 - (phase - 0.16) / 0.84) * 0.78;
+      el.setAttribute('cx', x.toFixed(2));
+      el.setAttribute('cy', y.toFixed(2));
+      el.setAttribute('r', r.toFixed(2));
+      el.setAttribute('opacity', Math.max(0, op).toFixed(2));
+    }
+
+    // 4. 2 Tiny Cute Twinkling Stardust Sparkles inside the Smoke
+    for (let j = 0; j < sparks.length; j++) {
+      const sp = sparks[j];
+      if (!sp) continue;
+      const p = ((t / 2.9) + j * 0.5) % 1;
+      const sx = 8.5 + Math.cos(p * Math.PI * 2.5 + j * 2.2) * (4.5 + p * 3.5);
+      const sy = 17.0 - p * 34.0;
+      const sc = (0.45 + Math.sin(p * Math.PI) * 0.65).toFixed(2);
+      const rot = ((t * 95 + j * 45) % 360).toFixed(0);
+      const op = (Math.sin(p * Math.PI) * 0.92).toFixed(2);
+      sp.setAttribute('transform', `translate(${sx.toFixed(1)}, ${sy.toFixed(1)}) rotate(${rot}) scale(${sc})`);
+      sp.setAttribute('opacity', op);
+    }
+
+    // 5. Living Companion Creature Gentle Breathing (rAF fallback so it breathes even if OS anim = Off)
+    const creature = document.querySelector('#living-creature > div');
+    if (creature) {
+      const b = 1 + Math.sin(t * 2.6) * 0.028;
+      const by = Math.sin(t * 2.6) * -2.0;
+      creature.style.transform = `translate3d(0, ${by.toFixed(2)}px, 0) scale(${b.toFixed(4)})`;
+    }
+
+    // 6. Podcast Mehfil Active Speaker Audio-Wave Bars (60fps rAF so equalizer glides even if OS anim = Off)
+    const pmModal = document.getElementById('podcast-mehfil-modal');
+    if (pmModal && pmModal.classList.contains('open')) {
+      const speakingCol = pmModal.querySelector('.pm-host-col.is-speaking');
+      if (speakingCol) {
+        const bars = speakingCol.querySelectorAll('.pm-mouth-bar');
+        for (let b = 0; b < bars.length; b++) {
+          const sy = 0.45 + Math.abs(Math.sin(t * 9.5 + b * 1.15)) * 1.25;
+          bars[b].style.transform = `scaleY(${sy.toFixed(2)})`;
+        }
+      }
+    }
+
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function startLoop(force) {
+    if (rafId == null && (force || !document.hidden)) {
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+  function stopLoop() {
+    if (rafId != null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopLoop();
+    else startLoop();
+  });
+
+  startLoop(true);
+  window.__titanRafEngineActive = () => rafId !== null;
 })();
 </script>
 
