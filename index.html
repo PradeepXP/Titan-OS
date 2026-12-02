@@ -25902,8 +25902,21 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
   let tsMemSession = null;
   let tsCloseConfirmPending = false;
   let tsAutoChapIdx = null;
+  let tsAutoAllActive = false;
   let tsAutoStopRequested = false;
   let tsAddingChapIdx = null;
+  let tsWakeLock = null;
+
+  async function acquireSniperWakeLock() {
+    try {
+      if (navigator.wakeLock && typeof navigator.wakeLock.request === 'function') {
+        tsWakeLock = await navigator.wakeLock.request('screen');
+      }
+    } catch (_) { tsWakeLock = null; }
+  }
+  function releaseSniperWakeLock() {
+    try { if (tsWakeLock) { tsWakeLock.release(); tsWakeLock = null; } } catch (_) { tsWakeLock = null; }
+  }
 
   const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const normStem = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -26025,6 +26038,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
     if (!s || !Array.isArray(s.chapters) || !s.chapters.length) return '';
     const st = getLadderStats(s);
     const genCount = Number(s.generatedCount || 0);
+    const isLocked = !!(tsBusy || tsAutoAllActive || tsAutoChapIdx !== null);
     const depthLabel = s.depth === 'subject'
       ? 'Subject → Chapters → Topics'
       : (s.depth === 'chapter' ? 'Chapter → Topics' : 'Micro-Topic');
@@ -26045,15 +26059,15 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
         let actionHtml = '';
         if (tp.status === 'done') {
           actionHtml = `<span class="tsl-done-pill">✓ Done${tp.qCount ? ` · ${tp.qCount} Qs` : ''}</span>
-            <button type="button" class="tsl-more-btn" data-tsl-more="${ci}:${ti}" ${tsBusy ? 'disabled' : ''} title="Mine 10-12 more deeper PYQs on this topic">+More</button>`;
+            <button type="button" class="tsl-more-btn" data-tsl-more="${ci}:${ti}" ${isLocked ? 'disabled' : ''} title="Mine 10-12 more deeper PYQs on this topic">+More</button>`;
         } else if (tp.status === 'running') {
           actionHtml = `<span class="tsl-run-pill">⏳ Mining...</span>`;
         } else if (tp.status === 'skipped') {
           actionHtml = `<span class="tsl-skip-pill">Skipped</span>
             <button type="button" class="tsl-skip-btn" data-tsl-undo="${ci}:${ti}" title="Restore Topic">↺ Undo</button>`;
         } else {
-          actionHtml = `<button type="button" class="tsl-mine-btn" data-tsl-mine="${ci}:${ti}" ${tsBusy ? 'disabled' : ''}>⚡ Generate PYQ</button>
-            <button type="button" class="tsl-skip-btn" data-tsl-skip="${ci}:${ti}" ${tsBusy ? 'disabled' : ''} title="Skip this topic">Skip</button>`;
+          actionHtml = `<button type="button" class="tsl-mine-btn" data-tsl-mine="${ci}:${ti}" ${isLocked ? 'disabled' : ''}>⚡ Generate PYQ</button>
+            <button type="button" class="tsl-skip-btn" data-tsl-skip="${ci}:${ti}" ${isLocked ? 'disabled' : ''} title="Skip this topic">Skip</button>`;
         }
 
         return `<div class="tsl-topic-row ${statusCls}">
@@ -26084,7 +26098,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
               return `<div class="tsl-chap-toolbar"><button type="button" class="tsl-auto-btn is-stop" data-tsl-autostop="1">${tsAutoStopRequested ? '⏳ Stopping after current...' : '⏹ Stop Auto-Mine'}</button></div>`;
             }
             if (pendCnt >= 2) {
-              return `<div class="tsl-chap-toolbar"><button type="button" class="tsl-auto-btn" data-tsl-autochap="${ci}" ${tsBusy ? 'disabled' : ''}>⚡ Auto-Mine Chapter (${pendCnt} left)</button></div>`;
+              return `<div class="tsl-chap-toolbar"><button type="button" class="tsl-auto-btn" data-tsl-autochap="${ci}" ${tsBusy || tsAutoAllActive ? 'disabled' : ''}>⚡ Auto-Mine Chapter (${pendCnt} left)</button></div>`;
             }
             return '';
           })()}
@@ -26120,13 +26134,16 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
           <span class="tsl-stats-strong">${genCount} PYQs in Pack</span>
         </div>
         <div class="tsl-bar-track"><div class="tsl-bar-fill" style="width:${Math.max(st.resolved ? 6 : 0, st.pct)}%;"></div></div>
+        ${tsAutoAllActive
+          ? `<button type="button" class="tsl-auto-btn is-stop" data-tsl-autostop="1" style="width:100%; justify-content:center; padding:8px 10px; margin-top:2px;">${tsAutoStopRequested ? '⏳ Stopping after current topic...' : `⏹ Stop Auto-All (${st.done}/${st.total} Done)`}</button>`
+          : (st.pending >= 2 ? `<button type="button" class="tsl-auto-btn" data-tsl-autoall="1" ${tsBusy || tsAutoChapIdx !== null ? 'disabled' : ''} style="width:100%; justify-content:center; padding:8px 10px; margin-top:2px;">⚡ Generate All Remaining (${st.pending} Topics · Peak Accuracy)</button>` : '')}
       </div>
       ${completeHtml}
       <div class="tsl-chapters">${chaptersHtml}</div>
       <div class="tsl-footer">
         ${genCount > 0 ? `<button type="button" class="ctrl-btn btn-primary" id="btn-ts-open-pack" style="flex:1; justify-content:center; font-weight:800; min-width:130px;">🚀 Open Pack (${genCount})</button>
         <button type="button" class="tsl-export-btn" id="btn-ts-export-json" title="Download unified JSON pack">⬇ JSON</button>` : ''}
-        <button type="button" class="tsl-close-btn ${tsCloseConfirmPending ? 'is-confirm' : ''}" id="btn-ts-reset-session" ${tsBusy ? 'disabled' : ''}>${closeBtnLabel}</button>
+        <button type="button" class="tsl-close-btn ${tsCloseConfirmPending ? 'is-confirm' : ''}" id="btn-ts-reset-session" ${isLocked ? 'disabled' : ''}>${closeBtnLabel}</button>
       </div>
     </div>`;
   }
@@ -26166,7 +26183,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
           <span class="dpyq-mission-pill">🎯 SYLLABUS LADDER ENGINE</span>
           <div style="display:flex; align-items:center; gap:6px;">
             <span class="dpyq-mission-timer" id="ts-mission-timer">⏱️ ${mm}:${ss}</span>
-            ${tsAutoChapIdx !== null ? `<button type="button" class="dpyq-float-min-btn" id="btn-ts-float-autostop" style="color:#EF4444;border-color:rgba(239,68,68,0.4);">⏹ Stop</button>` : ''}
+            ${(tsAutoChapIdx !== null || tsAutoAllActive) ? `<button type="button" class="dpyq-float-min-btn" id="btn-ts-float-autostop" style="color:#EF4444;border-color:rgba(239,68,68,0.4);">⏹ Stop</button>` : ''}
             <button type="button" class="dpyq-float-min-btn" id="btn-ts-minimize">— Min</button>
           </div>
         </div>
@@ -26279,6 +26296,11 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
       runAutoMineChapter(ci);
       return;
     }
+    if (e.target.closest('[data-tsl-autoall]')) {
+      tsCloseConfirmPending = false;
+      runAutoMineAll();
+      return;
+    }
     if (e.target.closest('[data-tsl-autostop]')) {
       tsAutoStopRequested = true;
       renderSessionCard();
@@ -26354,7 +26376,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
       return;
     }
     if (e.target.closest('#btn-ts-reset-session')) {
-      if (tsBusy) return;
+      if (tsBusy || tsAutoAllActive || tsAutoChapIdx !== null) return;
       const s = loadSession();
       const st = getLadderStats(s);
       if (!st.isComplete && !tsCloseConfirmPending) {
@@ -26728,23 +26750,98 @@ Return STRICT JSON ONLY (no markdown fences, no prose):
     }
   }
 
+  const tsSleep = (ms) => new Promise(r => setTimeout(r, ms));
+  const getCooldownMs = () => (typeof window.__titanSniperCooldownMs === 'number') ? window.__titanSniperCooldownMs : 2200;
+
   async function runAutoMineChapter(chapIdx) {
-    if (tsBusy || tsAutoChapIdx !== null) return;
+    if (tsBusy || tsAutoChapIdx !== null || tsAutoAllActive) return;
     tsAutoChapIdx = chapIdx;
     tsAutoStopRequested = false;
+    await acquireSniperWakeLock();
     renderSessionCard();
+    let consecutiveFails = 0;
     try {
       while (!tsAutoStopRequested) {
         const s = loadSession();
         if (!s || !s.chapters || !s.chapters[chapIdx]) break;
         const nextTi = s.chapters[chapIdx].topics.findIndex(t => t.status === 'pending');
         if (nextTi < 0) break;
-        const ok = await mineTopicNode(chapIdx, nextTi, false);
-        if (!ok) break;
+        let ok = await mineTopicNode(chapIdx, nextTi, false);
+        if (!ok && !tsAutoStopRequested) {
+          await tsSleep(getCooldownMs() * 2);
+          ok = await mineTopicNode(chapIdx, nextTi, false);
+        }
+        if (ok) {
+          consecutiveFails = 0;
+          if (!tsAutoStopRequested) await tsSleep(getCooldownMs());
+        } else {
+          consecutiveFails++;
+          if (consecutiveFails >= 2) break;
+        }
       }
     } finally {
       tsAutoChapIdx = null;
       tsAutoStopRequested = false;
+      releaseSniperWakeLock();
+      renderSessionCard();
+      renderTsFloatingDock();
+    }
+  }
+
+  async function runAutoMineAll() {
+    if (tsBusy || tsAutoChapIdx !== null || tsAutoAllActive) return;
+    tsAutoAllActive = true;
+    tsAutoStopRequested = false;
+    await acquireSniperWakeLock();
+    renderSessionCard();
+    let consecutiveFails = 0;
+    const skippedFailedIds = new Set();
+    try {
+      while (!tsAutoStopRequested) {
+        const s = loadSession();
+        if (!s || !Array.isArray(s.chapters)) break;
+        let foundCi = -1, foundTi = -1;
+        for (let ci = 0; ci < s.chapters.length; ci++) {
+          const tps = s.chapters[ci].topics || [];
+          const ti = tps.findIndex(t => t.status === 'pending' && !skippedFailedIds.has(t.id));
+          if (ti >= 0) { foundCi = ci; foundTi = ti; break; }
+        }
+        if (foundCi < 0) break;
+
+        // Auto-expand the chapter currently being mined so user sees live ladder progress
+        if (s.chapters[foundCi].expanded === false) {
+          s.chapters[foundCi].expanded = true;
+          saveSession(s);
+          renderSessionCard();
+        }
+        const topicId = s.chapters[foundCi].topics[foundTi].id;
+        let ok = await mineTopicNode(foundCi, foundTi, false);
+        if (!ok && !tsAutoStopRequested) {
+          // Smart 1-time auto-retry after calm backoff for transient network/429 blips
+          await tsSleep(getCooldownMs() * 2);
+          ok = await mineTopicNode(foundCi, foundTi, false);
+        }
+        if (ok) {
+          consecutiveFails = 0;
+          if (!tsAutoStopRequested) await tsSleep(getCooldownMs());
+        } else {
+          skippedFailedIds.add(topicId);
+          consecutiveFails++;
+          if (consecutiveFails >= 3) {
+            if (typeof showToast === 'function') showToast('⚠️ Network/Quota issue — Auto-All paused. सारा progress safe है!');
+            break;
+          }
+        }
+      }
+      const finalS = loadSession();
+      const finalSt = getLadderStats(finalS);
+      if (finalSt.isComplete && typeof showToast === 'function') {
+        showToast(`🏁 All Topics Complete! ${finalS.generatedCount} verified PYQs एक ही Pack में तैयार हैं!`);
+      }
+    } finally {
+      tsAutoAllActive = false;
+      tsAutoStopRequested = false;
+      releaseSniperWakeLock();
       renderSessionCard();
       renderTsFloatingDock();
     }
