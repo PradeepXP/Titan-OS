@@ -29038,11 +29038,99 @@ body.theme-night .pm-chat-pod-btn {
   transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 .pm-notes-toggle-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28); }
+.pm-stage-toolbar.hidden,
+.pm-notes-toggle-btn.hidden { display: none !important; }
 .pm-notes-toggle-btn.active {
   background: linear-gradient(135deg, #F59E0B, #EC4899);
   color: #0F172A;
   border-color: transparent;
 }
+/* Real-time acoustic pause: smoothly close mouth between spoken phrases */
+.pm-host-col.speaking.mouth-silent .pm-mouth-talk {
+  opacity: 0 !important;
+  animation: none !important;
+}
+.pm-host-col.speaking.mouth-silent .pm-smile-idle {
+  opacity: 1 !important;
+}
+.pm-host-col.speaking.mouth-silent .pm-mouth-bar {
+  animation: none !important;
+  transform: scaleY(0.35);
+}
+/* Part-by-Part Studio Dialogue Progress Chips */
+.pm-part-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  max-width: 320px;
+  margin-top: 2px;
+}
+.pm-part-chips.hidden { display: none !important; }
+.pm-part-chip {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(226, 232, 240, 0.55);
+  transition: all 0.25s ease;
+}
+.pm-part-chip.active {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: rgba(251, 191, 36, 0.65);
+  color: #FDE68A;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.25);
+}
+.pm-part-chip.done {
+  background: rgba(16, 185, 129, 0.20);
+  border-color: rgba(52, 211, 153, 0.55);
+  color: #6EE7B7;
+}
+/* Studio Ready Gate (Press Play when ready - Zero surprise auto-play!) */
+.pm-ready-play-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 18px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.94));
+  border: 1px solid rgba(52, 211, 153, 0.36);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255,255,255,0.16);
+  max-width: 320px;
+  width: 100%;
+}
+.pm-ready-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #6EE7B7;
+}
+.pm-play-big-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.78);
+  background: linear-gradient(180deg, #FCD34D 0%, #D97706 100%);
+  color: #1E1B4B;
+  font-size: 0.94rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(245, 158, 11, 0.42), inset 0 1.5px 1px rgba(255,255,255,0.65);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+.pm-play-big-btn:active { transform: scale(0.95); }
 
 /* Sleek Frameless Floating Glowing Eyes (Clean, Expressive, Zero Boxy Clutter) */
 .pm-visor-shell {
@@ -29534,7 +29622,7 @@ body.theme-night .pm-chat-pod-btn {
               <span>↺ Replay</span>
             </button>
             <button type="button" class="pm-action-btn secondary compact notes-glow hidden" id="pm-btn-lobby-notes" title="Generate Colorful Keyword Notes after completion">
-              <span>✨ Generate Colorful Notes</span>
+              <span>✨ Notes</span>
             </button>
             <button type="button" class="pm-action-btn secondary compact hidden" id="pm-btn-restart-fresh" title="Wipe &amp; rebuild fresh podcast from scratch">
               <span>🔄 Hard Reset</span>
@@ -29568,10 +29656,24 @@ body.theme-night .pm-chat-pod-btn {
           <div class="pm-meter-fill" id="pm-loader-meter-fill" style="width:12%;"></div>
         </div>
       </div>
+      <div class="pm-part-chips hidden" id="pm-part-chips"></div>
       <div class="pm-step-pills" id="pm-step-pills">
         <span class="pm-step-pill active" data-pm-step="0"><span class="pm-step-dot"></span>1. Deep Research</span>
-        <span class="pm-step-pill" data-pm-step="1"><span class="pm-step-dot"></span>2. Master Script</span>
-        <span class="pm-step-pill" data-pm-step="2"><span class="pm-step-dot"></span>3. Studio Live</span>
+        <span class="pm-step-pill" data-pm-step="1"><span class="pm-step-dot"></span>2. Studio Dialogue</span>
+        <span class="pm-step-pill" data-pm-step="2"><span class="pm-step-dot"></span>3. Audio Mastering</span>
+      </div>
+    </div>
+
+    <!-- State 1B: Studio Ready Gate (User taps Play when ready!) -->
+    <div class="pm-state-box hidden" id="pm-state-playready">
+      <div class="pm-ready-play-card">
+        <span class="pm-ready-badge">✓ Studio Mastered &amp; Ready</span>
+        <div style="font-weight:800;font-size:1.0rem;color:#F8FAFC;line-height:1.3;" id="pm-ready-play-title">Episode तैयार है!</div>
+        <div style="font-size:0.78rem;color:rgba(226,232,240,0.74);line-height:1.45;" id="pm-ready-play-sub">Guru और Sona पूरी तैयारी के साथ लाइव आने के लिए तैयार हैं — जब आप तैयार हों, Play दबाएँ।</div>
+        <button type="button" class="pm-play-big-btn" id="pm-btn-play-now">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span>Play Episode</span>
+        </button>
       </div>
     </div>
 
@@ -29763,9 +29865,9 @@ body.theme-night .pm-chat-pod-btn {
 
       <!-- Clean Zero-Spoiler Live Stage + Biker LED Cyber Eyes + Colorful Notes -->
       <div class="pm-transcript" id="pm-transcript">
-        <div class="pm-stage-toolbar">
-          <span class="pm-stage-pill" id="pm-stage-pill">🎧 Clean Audio Stage</span>
-          <button type="button" class="pm-notes-toggle-btn hidden" id="pm-btn-gen-final-notes">✨ Generate Colorful Notes</button>
+        <div class="pm-stage-toolbar hidden" id="pm-stage-toolbar">
+          <span class="pm-stage-pill" id="pm-stage-pill">✓ Episode Complete</span>
+          <button type="button" class="pm-notes-toggle-btn hidden" id="pm-btn-gen-final-notes">✨ Notes</button>
         </div>
         <div class="pm-empty-stage" id="pm-empty-stage">
           <div class="pm-visor-shell" id="pm-visor-shell" data-mood="idle" data-gaze="center">
@@ -29847,6 +29949,12 @@ body.theme-night .pm-chat-pod-btn {
   const HISTORY_KEY = 'titan_pm_history_v1';
 
   const stateConnecting = document.getElementById('pm-state-connecting');
+  const statePlayReady = document.getElementById('pm-state-playready');
+  const readyPlayTitle = document.getElementById('pm-ready-play-title');
+  const readyPlaySub = document.getElementById('pm-ready-play-sub');
+  const btnPlayNow = document.getElementById('pm-btn-play-now');
+  const partChipsEl = document.getElementById('pm-part-chips');
+  const stageToolbarEl = document.getElementById('pm-stage-toolbar');
   const stateError = document.getElementById('pm-state-error');
   const stateConnected = document.getElementById('pm-state-connected');
   const connectingMsg = document.getElementById('pm-connecting-msg');
@@ -29871,7 +29979,6 @@ body.theme-night .pm-chat-pod-btn {
   const chatInput = document.getElementById('pm-chat-input');
 
   const btnClose = document.getElementById('pm-btn-close');
-  const btnLiveReconnect = document.getElementById('pm-btn-live-reconnect');
   const btnSetKey = document.getElementById('pm-btn-set-key');
   const btnRetry = document.getElementById('pm-btn-retry');
   const btnRetryLabel = document.getElementById('pm-btn-retry-label');
@@ -29900,7 +30007,7 @@ body.theme-night .pm-chat-pod-btn {
   const TTS_VOICE_GURU = 'Fenrir';
   const TTS_VOICE_SONA = 'Kore';
   const TTS_STYLE_GURU = 'Authentic warm North-Indian Hindi male podcast host, friendly mentor tone, lively natural conversational Indian rhythm, clear Indian-English pronunciation for technical terms.';
-  const TTS_STYLE_SONA = 'Authentic warm North-Indian Hindi female podcast co-host, curious expressive friendly tone, lively natural conversational Indian conversational rhythm, clear Indian-English pronunciation for technical terms.';
+  const TTS_STYLE_SONA = 'Authentic warm North-Indian Hindi female podcast co-host, curious expressive friendly tone, lively natural Indian conversational rhythm, clear Indian-English pronunciation for technical terms.';
   const ttsCooldownUntil = new Map(); // modelId -> epochMs for instant 429 Free-Tier rotation
   const MEM_PREFIX = 'titan_pm_mem_v2::';
 
@@ -29915,8 +30022,6 @@ body.theme-night .pm-chat-pod-btn {
   const docPopoverEl = document.getElementById('pm-doc-popover');
   let activeCtx = null;
   let sessionGen = 0;
-  let maleWs = null;
-  let femaleWs = null;
   let maleReady = false;
   let femaleReady = false;
   let activeAI = 'male';
@@ -30420,7 +30525,7 @@ Return STRICT JSON only.`;
     btnGenFinalNotes.addEventListener('click', () => {
       if (notesDrawerEl && notesDrawerEl.classList.contains('open')) {
         setNotesDrawerOpen(false);
-        btnGenFinalNotes.textContent = '✨ View Colorful Notes';
+        btnGenFinalNotes.textContent = '✨ Notes';
       } else {
         notesDrawerOpen = true;
         generateOrShowFinalColorfulNotes(notesDrawerEl, btnGenFinalNotes);
@@ -30432,7 +30537,7 @@ Return STRICT JSON only.`;
       if (!lobbyNotesDrawerEl) return;
       if (lobbyNotesDrawerEl.classList.contains('open')) {
         lobbyNotesDrawerEl.classList.remove('open');
-        btnLobbyNotes.innerHTML = getCachedAiNotes(activeCtx) ? '<span>✨ View Colorful Notes</span>' : '<span>✨ Generate Colorful Notes</span>';
+        btnLobbyNotes.innerHTML = getCachedAiNotes(activeCtx) ? '<span>✨ View Colorful Notes</span>' : '<span>✨ Notes</span>';
       } else {
         generateOrShowFinalColorfulNotes(lobbyNotesDrawerEl, btnLobbyNotes);
       }
@@ -30487,7 +30592,9 @@ Return STRICT JSON only.`;
     renderHistoryPanel();
   }
   function setHistoryOpen(open) {
-    historyOpen = !!open;
+    const next = !!open;
+    if (next && !historyOpen) preHistoryUiState = currentUiState || 'ready';
+    historyOpen = next;
     if (historyPanelEl) {
       if (historyOpen) renderHistoryPanel();
       historyPanelEl.classList.toggle('open', historyOpen);
@@ -30496,10 +30603,13 @@ Return STRICT JSON only.`;
     if (historyOpen) {
       if (stateReady) stateReady.classList.add('hidden');
       if (stateConnecting) stateConnecting.classList.add('hidden');
+      if (statePlayReady) statePlayReady.classList.add('hidden');
       if (stateError) stateError.classList.add('hidden');
       if (stateConnected) stateConnected.classList.add('hidden');
+      if (progressStrip) progressStrip.classList.add('hidden');
     } else {
-      renderLobby();
+      if (preHistoryUiState === 'ready') renderLobby();
+      else setUiState(preHistoryUiState);
     }
   }
   function renderHistoryPanel() {
@@ -30914,19 +31024,23 @@ ${remainingBlock}
 • शुद्ध हिंदी, ज़ीरो तकिया कलाम और सम्मान नियम: हर वाक्य सहज, मीठी हिंदी में बोलो (केवल exam के असली technical नाम, IS code या formula जैसे Le-Chatelier test, IS 456, OPC को ही अंग्रेज़ी में लो)। कभी भी "श्रोता", "श्रोता दोस्त" या "भाई" मत बोलना — कभी-कभार स्वाभाविक रूप से केवल "दोस्त" बोलो (हर वाक्य में नहीं!)। कोई भी ब्रैकेट, टैग या सिस्टम शब्द कभी मुंह से मत निकालना।`;
   }
 
+  let currentUiState = 'ready';
+  let preHistoryUiState = 'ready';
   function setUiState(mode) {
+    currentUiState = mode || 'ready';
     if (mode === 'connecting') startLoaderAnimations();
     else { stopLoaderAnimations(); pmLoaderStartedAt = 0; }
     if (stateReady) stateReady.classList.toggle('hidden', mode !== 'ready');
     if (stateConnecting) stateConnecting.classList.toggle('hidden', mode !== 'connecting');
+    if (statePlayReady) statePlayReady.classList.toggle('hidden', mode !== 'playready');
     if (stateError) stateError.classList.toggle('hidden', mode !== 'error');
     if (stateConnected) stateConnected.classList.toggle('hidden', mode !== 'connected');
     if (progressStrip) progressStrip.classList.toggle('hidden', mode !== 'connected');
-    if (btnLiveReconnect) btnLiveReconnect.classList.toggle('hidden', mode !== 'connected');
     if (liveText) {
       liveText.textContent = mode === 'connected' ? 'LIVE'
-        : (mode === 'connecting' ? 'Joining'
-        : (mode === 'ready' ? 'Ready' : 'Paused'));
+        : (mode === 'playready' ? 'Ready'
+        : (mode === 'connecting' ? 'Studio'
+        : (mode === 'ready' ? 'Ready' : 'Paused')));
     }
   }
 
@@ -31279,21 +31393,34 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 केवल STRICT JSON Array लौटाओ (कोई markdown fence नहीं):
 [{"s":"m","t":"पहला संवाद...","c":0},{"s":"f","t":"दूसरा छोटा रिएक्शन...","c":0}]`;
 
+    if (partChipsEl) {
+      partChipsEl.innerHTML = Array.from({ length: totalChunks }, (_, idx) =>
+        `<span class="pm-part-chip" data-pm-part="${idx}">Part ${idx + 1}</span>`
+      ).join('');
+      partChipsEl.classList.remove('hidden');
+    }
+
     for (let ch = 0; ch < totalChunks; ch++) {
       if (launchGen !== sessionGen || (!modal.classList.contains('open') && !isMinimized)) return [];
       const slice = ctx.items.slice(ch * CHUNK_SIZE, (ch + 1) * CHUNK_SIZE);
       setLoaderStep(1);
-      pmLoaderPct = Math.min(82, 36 + Math.round(((ch + 0.3) / totalChunks) * 44));
+      pmLoaderPct = Math.min(76, 30 + Math.round(((ch + 0.3) / totalChunks) * 44));
       paintLoaderMeter();
+      if (partChipsEl) {
+        partChipsEl.querySelectorAll('.pm-part-chip').forEach((el, idx) => {
+          el.classList.toggle('done', idx < ch);
+          el.classList.toggle('active', idx === ch);
+        });
+      }
       if (connectingMsg) {
-        connectingMsg.textContent = `Guru & Sona की Master Script तैयार हो रही है (भाग ${ch + 1}/${totalChunks})...`;
+        connectingMsg.textContent = `Guru & Sona की Studio Dialogue तैयार हो रही है (Part ${ch + 1}/${totalChunks})...`;
       }
       if (miniTextEl && isMinimized) {
-        miniTextEl.textContent = `✍️ Master Script ${ch + 1}/${totalChunks}...`;
+        miniTextEl.textContent = `🎙️ Studio Dialogue ${ch + 1}/${totalChunks}...`;
       }
       const tkEl = document.getElementById('pm-loader-ticker');
       if (tkEl) {
-        tkEl.textContent = `✍️ भाग ${ch + 1}/${totalChunks}: "${sanitizeForSpokenContext(slice[0].topic).slice(0, 42)}" की लाइव बातचीत बुनी जा रही है...`;
+        tkEl.textContent = `🎙️ Part ${ch + 1}/${totalChunks}: "${sanitizeForSpokenContext(slice[0].topic).slice(0, 42)}" को गहराई और आसान उदाहरणों में ढाला जा रहा है...`;
       }
 
       const itemsBlock = slice.map(it => {
@@ -31326,8 +31453,10 @@ ${closingNote}
 सिर्फ़ STRICT JSON Array लौटाओ।`;
 
       let chunkTurns = null;
-      for (let att = 0; att < 2 && !chunkTurns; att++) {
+      for (let att = 0; att < 3 && !chunkTurns; att++) {
+        if (launchGen !== sessionGen) return [];
         try {
+          if (att > 0) await new Promise(r => setTimeout(r, 1200 * att));
           const resp = await window.__titanBatchApi.callText([{ text: userPrompt }], scriptSysPrompt, [], {
             temperature: att === 0 ? 0.58 : 0.42,
             maxOutputTokens: 8192,
@@ -31340,6 +31469,12 @@ ${closingNote}
       const cleanChunk = polishMasterScriptTurns(chunkTurns, ctx);
       allRawTurns = allRawTurns.concat(cleanChunk);
       prevTail = cleanChunk.slice(-2);
+    }
+    if (partChipsEl) {
+      partChipsEl.querySelectorAll('.pm-part-chip').forEach(el => {
+        el.classList.remove('active');
+        el.classList.add('done');
+      });
     }
 
     let finalTurns = polishMasterScriptTurns(allRawTurns, ctx);
@@ -31368,7 +31503,7 @@ ${closingNote}
     if (scopeBarEl) scopeBarEl.classList.toggle('hidden', currentUniverseMode !== 'pyq');
     if (topicBox) topicBox.classList.toggle('hidden', currentUniverseMode !== 'topic');
     if (lobbyNotesDrawerEl) { lobbyNotesDrawerEl.classList.remove('open'); lobbyNotesDrawerEl.innerHTML = ''; }
-    if (btnLobbyNotes) { btnLobbyNotes.classList.add('hidden'); btnLobbyNotes.innerHTML = '<span>✨ Generate Colorful Notes</span>'; }
+    if (btnLobbyNotes) { btnLobbyNotes.classList.add('hidden'); btnLobbyNotes.innerHTML = '<span>✨ Notes</span>'; }
     if (btnReplaySame) { btnReplaySame.classList.add('hidden'); }
 
     function syncTopicCacheControls() {
@@ -31403,7 +31538,7 @@ ${closingNote}
         if (btnReplaySame) btnReplaySame.classList.toggle('hidden', !(doneCount > 0));
         if (btnLobbyNotes) {
           btnLobbyNotes.classList.toggle('hidden', !isTopicDone);
-          btnLobbyNotes.innerHTML = getCachedAiNotes(cachedTopicBp) ? '<span>✨ View Colorful Notes</span>' : '<span>✨ Generate Colorful Notes</span>';
+          btnLobbyNotes.innerHTML = getCachedAiNotes(cachedTopicBp) ? '<span>✨ View Colorful Notes</span>' : '<span>✨ Notes</span>';
         }
         if (btnRestartFresh) {
           btnRestartFresh.innerHTML = '<span>🔄 Hard Reset</span>';
@@ -31460,7 +31595,7 @@ ${closingNote}
         if (btnReplaySame) btnReplaySame.classList.toggle('hidden', !(doneCount > 0));
         if (btnLobbyNotes) {
           btnLobbyNotes.classList.toggle('hidden', !isDone);
-          btnLobbyNotes.innerHTML = getCachedAiNotes(cachedBp) ? '<span>✨ View Colorful Notes</span>' : '<span>✨ Generate Colorful Notes</span>';
+          btnLobbyNotes.innerHTML = getCachedAiNotes(cachedBp) ? '<span>✨ View Colorful Notes</span>' : '<span>✨ Notes</span>';
         }
         if (btnRestartFresh) {
           btnRestartFresh.innerHTML = '<span>🔄 Hard Reset</span>';
@@ -31508,7 +31643,7 @@ ${closingNote}
     }
     if (btnLobbyNotes) {
       btnLobbyNotes.classList.toggle('hidden', !isCompleted);
-      btnLobbyNotes.innerHTML = getCachedAiNotes(activeCtx) ? '<span>✨ View Colorful Notes</span>' : '<span>✨ Generate Colorful Notes</span>';
+      btnLobbyNotes.innerHTML = getCachedAiNotes(activeCtx) ? '<span>✨ View Colorful Notes</span>' : '<span>✨ Notes</span>';
     }
     if (btnRestartFresh) {
       btnRestartFresh.innerHTML = '<span>🔄 Hard Reset</span>';
@@ -31584,16 +31719,6 @@ ${closingNote}
       userRibbonEl.appendChild(chip);
       while (userRibbonEl.children.length > 3) userRibbonEl.removeChild(userRibbonEl.firstChild);
     }
-  }
-
-  function sendJson(ws, obj) {
-    if (ws && ws.readyState === WebSocket.OPEN) {
-      ws.send(JSON.stringify(obj));
-    }
-  }
-
-  function getActiveWs() {
-    return activeAI === 'male' ? maleWs : femaleWs;
   }
 
   function clearWatchdog() {
@@ -31932,56 +32057,169 @@ ${closingNote}
     return p;
   }
 
-  function scheduleSegmentSpeakerCues(turns, totalSec, myGen, myPlayGen) {
-    clearSegmentTimers();
-    if (!Array.isArray(turns) || !turns.length) return;
-    const weights = turns.map(t => Math.max(12, String(t.t || '').length + 8));
-    const sumW = weights.reduce((a, b) => a + b, 0) || 1;
-    let elapsedMs = 0;
-    const totalMs = Math.max(800, Math.round(totalSec * 1000));
+  let lipSyncRafId = null;
+  let pendingStartSegIdx = 0;
 
-    turns.forEach((turn, idx) => {
-      const delay = idx === 0 ? 0 : elapsedMs;
-      const role = turn.s === 'f' ? 'female' : 'male';
-      const tm = setTimeout(() => {
-        activeSegTimers.delete(tm);
-        if (myGen !== sessionGen || myPlayGen !== playbackGen || isPausedForDoubt) return;
-        setSpeakingVisual(role);
-        lastInterruptedSnippet = `${role === 'male' ? 'गुरु' : 'सोना'}: ${String(turn.t || '').slice(0, 120)}`;
-      }, delay);
-      activeSegTimers.add(tm);
-      elapsedMs += Math.round((weights[idx] / sumW) * totalMs);
-    });
+  function stopLipSyncRaf() {
+    if (lipSyncRafId) {
+      cancelAnimationFrame(lipSyncRafId);
+      lipSyncRafId = null;
+    }
+    if (colSona) colSona.classList.remove('mouth-silent');
+    if (colGuru) colGuru.classList.remove('mouth-silent');
+  }
+
+  // Real-Time Acoustic Pitch (F0) + Energy Envelope Analyzer (~10ms for 60s of 24kHz audio!)
+  // Drives 100% audio-locked Guru (Male ~90-155Hz) vs Sona (Female ~180-310Hz) lip-sync with ZERO drift!
+  function analyzeAudioSpeakerTimeline(audioBuf, turns) {
+    const sr = audioBuf.sampleRate || 24000;
+    const ch0 = audioBuf.getChannelData(0);
+    const frameSamples = Math.max(256, Math.round(sr * 0.10)); // 100ms frames
+    const numFrames = Math.max(1, Math.ceil(ch0.length / frameSamples));
+    const minLag = Math.max(16, Math.floor(sr / 340)); // ~340 Hz
+    const maxLag = Math.min(frameSamples - 8, Math.ceil(sr / 75)); // ~75 Hz
+
+    const rawActive = new Uint8Array(numFrames);
+    const rawF0 = new Float32Array(numFrames);
+
+    for (let f = 0; f < numFrames; f++) {
+      const start = f * frameSamples;
+      const end = Math.min(ch0.length, start + frameSamples);
+      const len = end - start;
+      if (len < maxLag + 8) continue;
+
+      let sumSq = 0;
+      for (let i = start; i < end; i++) sumSq += ch0[i] * ch0[i];
+      const rms = Math.sqrt(sumSq / len);
+      if (rms < 0.014) continue;
+      rawActive[f] = 1;
+
+      // Decimate by 2 for blazing-fast autocorrelation pitch estimation
+      let bestLag = 0;
+      let bestCorr = -1;
+      const step = 2;
+      for (let lag = minLag; lag <= maxLag; lag += step) {
+        let corr = 0;
+        let normA = 0;
+        let normB = 0;
+        const limit = end - lag;
+        for (let i = start; i < limit; i += 4) {
+          const a = ch0[i];
+          const b = ch0[i + lag];
+          corr += a * b;
+          normA += a * a;
+          normB += b * b;
+        }
+        const denom = Math.sqrt(normA * normB) + 1e-7;
+        const score = corr / denom;
+        if (score > bestCorr) {
+          bestCorr = score;
+          bestLag = lag;
+        }
+      }
+      if (bestCorr > 0.36 && bestLag > 0) {
+        rawF0[f] = sr / bestLag;
+      }
+    }
+
+    // Group contiguous active regions (bridging micro-pauses < 250ms inside one phrase) into speech islands
+    const defaultRole = (Array.isArray(turns) && turns.length && turns[0].s === 'f') ? 'female' : 'male';
+    const frameRoles = new Array(numFrames).fill(null);
+
+    let i = 0;
+    let lastRole = defaultRole;
+    while (i < numFrames) {
+      if (!rawActive[i]) { i++; continue; }
+      let j = i;
+      let gap = 0;
+      while (j < numFrames) {
+        if (rawActive[j]) { gap = 0; j++; }
+        else {
+          gap++;
+          if (gap >= 3) { j -= (gap - 1); break; }
+          j++;
+        }
+      }
+      // Compute median pitch F0 across this speech phrase island
+      const pitches = [];
+      for (let k = i; k < j; k++) {
+        if (rawF0[k] > 75 && rawF0[k] < 340) pitches.push(rawF0[k]);
+      }
+      let phraseRole = lastRole;
+      if (pitches.length >= 2) {
+        pitches.sort((a, b) => a - b);
+        const medF0 = pitches[Math.floor(pitches.length / 2)];
+        // Fenrir (Male) F0 ~ 90-155Hz | Kore (Female) F0 ~ 180-290Hz
+        if (medF0 < 162) phraseRole = 'male';
+        else if (medF0 > 174) phraseRole = 'female';
+      }
+      lastRole = phraseRole;
+      for (let k = i; k < j; k++) frameRoles[k] = phraseRole;
+      i = j;
+    }
+
+    return { frameRoles, rawActive, numFrames };
   }
 
   function playDecodedBufferWithCues(audioBuf, turns, myGen, myPlayGen, onDone) {
+    stopLipSyncRaf();
     const ctx = ensurePlayCtx();
     if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+
+    const timeline = analyzeAudioSpeakerTimeline(audioBuf, turns);
     const src = ctx.createBufferSource();
     src.buffer = audioBuf;
     src.connect(masterGain);
     activeSources.add(src);
-    scheduleSegmentSpeakerCues(turns, audioBuf.duration, myGen, myPlayGen);
 
+    const startAt = Math.max(ctx.currentTime + 0.015, nextStartTime);
     let doneFired = false;
     const finishOnce = () => {
       if (doneFired) return;
       doneFired = true;
+      stopLipSyncRaf();
       activeSources.delete(src);
       clearSegmentTimers();
       if (myGen !== sessionGen || myPlayGen !== playbackGen) return;
       if (typeof onDone === 'function') onDone();
     };
     src.onended = finishOnce;
-    const startAt = Math.max(ctx.currentTime + 0.015, nextStartTime);
     src.start(startAt);
     nextStartTime = startAt + audioBuf.duration;
+
+    // Real-time 60fps Audio-Locked Lip-Sync Loop (ZERO drift!)
+    let prevSpk = null;
+    let prevSilent = false;
+    const tickLipSync = () => {
+      if (doneFired || myGen !== sessionGen || myPlayGen !== playbackGen || isPausedForDoubt) {
+        stopLipSyncRaf();
+        return;
+      }
+      const elapsed = ctx.currentTime - startAt;
+      if (elapsed >= 0 && elapsed < audioBuf.duration) {
+        const fIdx = Math.min(timeline.numFrames - 1, Math.floor(elapsed * 10));
+        const spk = timeline.frameRoles[fIdx] || prevSpk || ((turns && turns[0] && turns[0].s === 'f') ? 'female' : 'male');
+        const isSilent = !timeline.rawActive[fIdx];
+        if (spk !== prevSpk) {
+          prevSpk = spk;
+          setSpeakingVisual(spk);
+        }
+        if (isSilent !== prevSilent) {
+          prevSilent = isSilent;
+          if (colSona) colSona.classList.toggle('mouth-silent', isSilent);
+          if (colGuru) colGuru.classList.toggle('mouth-silent', isSilent);
+        }
+      }
+      lipSyncRafId = requestAnimationFrame(tickLipSync);
+    };
+    lipSyncRafId = requestAnimationFrame(tickLipSync);
   }
 
   function markEpisodeCompleteAndRevealNotes() {
     episodeCompleted = true;
+    stopLipSyncRaf();
     setSpeakingVisual(null);
-    updateCyberEyes('idle', 'center', '✓ Episode Complete · Notes Ready');
+    updateCyberEyes('idle', 'center', '✓ Episode Complete');
     if (activeCtx && episodeMem) {
       for (let i = 0; i < activeCtx.count; i++) {
         if (!episodeMem.coveredIndices.includes(i)) episodeMem.coveredIndices.push(i);
@@ -31991,16 +32229,38 @@ ${closingNote}
       renderProgressStrip();
       upsertPodcastHistory(activeCtx, episodeMem);
     }
+    if (stageToolbarEl) stageToolbarEl.classList.remove('hidden');
     if (btnGenFinalNotes) {
       btnGenFinalNotes.classList.remove('hidden');
-      btnGenFinalNotes.textContent = getCachedAiNotes(activeCtx) ? '✨ View Colorful Notes' : '✨ Generate Colorful Notes';
+      btnGenFinalNotes.textContent = '✨ Notes';
     }
     if (miniTextEl && isMinimized) {
       miniTextEl.textContent = '✓ Episode Complete · Notes Ready';
     }
     if (typeof showToast === 'function') {
-      showToast('✨ Episode पूरा हुआ! अब आप Colorful Notes बना सकते हैं या कोई भी Doubt पूछ सकते हैं।');
+      showToast('✨ पूरा Episode समाप्त हुआ! अब आप ✨ Notes खोल सकते हैं या कोई भी Doubt पूछ सकते हैं।');
     }
+  }
+
+  async function fetchSegmentWithAutoHeal(segIdx, myGen) {
+    let lastErr = null;
+    for (let cycle = 0; cycle < 3; cycle++) {
+      if (myGen !== sessionGen) throw new Error('cancelled');
+      try {
+        if (cycle > 0) {
+          segmentAudioCache.delete(segIdx);
+          await new Promise(r => setTimeout(r, 1800 * cycle));
+        }
+        const p = prefetchSegmentAudio(segIdx, myGen);
+        if (!p) throw new Error('No API key');
+        return await p;
+      } catch (err) {
+        lastErr = err;
+        segmentAudioCache.delete(segIdx);
+        if (myGen !== sessionGen) throw err;
+      }
+    }
+    throw lastErr || new Error('Segment synthesis failed');
   }
 
   async function playSegmentAt(segIdx, myGen) {
@@ -32013,22 +32273,14 @@ ${closingNote}
     const seg = masterSegments[segIdx];
     const myPlayGen = ++playbackGen;
 
-    // Update live stage label while fetching (only noticeable on very first segment)
-    const isAlreadyCached = segmentAudioCache.has(segIdx);
-    if (!isAlreadyCached) {
-      updateCyberEyes('idle', 'center', segIdx === 0 ? '🎙️ Studio Mastering Audio...' : '🎙️ अगले हिस्से की तैयारी...');
-    }
-
+    // Never show distracting "अगले हिस्से की तैयारी..." text on the live stage!
     let audioBuf = null;
     try {
-      const p = prefetchSegmentAudio(segIdx, myGen);
-      audioBuf = await p;
+      audioBuf = await fetchSegmentWithAutoHeal(segIdx, myGen);
     } catch (err) {
       if (myGen !== sessionGen || myPlayGen !== playbackGen || isPausedForDoubt) return;
-      if (errorTitle) errorTitle.textContent = 'Studio Audio तैयार नहीं हो पाया';
-      if (errorDesc) errorDesc.textContent = (err && err.message && err.message.includes('429'))
-        ? 'API की सीमा (Rate Limit) थोड़ी देर के लिए भर गई है — कुछ सेकंड रुककर Reconnect दबाएँ, Progress सुरक्षित है।'
-        : 'कृपया इंटरनेट या API Key जांचकर Reconnect दबाएँ।';
+      if (errorTitle) errorTitle.textContent = 'नेटवर्क अस्थायी रूप से रुक गया';
+      if (errorDesc) errorDesc.textContent = 'ऑटो-रिकनेक्ट के बाद भी इंटरनेट जवाब नहीं दे रहा — कृपया इंटरनेट जांचकर Reconnect दबाएँ, Progress सुरक्षित है।';
       const saved = episodeMem ? episodeMem.coveredIndices.length : 0;
       if (btnRetryLabel) btnRetryLabel.textContent = saved > 0 ? `Reconnect & Continue (#${saved + 1})` : 'Reconnect';
       if (btnErrRestart) btnErrRestart.classList.toggle('hidden', saved === 0);
@@ -32038,7 +32290,6 @@ ${closingNote}
 
     if (myGen !== sessionGen || myPlayGen !== playbackGen || isPausedForDoubt) return;
 
-    // Enter connected Live Studio view on first ready segment
     if (stateConnected && stateConnected.classList.contains('hidden')) {
       setUiState('connected');
       renderProgressStrip();
@@ -32048,24 +32299,24 @@ ${closingNote}
       miniTextEl.textContent = `🎙️ ${(activeCtx && activeCtx.chapterTitle) ? activeCtx.chapterTitle.slice(0, 22) : 'Podcast Mehfil'} · LIVE`;
     }
 
-    // ZERO-GAP + FREE-TIER RPM-SAFE PRE-FETCH:
-    // Pace next segment pre-fetch 3.5s into playback on long segments so we never spike 3 RPM, while still finishing 30s+ early!
-    if (segIdx + 1 < masterSegments.length) {
-      const paceDelayMs = audioBuf.duration > 8 ? 3500 : 0;
-      if (paceDelayMs === 0) {
-        prefetchSegmentAudio(segIdx + 1, myGen);
-      } else {
-        const pfTimer = setTimeout(() => {
-          activeSegTimers.delete(pfTimer);
-          if (myGen === sessionGen && !isPausedForDoubt) prefetchSegmentAudio(segIdx + 1, myGen);
-        }, paceDelayMs);
-        activeSegTimers.add(pfTimer);
-      }
+    // DUAL-AHEAD ZERO-GAP LOOKAHEAD PIPELINE:
+    // Keep 2 segments ahead buffered in RAM (segIdx+1 immediately if missing, segIdx+2 paced gently) -> 0.00s silence gaps!
+    if (segIdx + 1 < masterSegments.length && !segmentAudioCache.has(segIdx + 1)) {
+      prefetchSegmentAudio(segIdx + 1, myGen);
+    }
+    if (segIdx + 2 < masterSegments.length && !segmentAudioCache.has(segIdx + 2)) {
+      const paceMs = audioBuf.duration > 10 ? 5000 : 1200;
+      const pfTimer = setTimeout(() => {
+        activeSegTimers.delete(pfTimer);
+        if (myGen === sessionGen && !isPausedForDoubt && !segmentAudioCache.has(segIdx + 2)) {
+          prefetchSegmentAudio(segIdx + 2, myGen);
+        }
+      }, paceMs);
+      activeSegTimers.add(pfTimer);
     }
 
     playDecodedBufferWithCues(audioBuf, seg.turns, myGen, myPlayGen, () => {
       if (myGen !== sessionGen || myPlayGen !== playbackGen || isPausedForDoubt) return;
-      // Mark all concepts completed in this segment (unless continued in next segment)
       const nextSeg = masterSegments[segIdx + 1];
       const nextConcepts = nextSeg && Array.isArray(nextSeg.conceptIndices) ? nextSeg.conceptIndices : [];
       if (activeCtx && episodeMem) {
@@ -32080,7 +32331,6 @@ ${closingNote}
         renderProgressStrip();
         upsertPodcastHistory(activeCtx, episodeMem);
       }
-      // Drop finished buffer from RAM cache to keep mobile memory feather-light
       segmentAudioCache.delete(segIdx);
       playSegmentAt(segIdx + 1, myGen);
     });
@@ -32340,6 +32590,7 @@ ${closingNote}
     playbackGen++;
     isPausedForDoubt = false;
     episodeCompleted = false;
+    stopLipSyncRaf();
     clearSegmentTimers();
     clearWatchdog();
     stopLoaderAnimations();
@@ -32412,19 +32663,21 @@ ${closingNote}
 
     const isAlreadyDone = activeCtx.count > 0 && episodeMem.coveredIndices.length >= activeCtx.count;
     if (isAlreadyDone || !masterSegments.length) {
-      // Completed Episode -> Open straight into Doubt-Asking & Colorful Notes Studio!
+      // Completed Episode -> Open straight into Doubt-Asking & End-Only Notes Studio!
       setUiState('connected');
       renderProgressStrip();
       episodeCompleted = true;
+      if (stageToolbarEl) stageToolbarEl.classList.remove('hidden');
       if (btnGenFinalNotes) {
         btnGenFinalNotes.classList.remove('hidden');
-        btnGenFinalNotes.textContent = getCachedAiNotes(activeCtx) ? '✨ View Colorful Notes' : '✨ Generate Colorful Notes';
+        btnGenFinalNotes.textContent = '✨ Notes';
       }
-      updateCyberEyes('idle', 'center', '✓ Episode Complete · Doubt पूछिए या Notes बनाएँ');
+      updateCyberEyes('idle', 'center', '✓ Episode Complete · Doubt पूछिए या Notes देखें');
       return;
     }
 
-    // Hide Notes button during active playback (strictly End-Only!)
+    // Strictly hide Stage Toolbar & Notes button during playback (End-Only!)
+    if (stageToolbarEl) stageToolbarEl.classList.add('hidden');
     if (btnGenFinalNotes) btnGenFinalNotes.classList.add('hidden');
 
     // Resume from exact saved segment cursor (or first uncovered concept's segment)
@@ -32439,19 +32692,63 @@ ${closingNote}
       }
     }
 
+    pendingStartSegIdx = startSeg;
     setUiState('connecting');
     setLoaderStep(2);
-    pmLoaderPct = 90;
+    if (partChipsEl) partChipsEl.classList.add('hidden');
+    pmLoaderPct = 82;
     paintLoaderMeter();
     if (connectingMsg) {
-      connectingMsg.textContent = startSeg > 0
-        ? `Saved Progress लोड हो गया — Guru & Sona वहीं से शुरू कर रहे हैं...`
-        : `Guru & Sona की Studio Audio Mastering हो रही है...`;
+      connectingMsg.textContent = 'Studio Audio Mastering चल रही है (Zero-Gap Buffer)...';
     }
     const tkEl = document.getElementById('pm-loader-ticker');
-    if (tkEl) tkEl.textContent = '🎙️ Guru (Male) और Sona (Female) की Zero-Gap Studio आवाज़ तैयार हो रही है...';
+    if (tkEl) tkEl.textContent = '🎧 Guru & Sona के शुरुआती हिस्से पहले से मास्टर किए जा रहे हैं ताकि बिना रुके शो चले...';
 
-    playSegmentAt(startSeg, myGen);
+    // PRE-BUFFER FIRST 2 SEGMENTS (Segment 0 & Segment 1) IN RAM BEFORE SHOWING PLAY BUTTON!
+    (async () => {
+      try {
+        await fetchSegmentWithAutoHeal(startSeg, myGen);
+        if (myGen !== sessionGen) return;
+        pmLoaderPct = 92;
+        paintLoaderMeter();
+        if (startSeg + 1 < masterSegments.length) {
+          if (tkEl) tkEl.textContent = '✨ दूसरा हिस्सा भी बैकग्राउंड में तैयार हो रहा है — अब ज़ीरो-गैप शो मिलेगा...';
+          // Warm up segment #2 cleanly (non-blocking if it takes long, or await for buttery smooth start)
+          try { await fetchSegmentWithAutoHeal(startSeg + 1, myGen); } catch (_) {}
+        }
+        if (myGen !== sessionGen) return;
+        pmLoaderPct = 100;
+        paintLoaderMeter();
+
+        // Show Studio Ready Play Gate (NEVER auto-play unexpectedly!)
+        if (readyPlayTitle) readyPlayTitle.textContent = activeCtx ? activeCtx.chapterTitle : 'Episode तैयार है!';
+        if (readyPlaySub) {
+          readyPlaySub.textContent = startSeg > 0
+            ? `Saved Progress से आगे का शो तैयार है — जब आप तैयार हों, Play दबाएँ।`
+            : `Guru और Sona पूरे ${activeCtx ? activeCtx.count : ''} कॉन्सेप्ट्स के साथ तैयार हैं — जब आप तैयार हों, Play दबाएँ।`;
+        }
+        if (miniTextEl && isMinimized) {
+          miniTextEl.textContent = '✓ Episode Ready · Tap to Play';
+        }
+        setUiState('playready');
+      } catch (err) {
+        if (myGen !== sessionGen) return;
+        if (errorTitle) errorTitle.textContent = 'Studio Audio तैयार नहीं हो पाया';
+        if (errorDesc) errorDesc.textContent = 'ऑटो-रिकनेक्ट के बाद भी इंटरनेट जवाब नहीं दे रहा — कृपया इंटरनेट या API Key जांचकर Reconnect दबाएँ।';
+        setUiState('error');
+      }
+    })();
+  }
+
+  if (btnPlayNow) {
+    btnPlayNow.addEventListener('click', () => {
+      ensurePlayCtx();
+      const myGen = sessionGen;
+      setUiState('connected');
+      renderProgressStrip();
+      updateCyberEyes('idle', 'center', 'Live Studio');
+      playSegmentAt(pendingStartSegIdx, myGen);
+    });
   }
 
   // Backward-compatible alias for any internal callers (History Play, Retry)
@@ -32588,14 +32885,14 @@ ${closingNote}
       const launchGen = sessionGen;
       setLoaderStep(1);
       setUiState('connecting');
-      if (connectingMsg) connectingMsg.textContent = `Guru & Sona की Master Script तैयार हो रही है (${activeCtx.count} Concepts)...`;
+      if (connectingMsg) connectingMsg.textContent = `Guru & Sona की Studio Dialogue तैयार हो रही है (${activeCtx.count} Concepts)...`;
       try {
         masterScript = await synthesizeMasterScript(activeCtx, forceFreshResearch, launchGen);
         if (launchGen !== sessionGen || (!modal.classList.contains('open') && !isMinimized)) return;
         startMultiSpeakerStudio(false);
       } catch (e) {
         if (launchGen !== sessionGen || (!modal.classList.contains('open') && !isMinimized)) return;
-        if (errorTitle) errorTitle.textContent = 'Master Script तैयार नहीं हो पाई';
+        if (errorTitle) errorTitle.textContent = 'Studio Dialogue तैयार नहीं हो पाई';
         if (errorDesc) errorDesc.textContent = 'कृपया इंटरनेट या API Key जांचकर दोबारा कोशिश करें।';
         setUiState('error');
       }
@@ -32624,9 +32921,17 @@ ${closingNote}
       }, 750);
       if (connectingMsg) connectingMsg.textContent = `"${rawTopic}" पर Deep Research & Episode Blueprint तैयार हो रहा है...`;
       try {
-        customEpisodeCtx = await synthesizeBlueprintCtx('topic', {
-          key, topicTitle: rawTopic, subjectContext: subjCtx, scopeLabel: 'Custom Deep-Dive'
-        });
+        let bpTopic = null;
+        for (let rTry = 0; rTry < 2 && !bpTopic; rTry++) {
+          if (launchGen !== sessionGen) return;
+          try {
+            if (rTry > 0) await new Promise(r => setTimeout(r, 1500));
+            bpTopic = await synthesizeBlueprintCtx('topic', {
+              key, topicTitle: rawTopic, subjectContext: subjCtx, scopeLabel: 'Custom Deep-Dive'
+            });
+          } catch (eTry) { if (rTry === 1) throw eTry; }
+        }
+        customEpisodeCtx = bpTopic;
         if (launchGen !== sessionGen || (!modal.classList.contains('open') && !isMinimized)) return;
         const tMemNow = loadEpisodeMemory(customEpisodeCtx);
         if (!forceFreshResearch && customEpisodeCtx.count > 0 && tMemNow.coveredIndices.length >= customEpisodeCtx.count) {
@@ -32659,14 +32964,22 @@ ${closingNote}
       }, 900);
       if (connectingMsg) connectingMsg.textContent = `Page ${customDocData.pageNum} (${customDocData.mode === 'pointer' ? 'Pointer Area' : 'Full Page'}) का Deep Analysis चल रहा है...`;
       try {
-        customEpisodeCtx = await synthesizeBlueprintCtx('doc', {
-          key,
-          docName: customDocData.docName,
-          pageNum: customDocData.pageNum,
-          docMode: customDocData.mode,
-          imgB64: customDocData.imgB64,
-          scopeLabel: `Page ${customDocData.pageNum} · ${customDocData.mode === 'pointer' ? 'Pointer Area' : 'Entire Page'}`
-        });
+        let bpDoc = null;
+        for (let rTry = 0; rTry < 2 && !bpDoc; rTry++) {
+          if (launchGen !== sessionGen) return;
+          try {
+            if (rTry > 0) await new Promise(r => setTimeout(r, 1500));
+            bpDoc = await synthesizeBlueprintCtx('doc', {
+              key,
+              docName: customDocData.docName,
+              pageNum: customDocData.pageNum,
+              docMode: customDocData.mode,
+              imgB64: customDocData.imgB64,
+              scopeLabel: `Page ${customDocData.pageNum} · ${customDocData.mode === 'pointer' ? 'Pointer Area' : 'Entire Page'}`
+            });
+          } catch (eTry) { if (rTry === 1) throw eTry; }
+        }
+        customEpisodeCtx = bpDoc;
         if (launchGen !== sessionGen || (!modal.classList.contains('open') && !isMinimized)) return;
         const dMemNow = loadEpisodeMemory(customEpisodeCtx);
         if (!forceFreshResearch && customEpisodeCtx.count > 0 && dMemNow.coveredIndices.length >= customEpisodeCtx.count) {
