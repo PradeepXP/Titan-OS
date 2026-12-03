@@ -10295,6 +10295,14 @@ body.theme-night .tsl-vault-polish-btn.is-polishing {
         <input type="password" class="voice-field" id="voice-api-key" placeholder="Paste your private API key once..." autocomplete="off">
       </div>
 
+      <div>
+        <label style="font-size:0.76rem; font-weight:800; color:var(--muted); display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+          <span>🔁 Backup API Keys (Optional Auto-Failover Pool)</span>
+          <span id="voice-key-pool-badge" style="font-size:0.70rem; color:#10b981; font-weight:800;"></span>
+        </label>
+        <textarea class="voice-field" id="voice-backup-keys" rows="2" style="resize:vertical;font-family:monospace;font-size:0.78rem;line-height:1.4;" placeholder="Optional: Paste 1–5 backup API keys (one per line or comma-separated) for seamless auto-failover..." autocomplete="off"></textarea>
+      </div>
+
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <div>
           <label style="font-size:0.76rem; font-weight:800; color:var(--muted); display:block; margin-bottom:4px;">⚡ Live Voice Engine</label>
@@ -13767,15 +13775,20 @@ function getVoiceConfig() {
     const raw = safeGetStorage(VOICE_CFG_KEY) || safeGetStorage('brahmastra_titan_guru_voice_cfg_v3') || safeGetStorage('brahmastra_titan_guru_voice_cfg_v2') || safeGetStorage('brahmastra_titan_gemini_voice_cfg_v1');
     const p = raw ? JSON.parse(raw) : {};
     const validModes = ['auto_hybrid', 'https_turbo'];
+    const rawBackups = Array.isArray(p.backupApiKeys)
+      ? p.backupApiKeys
+      : String(p.backupApiKeys || '').split(/[\n,;\s]+/);
+    const cleanBackups = Array.from(new Set(rawBackups.map(k => String(k || '').replace(/[^\x21-\x7E]/g, '').trim()).filter(k => k.length >= 16)));
     return {
       apiKey: String(p.apiKey || '').replace(/[^\x21-\x7E]/g, ''),
+      backupApiKeys: cleanBackups,
       model: validModes.includes(p.model) ? p.model : 'auto_hybrid',
       voiceName: p.voiceName || 'Kore',
       style: p.style || 'patna_guru',
       scope: p.scope || 'high_sens'
     };
   } catch (e) {
-    return { apiKey: '', model: 'auto_hybrid', voiceName: 'Kore', style: 'patna_guru', scope: 'high_sens' };
+    return { apiKey: '', backupApiKeys: [], model: 'auto_hybrid', voiceName: 'Kore', style: 'patna_guru', scope: 'high_sens' };
   }
 }
 
@@ -13791,9 +13804,21 @@ function updateVoiceHeaderBtn() {
   btn.textContent = cfg.apiKey ? '🎙️ Titan Guru' : '🎙️ Guru Setup';
 }
 
+function parseBackupKeysInput() {
+  const el = document.getElementById('voice-backup-keys');
+  if (!el) return [];
+  return Array.from(new Set(String(el.value || '').split(/[\n,;\s]+/).map(k => k.replace(/[^\x21-\x7E]/g, '').trim()).filter(k => k.length >= 16)));
+}
 function openVoiceModal() {
   const cfg = getVoiceConfig();
   document.getElementById('voice-api-key').value = cfg.apiKey;
+  const bkEl = document.getElementById('voice-backup-keys');
+  if (bkEl) bkEl.value = (cfg.backupApiKeys || []).join('\n');
+  const badge = document.getElementById('voice-key-pool-badge');
+  if (badge) {
+    const total = (cfg.apiKey ? 1 : 0) + (cfg.backupApiKeys || []).filter(k => k !== cfg.apiKey).length;
+    badge.textContent = total > 1 ? `🔑 ${total} Keys Active` : (total === 1 ? '🔑 1 Key Active' : '');
+  }
   document.getElementById('voice-model-sel').value = cfg.model;
   document.getElementById('voice-name-sel').value = cfg.voiceName;
   document.getElementById('voice-style-sel').value = cfg.style;
@@ -17591,6 +17616,7 @@ function bindEvents() {
   document.getElementById('btn-save-voice-cfg').addEventListener('click', () => {
     saveVoiceConfig({
       apiKey: document.getElementById('voice-api-key').value.trim(),
+      backupApiKeys: parseBackupKeysInput(),
       model: document.getElementById('voice-model-sel').value,
       voiceName: document.getElementById('voice-name-sel').value,
       style: document.getElementById('voice-style-sel').value,
@@ -17602,6 +17628,7 @@ function bindEvents() {
   document.getElementById('btn-test-voice').addEventListener('click', () => {
     saveVoiceConfig({
       apiKey: document.getElementById('voice-api-key').value.trim(),
+      backupApiKeys: parseBackupKeysInput(),
       model: document.getElementById('voice-model-sel').value,
       voiceName: document.getElementById('voice-name-sel').value,
       style: document.getElementById('voice-style-sel').value,
@@ -18874,6 +18901,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       }
       saveVoiceConfig({
         apiKey: cleanKey,
+        backupApiKeys: parseBackupKeysInput(),
         model: document.getElementById('voice-model-sel').value,
         voiceName: document.getElementById('voice-name-sel').value,
         style: document.getElementById('voice-style-sel').value,
@@ -19251,7 +19279,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   let pdfCurrentDocNotes = [], docAudioState = 'idle', docLastReplyText = '';
   let __pdfMemVault = [];
 
-  window.__titanBatchApi = { callText: callTitanMultimodal, callStream: callTitanMultimodalStream, renderRich: renderColorfulGuruCard, hasKey: () => { try { return !!sanitizeTitanApiKey((getVoiceConfig() || {}).apiKey); } catch (e) { return false; } }, getApiKey: () => { try { return sanitizeTitanApiKey((getVoiceConfig() || {}).apiKey) || ''; } catch (e) { return ''; } }, openKeyModal: () => { try { if (typeof openVoiceModal === 'function') openVoiceModal(); } catch (e) {} } };
+  window.__titanBatchApi = { callText: callTitanMultimodal, callStream: callTitanMultimodalStream, renderRich: renderColorfulGuruCard, hasKey: () => { try { return window.__titanBatchApi.getApiKeys().length > 0; } catch (e) { return false; } }, getApiKey: () => { try { return sanitizeTitanApiKey((getVoiceConfig() || {}).apiKey) || ''; } catch (e) { return ''; } }, getApiKeys: () => { try { const c = getVoiceConfig() || {}; const primary = sanitizeTitanApiKey(c.apiKey); const list = []; if (primary) list.push(primary); (c.backupApiKeys || []).forEach(k => { const ck = sanitizeTitanApiKey(k); if (ck && !list.includes(ck)) list.push(ck); }); return list; } catch (e) { return []; } }, openKeyModal: () => { try { if (typeof openVoiceModal === 'function') openVoiceModal(); } catch (e) {} } };
 
   function openPdfDB() {
     return new Promise((resolve, reject) => {
@@ -30535,7 +30563,8 @@ body.theme-night .pm-chat-pod-btn {
     if (/\.\.\.|…/.test(t)) return 'soft_secret';
     return 'warm_story';
   }
-  const ttsCooldownUntil = new Map(); // modelId -> epochMs for instant 429 Free-Tier rotation
+  const ttsCooldownUntil = new Map(); // keyIdx::modelId -> epochMs for instant 429 Free-Tier rotation
+  const ttsDailyExhausted = new Set(); // keySig::modelId for daily RPD exhaustion skip
   const MEM_PREFIX = 'titan_pm_mem_v2::';
 
   // Runtime state
@@ -33022,25 +33051,46 @@ ${closingNote}
 
   async function synthesizeMultiSpeakerTts(turns, apiKey, myGen, preferFastLite) {
     const now = Date.now();
+    const pool = getApiKeyPoolSafe();
+    const keysToTry = pool.length ? pool : (apiKey ? [apiKey] : []);
+    if (!keysToTry.length) throw new Error('No API key');
+
     const baseList = preferFastLite
       ? [
           ...TTS_MODELS.filter(m => m.id.includes('lite')),
           ...TTS_MODELS.filter(m => !m.id.includes('lite'))
         ]
       : TTS_MODELS;
-    // Order models so non-cooled-down Free-Tier models are tried first, cooled-down ones last
-    const ordered = [
-      ...baseList.filter(m => (ttsCooldownUntil.get(m.id) || 0) <= now),
-      ...baseList.filter(m => (ttsCooldownUntil.get(m.id) || 0) > now)
-    ];
+
+    // Build Key x Model candidate matrix: healthy pairs first, cooled-down pairs later, skip daily-exhausted pairs unless all exhausted
+    const freshPairs = [];
+    const cooledPairs = [];
+    for (let k = 0; k < keysToTry.length; k++) {
+      const kStr = keysToTry[k];
+      const kSig = kStr.slice(-8);
+      for (let m = 0; m < baseList.length; m++) {
+        const entry = baseList[m];
+        const bucket = `${kSig}::${entry.id}`;
+        if (ttsDailyExhausted.has(bucket)) continue;
+        if ((ttsCooldownUntil.get(bucket) || 0) <= now) freshPairs.push({ kStr, kSig, entry, bucket });
+        else cooledPairs.push({ kStr, kSig, entry, bucket });
+      }
+    }
+    const candidates = freshPairs.concat(cooledPairs);
+    if (!candidates.length) {
+      const qErr = new Error('All configured API keys reached daily audio quota.');
+      qErr.isRateLimit = true;
+      qErr.isDailyQuota = true;
+      throw qErr;
+    }
 
     let lastErr = null;
     let rateLimitHits = 0;
     let dailyQuotaHits = 0;
-    for (let m = 0; m < ordered.length; m++) {
+    for (let idx = 0; idx < candidates.length; idx++) {
       if (myGen !== sessionGen) throw new Error('cancelled');
-      const entry = ordered[m];
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${entry.id}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const { kStr, entry, bucket } = candidates[idx];
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${entry.id}:generateContent?key=${encodeURIComponent(kStr)}`;
       const reqBody = buildTtsRequestBody(turns, entry.schema);
 
       for (let att = 0; att < 2; att++) {
@@ -33060,9 +33110,9 @@ ${closingNote}
               if (/perday|per_day|daily|rpd|requestsperday/i.test(errTxt)) {
                 dailyQuotaHits++;
                 lastErr.isDailyQuota = true;
+                ttsDailyExhausted.add(bucket);
               }
-              // Immediately cool down this Free-Tier bucket & rotate to next model with 0 wasted delay!
-              ttsCooldownUntil.set(entry.id, Date.now() + 65000);
+              ttsCooldownUntil.set(bucket, Date.now() + 65000);
               break;
             }
             if (resp.status === 400 || resp.status === 404) break;
@@ -33074,26 +33124,36 @@ ${closingNote}
           const audioPart = parts.find(p => p && p.inlineData && p.inlineData.data);
           if (!audioPart) {
             lastErr = new Error('No audio inlineData returned');
-            continue;
+            break;
           }
           return await decodeTtsInlineAudio(audioPart.inlineData);
-        } catch (e) {
-          lastErr = e;
-          if (myGen !== sessionGen) throw e;
-          await new Promise(r => setTimeout(r, 500));
+        } catch (err) {
+          if (myGen !== sessionGen) throw err;
+          lastErr = err;
+          if (att === 0) await new Promise(r => setTimeout(r, 450));
         }
       }
     }
-    const finalErr = lastErr || new Error('Multi-Speaker TTS failed');
-    if (rateLimitHits > 0) finalErr.isRateLimit = true;
-    if (dailyQuotaHits >= ordered.length) finalErr.isDailyQuota = true;
+    const finalErr = lastErr || new Error('All TTS models unavailable');
+    if (rateLimitHits >= candidates.length) finalErr.isRateLimit = true;
+    if (dailyQuotaHits >= candidates.length) finalErr.isDailyQuota = true;
     throw finalErr;
   }
 
-  function getApiKeySafe() {
-    return (window.__titanBatchApi && typeof window.__titanBatchApi.getApiKey === 'function')
+  function getApiKeyPoolSafe() {
+    if (window.__titanBatchApi && typeof window.__titanBatchApi.getApiKeys === 'function') {
+      const pool = window.__titanBatchApi.getApiKeys();
+      if (Array.isArray(pool) && pool.length) return pool;
+    }
+    const single = (window.__titanBatchApi && typeof window.__titanBatchApi.getApiKey === 'function')
       ? window.__titanBatchApi.getApiKey()
       : '';
+    return single ? [single] : [];
+  }
+
+  function getApiKeySafe() {
+    const pool = getApiKeyPoolSafe();
+    return pool.length ? pool[0] : '';
   }
 
   function prefetchSegmentAudio(segIdx, myGen) {
@@ -33343,6 +33403,10 @@ ${closingNote}
       const saved = episodeMem ? episodeMem.coveredIndices.length : 0;
       if (btnRetryLabel) btnRetryLabel.textContent = saved > 0 ? `Reconnect & Continue (#${saved + 1})` : 'Reconnect';
       if (btnErrRestart) btnErrRestart.classList.toggle('hidden', saved === 0);
+      if (btnSetKey) {
+        btnSetKey.classList.toggle('hidden', !isQuotaErr);
+        btnSetKey.textContent = 'Switch / Add API Key';
+      }
       setUiState('error');
       return;
       }
@@ -33403,9 +33467,12 @@ ${closingNote}
   // =========================================================================
   async function fastDoubtTextCall(parts, sysPrompt, apiKey) {
     const fastModels = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
-    for (let i = 0; i < fastModels.length; i++) {
-      try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${fastModels[i]}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const keysToTry = getApiKeyPoolSafe();
+    const kList = keysToTry.length ? keysToTry : (apiKey ? [apiKey] : []);
+    for (let k = 0; k < kList.length; k++) {
+      for (let i = 0; i < fastModels.length; i++) {
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${fastModels[i]}:generateContent?key=${encodeURIComponent(kList[k])}`;
         const resp = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -33421,7 +33488,8 @@ ${closingNote}
           ? data.candidates[0].content.parts.map(p => p.text || '').join('').trim()
           : '';
         if (txt) return txt;
-      } catch (_) {}
+        } catch (_) {}
+      }
     }
     if (window.__titanBatchApi && typeof window.__titanBatchApi.callText === 'function') {
       return await window.__titanBatchApi.callText(parts, sysPrompt, [], {
@@ -34211,6 +34279,8 @@ ${closingNote}
   if (btnRestartFresh) btnRestartFresh.addEventListener('click', restartBatchEpisodeFresh);
   if (btnErrRestart) btnErrRestart.addEventListener('click', restartBatchEpisodeFresh);
   if (btnRetry) btnRetry.addEventListener('click', () => {
+    ttsCooldownUntil.clear();
+    ttsDailyExhausted.clear();
     if (currentUniverseMode !== 'pyq' && !customEpisodeCtx) {
       launchCurrentUniverseMehfil(false);
     } else {
