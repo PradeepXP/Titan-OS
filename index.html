@@ -30123,6 +30123,7 @@ body.theme-night .pm-chat-pod-btn {
     }
     const sourcesToStop = Array.from(activeSources);
     activeSources.clear();
+    nextStartTime = 0;
     // Detach current GainNode for smooth fade-out and swap in a fresh GainNode(1.0) so incoming audio never races or pops!
     const oldGain = masterGain;
     const now = playCtx.currentTime;
@@ -30583,7 +30584,7 @@ Return STRICT JSON only.`;
   function deletePodcastHistoryItem(id) {
     const hist = loadPodcastHistory().filter(x => x.id !== id);
     savePodcastHistory(hist);
-    [id, MEM_PREFIX + 'script_v4::' + id, MEM_PREFIX + 'ainotes_v1::' + id].forEach(k => {
+    [id, MEM_PREFIX + 'script_v5::' + id, MEM_PREFIX + 'ainotes_v1::' + id].forEach(k => {
       try {
         if (typeof safeRemoveStorage === 'function') safeRemoveStorage(k);
         else localStorage.removeItem(k);
@@ -31359,11 +31360,13 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       /एग्जाम में यही सवाल बार[-\s]*बार पूछा जाता है[।!?,\s]*/gi,
       /अक्सर यही सवाल एग्जाम में आ जाता है[।!?,\s]*/gi
     ];
+    const roboticSelfOpeners = /^(?:(?:देखो|अच्छा|सुनो|हाँ)[,\s]+)?(?:मैं\s+(?:तुम्हें\s+)?बताता\s+हूँ|मैं\s+(?:तुम्हें\s+)?बताती\s+हूँ|मैं\s+कहता\s+हूँ|मैं\s+कहती\s+हूँ|मैं\s+सोचती\s+हूँ|मैं\s+कुछ\s+कहती\s+हूँ|चलो\s+अब\s+समझते\s+हैं|आइए\s+जानते\s+हैं)[,!।:\s-]*/i;
     const leadClichés = /^(?:अरे वाह|बिल्कुल सही|बहुत बढ़िया|हाँ बिल्कुल|सही पकड़ा|एकदम सही पकड़ा|कमाल है)[,!।\s]*/i;
     const seenLeads = new Map();
     return turns.map((row) => {
       let t = String(row.t || '');
       for (const rx of bannedExactClauses) t = t.replace(rx, ' ').trim();
+      t = t.replace(roboticSelfOpeners, '').trim() || t;
       const m = t.match(leadClichés);
       if (m) {
         const key = m[0].replace(/[,!।\s]+/g, '').toLowerCase();
@@ -31395,7 +31398,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   }
 
   async function synthesizeMasterScript(ctx, forceFresh, launchGen) {
-    const scriptKey = MEM_PREFIX + 'script_v4::' + ctx.memKey;
+    const scriptKey = MEM_PREFIX + 'script_v5::' + ctx.memKey;
     if (!forceFresh) {
       try {
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(scriptKey) : localStorage.getItem(scriptKey);
@@ -31436,7 +31439,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
    - फिर सोना की ताज़ा, स्वाभाविक जिज्ञासा या छोटा टोकना (5–14 शब्द)
    - फिर गुरु का "अरे असली राज़ तो ये है..." वाला एकदम आसान और गहरा खुलासा + सटीक exam तथ्य/आँकड़ा
    - फिर बिना किसी हेडिंग या मेटा-शब्द के कहानी की तरह अगले बिंदु में मक्खन जैसा जुड़ाव।
-4. लिंग नियम: गुरु हमेशा पुल्लिंग ("मैं कहता हूँ", "मैं बताता हूँ"), सोना हमेशा स्त्रीलिंग ("मैं कहती हूँ", "मैं सोचती हूँ")।
+4. लिंग व सहजता नियम: गुरु हमेशा स्वाभाविक पुल्लिंग क्रियाएँ और सोना हमेशा स्वाभाविक स्त्रीलिंग क्रियाएँ बोले। कभी भी "मैं बताता हूँ", "मैं बताती हूँ", "मैं सोचती हूँ", "मैं कुछ कहती हूँ" या "चलो समझते हैं" जैसे रोबोटिक तकिया-कलाम से वाक्य शुरू मत करो — सीधे दिलचस्प कहानी, देसी मिसाल, या जिज्ञासा भरे सवाल से बात शुरू करो!
 
 केवल STRICT JSON Array लौटाओ (कोई markdown fence नहीं):
 [{"s":"m","t":"पहला संवाद...","c":0},{"s":"f","t":"दूसरा छोटा रिएक्शन...","c":0}]`;
@@ -31706,7 +31709,7 @@ ${closingNote}
   function restartBatchEpisodeFresh() {
     userSessionDoubts = [];
     if (activeCtx) {
-      const sk = MEM_PREFIX + 'script_v4::' + activeCtx.memKey;
+      const sk = MEM_PREFIX + 'script_v5::' + activeCtx.memKey;
       const nk = MEM_PREFIX + 'ainotes_v1::' + activeCtx.memKey;
       try {
         if (typeof safeRemoveStorage === 'function') { safeRemoveStorage(sk); safeRemoveStorage(nk); }
@@ -32035,12 +32038,18 @@ ${closingNote}
     return audioBuf;
   }
 
-  async function synthesizeMultiSpeakerTts(turns, apiKey, myGen) {
+  async function synthesizeMultiSpeakerTts(turns, apiKey, myGen, preferFastLite) {
     const now = Date.now();
+    const baseList = preferFastLite
+      ? [
+          ...TTS_MODELS.filter(m => m.id.includes('lite')),
+          ...TTS_MODELS.filter(m => !m.id.includes('lite'))
+        ]
+      : TTS_MODELS;
     // Order models so non-cooled-down Free-Tier models are tried first, cooled-down ones last
     const ordered = [
-      ...TTS_MODELS.filter(m => (ttsCooldownUntil.get(m.id) || 0) <= now),
-      ...TTS_MODELS.filter(m => (ttsCooldownUntil.get(m.id) || 0) > now)
+      ...baseList.filter(m => (ttsCooldownUntil.get(m.id) || 0) <= now),
+      ...baseList.filter(m => (ttsCooldownUntil.get(m.id) || 0) > now)
     ];
 
     let lastErr = null;
@@ -32248,7 +32257,7 @@ ${closingNote}
     return { frameRoles, rawActive, numFrames, frameSec, boundaries };
   }
 
-  function playDecodedBufferWithCues(audioBuf, turns, myGen, myPlayGen, onDone) {
+  function playDecodedBufferWithCues(audioBuf, turns, myGen, myPlayGen, onDone, allowWhileDoubt) {
     stopLipSyncRaf();
     const ctx = ensurePlayCtx();
     if (ctx.state === 'suspended') ctx.resume().catch(() => {});
@@ -32259,7 +32268,7 @@ ${closingNote}
     src.connect(masterGain);
     activeSources.add(src);
 
-    const startAt = Math.max(ctx.currentTime + 0.015, nextStartTime);
+    const startAt = allowWhileDoubt ? (ctx.currentTime + 0.015) : Math.max(ctx.currentTime + 0.015, nextStartTime);
     let doneFired = false;
     const finishOnce = () => {
       if (doneFired) return;
@@ -32267,6 +32276,8 @@ ${closingNote}
       stopLipSyncRaf();
       activeSources.delete(src);
       clearSegmentTimers();
+      if (colSona) colSona.classList.add('mouth-silent');
+      if (colGuru) colGuru.classList.add('mouth-silent');
       if (myGen !== sessionGen || myPlayGen !== playbackGen) return;
       if (typeof onDone === 'function') onDone();
     };
@@ -32278,7 +32289,7 @@ ${closingNote}
     let prevSpk = null;
     let prevSilent = false;
     const tickLipSync = () => {
-      if (doneFired || myGen !== sessionGen || myPlayGen !== playbackGen || isPausedForDoubt) {
+      if (doneFired || myGen !== sessionGen || myPlayGen !== playbackGen || (!allowWhileDoubt && isPausedForDoubt)) {
         stopLipSyncRaf();
         return;
       }
@@ -32360,7 +32371,10 @@ ${closingNote}
     const seg = masterSegments[segIdx];
     const myPlayGen = ++playbackGen;
 
-    // Never show distracting "अगले हिस्से की तैयारी..." text on the live stage!
+    // If next segment is still fetching/buffering, clear active speaking glow so no host looks stuck talking in silence!
+    if (!segmentAudioCache.has(segIdx)) {
+      setSpeakingVisual(null);
+    }
     let audioBuf = null;
     try {
       audioBuf = await fetchSegmentWithAutoHeal(segIdx, myGen);
@@ -32392,7 +32406,8 @@ ${closingNote}
       prefetchSegmentAudio(segIdx + 1, myGen);
     }
     if (segIdx + 2 < masterSegments.length && !segmentAudioCache.has(segIdx + 2)) {
-      const paceMs = audioBuf.duration > 10 ? 5000 : 1200;
+      // Free-Tier 3 RPM Guard: space segIdx+2 prefetch to ~42% of current segment (~18-26s) so Point 5 & 10 never hit 429 cooldown!
+      const paceMs = audioBuf.duration > 20 ? Math.max(18000, Math.round(audioBuf.duration * 420)) : (audioBuf.duration > 8 ? 6000 : 1200);
       const pfTimer = setTimeout(() => {
         activeSegTimers.delete(pfTimer);
         if (myGen === sessionGen && !isPausedForDoubt && !segmentAudioCache.has(segIdx + 2)) {
@@ -32458,13 +32473,14 @@ ${closingNote}
     const chapterName = activeCtx ? sanitizeForSpokenContext(activeCtx.chapterTitle) : 'General Concept';
     const hasMoreSegs = !episodeCompleted && segmentCursor < masterSegments.length;
 
-    const doubtSysPrompt = `तुम गुरु ("m", पुरुष) और सोना ("f", महिला) हो — भारत के सबसे स्मार्ट और स्नेही पॉडकास्ट होस्ट।
-तुम्हारे दोस्त ने लाइव पॉडकास्ट बीच में रोककर एक असली सवाल/Doubt पूछा है।
+    const doubtSysPrompt = `तुम गुरु ("m", पुरुष) और सोना ("f", महिला) हो — भारत के सबसे स्मार्ट, स्नेही और खान-सर जैसी सरल शैली वाले पॉडकास्ट होस्ट।
+तुम्हारे दोस्त ने लाइव पॉडकास्ट बीच में रोककर एक सवाल/Doubt पूछा है।
 नियम:
-1. अपनी पूरी Live Reasoning से दोस्त का सवाल एकदम सरल, शुद्ध बोलचाल की हिंदी में, देसी उदाहरण और सटीक exam/technical तथ्य के साथ साफ़ करो।
-2. केवल 2 से 4 चुस्त, स्वाभाविक संवाद ("m" और "f" दोनों की आवाज़ में) लिखो।
-3. गुरु पुल्लिंग ("मैं बताता हूँ"), सोना स्त्रीलिंग ("मैं कहती हूँ"), और दोस्त के लिए केवल "दोस्त" (कभी "श्रोता" या "भाई" नहीं)। ज़ीरो तकिया कलाम और ज़ीरो ब्रैकेट!
-4. ${hasMoreSegs ? 'आख़िरी संवाद के अंत में 1 छोटा सहज वाक्य जोड़ो ताकि मुख्य चर्चा पर वापस लौटना मक्खन जैसा लगे।' : 'आख़िरी संवाद में स्नेह से पूछो कि क्या कोई और सवाल है।'}
+1. दोस्त के बोले हुए शब्दों में अगर voice-to-text की कोई हल्की गड़बड़ी या गलत स्पेलिंग हो, तो मौजूदा टॉपिक के संदर्भ से उसका असली मतलब खुद समझ लो — कभी गलती की तरफ़ इशारा मत करो!
+2. एकदम सरल, चुस्त बोलचाल की हिंदी और एक छोटे देसी उदाहरण से सवाल को तुरंत क्रिस्टल क्लियर करो (कोई भारी अंग्रेजी वाक्य नहीं, केवल ज़रूरी technical terms/codes अंग्रेजी में)।
+3. केवल 2 से 3 छोटे, तेज़, जीवंत संवाद ("m" और "f" दोनों में) लिखो ताकि जवाब तुरंत मिले।
+4. गुरु पुल्लिंग और सोना स्त्रीलिंग क्रियाएँ बोले, दोस्त के लिए केवल "दोस्त" (कभी "श्रोता" या "भाई" नहीं)। "मैं बताता हूँ", "मैं कहती हूँ", "मैं सोचती हूँ" जैसे तकिया-कलाम और ब्रैकेट पूरी तरह बैन हैं!
+5. ${hasMoreSegs ? 'आख़िरी संवाद के अंत में 1 छोटा सहज वाक्य जोड़ो ताकि मुख्य चर्चा पर वापस लौटना मक्खन जैसा लगे।' : 'आख़िरी संवाद में स्नेह से पूछो कि क्या कोई और सवाल है।'}
 केवल STRICT JSON Object लौटाओ:
 {"userHeard":"दोस्त का सवाल (संक्षिप्त हिंदी में)","turns":[{"s":"m","t":"..."},{"s":"f","t":"..."}]}`;
 
@@ -32479,9 +32495,9 @@ ${closingNote}
     try {
       if (window.__titanBatchApi && typeof window.__titanBatchApi.callText === 'function') {
         const raw = await window.__titanBatchApi.callText(parts, doubtSysPrompt, [], {
-          temperature: 0.45,
-          maxOutputTokens: 2048,
-          thinkingLevel: 'medium'
+          temperature: 0.42,
+          maxOutputTokens: 640,
+          thinkingLevel: 'low'
         });
         const cleanJson = String(raw || '').replace(/```json|```/gi, '').trim();
         const sBrace = cleanJson.indexOf('{');
@@ -32517,21 +32533,23 @@ ${closingNote}
       ];
     }
 
-    // 3. Synthesize doubt answer with the EXACT SAME Guru (Fenrir) & Sona (Kore) voices!
+    replyTurns = scrubRepeatedTakiyaKalam(replyTurns);
+
+    // 3. Synthesize doubt answer with fast-lite TTS first + EXACT SAME Guru & Sona voices + FULL 60fps Lip-Sync!
     updateCyberEyes('idle', 'center', '🎙️ Guru & Sona जवाब दे रहे हैं...');
     try {
-      const doubtBuf = await synthesizeMultiSpeakerTts(replyTurns, apiKey, myGen);
+      const doubtBuf = await synthesizeMultiSpeakerTts(replyTurns, apiKey, myGen, true);
       if (myGen !== sessionGen || myPlayGen !== playbackGen) return;
       playDecodedBufferWithCues(doubtBuf, replyTurns, myGen, myPlayGen, () => {
         if (myGen !== sessionGen || myPlayGen !== playbackGen) return;
         isPausedForDoubt = false;
+        setSpeakingVisual(null);
         if (!episodeCompleted && segmentCursor < masterSegments.length) {
           playSegmentAt(segmentCursor, myGen);
         } else {
-          setSpeakingVisual(null);
           updateCyberEyes('idle', 'center', '✓ कोई और सवाल है तो पूछिए');
         }
-      });
+      }, true);
     } catch (_) {
       if (myGen !== sessionGen) return;
       isPausedForDoubt = false;
@@ -32546,15 +32564,25 @@ ${closingNote}
   // =========================================================================
   // INTERACTIVE VOICE MIC (Web Speech API + MediaRecorder Gemini Fallback)
   // =========================================================================
-  function stopMic(manualFinish) {
+  let micSilenceInterval = null;
+  let micUserRequestedSend = false;
+
+  function clearMicTimers() {
     if (micAutoStopTimer) { clearTimeout(micAutoStopTimer); micAutoStopTimer = null; }
+    if (micSilenceInterval) { clearInterval(micSilenceInterval); micSilenceInterval = null; }
+  }
+
+  function stopMic(manualFinish) {
+    clearMicTimers();
+    micUserRequestedSend = !!manualFinish;
     isListening = false;
     if (btnMic) btnMic.classList.remove('listening');
     if (micLabel) micLabel.textContent = 'Tap to Interrupt';
 
     if (speechRec) {
-      try { speechRec.stop(); } catch (_) {}
+      const rec = speechRec;
       speechRec = null;
+      try { rec.stop(); } catch (_) {}
     }
     if (mediaRec && mediaRec.state !== 'inactive') {
       try { mediaRec.stop(); } catch (_) {}
@@ -32569,6 +32597,7 @@ ${closingNote}
 
   async function toggleMic() {
     if (isListening) {
+      // User tapped "Tap to Send" — send immediately without waiting for 5s silence!
       stopMic(true);
       return;
     }
@@ -32582,8 +32611,9 @@ ${closingNote}
     setSpeakingVisual(null);
 
     isListening = true;
+    micUserRequestedSend = false;
     if (btnMic) btnMic.classList.add('listening');
-    if (micLabel) micLabel.textContent = 'Listening · Tap to Send';
+    if (micLabel) micLabel.textContent = 'Tap to Send';
     updateCyberEyes('listening', 'center', '🎙️ सुन रहे हैं — बोलिए दोस्त...');
 
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -32591,33 +32621,21 @@ ${closingNote}
       try {
         let finalTranscript = '';
         let interimTranscript = '';
-        speechRec = new SR();
-        speechRec.lang = 'hi-IN';
-        speechRec.continuous = false;
-        speechRec.interimResults = true;
-        speechRec.onresult = (ev) => {
-          interimTranscript = '';
-          for (let i = ev.resultIndex; i < ev.results.length; i++) {
-            const tr = ev.results[i][0] ? ev.results[i][0].transcript : '';
-            if (ev.results[i].isFinal) finalTranscript += tr + ' ';
-            else interimTranscript += tr;
-          }
-          const livePreview = (finalTranscript + interimTranscript).trim();
-          if (livePreview && visorStatus) visorStatus.textContent = `🎙️ "${livePreview.slice(0, 42)}"`;
-        };
-        speechRec.onerror = () => {
-          stopMic(false);
-          if (myGen !== sessionGen) return;
-          isPausedForDoubt = false;
-          if (!episodeCompleted && segmentCursor < masterSegments.length) playSegmentAt(segmentCursor, myGen);
-          if (typeof showToast === 'function') showToast('माइक साफ़ सुनाई नहीं दिया — आप नीचे लिखकर भी पूछ सकते हैं।');
-        };
-        speechRec.onend = () => {
-          const spoken = (finalTranscript + interimTranscript).trim();
+        let hasHeardSpeech = false;
+        let lastSpeechAt = Date.now();
+        let finalizedSent = false;
+
+        const finishAndDispatch = () => {
+          if (finalizedSent) return;
+          finalizedSent = true;
+          clearMicTimers();
+          const spoken = (finalTranscript + ' ' + interimTranscript).replace(/\s+/g, ' ').trim();
+          const rec = speechRec;
           speechRec = null;
           isListening = false;
           if (btnMic) btnMic.classList.remove('listening');
           if (micLabel) micLabel.textContent = 'Tap to Interrupt';
+          if (rec) { try { rec.onend = null; rec.stop(); } catch (_) {} }
           if (myGen !== sessionGen) return;
           if (spoken.length >= 2) {
             handleLiveUserDoubt(spoken, null);
@@ -32627,15 +32645,86 @@ ${closingNote}
             else updateCyberEyes('idle', 'center', '✓ Ready · कोई सवाल पूछिए');
           }
         };
-        speechRec.start();
-        micAutoStopTimer = setTimeout(() => { if (isListening) stopMic(true); }, 12000);
+
+        // 5-second Silence Auto-Send Countdown (only after user has spoken; instant send on Tap to Send!)
+        const startSilenceWatcher = () => {
+          clearMicTimers();
+          micSilenceInterval = setInterval(() => {
+            if (!isListening || myGen !== sessionGen) { clearMicTimers(); return; }
+            const silentMs = Date.now() - lastSpeechAt;
+            if (hasHeardSpeech) {
+              const remSec = Math.max(0, Math.ceil((5000 - silentMs) / 1000));
+              if (micLabel) micLabel.textContent = remSec > 0 ? `Tap to Send · ${remSec}s` : 'Sending...';
+              if (silentMs >= 5000) {
+                finishAndDispatch();
+              }
+            } else if (silentMs >= 15000) {
+              // 15s total with zero speech -> gracefully resume episode
+              finishAndDispatch();
+            }
+          }, 250);
+        };
+
+        const bindAndStartRec = () => {
+          if (!isListening || finalizedSent || myGen !== sessionGen) return;
+          const rec = new SR();
+          speechRec = rec;
+          rec.lang = 'hi-IN';
+          rec.continuous = true;
+          rec.interimResults = true;
+          rec.onresult = (ev) => {
+            interimTranscript = '';
+            for (let i = ev.resultIndex; i < ev.results.length; i++) {
+              const tr = ev.results[i][0] ? ev.results[i][0].transcript : '';
+              if (ev.results[i].isFinal) finalTranscript += tr + ' ';
+              else interimTranscript += tr;
+            }
+            const livePreview = (finalTranscript + ' ' + interimTranscript).replace(/\s+/g, ' ').trim();
+            if (livePreview) {
+              hasHeardSpeech = true;
+              lastSpeechAt = Date.now();
+              if (micLabel) micLabel.textContent = 'Tap to Send · 5s';
+              if (visorStatus) visorStatus.textContent = `🎙️ "${livePreview.slice(0, 42)}"`;
+            }
+          };
+          rec.onerror = (ev) => {
+            const errCode = ev && ev.error ? ev.error : '';
+            if (errCode === 'no-speech' && isListening && !micUserRequestedSend && !finalizedSent) {
+              return; // Let 5s silence watcher handle it cleanly
+            }
+            if (errCode === 'not-allowed' || errCode === 'service-not-allowed') {
+              stopMic(false);
+              if (myGen !== sessionGen) return;
+              isPausedForDoubt = false;
+              if (!episodeCompleted && segmentCursor < masterSegments.length) playSegmentAt(segmentCursor, myGen);
+              if (typeof showToast === 'function') showToast('माइक की अनुमति नहीं मिली — आप नीचे लिखकर भी पूछ सकते हैं।');
+              return;
+            }
+            finishAndDispatch();
+          };
+          rec.onend = () => {
+            if (finalizedSent) return;
+            // If user tapped "Tap to Send" OR 5s silence elapsed, dispatch immediately!
+            if (micUserRequestedSend || !isListening || (hasHeardSpeech && (Date.now() - lastSpeechAt >= 4800))) {
+              finishAndDispatch();
+              return;
+            }
+            // Android Chrome sometimes ends continuous SpeechRecognition early during brief pauses -> seamlessly keep listening!
+            try { bindAndStartRec(); } catch (_) { finishAndDispatch(); }
+          };
+          rec.start();
+        };
+
+        startSilenceWatcher();
+        bindAndStartRec();
         return;
       } catch (_) {
+        clearMicTimers();
         speechRec = null;
       }
     }
 
-    // Fallback: MediaRecorder -> Gemini Multimodal Audio Reasoning
+    // Fallback: MediaRecorder -> Gemini Multimodal Audio Reasoning (Tap to Send anytime, or 10s auto-send)
     try {
       micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
       mediaRecChunks = [];
@@ -32706,7 +32795,7 @@ ${closingNote}
 
     if (!masterScript.length && activeCtx && activeCtx.items && activeCtx.items.length) {
       try {
-        const sk = MEM_PREFIX + 'script_v4::' + activeCtx.memKey;
+        const sk = MEM_PREFIX + 'script_v5::' + activeCtx.memKey;
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(sk) : localStorage.getItem(sk);
         if (cached) {
           const parsed = JSON.parse(cached);
