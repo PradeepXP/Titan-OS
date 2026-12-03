@@ -29261,6 +29261,123 @@ body.theme-night .pm-chat-pod-btn {
 }
 .pm-user-chip b { color: #6EE7B7; font-size: 10.5px; margin-right: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
 
+/* Sleek Pause / Resume Control beside Mic */
+.pm-cozy-controls {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.pm-pause-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.pm-pause-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.20);
+  background: rgba(255,255,255,0.08);
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform .16s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.32);
+}
+.pm-pause-btn:hover { background: rgba(255,255,255,0.14); border-color: rgba(251,191,36,0.45); }
+.pm-pause-btn:active { transform: scale(0.94); }
+.pm-pause-btn.is-paused {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #0b0f1d;
+  border-color: rgba(253,224,71,0.7);
+  box-shadow: 0 0 18px rgba(245,158,11,0.45);
+}
+
+/* Full-Screen Spacious Colorful Notes Sheet */
+.pm-notes-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 48;
+  display: none;
+  flex-direction: column;
+  background: linear-gradient(180deg, rgba(11,15,29,0.985) 0%, rgba(16,22,42,0.99) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  animation: pmFadeIn .2s ease;
+}
+.pm-notes-sheet.open { display: flex; }
+@keyframes pmFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.pm-notes-sheet-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.10);
+  background: rgba(15,20,38,0.94);
+  flex-shrink: 0;
+}
+.pm-notes-sheet-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #fef08a;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
+}
+.pm-notes-sheet-acts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.pm-notes-act-btn {
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.07);
+  color: #e2e8f0;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pm-notes-act-btn.save {
+  background: rgba(245,158,11,0.16);
+  border-color: rgba(251,191,36,0.45);
+  color: #fde68a;
+}
+.pm-notes-act-btn.save.saved {
+  background: rgba(16,185,129,0.20);
+  border-color: rgba(52,211,153,0.55);
+  color: #6ee7b7;
+}
+.pm-notes-act-btn.close {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+.pm-notes-sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 /* Zero-Extra-Token Colorful Notes Drawer */
 .pm-notes-drawer {
   display: none;
@@ -30085,14 +30202,22 @@ body.theme-night .pm-chat-pod-btn {
             <div class="pm-cozy-sub-hosts">Guru &amp; Sona</div>
           </div>
 
-          <div class="pm-cozy-mic-wrap">
-            <button type="button" class="pm-mic-btn" id="pm-btn-mic" title="Tap to interrupt anytime">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
-                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/>
-              </svg>
-            </button>
-            <div class="pm-mic-label" id="pm-mic-label">Tap to Interrupt</div>
+          <div class="pm-cozy-controls">
+            <div class="pm-pause-wrap">
+              <button type="button" class="pm-pause-btn" id="pm-btn-pause" title="Pause or Resume Podcast" aria-label="Pause or Resume Podcast">
+                <span id="pm-pause-icon" style="font-size:15px;line-height:1;">⏸</span>
+              </button>
+              <div class="pm-mic-label" id="pm-pause-label">Pause</div>
+            </div>
+            <div class="pm-cozy-mic-wrap">
+              <button type="button" class="pm-mic-btn" id="pm-btn-mic" title="Tap to interrupt anytime">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/>
+                </svg>
+              </button>
+              <div class="pm-mic-label" id="pm-mic-label">Tap to Interrupt</div>
+            </div>
           </div>
         </div>
       </div>
@@ -30116,6 +30241,19 @@ body.theme-night .pm-chat-pod-btn {
           <span>Send</span>
         </button>
       </form>
+    </div>
+
+    <!-- Full-Screen Spacious Colorful Notes Overlay Sheet -->
+    <div class="pm-notes-sheet" id="pm-notes-sheet" role="dialog" aria-label="Colorful Study Notes">
+      <div class="pm-notes-sheet-bar">
+        <div class="pm-notes-sheet-title" id="pm-notes-sheet-title">✨ Study Notes</div>
+        <div class="pm-notes-sheet-acts">
+          <button type="button" class="pm-notes-act-btn save" id="pm-btn-save-notes">🔖 Save Notes</button>
+          <button type="button" class="pm-notes-act-btn" id="pm-btn-sheet-copy">📋 Copy</button>
+          <button type="button" class="pm-notes-act-btn close" id="pm-btn-sheet-close" title="Close Notes">✕</button>
+        </div>
+      </div>
+      <div class="pm-notes-sheet-body" id="pm-notes-sheet-body"></div>
     </div>
   </div>
 </div>
@@ -30182,7 +30320,19 @@ body.theme-night .pm-chat-pod-btn {
   const userRibbonEl = document.getElementById('pm-user-ribbon');
   const notesDrawerEl = document.getElementById('pm-notes-drawer');
   const btnGenFinalNotes = document.getElementById('pm-btn-gen-final-notes');
+  const btnPause = document.getElementById('pm-btn-pause');
+  const pauseIconEl = document.getElementById('pm-pause-icon');
+  const pauseLabelEl = document.getElementById('pm-pause-label');
+  const notesSheetEl = document.getElementById('pm-notes-sheet');
+  const notesSheetTitleEl = document.getElementById('pm-notes-sheet-title');
+  const notesSheetBodyEl = document.getElementById('pm-notes-sheet-body');
+  const btnSaveNotes = document.getElementById('pm-btn-save-notes');
+  const btnSheetCopy = document.getElementById('pm-btn-sheet-copy');
+  const btnSheetClose = document.getElementById('pm-btn-sheet-close');
   let notesDrawerOpen = false;
+  let isManuallyPaused = false;
+  let latestNotesObj = null;
+  let latestNotesPlain = '';
   let userVoiceBuf = '';
   let lastInterruptedSnippet = '';
   const chatForm = document.getElementById('pm-chat-form');
@@ -30216,8 +30366,8 @@ body.theme-night .pm-chat-pod-btn {
   ];
   const TTS_VOICE_GURU = 'Fenrir';
   const TTS_VOICE_SONA = 'Kore';
-  const TTS_STYLE_GURU = 'Deep, warm adult male North-Indian Hindi podcast host (strictly masculine baritone timbre), friendly mentor tone, lively natural conversational Indian rhythm, clear Indian-English pronunciation for technical terms.';
-  const TTS_STYLE_SONA = 'Bright, warm adult female North-Indian Hindi podcast co-host (strictly feminine timbre), curious expressive friendly tone, lively natural Indian conversational rhythm, clear Indian-English pronunciation for technical terms.';
+  const TTS_STYLE_GURU = 'Deep resonant adult male North-Indian Hindi podcast host (strictly masculine baritone chest voice, zero female pitch drift), friendly calm mentor tone, lively natural conversational Indian rhythm, clear Indian-English pronunciation for technical terms.';
+  const TTS_STYLE_SONA = 'Bright clear young adult female North-Indian Hindi podcast co-host (strictly feminine soprano-alto timbre, zero masculine pitch drift), curious expressive friendly tone, lively natural Indian conversational rhythm, clear Indian-English pronunciation for technical terms.';
   const ttsCooldownUntil = new Map(); // modelId -> epochMs for instant 429 Free-Tier rotation
   const MEM_PREFIX = 'titan_pm_mem_v2::';
 
@@ -30287,6 +30437,41 @@ body.theme-night .pm-chat-pod-btn {
   let micSource = null;
   let micProcessor = null;
 
+  function updatePauseButtonUi(paused) {
+    isManuallyPaused = !!paused;
+    if (btnPause) btnPause.classList.toggle('is-paused', isManuallyPaused);
+    if (pauseIconEl) pauseIconEl.textContent = isManuallyPaused ? '▶' : '⏸';
+    if (pauseLabelEl) pauseLabelEl.textContent = isManuallyPaused ? 'Resume' : 'Pause';
+  }
+
+  function pausePlaybackForCallOrUser(reasonText) {
+    if (isManuallyPaused || isPausedForDoubt || !activeSegTrack) return;
+    snapshotInterruptBookmark();
+    isPausedForDoubt = true;
+    ++playbackGen;
+    clearSegmentTimers();
+    fadeOutAndStopAudio(80);
+    setSpeakingVisual(null);
+    updatePauseButtonUi(true);
+    if (liveText) liveText.textContent = 'PAUSED';
+    updateCyberEyes('idle', 'center', reasonText || 'Paused · Tap Resume');
+    if (miniTextEl && isMinimized) {
+      miniTextEl.textContent = '⏸ Paused · Tap to Resume';
+    }
+  }
+
+  function resumePlaybackFromManualPause() {
+    if (!isManuallyPaused) return;
+    updatePauseButtonUi(false);
+    isPausedForDoubt = false;
+    if (typeof updatePauseButtonUi === 'function') updatePauseButtonUi(false);
+    const ctx = ensurePlayCtx();
+    if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+    if (liveText) liveText.textContent = 'LIVE';
+    updateCyberEyes('idle', 'center', 'Live Audio Studio');
+    resumeFromInterruptBookmark(sessionGen);
+  }
+
   function ensurePlayCtx() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!playCtx || playCtx.state === 'closed') {
@@ -30295,14 +30480,33 @@ body.theme-night .pm-chat-pod-btn {
       masterGain.gain.value = 1.0;
       masterGain.connect(playCtx.destination);
       nextStartTime = playCtx.currentTime;
+      try {
+        playCtx.onstatechange = () => {
+          if ((playCtx.state === 'interrupted' || playCtx.state === 'suspended') && activeSegTrack && !isManuallyPaused && !isPausedForDoubt && !episodeCompleted) {
+            pausePlaybackForCallOrUser('Auto-Paused (Call / Audio Focus)');
+          }
+        };
+      } catch (_) {}
+      try {
+        if ('mediaSession' in navigator) {
+          navigator.mediaSession.setActionHandler('pause', () => pausePlaybackForCallOrUser('Paused'));
+          navigator.mediaSession.setActionHandler('play', () => resumePlaybackFromManualPause());
+        }
+      } catch (_) {}
     } else if (!masterGain) {
       masterGain = playCtx.createGain();
       masterGain.gain.value = 1.0;
       masterGain.connect(playCtx.destination);
     }
-    if (playCtx.state === 'suspended') playCtx.resume().catch(() => {});
+    if (playCtx.state === 'suspended' && !isManuallyPaused) playCtx.resume().catch(() => {});
     return playCtx;
   }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && playCtx && playCtx.state !== 'running' && activeSegTrack && !isManuallyPaused && !isPausedForDoubt && !episodeCompleted) {
+      pausePlaybackForCallOrUser('Auto-Paused (Call / Background)');
+    }
+  });
 
   function stopAllAudioPlayback() {
     visualTimers.forEach(t => clearTimeout(t));
@@ -30575,7 +30779,32 @@ body.theme-night .pm-chat-pod-btn {
           ctx2d.lineTo(gx, gy);
           ctx2d.stroke();
         }
+        // 6. Window-sill raindrop splash arcs at bottom glass edge
+        for (let s = 0; s < 5; s++) {
+          const sx = w * (0.16 + ((s * 0.17 + (tick * 0.003)) % 0.68));
+          const sy = h * 0.652;
+          const phase = ((tick + s * 17) % 34) / 34;
+          if (phase < 0.65) {
+            const rad = 2 + phase * 6;
+            ctx2d.strokeStyle = `rgba(186, 230, 253, ${(1 - phase / 0.65) * 0.42})`;
+            ctx2d.lineWidth = 0.9;
+            ctx2d.beginPath();
+            ctx2d.arc(sx, sy, rad, Math.PI, Math.PI * 2);
+            ctx2d.stroke();
+          }
+        }
         ctx2d.restore();
+
+        // 7. Floating golden dust motes inside the warm desk-lamp light cone
+        for (let m = 0; m < 12; m++) {
+          const mx = w * (0.64 + 0.16 * Math.sin(tick * 0.008 + m * 1.3));
+          const my = h * (0.42 + ((m * 0.045 - tick * 0.0009 + 10) % 0.44));
+          const ma = 0.18 + 0.16 * Math.sin(tick * 0.04 + m * 2.1);
+          ctx2d.fillStyle = `rgba(253, 224, 71, ${ma})`;
+          ctx2d.beginPath();
+          ctx2d.arc(mx, my, 0.9 + (m % 2) * 0.5, 0, Math.PI * 2);
+          ctx2d.fill();
+        }
       }
       requestAnimationFrame(drawRain);
     };
@@ -30609,7 +30838,7 @@ body.theme-night .pm-chat-pod-btn {
     const palette = ['c-emerald', 'c-amber', 'c-rose', 'c-cyan', 'c-violet'];
     head.appendChild(hTitle);
     head.appendChild(copyBtn);
-    hostEl.appendChild(head);
+    if (hostEl !== notesSheetBodyEl) hostEl.appendChild(head);
 
     items.forEach((it, i) => {
       const card = document.createElement('div');
@@ -30656,6 +30885,7 @@ body.theme-night .pm-chat-pod-btn {
       });
     }
 
+    latestNotesPlain = plainLines.join('\n');
     copyBtn.addEventListener('click', () => {
       const textToCopy = plainLines.join('\n');
       const done = () => {
@@ -30700,7 +30930,7 @@ body.theme-night .pm-chat-pod-btn {
   function getCachedAiNotes(ctx) {
     if (!ctx) return null;
     try {
-      const nk = MEM_PREFIX + 'ainotes_v1::' + ctx.memKey;
+      const nk = MEM_PREFIX + 'ainotes_v2::' + ctx.memKey;
       const raw = (typeof safeGetStorage === 'function') ? safeGetStorage(nk) : localStorage.getItem(nk);
       if (raw) {
         const p = JSON.parse(raw);
@@ -30729,6 +30959,7 @@ body.theme-night .pm-chat-pod-btn {
     head.appendChild(copyBtn);
     hostEl.appendChild(head);
 
+    latestNotesObj = notesObj;
     const plainLines = [`${chap} — Colorful Notes`, ''];
     (notesObj.bullets || []).forEach((b) => {
       const card = document.createElement('div');
@@ -30783,20 +31014,29 @@ body.theme-night .pm-chat-pod-btn {
   }
 
   async function generateOrShowFinalColorfulNotes(targetEl, triggerBtn) {
-    const hostEl = targetEl || notesDrawerEl;
+    const isStageSheet = (!targetEl || targetEl === notesDrawerEl || targetEl === notesSheetBodyEl);
+    const hostEl = isStageSheet ? (notesSheetBodyEl || notesDrawerEl) : targetEl;
     if (!hostEl || !activeCtx) return;
+    if (isStageSheet && notesSheetEl) {
+      if (notesSheetTitleEl) notesSheetTitleEl.textContent = `✨ ${sanitizeForSpokenContext(activeCtx.chapterTitle || 'Study Notes')}`;
+      if (btnSaveNotes) {
+        const alreadySaved = Boolean(episodeMem && episodeMem.hasSavedNotes);
+        btnSaveNotes.classList.toggle('saved', alreadySaved);
+        btnSaveNotes.textContent = alreadySaved ? '✓ Saved' : '🔖 Save Notes';
+      }
+      setNotesDrawerOpen(true);
+    }
     const cached = getCachedAiNotes(activeCtx);
     if (cached) {
+      latestNotesObj = cached;
       renderAiColorfulKeywordNotes(cached, hostEl);
-      hostEl.classList.add('open');
-      if (hostEl === notesDrawerEl && emptyStageEl) emptyStageEl.style.display = 'none';
+      if (!isStageSheet) hostEl.classList.add('open');
       return;
     }
 
     if (triggerBtn) { triggerBtn.disabled = true; triggerBtn.innerHTML = '<span>⏳ Creating Notes...</span>'; }
-    hostEl.innerHTML = '<div class="pm-note-card kw-dark"><div class="pm-note-bullet">✨ Generating colorful study notes from your session...</div></div>';
-    hostEl.classList.add('open');
-    if (hostEl === notesDrawerEl && emptyStageEl) emptyStageEl.style.display = 'none';
+    hostEl.innerHTML = '<div class="pm-note-card kw-dark"><div class="pm-note-bullet">✨ Generating bilingual colorful study notes...</div></div>';
+    if (!isStageSheet) hostEl.classList.add('open');
 
     const doubts = userSessionDoubts.length
       ? userSessionDoubts
@@ -30805,13 +31045,13 @@ body.theme-night .pm-chat-pod-btn {
 
     let notesObj = null;
     if (window.__titanBatchApi && typeof window.__titanBatchApi.callText === 'function') {
-      const sysN = `You create ultra-clean, crisp, high-yield exam revision bullet notes from a completed study session.
-RULES:
-1. Write simple, crisp, high-yield bullet points ONLY (no fluff, no Hinglish stories, no "Exam Trap" headers).
-2. Wrap ONLY the most important keywords, IS codes, formulas, values, and technical terms inside double brackets like [[IS 456:2000]], [[Le-Chatelier test]], [[10 mm]] so the UI highlights those keywords in bright colors!
-3. If the learner asked doubts during the session, include concise answered bullets for those doubts under "doubts".
-Return STRICT JSON ONLY:
-{"title":"Short Topic Title","bullets":["... [[Keyword]] ..."],"doubts":["... [[Key Answer]] ..."]}`;
+      const sysN = `तुम एक बेहद साफ़-सुथरे, हाई-यील्ड रिवीज़न नोट्स लेखक हो।
+नियम:
+1. सामान्य व्याख्या, नियम और जोड़ने वाले शब्द सरल, स्पष्ट हिंदी में लिखो (कोई कहानी या फालतू क्लटर नहीं)।
+2. हर तकनीकी शब्द, [[IS 456:2000]], [[Le-Chatelier test]], फ़ॉर्मूला, वैज्ञानिक नाम और सटीक मान अंग्रेज़ी में रखकर [[...]] डबल ब्रैकेट में लिखो ताकि वे रंगीन चिप्स की तरह चमकें!
+3. अगर यूज़र ने सेशन में कोई Doubt पूछा हो, तो उसका सटीक उत्तर "doubts" में शामिल करो।
+केवल STRICT JSON लौटाओ:
+{"title":"Short Topic Title","bullets":["सामान्य हिंदी वाक्य में [[Technical Term]] या [[Formula/Value]] ..."],"doubts":["... [[Key Answer]] ..."]}`;
       const bodyN = `Topic: ${activeCtx.chapterTitle}
 Key Points Covered:
 ${activeCtx.items.map(it => `- ${it.topic}: ${it.ans || it.qText}`).join('\n')}
@@ -30843,41 +31083,80 @@ Return STRICT JSON only.`;
     }
 
     try {
-      const nk = MEM_PREFIX + 'ainotes_v1::' + activeCtx.memKey;
+      const nk = MEM_PREFIX + 'ainotes_v2::' + activeCtx.memKey;
       const payload = JSON.stringify(notesObj);
       if (typeof safeSetStorage === 'function') safeSetStorage(nk, payload);
       else localStorage.setItem(nk, payload);
     } catch (_) {}
 
     renderAiColorfulKeywordNotes(notesObj, hostEl);
-    if (triggerBtn) { triggerBtn.disabled = false; triggerBtn.innerHTML = '<span>✨ View Colorful Notes</span>'; }
+    if (triggerBtn) { triggerBtn.disabled = false; triggerBtn.innerHTML = (triggerBtn === btnGenFinalNotes) ? '✨ Notes' : '<span>✨ View Colorful Notes</span>'; }
+  }
+
+  if (btnPause) {
+    btnPause.addEventListener('click', () => {
+      if (isManuallyPaused) resumePlaybackFromManualPause();
+      else pausePlaybackForCallOrUser('Paused · Tap Resume');
+    });
   }
 
   function setNotesDrawerOpen(open) {
     notesDrawerOpen = !!open;
-    if (notesDrawerEl) notesDrawerEl.classList.toggle('open', notesDrawerOpen);
-    if (emptyStageEl) emptyStageEl.style.display = notesDrawerOpen ? 'none' : 'flex';
+    if (notesSheetEl) notesSheetEl.classList.toggle('open', notesDrawerOpen);
+    if (notesDrawerEl) notesDrawerEl.classList.toggle('open', false);
+    if (emptyStageEl) emptyStageEl.style.display = 'flex';
+  }
+
+  if (btnSheetClose) {
+    btnSheetClose.addEventListener('click', () => {
+      setNotesDrawerOpen(false);
+      if (btnGenFinalNotes) btnGenFinalNotes.textContent = '✨ Notes';
+    });
+  }
+  if (btnSheetCopy) {
+    btnSheetCopy.addEventListener('click', () => {
+      if (!latestNotesPlain) return;
+      navigator.clipboard?.writeText(latestNotesPlain).then(() => {
+        btnSheetCopy.textContent = '✓ Copied';
+        setTimeout(() => { btnSheetCopy.textContent = '📋 Copy'; }, 1600);
+      }).catch(() => {});
+    });
+  }
+  if (btnSaveNotes) {
+    btnSaveNotes.addEventListener('click', () => {
+      if (!activeCtx || !latestNotesObj) return;
+      try {
+        const nk = MEM_PREFIX + 'ainotes_v2::' + activeCtx.memKey;
+        const val = JSON.stringify(latestNotesObj);
+        if (typeof safeSetStorage === 'function') safeSetStorage(nk, val);
+        else localStorage.setItem(nk, val);
+      } catch (_) {}
+      if (!episodeMem) episodeMem = loadEpisodeMemory(activeCtx);
+      episodeMem.hasSavedNotes = true;
+      saveEpisodeMemory(activeCtx, episodeMem);
+      upsertPodcastHistory(activeCtx, episodeMem);
+      btnSaveNotes.classList.add('saved');
+      btnSaveNotes.textContent = '✓ Saved';
+      if (typeof showToast === 'function') showToast('Notes saved to Podcast Mehfil Library.');
+    });
   }
 
   if (btnGenFinalNotes) {
     btnGenFinalNotes.addEventListener('click', () => {
-      if (notesDrawerEl && notesDrawerEl.classList.contains('open')) {
+      if (notesSheetEl && notesSheetEl.classList.contains('open')) {
         setNotesDrawerOpen(false);
         btnGenFinalNotes.textContent = '✨ Notes';
       } else {
-        notesDrawerOpen = true;
-        generateOrShowFinalColorfulNotes(notesDrawerEl, btnGenFinalNotes);
+        generateOrShowFinalColorfulNotes(notesSheetBodyEl, btnGenFinalNotes);
       }
     });
   }
   if (btnLobbyNotes) {
     btnLobbyNotes.addEventListener('click', () => {
-      if (!lobbyNotesDrawerEl) return;
-      if (lobbyNotesDrawerEl.classList.contains('open')) {
-        lobbyNotesDrawerEl.classList.remove('open');
-        btnLobbyNotes.innerHTML = getCachedAiNotes(activeCtx) ? '<span>✨ View Colorful Notes</span>' : '<span>✨ Notes</span>';
+      if (notesSheetEl && notesSheetEl.classList.contains('open')) {
+        setNotesDrawerOpen(false);
       } else {
-        generateOrShowFinalColorfulNotes(lobbyNotesDrawerEl, btnLobbyNotes);
+        generateOrShowFinalColorfulNotes(notesSheetBodyEl, btnLobbyNotes);
       }
     });
   }
@@ -30909,6 +31188,7 @@ Return STRICT JSON only.`;
       count: ctx.count || (ctx.items ? ctx.items.length : 0),
       doneCount: done,
       completed: (ctx.count > 0 && done >= ctx.count),
+      hasSavedNotes: Boolean(mem && mem.hasSavedNotes) || Boolean(getCachedAiNotes(ctx)),
       ctxSnapshot: ctx,
       updatedAt: Date.now()
     };
@@ -30921,7 +31201,7 @@ Return STRICT JSON only.`;
   function deletePodcastHistoryItem(id) {
     const hist = loadPodcastHistory().filter(x => x.id !== id);
     savePodcastHistory(hist);
-    [id, MEM_PREFIX + 'script_v6::' + id, MEM_PREFIX + 'ainotes_v1::' + id].forEach(k => {
+    [id, MEM_PREFIX + 'script_v6::' + id, MEM_PREFIX + 'ainotes_v2::' + id].forEach(k => {
       try {
         if (typeof safeRemoveStorage === 'function') safeRemoveStorage(k);
         else localStorage.removeItem(k);
@@ -30939,6 +31219,7 @@ Return STRICT JSON only.`;
     }
     if (btnHistory) btnHistory.innerHTML = historyOpen ? '<span style="font-size:0.95rem;line-height:1;">←</span>' : '<span style="font-size:0.92rem;line-height:1;">📚</span>';
     if (historyOpen) {
+      setNotesDrawerOpen(false);
       if (stateReady) stateReady.classList.add('hidden');
       if (stateConnecting) stateConnecting.classList.add('hidden');
       if (statePlayReady) statePlayReady.classList.add('hidden');
@@ -30997,6 +31278,24 @@ Return STRICT JSON only.`;
         connectDualLiveSessions(0, false);
       };
       acts.appendChild(playBtn);
+      if (item.hasSavedNotes && item.ctxSnapshot) {
+        const nBtn = document.createElement('button');
+        nBtn.type = 'button';
+        nBtn.className = 'pm-hist-btn';
+        nBtn.style.background = 'rgba(245,158,11,0.18)';
+        nBtn.style.color = '#fde68a';
+        nBtn.style.borderColor = 'rgba(251,191,36,0.4)';
+        nBtn.textContent = '✨ Notes';
+        nBtn.onclick = () => {
+          activeCtx = item.ctxSnapshot;
+          episodeMem = loadEpisodeMemory(activeCtx);
+          historyOpen = false;
+          historyPanelEl.classList.remove('open');
+          if (btnHistory) btnHistory.innerHTML = '<span style="font-size:0.92rem;line-height:1;">📚</span>';
+          generateOrShowFinalColorfulNotes(notesSheetBodyEl);
+        };
+        acts.appendChild(nBtn);
+      }
 
       if (item.completed) {
         const nBtn = document.createElement('button');
@@ -31493,7 +31792,7 @@ ${remainingBlock}
 
   async function synthesizeBlueprintCtx(mode, meta) {
     // Check if cached blueprint already exists in storage for Resume!
-    const safeKey = MEM_PREFIX + 'bp_v3::' + meta.key;
+    const safeKey = MEM_PREFIX + 'bp_v4::' + meta.key;
     try {
       const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(safeKey) : null;
       if (cached) {
@@ -31837,7 +32136,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   }
 
   async function synthesizeMasterScript(ctx, forceFresh, launchGen) {
-    const scriptKey = MEM_PREFIX + 'script_v9::' + ctx.memKey;
+    const scriptKey = MEM_PREFIX + 'script_v10::' + ctx.memKey;
     if (!forceFresh) {
       try {
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(scriptKey) : localStorage.getItem(scriptKey);
@@ -32009,7 +32308,7 @@ ${closingNote}
         const tExam = (topicExamInput && topicExamInput.value.trim()) || '';
         const tKey = 'topic_' + (tVal + (tExam ? '_' + tExam : '')).toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 56);
         try {
-          const rawBp = (typeof safeGetStorage === 'function') ? safeGetStorage(MEM_PREFIX + 'bp_v3::' + tKey) : localStorage.getItem(MEM_PREFIX + 'bp_v3::' + tKey);
+          const rawBp = (typeof safeGetStorage === 'function') ? safeGetStorage(MEM_PREFIX + 'bp_v4::' + tKey) : localStorage.getItem(MEM_PREFIX + 'bp_v4::' + tKey);
           if (rawBp) cachedTopicBp = JSON.parse(rawBp);
         } catch (_) {}
       }
@@ -32068,7 +32367,7 @@ ${closingNote}
       const docKey = 'doc_' + (customDocData.docName + '_p' + customDocData.pageNum + '_' + customDocData.mode).toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 52);
       let cachedBp = null;
       try {
-        const rawBp = (typeof safeGetStorage === 'function') ? safeGetStorage(MEM_PREFIX + 'bp_v3::' + docKey) : localStorage.getItem(MEM_PREFIX + 'bp_v3::' + docKey);
+        const rawBp = (typeof safeGetStorage === 'function') ? safeGetStorage(MEM_PREFIX + 'bp_v4::' + docKey) : localStorage.getItem(MEM_PREFIX + 'bp_v4::' + docKey);
         if (rawBp) cachedBp = JSON.parse(rawBp);
       } catch (e) {}
       if (contextSub) contextSub.textContent = `${customDocData.docName} · Page ${customDocData.pageNum}`;
@@ -32151,7 +32450,7 @@ ${closingNote}
     userSessionDoubts = [];
     if (activeCtx) {
       const sk = MEM_PREFIX + 'script_v6::' + activeCtx.memKey;
-      const nk = MEM_PREFIX + 'ainotes_v1::' + activeCtx.memKey;
+      const nk = MEM_PREFIX + 'ainotes_v2::' + activeCtx.memKey;
       try {
         if (typeof safeRemoveStorage === 'function') { safeRemoveStorage(sk); safeRemoveStorage(nk); }
         else { localStorage.removeItem(sk); localStorage.removeItem(nk); }
@@ -32167,13 +32466,13 @@ ${closingNote}
       if (currentUniverseMode === 'topic' && topicInput && topicInput.value.trim()) {
         const tKey = 'topic_' + topicInput.value.trim().toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 48);
         if (typeof safeRemoveStorage === 'function') {
-          safeRemoveStorage(MEM_PREFIX + 'bp_v3::' + tKey);
+          safeRemoveStorage(MEM_PREFIX + 'bp_v4::' + tKey);
           safeRemoveStorage(MEM_PREFIX + 'ep::' + tKey);
         }
       } else if (currentUniverseMode === 'doc' && customDocData) {
         const dKey = 'doc_' + (customDocData.docName + '_p' + customDocData.pageNum + '_' + customDocData.mode).toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 52);
         if (typeof safeRemoveStorage === 'function') {
-          safeRemoveStorage(MEM_PREFIX + 'bp_v3::' + dKey);
+          safeRemoveStorage(MEM_PREFIX + 'bp_v4::' + dKey);
           safeRemoveStorage(MEM_PREFIX + 'ep::' + dKey);
         }
       }
@@ -32342,8 +32641,8 @@ ${closingNote}
       if (!row || !row.t) continue;
       const cIdx = (typeof row.c === 'number' && row.c >= 0) ? row.c : 0;
       const curChars = cur ? cur.turns.reduce((a, x) => a + x.t.length, 0) : 0;
-      const tooManyTurns = cur && cur.turns.length >= 8;
-      const tooLongChars = cur && cur.turns.length >= 4 && (curChars + row.t.length > 920);
+      const tooManyTurns = cur && cur.turns.length >= 4;
+      const tooLongChars = cur && cur.turns.length >= 2 && (curChars + row.t.length > 460);
       if (!cur || tooManyTurns || tooLongChars) {
         if (cur && cur.turns.length) rawGroups.push(cur);
         cur = { conceptIdx: cIdx, conceptIndices: [cIdx], turns: [row] };
@@ -32914,6 +33213,7 @@ ${closingNote}
 
     // 1. Bookmark EXACT playback timestamp before pausing so we resume RIGHT where user paused (never restart segment!)
     if (!pausedSegmentBookmark) snapshotInterruptBookmark();
+    if (typeof updatePauseButtonUi === 'function') updatePauseButtonUi(false);
     isPausedForDoubt = true;
     const myPlayGen = ++playbackGen;
     clearSegmentTimers();
@@ -33559,7 +33859,7 @@ ${closingNote}
         'Depth: Complete Zero-to-Hero foundation all the way to Deep Mastery with everyday Indian analogies'
       ].join(' | ');
       const key = 'topic_' + (rawTopic + (optExam ? '_' + optExam : '')).toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 56);
-      if (forceFreshResearch && typeof safeRemoveStorage === 'function') safeRemoveStorage(MEM_PREFIX + 'bp_v3::' + key);
+      if (forceFreshResearch && typeof safeRemoveStorage === 'function') safeRemoveStorage(MEM_PREFIX + 'bp_v4::' + key);
       teardownSessions();
       const launchGen = sessionGen;
       setLoaderStep(0);
@@ -33602,7 +33902,7 @@ ${closingNote}
 
     if (currentUniverseMode === 'doc' && customDocData) {
       const key = 'doc_' + (customDocData.docName + '_p' + customDocData.pageNum + '_' + customDocData.mode).toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 52);
-      if (forceFreshResearch && typeof safeRemoveStorage === 'function') safeRemoveStorage(MEM_PREFIX + 'bp_v3::' + key);
+      if (forceFreshResearch && typeof safeRemoveStorage === 'function') safeRemoveStorage(MEM_PREFIX + 'bp_v4::' + key);
       teardownSessions();
       const launchGen = sessionGen;
       setLoaderStep(0);
