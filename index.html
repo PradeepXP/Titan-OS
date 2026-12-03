@@ -30516,6 +30516,25 @@ body.theme-night .pm-chat-pod-btn {
   const TTS_VOICE_SONA = 'Kore';
   const TTS_STYLE_GURU = 'Deep resonant adult male North-Indian Hindi podcast host (strictly masculine baritone chest voice, zero female pitch drift), friendly calm mentor tone, lively natural conversational Indian rhythm, clear Indian-English pronunciation for technical terms.';
   const TTS_STYLE_SONA = 'Bright clear young adult female North-Indian Hindi podcast co-host (strictly feminine soprano-alto timbre, zero masculine pitch drift), curious expressive friendly tone, lively natural Indian conversational rhythm, clear Indian-English pronunciation for technical terms.';
+  const TTS_EMOTION_DIRECTIVES = {
+    warm_story: 'Deliver with intimate unhurried fireside storytelling, a warm smile audible in the voice, natural breathing pauses, and effortless human cadence.',
+    curious: 'Deliver with genuine leaning-in curiosity, gentle rising inquisitive intonation, and authentic wonder as if discovering something fascinating.',
+    aha_excited: 'Deliver with a sudden delighted lightbulb realization, bright smiling energy, warm enthusiasm, and crisp lively rhythm.',
+    soft_secret: 'Lower voice slightly with playful conspiratorial intimacy, pausing naturally just before the key reveal so the listener leans in.',
+    playful_tease: 'Deliver with lighthearted close-friend banter, a subtle amused grin in the voice, and relaxed natural Indian chemistry.',
+    deep_awe: 'Slow the pace slightly with heartfelt, deeply moved, goosebump-worthy emotional weight and sincere resonant warmth.',
+    gentle_reassure: 'Deliver with warm empathetic reassurance, comforting close-friend calm, soft encouraging intonation, and zero rush.'
+  };
+  function inferTurnEmotion(text, speaker) {
+    const t = String(text || '');
+    if (/<laugh>|<chuckle>/i.test(t)) return 'playful_tease';
+    if (/<gasp>/i.test(t) || /असली राज़|राज़ की बात|चुपके से|ग़ज़ब की बात/.test(t)) return 'soft_secret';
+    if (/<sigh>/i.test(t) || /ज़रा सोचो|दिल छू|कमाल की बात|इतिहास/.test(t)) return 'deep_awe';
+    if (/\?/.test(t)) return 'curious';
+    if (/!/.test(t)) return speaker === 'Sona' ? 'aha_excited' : 'warm_story';
+    if (/\.\.\.|…/.test(t)) return 'soft_secret';
+    return 'warm_story';
+  }
   const ttsCooldownUntil = new Map(); // modelId -> epochMs for instant 429 Free-Tier rotation
   const MEM_PREFIX = 'titan_pm_mem_v2::';
 
@@ -32191,7 +32210,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   }
   function cleanSpokenScriptLine(raw) {
     return String(raw || '')
-      .replace(/<(?!\/?(?:laugh|sigh|short pause|breath)>)[^>]*>/gi, ' ')
+      .replace(/<(?!\/?(?:laugh|chuckle|gasp|sigh|short pause|breath)>)[^>]*>/gi, ' ')
       .replace(/\[(?:PERFORM|LIVE_DOUBT|GURU|SONA|M|F|INTERNAL|STAGE|SFX|PAUSE|LAUGH)[^\]]*\]\s*:?/gi, '')
       .replace(/\([^)]*(?:हँसते|मुस्कुराते|रुककर|धीमे|पॉज़|pause|laugh|smile|chuckle|tone)[^)]*\)/gi, '')
       .replace(/^(?:गुरु|सोना|Guru|Sona)\s*[:\-—]\s*/i, '')
@@ -32234,7 +32253,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       const t2 = `अरे वाह, इसे थोड़ा और आसान देसी उदाहरण से खोलकर समझाओ ना?`;
       const t3 = `${it.ans || it.qText || it.topic} — बस यही सटीक बात दिमाग़ में पक्की रखनी है।`;
       const t4 = it.trap ? `और दोस्त, यहाँ ध्यान रखना — ${it.trap}` : `बिल्कुल साफ़ हो गया, अब अगली मज़ेदार बात देखते हैं।`;
-      fb.push({ s: 'm', t: t1, c: it.idx }, { s: 'f', t: t2, c: it.idx }, { s: 'm', t: t3, c: it.idx }, { s: 'f', t: t4, c: it.idx });
+      fb.push({ s: 'm', t: t1, c: it.idx, e: 'warm_story' }, { s: 'f', t: t2, c: it.idx, e: 'curious' }, { s: 'm', t: t3, c: it.idx, e: 'soft_secret' }, { s: 'f', t: t4, c: it.idx, e: 'aha_excited' });
     });
     return fb;
   }
@@ -32272,7 +32291,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         if (cnt > 1) t = t.replace(leadClichés, '').trim() || t;
       }
       t = t.replace(/\s+/g, ' ').trim();
-      return { s: row.s, t: t || row.t, c: row.c };
+      return { s: row.s, t: t || row.t, c: row.c, e: row.e || '' };
     });
   }
 
@@ -32322,7 +32341,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         deduped[deduped.length - 1].t = (deduped[deduped.length - 1].t + ' ' + joined).trim();
         if (typeof row.c === 'number') deduped[deduped.length - 1].c = row.c;
       } else {
-        deduped.push({ s: row.s, t: joined, c: row.c });
+        deduped.push({ s: row.s, t: joined, c: row.c, e: row.e || '' });
       }
     }
     return deduped;
@@ -32335,19 +32354,21 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       const spk = (String(row.s || '').toLowerCase() === 'f') ? 'f' : 'm';
       const txt = cleanSpokenScriptLine(row.t || row.text || '');
       const cIdx = (typeof row.c === 'number' && row.c >= 0 && row.c < ctx.items.length) ? row.c : 0;
+      const emo = (typeof row.e === 'string' && TTS_EMOTION_DIRECTIVES[row.e.trim()]) ? row.e.trim() : '';
       if (!txt || txt.length < 3) continue;
       if (out.length && out[out.length - 1].s === spk) {
         out[out.length - 1].t = (out[out.length - 1].t + ' ' + txt).trim();
         out[out.length - 1].c = cIdx;
+        if (emo && !out[out.length - 1].e) out[out.length - 1].e = emo;
       } else {
-        out.push({ s: spk, t: txt, c: cIdx });
+        out.push({ s: spk, t: txt, c: cIdx, e: emo });
       }
     }
     return dedupeRepeatedTurnsAndSentences(scrubRepeatedTakiyaKalam(out));
   }
 
   async function synthesizeMasterScript(ctx, forceFresh, launchGen) {
-    const scriptKey = MEM_PREFIX + 'script_v10::' + ctx.memKey;
+    const scriptKey = MEM_PREFIX + 'script_v11::' + ctx.memKey;
     if (!forceFresh) {
       try {
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(scriptKey) : localStorage.getItem(scriptKey);
@@ -32391,8 +32412,13 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
    - फिर बिना किसी हेडिंग या मेटा-शब्द के कहानी की तरह अगले बिंदु में मक्खन जैसा जुड़ाव।
 4. लिंग व सहजता नियम: गुरु हमेशा स्वाभाविक पुल्लिंग क्रियाएँ और सोना हमेशा स्वाभाविक स्त्रीलिंग क्रियाएँ बोले। कभी भी "मैं बताता हूँ", "मैं बताती हूँ", "मैं सोचती हूँ", "मैं कुछ कहती हूँ" या "चलो समझते हैं" जैसे रोबोटिक तकिया-कलाम से वाक्य शुरू मत करो — सीधे दिलचस्प कहानी, देसी मिसाल, या जिज्ञासा भरे सवाल से बात शुरू करो!
 
+5. असली मानवीय भाव और जीवंत एक्सप्रेसिव डिलीवरी (Ultra-Realistic Expression Training):
+   - हर संवाद में "e" (emotion cue) ज़रूर दो, इनमें से सबसे सटीक चुनकर: "warm_story", "curious", "aha_excited", "soft_secret", "playful_tease", "deep_awe", "gentle_reassure"।
+   - एक ही भाव लगातार मत दोहराओ — कहानी सुनाते समय "warm_story", जिज्ञासा पर "curious", बड़ा राज़ खोलने से पहले "soft_secret" + <short pause> या "...", चौंकाने वाली समझ पर "aha_excited", हल्की दोस्ताना नोक-झोंक पर "playful_tease" + <chuckle>, और दिल छू लेने वाले तथ्य पर "deep_awe" का लयबद्ध उतार-चढ़ाव रखो।
+   - जहाँ सच में मानवीय एहसास जँचे, वहाँ पूरे भाग में 2–3 बार स्वाभाविक रूप से <short pause>, <chuckle>, <sigh>, या <gasp> इस्तेमाल करो ताकि सुनने वाले को रोंगटे खड़े करने वाला असली इंसानी पॉडकास्ट महसूस हो।
+
 केवल STRICT JSON Array लौटाओ (कोई markdown fence नहीं):
-[{"s":"m","t":"पहला संवाद...","c":0},{"s":"f","t":"दूसरा छोटा रिएक्शन...","c":0}]`;
+[{"s":"m","t":"पहला संवाद...","c":0,"e":"warm_story"},{"s":"f","t":"दूसरा छोटा रिएक्शन...","c":0,"e":"curious"}]`;
 
     if (partChipsEl) {
       partChipsEl.innerHTML = Array.from({ length: totalChunks }, (_, idx) =>
@@ -32700,9 +32726,9 @@ ${closingNote}
   }
 
   function appendTranscript(speaker, text, skipMemSave) {
-    const clean = String(text || '')
+    const clean = stripV38VocalTags(String(text || '')
       .replace(/\[(?:INTERNAL[^\]]*|CO-HOST[^\]]*|USER|GURU|SONA|FLOW|STAGE)[^\]]*\]\s*:?/gi, '')
-      .replace(/\(\s*Internal\s*:[^)]*\)/gi, '')
+      .replace(/\(\s*Internal\s*:[^)]*\)/gi, ''))
       .trim();
     if (!clean) return;
     const whoLabel = speaker === 'male' ? 'Guru' : (speaker === 'female' ? 'Sona' : 'You');
@@ -32891,13 +32917,14 @@ ${closingNote}
       const spk = turns[i].s === 'f' ? 'Sona' : 'Guru';
       if (spk === 'Guru') hasGuru = true;
       else hasSona = true;
-      out.push({ speaker: spk, text: t });
+      const emo = (turns[i].e && TTS_EMOTION_DIRECTIVES[turns[i].e]) ? turns[i].e : inferTurnEmotion(t, spk);
+      out.push({ speaker: spk, text: t, emotion: emo });
     }
     if (!hasSona && out.length > 0) {
-      out.push({ speaker: 'Sona', text: 'बिल्कुल, बात एकदम शीशे की तरह साफ़ हो गई।' });
+      out.push({ speaker: 'Sona', text: 'बिल्कुल, बात एकदम शीशे की तरह साफ़ हो गई।', emotion: 'aha_excited' });
     }
     if (!hasGuru && out.length > 0) {
-      out.unshift({ speaker: 'Guru', text: 'सुनो, यह बात बड़ी मज़ेदार है।' });
+      out.unshift({ speaker: 'Guru', text: 'सुनो, यह बात बड़ी मज़ेदार है।', emotion: 'warm_story' });
     }
     return out;
   }
@@ -32915,13 +32942,17 @@ ${closingNote}
 
     if (schema === 'v38') {
       // Gemini 3.8 TTS: strictly verbatim per-part transcript + structured speechMetadata (NEVER reads style/speaker aloud!)
-      const parts = norm.map(item => ({
-        text: item.text,
-        speechMetadata: {
-          speaker: item.speaker,
-          style: item.speaker === 'Sona' ? TTS_STYLE_SONA : TTS_STYLE_GURU
-        }
-      }));
+      const parts = norm.map(item => {
+        const baseStyle = item.speaker === 'Sona' ? TTS_STYLE_SONA : TTS_STYLE_GURU;
+        const moodDir = TTS_EMOTION_DIRECTIVES[item.emotion] || TTS_EMOTION_DIRECTIVES.warm_story;
+        return {
+          text: item.text,
+          speechMetadata: {
+            speaker: item.speaker,
+            style: `${baseStyle} ${moodDir}`
+          }
+        };
+      });
       return {
         contents: [{ role: 'user', parts }],
         generationConfig: {
@@ -33461,7 +33492,7 @@ ${closingNote}
 4. गुरु पुल्लिंग और सोना स्त्रीलिंग क्रियाएँ बोले, दोस्त के लिए केवल "दोस्त" (कभी "श्रोता" या "भाई" नहीं)। "मैं बताता हूँ", "मैं कहती हूँ", "मैं सोचती हूँ" जैसे तकिया-कलाम और ब्रैकेट पूरी तरह बैन हैं!
 5. ${hasMoreSegs ? 'आख़िरी संवाद के अंत में 1 छोटा सहज वाक्य जोड़ो ताकि मुख्य चर्चा पर वापस लौटना मक्खन जैसा लगे।' : 'आख़िरी संवाद में स्नेह से पूछो कि क्या कोई और सवाल है।'}
 केवल STRICT JSON Object लौटाओ:
-{"userHeard":"दोस्त का सवाल (संक्षिप्त हिंदी में)","turns":[{"s":"m","t":"..."},{"s":"f","t":"..."}]}`;
+{"userHeard":"दोस्त का सवाल (संक्षिप्त हिंदी में)","turns":[{"s":"m","t":"...","e":"gentle_reassure"},{"s":"f","t":"...","e":"aha_excited"}]}`;
 
     const parts = [];
     if (audioInlinePart) parts.push(audioInlinePart);
@@ -33492,7 +33523,7 @@ ${closingNote}
           }
           if (Array.isArray(parsed.turns) && parsed.turns.length) {
             replyTurns = dedupeRepeatedTurnsAndSentences(parsed.turns
-              .map(x => ({ s: (x.s === 'f' ? 'f' : 'm'), t: cleanSpokenScriptLine(x.t) }))
+              .map(x => ({ s: (x.s === 'f' ? 'f' : 'm'), t: cleanSpokenScriptLine(x.t), e: (x.e && TTS_EMOTION_DIRECTIVES[x.e]) ? x.e : '' }))
               .filter(x => x.t));
           }
         }
