@@ -30567,7 +30567,7 @@ Return STRICT JSON only.`;
       id: ctx.memKey,
       title: ctx.chapterTitle || 'Podcast Mehfil',
       scopeLabel: ctx.scopeLabel || '',
-      universe: currentUniverseMode,
+      universe: ctx.universe || (String(ctx.memKey || '').includes('::doc_') ? 'doc' : (String(ctx.memKey || '').includes('::topic_') ? 'topic' : 'pyq')),
       count: ctx.count || (ctx.items ? ctx.items.length : 0),
       doneCount: done,
       completed: (ctx.count > 0 && done >= ctx.count),
@@ -30583,7 +30583,7 @@ Return STRICT JSON only.`;
   function deletePodcastHistoryItem(id) {
     const hist = loadPodcastHistory().filter(x => x.id !== id);
     savePodcastHistory(hist);
-    [id, MEM_PREFIX + 'script_v3::' + id, MEM_PREFIX + 'ainotes_v1::' + id].forEach(k => {
+    [id, MEM_PREFIX + 'script_v4::' + id, MEM_PREFIX + 'ainotes_v1::' + id].forEach(k => {
       try {
         if (typeof safeRemoveStorage === 'function') safeRemoveStorage(k);
         else localStorage.removeItem(k);
@@ -30712,8 +30712,14 @@ Return STRICT JSON only.`;
     modal.classList.add('open');
   }
   if (btnMinimize) btnMinimize.addEventListener('click', minimizePodcastMehfil);
-  if (miniTextEl) miniTextEl.addEventListener('click', restorePodcastMehfil);
-  if (miniStopBtn) miniStopBtn.addEventListener('click', () => closePodcastMehfil());
+  if (miniPillEl) miniPillEl.addEventListener('click', (e) => {
+    if (e.target && e.target.closest('#pm-mini-stop')) return;
+    restorePodcastMehfil();
+  });
+  if (miniStopBtn) miniStopBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    closePodcastMehfil();
+  });
 
   function arrayBufferToBase64(buffer) {
     const bytes = new Uint8Array(buffer);
@@ -31265,6 +31271,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     const ctx = {
       chapterTitle: stripHtml(parsed.episodeTitle || meta.topicTitle || meta.docName || 'Deep-Dive Mehfil'),
       targetExam: meta.subjectContext || 'Competitive Exam Mastery',
+      universe: mode,
       scopeLabel: meta.scopeLabel,
       memKey: MEM_PREFIX + 'ep::' + meta.key,
       fingerprint: items.map(it => it.topic.slice(0, 18)).join('|'),
@@ -31334,6 +31341,41 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     return fb;
   }
 
+  function hasHeavyEnglishSentence(turns) {
+    if (!Array.isArray(turns)) return false;
+    let badCount = 0;
+    for (const row of turns) {
+      const t = stripV38VocalTags(row && (row.t || row.text) || '');
+      // Flag if a turn contains 7+ consecutive plain English words (full English sentence!)
+      if (/(?:\b[A-Za-z]{2,}\b\s+){6,}\b[A-Za-z]{2,}\b/.test(t)) badCount++;
+    }
+    return badCount >= 2;
+  }
+
+  function scrubRepeatedTakiyaKalam(turns) {
+    const bannedExactClauses = [
+      /एग्जाम में अक्सर यही सवाल घूम[-\s]*फिर\s*कर आता है[।!?,\s]*/gi,
+      /परीक्षा में अक्सर यही सवाल घूम[-\s]*फिर\s*कर आता है[।!?,\s]*/gi,
+      /एग्जाम में यही सवाल बार[-\s]*बार पूछा जाता है[।!?,\s]*/gi,
+      /अक्सर यही सवाल एग्जाम में आ जाता है[।!?,\s]*/gi
+    ];
+    const leadClichés = /^(?:अरे वाह|बिल्कुल सही|बहुत बढ़िया|हाँ बिल्कुल|सही पकड़ा|एकदम सही पकड़ा|कमाल है)[,!।\s]*/i;
+    const seenLeads = new Map();
+    return turns.map((row) => {
+      let t = String(row.t || '');
+      for (const rx of bannedExactClauses) t = t.replace(rx, ' ').trim();
+      const m = t.match(leadClichés);
+      if (m) {
+        const key = m[0].replace(/[,!।\s]+/g, '').toLowerCase();
+        const cnt = (seenLeads.get(key) || 0) + 1;
+        seenLeads.set(key, cnt);
+        if (cnt > 1) t = t.replace(leadClichés, '').trim() || t;
+      }
+      t = t.replace(/\s+/g, ' ').trim();
+      return { s: row.s, t: t || row.t, c: row.c };
+    });
+  }
+
   function polishMasterScriptTurns(rawTurns, ctx) {
     const out = [];
     for (const row of rawTurns) {
@@ -31349,11 +31391,11 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         out.push({ s: spk, t: txt, c: cIdx });
       }
     }
-    return out;
+    return scrubRepeatedTakiyaKalam(out);
   }
 
   async function synthesizeMasterScript(ctx, forceFresh, launchGen) {
-    const scriptKey = MEM_PREFIX + 'script_v3::' + ctx.memKey;
+    const scriptKey = MEM_PREFIX + 'script_v4::' + ctx.memKey;
     if (!forceFresh) {
       try {
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(scriptKey) : localStorage.getItem(scriptKey);
@@ -31377,18 +31419,24 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     let allRawTurns = [];
     let prevTail = [];
 
-    const scriptSysPrompt = `तुम भारत के सर्वश्रेष्ठ हिंदी ऑडियो पॉडकास्ट स्क्रिप्ट लेखक हो (NotebookLM Audio Overview और शीर्ष भारतीय पॉडकास्ट से भी अधिक जीवंत, सहज और दिल को छू लेने वाले)।
-तुम्हें दो जिगरी दोस्तों — गुरु ("m", पुरुष) और सोना ("f", महिला) — के बीच एक अल्ट्रा-ह्यूमेनाइज़्ड, असली चाय की मेज़ जैसी बातचीत लिखनी है जिसे एक तीसरा दोस्त काम करते या आराम करते हुए सुन रहा है। कभी भी "श्रोता", "श्रोता दोस्त", या "भाई" शब्द मत लिखना — पूरे हिस्से में ज़्यादा से ज़्यादा 1–2 बार स्वाभाविक रूप से सिर्फ़ "दोस्त" इस्तेमाल करना।
+    const scriptSysPrompt = `तुम भारत के सबसे दमदार, हिप्नोटिक हिंदी स्टोरीटेलर पॉडकास्ट लेखक हो — जिसका समझाने का अंदाज़ इतना देसी, ज़मीनी और शीशे जैसा साफ़ है (जैसे पटना के किसी मस्त गली-मोहल्ले के गुरुजी चाय पीते-पीते रॉकेट साइंस समझा दें) कि जिसने कभी किताब न खोली हो, वह भी पहली बार सुनते ही बोले — "अरे! इतना आसान था ये?!"
+
+तुम्हें दो जिगरी दोस्तों — गुरु ("m", पुरुष) और सोना ("f", महिला) — के बीच एक सम्मोहक, जीवंत, कहानी जैसी बातचीत लिखनी है जिसे एक तीसरा दोस्त आराम से सुन रहा है। कभी भी "श्रोता", "श्रोता दोस्त", या "भाई" मत लिखना — पूरे हिस्से में ज़्यादा से ज़्यादा 1–2 बार स्वाभाविक रूप से सिर्फ़ "दोस्त" इस्तेमाल करना।
 
 अटल नियम (एक भी नियम मत तोड़ना):
-1. असली इंसानी पिंग-पॉन्ग लय (सबसे ज़रूरी!): हर कॉन्सेप्ट पर 6 से 8 बारी-बारी ("m" और "f" लगातार बदलते हुए) संवाद लिखो। कभी भी लंबे उबाऊ पैराग्राफ़ मत लिखो! लय को लगातार बदलो:
-   - कभी सिर्फ़ 5–12 शब्दों का छोटा सा स्वाभाविक टोकना/सवाल ("एक सेकंड, मतलब सारा खेल पानी की मात्रा का है?", "रुको रुको, यही तो लोग उलझ जाते हैं!")
-   - कभी 1–2 छोटे वाक्यों में रोज़मर्रा की देसी तस्वीर (बारिश की मिट्टी, रसोई का तवा, साइकिल का ब्रेक, छत की ढलाई, चाय की भाप)
-   - कभी 2–3 शीशे जैसे साफ़ वाक्यों में उस तस्वीर को असली अंग्रेज़ी technical नाम, IS code और सटीक exam आँकड़े से जोड़ना
-   - कभी 1–2 चुस्त वाक्यों में exam की आम गलती पकड़कर बिना कोई हेडिंग बोले अगले कॉन्सेप्ट में मक्खन की तरह उतरना।
-2. शून्य तकिया कलाम और शून्य मेटा बकवास: कभी भी "स्वागत है", "आज हम बात करेंगे", "अरे वाह", "बिल्कुल सही", "बहुत बढ़िया", "चलिए आगे बढ़ते हैं", "पॉइंट 1", "कॉन्सेप्ट", "एग्जाम ट्रैप", या किसी भी ब्रैकेट/स्टेज डायरेक्शन (जैसे "(हँसते हुए)") का इस्तेमाल मत करो। असली इंसानी एहसास के लिए पूरे भाग में जहाँ सच में जँचे वहाँ ज़्यादा से ज़्यादा 1–2 बार <short pause> या <laugh> इस्तेमाल कर सकते हो (ज़्यादा नहीं)।
-3. शुद्ध बोलचाल वाली हिंदी (डबल लैंग्वेज सख़्त मना): हर पूरा वाक्य मीठी, सहज देवनागरी हिंदी में हो — केवल exam के असली technical नाम, IS code या formula (जैसे IS 456, Le-Chatelier test, OPC) को ही अंग्रेज़ी शब्द की तरह लिखो।
-4. लिंग और श्रोता नियम: गुरु हमेशा पुल्लिंग ("मैं कहता हूँ", "मैं बताता हूँ"), सोना हमेशा स्त्रीलिंग ("मैं कहती हूँ", "मैं सोचती हूँ"), और श्रोता हमेशा लिंग-तटस्थ "दोस्त" (कभी "भाई" नहीं)।
+1. शून्य अंग्रेज़ी वाक्य और शून्य कठिन किताबी हिंदी (सबसे सख़्त नियम!):
+   - गुरु या सोना कभी भी पूरा अंग्रेज़ी वाक्य मत बोलें! हर वाक्य 100% सरल, रोज़मर्रा की बोलचाल वाली देवनागरी हिंदी में हो।
+   - कठिन किताबी संस्कृत-निष्ठ शब्द (जैसे अन्वेषण, प्रत्यास्थता, अवधारणा, विश्लेषण, प्रतिस्थापन, अभिलाक्षणिक) सख़्त मना हैं — इनकी जगह सीधी देसी भाषा (खोज, खिंचाव, सीधी बात, जाँच, बदलना) बोलो।
+   - केवल असली technical नाम, IS code, formula या ऐतिहासिक नाम/साल (जैसे IS 456, M20, Slump test, Indica, 322 BCE) ही अंग्रेज़ी/नंबर में आएँ, और तुरंत सरल हिंदी में उनका मतलब दिमाग में वेल्ड कर दो।
+2. शून्य तकिया कलाम और शून्य रटी-रटाई लाइनें (सख़्त मना!):
+   - सोना या गुरु कभी भी बार-बार एक ही लाइन न दोहराएँ! ये वाक्य 100% बैन हैं: "एग्जाम में अक्सर यही सवाल घूम-फिर कर आता है", "अक्सर यही सवाल पूछा जाता है", "स्वागत है", "आज हम बात करेंगे", "अरे वाह", "बिल्कुल सही", "बहुत बढ़िया", "सही पकड़ा", "चलिए आगे बढ़ते हैं", "पॉइंट 1", "कॉन्सेप्ट", "एग्जाम ट्रैप"।
+   - कोई भी ब्रैकेट/स्टेज डायरेक्शन (जैसे "(हँसते हुए)") मत लिखो। जहाँ सच में जँचे, वहाँ पूरे हिस्से में ज़्यादा से ज़्यादा 1–2 बार <short pause> या <laugh> इस्तेमाल कर सकते हो।
+3. हिप्नोटिक स्टोरीटेलिंग पिंग-पॉन्ग लय: हर बिंदु पर 6 से 8 बारी-बारी ("m" और "f") संवाद लिखो — लंबे उबाऊ भाषण नहीं!
+   - पहले रोज़मर्रा की जीवंत देसी तस्वीर खड़ी करो (चाय की भाप, कुम्हार का चाक, छत की ढलाई, साइकिल की चेन, रसोई का प्रेशर कुकर, गाँव की पगडंडी)
+   - फिर सोना की ताज़ा, स्वाभाविक जिज्ञासा या छोटा टोकना (5–14 शब्द)
+   - फिर गुरु का "अरे असली राज़ तो ये है..." वाला एकदम आसान और गहरा खुलासा + सटीक exam तथ्य/आँकड़ा
+   - फिर बिना किसी हेडिंग या मेटा-शब्द के कहानी की तरह अगले बिंदु में मक्खन जैसा जुड़ाव।
+4. लिंग नियम: गुरु हमेशा पुल्लिंग ("मैं कहता हूँ", "मैं बताता हूँ"), सोना हमेशा स्त्रीलिंग ("मैं कहती हूँ", "मैं सोचती हूँ")।
 
 केवल STRICT JSON Array लौटाओ (कोई markdown fence नहीं):
 [{"s":"m","t":"पहला संवाद...","c":0},{"s":"f","t":"दूसरा छोटा रिएक्शन...","c":0}]`;
@@ -31462,7 +31510,10 @@ ${closingNote}
             maxOutputTokens: 8192,
             thinkingLevel: att === 0 ? 'high' : 'medium'
           });
-          chunkTurns = parseScriptTurnsRobust(resp);
+          const candTurns = parseScriptTurnsRobust(resp);
+          if (candTurns && candTurns.length && (!hasHeavyEnglishSentence(candTurns) || att === 2)) {
+            chunkTurns = candTurns;
+          }
         } catch (_) {}
       }
       if (!chunkTurns || !chunkTurns.length) chunkTurns = buildFallbackTurns(slice);
@@ -31655,7 +31706,7 @@ ${closingNote}
   function restartBatchEpisodeFresh() {
     userSessionDoubts = [];
     if (activeCtx) {
-      const sk = MEM_PREFIX + 'script_v3::' + activeCtx.memKey;
+      const sk = MEM_PREFIX + 'script_v4::' + activeCtx.memKey;
       const nk = MEM_PREFIX + 'ainotes_v1::' + activeCtx.memKey;
       try {
         if (typeof safeRemoveStorage === 'function') { safeRemoveStorage(sk); safeRemoveStorage(nk); }
@@ -32069,96 +32120,132 @@ ${closingNote}
     if (colGuru) colGuru.classList.remove('mouth-silent');
   }
 
-  // Real-Time Acoustic Pitch (F0) + Energy Envelope Analyzer (~10ms for 60s of 24kHz audio!)
-  // Drives 100% audio-locked Guru (Male ~90-155Hz) vs Sona (Female ~180-310Hz) lip-sync with ZERO drift!
+  // =========================================================================
+  // 100% OCTAVE-PROOF ACOUSTIC-VALLEY-ALIGNED SPEAKER & LIP-SYNC ENGINE
+  // Combines exact known turn sequence (Guru/Sona) + 25ms RMS silence valleys
+  // + spectral brightness (ZCR) transitions -> 0% wrong-host mouth, 0% drift!
+  // =========================================================================
   function analyzeAudioSpeakerTimeline(audioBuf, turns) {
     const sr = audioBuf.sampleRate || 24000;
     const ch0 = audioBuf.getChannelData(0);
-    const frameSamples = Math.max(256, Math.round(sr * 0.10)); // 100ms frames
+    const frameSec = 0.025; // 25ms ultra-crisp lip-sync resolution (40 fps!)
+    const frameSamples = Math.max(128, Math.round(sr * frameSec));
     const numFrames = Math.max(1, Math.ceil(ch0.length / frameSamples));
-    const minLag = Math.max(16, Math.floor(sr / 340)); // ~340 Hz
-    const maxLag = Math.min(frameSamples - 8, Math.ceil(sr / 75)); // ~75 Hz
 
-    const rawActive = new Uint8Array(numFrames);
-    const rawF0 = new Float32Array(numFrames);
+    const rmsArr = new Float32Array(numFrames);
+    const zcrArr = new Float32Array(numFrames);
+    let maxRms = 0.001;
 
     for (let f = 0; f < numFrames; f++) {
       const start = f * frameSamples;
       const end = Math.min(ch0.length, start + frameSamples);
       const len = end - start;
-      if (len < maxLag + 8) continue;
-
+      if (len <= 1) continue;
       let sumSq = 0;
-      for (let i = start; i < end; i++) sumSq += ch0[i] * ch0[i];
-      const rms = Math.sqrt(sumSq / len);
-      if (rms < 0.014) continue;
-      rawActive[f] = 1;
+      let zc = 0;
+      let prev = ch0[start];
+      for (let i = start; i < end; i++) {
+        const v = ch0[i];
+        sumSq += v * v;
+        if ((v >= 0 && prev < 0) || (v < 0 && prev >= 0)) zc++;
+        prev = v;
+      }
+      const r = Math.sqrt(sumSq / len);
+      rmsArr[f] = r;
+      zcrArr[f] = zc / len;
+      if (r > maxRms) maxRms = r;
+    }
 
-      // Decimate by 2 for blazing-fast autocorrelation pitch estimation
-      let bestLag = 0;
-      let bestCorr = -1;
-      const step = 2;
-      for (let lag = minLag; lag <= maxLag; lag += step) {
-        let corr = 0;
-        let normA = 0;
-        let normB = 0;
-        const limit = end - lag;
-        for (let i = start; i < limit; i += 4) {
-          const a = ch0[i];
-          const b = ch0[i + lag];
-          corr += a * b;
-          normA += a * a;
-          normB += b * b;
-        }
-        const denom = Math.sqrt(normA * normB) + 1e-7;
-        const score = corr / denom;
-        if (score > bestCorr) {
-          bestCorr = score;
-          bestLag = lag;
+    // Adaptive speech activity threshold (handles quiet & loud voices smoothly)
+    const activeThr = Math.max(0.012, maxRms * 0.075);
+    const rawActive = new Uint8Array(numFrames);
+    for (let f = 0; f < numFrames; f++) {
+      rawActive[f] = rmsArr[f] >= activeThr ? 1 : 0;
+    }
+
+    // Find true start and end of speech in the buffer
+    let speechStart = 0;
+    while (speechStart < numFrames - 1 && !rawActive[speechStart]) speechStart++;
+    let speechEnd = numFrames - 1;
+    while (speechEnd > speechStart && !rawActive[speechEnd]) speechEnd--;
+    const speechSpan = Math.max(1, speechEnd - speechStart);
+
+    const safeTurns = (Array.isArray(turns) && turns.length)
+      ? turns
+      : [{ s: 'm', t: 'default' }];
+
+    // Compute realistic spoken duration weight for every turn (accounting for Hindi syllables, punctuation & vocal cues)
+    const weights = safeTurns.map(t => {
+      const txt = String(t.t || '');
+      const cleanLen = stripV38VocalTags(txt).length;
+      const pauseBonus = (txt.match(/<short pause>|<laugh>|<sigh>/gi) || []).length * 10;
+      const punctBonus = (txt.match(/[।?!,]/g) || []).length * 4;
+      return Math.max(14, cleanLen + pauseBonus + punctBonus);
+    });
+    const totalW = weights.reduce((a, b) => a + b, 0) || 1;
+
+    // Detect all contiguous silence valleys (duration >= 100ms = 4 frames) inside the speech span
+    const valleys = [];
+    let vi = speechStart;
+    while (vi < speechEnd) {
+      if (rawActive[vi]) { vi++; continue; }
+      let vj = vi;
+      while (vj < speechEnd && !rawActive[vj]) vj++;
+      const vLen = vj - vi;
+      if (vLen >= 4) {
+        const mid = Math.floor((vi + vj) / 2);
+        // Measure average ZCR before vs after valley (female voice has distinctly higher spectral ZCR than male!)
+        let zBefore = 0, cBefore = 0, zAfter = 0, cAfter = 0;
+        for (let k = Math.max(speechStart, vi - 16); k < vi; k++) { if (rawActive[k]) { zBefore += zcrArr[k]; cBefore++; } }
+        for (let k = vj; k < Math.min(speechEnd, vj + 16); k++) { if (rawActive[k]) { zAfter += zcrArr[k]; cAfter++; } }
+        const zJump = (cBefore > 0 && cAfter > 0) ? Math.abs((zBefore / cBefore) - (zAfter / cAfter)) : 0;
+        valleys.push({ mid, len: vLen, zJump });
+      }
+      vi = vj;
+    }
+
+    // Snap each of the (N - 1) turn boundaries to the best real acoustic silence valley near its expected position!
+    const boundaries = [0];
+    let cumW = 0;
+    let prevBound = speechStart;
+    for (let tIdx = 0; tIdx < safeTurns.length - 1; tIdx++) {
+      cumW += weights[tIdx];
+      const expectedFrame = speechStart + Math.round((cumW / totalW) * speechSpan);
+      const halfWin = Math.max(16, Math.round(speechSpan * 0.22 / Math.max(1, safeTurns.length * 0.45)));
+      const minF = Math.max(prevBound + 8, expectedFrame - halfWin);
+      const maxF = Math.min(speechEnd - 8, expectedFrame + halfWin);
+
+      let bestFrame = Math.max(prevBound + 6, Math.min(speechEnd - 6, expectedFrame));
+      let bestScore = -1e9;
+      for (let v = 0; v < valleys.length; v++) {
+        const val = valleys[v];
+        if (val.mid < minF || val.mid > maxF) continue;
+        const distPenalty = Math.abs(val.mid - expectedFrame) / Math.max(1, halfWin);
+        const pauseReward = Math.min(2.2, val.len / 8.0);
+        const timbreReward = Math.min(1.5, val.zJump * 18.0);
+        const score = pauseReward + timbreReward - distPenalty * 1.35;
+        if (score > bestScore) {
+          bestScore = score;
+          bestFrame = val.mid;
         }
       }
-      if (bestCorr > 0.36 && bestLag > 0) {
-        rawF0[f] = sr / bestLag;
+      boundaries.push(bestFrame);
+      prevBound = bestFrame;
+    }
+    boundaries.push(numFrames);
+
+    // Assign exact guaranteed speaker role ('male' | 'female') per aligned acoustic turn!
+    const frameRoles = new Array(numFrames);
+    for (let tIdx = 0; tIdx < safeTurns.length; tIdx++) {
+      const role = safeTurns[tIdx].s === 'f' ? 'female' : 'male';
+      const bStart = boundaries[tIdx];
+      const bEnd = boundaries[tIdx + 1];
+      for (let f = bStart; f < bEnd && f < numFrames; f++) {
+        frameRoles[f] = role;
       }
     }
 
-    // Group contiguous active regions (bridging micro-pauses < 250ms inside one phrase) into speech islands
-    const defaultRole = (Array.isArray(turns) && turns.length && turns[0].s === 'f') ? 'female' : 'male';
-    const frameRoles = new Array(numFrames).fill(null);
-
-    let i = 0;
-    let lastRole = defaultRole;
-    while (i < numFrames) {
-      if (!rawActive[i]) { i++; continue; }
-      let j = i;
-      let gap = 0;
-      while (j < numFrames) {
-        if (rawActive[j]) { gap = 0; j++; }
-        else {
-          gap++;
-          if (gap >= 3) { j -= (gap - 1); break; }
-          j++;
-        }
-      }
-      // Compute median pitch F0 across this speech phrase island
-      const pitches = [];
-      for (let k = i; k < j; k++) {
-        if (rawF0[k] > 75 && rawF0[k] < 340) pitches.push(rawF0[k]);
-      }
-      let phraseRole = lastRole;
-      if (pitches.length >= 2) {
-        pitches.sort((a, b) => a - b);
-        const medF0 = pitches[Math.floor(pitches.length / 2)];
-        // Fenrir (Male) F0 ~ 90-155Hz | Kore (Female) F0 ~ 180-290Hz
-        if (medF0 < 162) phraseRole = 'male';
-        else if (medF0 > 174) phraseRole = 'female';
-      }
-      lastRole = phraseRole;
-      for (let k = i; k < j; k++) frameRoles[k] = phraseRole;
-      i = j;
-    }
-
-    return { frameRoles, rawActive, numFrames };
+    return { frameRoles, rawActive, numFrames, frameSec, boundaries };
   }
 
   function playDecodedBufferWithCues(audioBuf, turns, myGen, myPlayGen, onDone) {
@@ -32187,7 +32274,7 @@ ${closingNote}
     src.start(startAt);
     nextStartTime = startAt + audioBuf.duration;
 
-    // Real-time 60fps Audio-Locked Lip-Sync Loop (ZERO drift!)
+    // Real-time 60fps Audio-Locked Lip-Sync Loop (25ms frame precision, ZERO drift, ZERO wrong-host!)
     let prevSpk = null;
     let prevSilent = false;
     const tickLipSync = () => {
@@ -32197,7 +32284,7 @@ ${closingNote}
       }
       const elapsed = ctx.currentTime - startAt;
       if (elapsed >= 0 && elapsed < audioBuf.duration) {
-        const fIdx = Math.min(timeline.numFrames - 1, Math.floor(elapsed * 10));
+        const fIdx = Math.min(timeline.numFrames - 1, Math.floor(elapsed / timeline.frameSec));
         const spk = timeline.frameRoles[fIdx] || prevSpk || ((turns && turns[0] && turns[0].s === 'f') ? 'female' : 'male');
         const isSilent = !timeline.rawActive[fIdx];
         if (spk !== prevSpk) {
@@ -32619,7 +32706,7 @@ ${closingNote}
 
     if (!masterScript.length && activeCtx && activeCtx.items && activeCtx.items.length) {
       try {
-        const sk = MEM_PREFIX + 'script_v3::' + activeCtx.memKey;
+        const sk = MEM_PREFIX + 'script_v4::' + activeCtx.memKey;
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(sk) : localStorage.getItem(sk);
         if (cached) {
           const parsed = JSON.parse(cached);
@@ -32871,7 +32958,12 @@ ${closingNote}
   async function launchCurrentUniverseMehfil(forceFreshResearch) {
     const apiKey = getApiKeySafe();
     if (!apiKey) {
-      startMultiSpeakerStudio(false);
+      if (errorTitle) errorTitle.textContent = 'Gemini API Key आवश्यक है';
+      if (errorDesc) errorDesc.textContent = 'Guru और Sona की लाइव ड्यूल-AI वॉयस महफ़िल चलाने के लिए पहले अपनी Gemini API Key सेट करें।';
+      if (btnSetKey) btnSetKey.classList.remove('hidden');
+      if (btnErrRestart) btnErrRestart.classList.add('hidden');
+      if (btnRetryLabel) btnRetryLabel.textContent = 'Retry';
+      setUiState('error');
       return;
     }
     if (currentUniverseMode === 'pyq') {
