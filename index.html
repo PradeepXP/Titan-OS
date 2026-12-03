@@ -28814,6 +28814,49 @@ body.theme-night .pm-chat-pod-btn {
   flex-direction: column;
   gap: 8px;
 }
+.pm-topic-opt-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.pm-topic-opt-input {
+  width: 100%;
+  box-sizing: border-box;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  border-radius: 10px;
+  padding: 8px 12px;
+  color: #E2E8F0;
+  font-size: 0.76rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.pm-topic-opt-input:focus { border-color: rgba(251, 191, 36, 0.55); }
+.pm-topic-opt-input::placeholder { color: rgba(148, 163, 184, 0.68); }
+.pm-depth-pills {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.pm-depth-pill {
+  appearance: none;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 42, 0.65);
+  color: #CBD5E1;
+  font-size: 0.70rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.pm-depth-pill.active {
+  background: rgba(251, 191, 36, 0.16);
+  border-color: rgba(251, 191, 36, 0.55);
+  color: #FDE68A;
+}
 .pm-topic-box.hidden { display: none !important; }
 .pm-topic-input {
   width: 100%;
@@ -29384,32 +29427,82 @@ body.theme-night .pm-chat-pod-btn {
 .pm-hist-btn.play { border-color: rgba(52, 211, 153, 0.45); color: #6EE7B7; }
 .pm-hist-btn.del { border-color: rgba(244, 63, 94, 0.45); color: #FDA4AF; }
 
-/* Floating Background Mini-Player Pill */
+/* Draggable Floating Circular Live Orb (Topic-Sniper Style) */
 #pm-mini-pill {
   position: fixed;
-  right: 14px;
-  bottom: 78px;
+  right: 16px;
+  bottom: 84px;
   z-index: 9998;
   display: none;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.94));
-  border: 1px solid rgba(251, 191, 36, 0.45);
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+  justify-content: center;
+  gap: 2px;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, rgba(30, 41, 59, 0.98), rgba(15, 23, 42, 0.98));
+  border: 1.5px solid rgba(251, 191, 36, 0.55);
+  box-shadow: 0 10px 26px rgba(245, 158, 11, 0.32), 0 4px 14px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.25);
   color: #F8FAFC;
-  font-size: 12px;
-  font-weight: 700;
-  max-width: calc(100vw - 28px);
+  font-size: 0.62rem;
+  font-weight: 800;
+  line-height: 1.05;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  overflow: visible;
+  transition: box-shadow 0.25s ease, transform 0.2s ease;
 }
-#pm-mini-pill.open { display: inline-flex; }
-.pm-mini-dot { width: 8px; height: 8px; border-radius: 50%; background: #34D399; box-shadow: 0 0 8px #34D399; flex-shrink: 0; }
-.pm-mini-text { cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
+#pm-mini-pill:active { cursor: grabbing; transform: scale(0.95); }
+#pm-mini-pill.open { display: flex; }
+#pm-mini-pill::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: rgba(251, 191, 36, 0.92);
+  border-right-color: rgba(167, 139, 250, 0.65);
+  animation: pmOrbSpin 1.8s linear infinite;
+  pointer-events: none;
+}
+@keyframes pmOrbSpin { to { transform: rotate(360deg); } }
+.pm-mini-dot { width: 7px; height: 7px; border-radius: 50%; background: #34D399; box-shadow: 0 0 8px #34D399; flex-shrink: 0; }
+.pm-mini-orb-ic { font-size: 1.05rem; line-height: 1; pointer-events: none; }
+.pm-mini-text {
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #FDE68A;
+  text-transform: uppercase;
+  pointer-events: none;
+  max-width: 48px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .pm-mini-stop {
-  appearance: none; border: none; background: rgba(244, 63, 94, 0.22); color: #FDA4AF;
-  width: 22px; height: 22px; border-radius: 50%; cursor: pointer; font-weight: 800; font-size: 11px;
-  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(225, 29, 72, 0.92);
+  color: #FFF;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-weight: 900;
+  font-size: 10px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
 }
 </style>
 
@@ -29455,11 +29548,11 @@ body.theme-night .pm-chat-pod-btn {
         <button type="button" class="pm-close-btn" id="pm-btn-history" aria-label="Saved Podcast History" title="Saved Podcast History">
           <span style="font-size:0.92rem;line-height:1;">📚</span>
         </button>
+        <button type="button" class="pm-close-btn" id="pm-btn-close" aria-label="Close Podcast Mehfil" title="Close Studio">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
         <button type="button" class="pm-close-btn" id="pm-btn-minimize" aria-label="Minimize to Background" title="Minimize (Keep Playing in Background)">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        </button>
-        <button type="button" class="pm-close-btn" id="pm-btn-close" aria-label="Close Podcast Mehfil">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
     </div>
@@ -29617,7 +29710,15 @@ body.theme-night .pm-chat-pod-btn {
         <div class="pm-lobby-meta" id="pm-lobby-meta">Batch 1/1 · 10 Concepts</div>
         <div style="font-size:0.74rem;color:rgba(226,232,240,0.62);letter-spacing:0.02em;">Guru &amp; Sona · Live Audio Studio</div>
         <div class="pm-topic-box hidden" id="pm-topic-box">
-          <input type="text" class="pm-topic-input" id="pm-topic-input" placeholder="Enter any topic (e.g., Shear &amp; Bond in RCC, 1857 Revolt)..." />
+          <input type="text" class="pm-topic-input" id="pm-topic-input" placeholder="Enter any topic (e.g., Chandragupta Maurya, Shear &amp; Bond)..." />
+          <div class="pm-topic-opt-row">
+            <input type="text" class="pm-topic-opt-input" id="pm-topic-exam-input" placeholder="Exam / Goal (Optional — e.g., SSC CHSL, UPSC, Casual)" />
+          </div>
+          <div class="pm-depth-pills" id="pm-topic-depth-pills">
+            <button type="button" class="pm-depth-pill active" data-pm-depth="auto">Auto Mode</button>
+            <button type="button" class="pm-depth-pill" data-pm-depth="beginner">Zero-to-Hero</button>
+            <button type="button" class="pm-depth-pill" data-pm-depth="deep">Deep Mastery</button>
+          </div>
         </div>
         <div class="pm-resume-banner hidden" id="pm-resume-banner"></div>
         <div class="pm-lobby-actions">
@@ -29918,9 +30019,9 @@ body.theme-night .pm-chat-pod-btn {
   </div>
 </div>
 
-<div id="pm-mini-pill" class="no-print" role="region" aria-label="Background Podcast Player">
-  <span class="pm-mini-dot"></span>
-  <span class="pm-mini-text" id="pm-mini-text">🎙️ Podcast Mehfil Live</span>
+<div id="pm-mini-pill" class="no-print" role="region" aria-label="Background Podcast Player" title="Tap to open · Drag to move">
+  <span class="pm-mini-orb-ic">🎙️</span>
+  <span class="pm-mini-text" id="pm-mini-text">LIVE</span>
   <button type="button" class="pm-mini-stop" id="pm-mini-stop" title="Stop Podcast">✕</button>
 </div>
 <script id="podcast-mehfil-engine">
@@ -30026,6 +30127,17 @@ body.theme-night .pm-chat-pod-btn {
   let customEpisodeCtx = null;     // dynamically researched Episode Blueprint for 'doc' or 'topic'
   const topicBox = document.getElementById('pm-topic-box');
   const topicInput = document.getElementById('pm-topic-input');
+  const topicExamInput = document.getElementById('pm-topic-exam-input');
+  const topicDepthPills = document.getElementById('pm-topic-depth-pills');
+  let selectedTopicDepth = 'auto';
+  if (topicDepthPills) {
+    topicDepthPills.querySelectorAll('.pm-depth-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedTopicDepth = btn.getAttribute('data-pm-depth') || 'auto';
+        topicDepthPills.querySelectorAll('.pm-depth-pill').forEach(b => b.classList.toggle('active', b === btn));
+      });
+    });
+  }
   const scopeBarEl = document.getElementById('pm-scope-bar');
   const docPopoverEl = document.getElementById('pm-doc-popover');
   let activeCtx = null;
@@ -30709,8 +30821,8 @@ Return STRICT JSON only.`;
     if (miniPillEl) {
       miniPillEl.classList.add('open');
       if (miniTextEl) {
-        const lbl = (liveText && liveText.textContent) ? liveText.textContent : 'Live';
-        miniTextEl.textContent = `🎙️ ${(activeCtx && activeCtx.chapterTitle) ? activeCtx.chapterTitle.slice(0, 22) : 'Podcast Mehfil'} · ${lbl}`;
+        const lbl = (liveText && liveText.textContent) ? liveText.textContent : 'LIVE';
+        miniTextEl.textContent = lbl.slice(0, 7);
       }
     }
   }
@@ -30721,10 +30833,48 @@ Return STRICT JSON only.`;
     modal.classList.add('open');
   }
   if (btnMinimize) btnMinimize.addEventListener('click', minimizePodcastMehfil);
-  if (miniPillEl) miniPillEl.addEventListener('click', (e) => {
-    if (e.target && e.target.closest('#pm-mini-stop')) return;
-    restorePodcastMehfil();
-  });
+
+  // Full Touch + Mouse Draggable Orb Logic (Tap < 8px restores; Drag >= 8px repositions smoothly!)
+  let pmOrbMoved = false;
+  if (miniPillEl) {
+    let dragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+    miniPillEl.addEventListener('pointerdown', (e) => {
+      if (e.target && e.target.closest('#pm-mini-stop')) return;
+      dragging = true;
+      pmOrbMoved = false;
+      startX = e.clientX;
+      startY = e.clientY;
+      const rect = miniPillEl.getBoundingClientRect();
+      origLeft = rect.left;
+      origTop = rect.top;
+      miniPillEl.style.left = origLeft + 'px';
+      miniPillEl.style.top = origTop + 'px';
+      miniPillEl.style.right = 'auto';
+      miniPillEl.style.bottom = 'auto';
+      try { miniPillEl.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    miniPillEl.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (Math.hypot(dx, dy) >= 8) pmOrbMoved = true;
+      if (!pmOrbMoved) return;
+      const maxX = Math.max(8, window.innerWidth - miniPillEl.offsetWidth - 8);
+      const maxY = Math.max(8, window.innerHeight - miniPillEl.offsetHeight - 8);
+      const nx = Math.max(8, Math.min(maxX, origLeft + dx));
+      const ny = Math.max(8, Math.min(maxY, origTop + dy));
+      miniPillEl.style.left = nx + 'px';
+      miniPillEl.style.top = ny + 'px';
+    });
+    const endDrag = () => { dragging = false; };
+    miniPillEl.addEventListener('pointerup', endDrag);
+    miniPillEl.addEventListener('pointercancel', endDrag);
+    miniPillEl.addEventListener('click', (e) => {
+      if (e.target && e.target.closest('#pm-mini-stop')) return;
+      if (pmOrbMoved) { pmOrbMoved = false; return; }
+      restorePodcastMehfil();
+    });
+  }
   if (miniStopBtn) miniStopBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     closePodcastMehfil();
@@ -31342,7 +31492,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     const fb = [];
     (sliceItems || []).forEach((it) => {
       const t1 = it.hook ? `${it.hook} — यही तो ${it.topic} की असली कहानी है।` : `सोचो ज़रा, ${it.topic} को रोज़मर्रा की ज़िंदगी से जोड़कर देखें तो क्या दिखता है?`;
-      const t2 = `एक सेकंड, मतलब exam में सीधा यही सवाल घूमकर आता है?`;
+      const t2 = `अरे वाह, इसे थोड़ा और आसान देसी उदाहरण से खोलकर समझाओ ना?`;
       const t3 = `${it.ans || it.qText || it.topic} — बस यही सटीक बात दिमाग़ में पक्की रखनी है।`;
       const t4 = it.trap ? `और दोस्त, यहाँ ध्यान रखना — ${it.trap}` : `बिल्कुल साफ़ हो गया, अब अगली मज़ेदार बात देखते हैं।`;
       fb.push({ s: 'm', t: t1, c: it.idx }, { s: 'f', t: t2, c: it.idx }, { s: 'm', t: t3, c: it.idx }, { s: 'f', t: t4, c: it.idx });
@@ -31363,10 +31513,10 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
   function scrubRepeatedTakiyaKalam(turns) {
     const bannedExactClauses = [
-      /एग्जाम में अक्सर यही सवाल घूम[-\s]*फिर\s*कर आता है[।!?,\s]*/gi,
-      /परीक्षा में अक्सर यही सवाल घूम[-\s]*फिर\s*कर आता है[।!?,\s]*/gi,
-      /एग्जाम में यही सवाल बार[-\s]*बार पूछा जाता है[।!?,\s]*/gi,
-      /अक्सर यही सवाल एग्जाम में आ जाता है[।!?,\s]*/gi
+      /(?:एग्जाम|परीक्षा)\s*में\s*(?:अक्सर|सीधा)?\s*यही\s*सवाल\s*(?:घुमा[-\s]*फिरा\s*कर|घूम[-\s]*फिर\s*कर|घूमकर|बार[-\s]*बार)?\s*(?:आता|पूछा\s*जाता)\s*है[।!?,\s]*/gi,
+      /(?:अक्सर|सीधा)\s*यही\s*सवाल\s*(?:एग्जाम|परीक्षा)\s*में\s*(?:आ|पूछा)\s*जाता\s*है[।!?,\s]*/gi,
+      /(?:एग्जाम|परीक्षा)\s*में\s*(?:ऐसे\s*ही|सीधे)\s*छपेगा[।!?,\s]*/gi,
+      /(?:यह|ये)\s*(?:सीधे|सीधा)\s*नंबर\s*दिलाता\s*है[।!?,\s]*/gi
     ];
     const roboticSelfOpeners = /^(?:(?:देखो|अच्छा|सुनो|हाँ)[,\s]+)?(?:मैं\s+(?:तुम्हें\s+)?बताता\s+हूँ|मैं\s+(?:तुम्हें\s+)?बताती\s+हूँ|मैं\s+कहता\s+हूँ|मैं\s+कहती\s+हूँ|मैं\s+सोचती\s+हूँ|मैं\s+कुछ\s+कहती\s+हूँ|चलो\s+अब\s+समझते\s+हैं|आइए\s+जानते\s+हैं)[,!।:\s-]*/i;
     const leadClichés = /^(?:अरे वाह|बिल्कुल सही|बहुत बढ़िया|हाँ बिल्कुल|सही पकड़ा|एकदम सही पकड़ा|कमाल है)[,!।\s]*/i;
@@ -31406,7 +31556,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   }
 
   async function synthesizeMasterScript(ctx, forceFresh, launchGen) {
-    const scriptKey = MEM_PREFIX + 'script_v6::' + ctx.memKey;
+    const scriptKey = MEM_PREFIX + 'script_v7::' + ctx.memKey;
     if (!forceFresh) {
       try {
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(scriptKey) : localStorage.getItem(scriptKey);
@@ -31439,13 +31589,14 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
    - गुरु या सोना कभी भी पूरा अंग्रेज़ी वाक्य मत बोलें! हर वाक्य 100% सरल, रोज़मर्रा की बोलचाल वाली देवनागरी हिंदी में हो।
    - कठिन किताबी संस्कृत-निष्ठ शब्द (जैसे अन्वेषण, प्रत्यास्थता, अवधारणा, विश्लेषण, प्रतिस्थापन, अभिलाक्षणिक) सख़्त मना हैं — इनकी जगह सीधी देसी भाषा (खोज, खिंचाव, सीधी बात, जाँच, बदलना) बोलो।
    - केवल असली technical नाम, IS code, formula या ऐतिहासिक नाम/साल (जैसे IS 456, M20, Slump test, Indica, 322 BCE) ही अंग्रेज़ी/नंबर में आएँ, और तुरंत सरल हिंदी में उनका मतलब दिमाग में वेल्ड कर दो।
-2. शून्य तकिया कलाम और शून्य रटी-रटाई लाइनें (सख़्त मना!):
-   - सोना या गुरु कभी भी बार-बार एक ही लाइन न दोहराएँ! ये वाक्य 100% बैन हैं: "एग्जाम में अक्सर यही सवाल घूम-फिर कर आता है", "अक्सर यही सवाल पूछा जाता है", "स्वागत है", "आज हम बात करेंगे", "अरे वाह", "बिल्कुल सही", "बहुत बढ़िया", "सही पकड़ा", "चलिए आगे बढ़ते हैं", "पॉइंट 1", "कॉन्सेप्ट", "एग्जाम ट्रैप"।
+2. शून्य तकिया कलाम और शून्य रटी-रटाई लाइनें (सबसे सख़्त बैन!):
+   - सोना या गुरु कभी भी exam-चर्चा या मेटा-तकिया कलाम मत बोलें! ये वाक्य 100% बैन हैं: "परीक्षा में अक्सर यही सवाल घूम फिरा कर आता है", "एग्जाम में अक्सर यही सवाल...", "एग्जाम में ऐसे ही छपेगा", "सीधे नंबर दिलाता है", "कॉम्पिटिटिव एग्जाम में...", "स्वागत है", "आज हम बात करेंगे", "अरे वाह", "बिल्कुल सही", "बहुत बढ़िया", "सही पकड़ा", "चलिए आगे बढ़ते हैं", "पॉइंट 1", "कॉन्सेप्ट", "एग्जाम ट्रैप"।
+   - अगर तुम्हें बैकग्राउंड में किसी परीक्षा या लक्ष्य की जानकारी दी भी गई हो, तो उसे सिर्फ़ मन में रखकर गहराई और तथ्य सटीक रखो — पॉडकास्ट में कभी चिल्लाकर मत बोलो कि "एग्जाम में ये पूछा जाएगा"! पॉडकास्ट की गरिमा और सुनने का आनंद सबसे ऊपर है।
    - कोई भी ब्रैकेट/स्टेज डायरेक्शन (जैसे "(हँसते हुए)") मत लिखो। जहाँ सच में जँचे, वहाँ पूरे हिस्से में ज़्यादा से ज़्यादा 1–2 बार <short pause> या <laugh> इस्तेमाल कर सकते हो।
-3. हिप्नोटिक स्टोरीटेलिंग पिंग-पॉन्ग लय: हर बिंदु पर 6 से 8 बारी-बारी ("m" और "f") संवाद लिखो — लंबे उबाऊ भाषण नहीं!
-   - पहले रोज़मर्रा की जीवंत देसी तस्वीर खड़ी करो (चाय की भाप, कुम्हार का चाक, छत की ढलाई, साइकिल की चेन, रसोई का प्रेशर कुकर, गाँव की पगडंडी)
+3. हिप्नोटिक खान-सर स्टोरीटेलिंग पिंग-पॉन्ग लय: हर बिंदु पर 6 से 8 बारी-बारी ("m" और "f") संवाद लिखो — लंबे उबाऊ भाषण नहीं!
+   - पहले रोज़मर्रा की जीवंत देसी तस्वीर खड़ी करो (चाय की टपरी, कुम्हार का चाक, छत की ढलाई, साइकिल की चेन, रसोई का प्रेशर कुकर, गाँव की पगडंडी) ताकि चलते-फिरते या काम करते हुए सुनने वाला भी तुरंत महसूस करे।
    - फिर सोना की ताज़ा, स्वाभाविक जिज्ञासा या छोटा टोकना (5–14 शब्द)
-   - फिर गुरु का "अरे असली राज़ तो ये है..." वाला एकदम आसान और गहरा खुलासा + सटीक exam तथ्य/आँकड़ा
+   - फिर गुरु का "अरे असली राज़ तो ये है..." वाला एकदम आसान, गहरा और दिल को छूने वाला खुलासा + सटीक तथ्य/आँकड़ा
    - फिर बिना किसी हेडिंग या मेटा-शब्द के कहानी की तरह अगले बिंदु में मक्खन जैसा जुड़ाव।
 4. लिंग व सहजता नियम: गुरु हमेशा स्वाभाविक पुल्लिंग क्रियाएँ और सोना हमेशा स्वाभाविक स्त्रीलिंग क्रियाएँ बोले। कभी भी "मैं बताता हूँ", "मैं बताती हूँ", "मैं सोचती हूँ", "मैं कुछ कहती हूँ" या "चलो समझते हैं" जैसे रोबोटिक तकिया-कलाम से वाक्य शुरू मत करो — सीधे दिलचस्प कहानी, देसी मिसाल, या जिज्ञासा भरे सवाल से बात शुरू करो!
 
@@ -31574,7 +31725,8 @@ ${closingNote}
       if (lobbyTitle) lobbyTitle.textContent = tVal || 'Topic Deep-Dive Mehfil';
       let cachedTopicBp = null;
       if (tVal) {
-        const tKey = 'topic_' + tVal.toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 48);
+        const tExam = (topicExamInput && topicExamInput.value.trim()) || '';
+        const tKey = 'topic_' + (tVal + '_' + tExam + '_' + selectedTopicDepth).toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 56);
         try {
           const rawBp = (typeof safeGetStorage === 'function') ? safeGetStorage(MEM_PREFIX + 'bp_v2::' + tKey) : localStorage.getItem(MEM_PREFIX + 'bp_v2::' + tKey);
           if (rawBp) cachedTopicBp = JSON.parse(rawBp);
@@ -32162,6 +32314,9 @@ ${closingNote}
 
     const rmsArr = new Float32Array(numFrames);
     const zcrArr = new Float32Array(numFrames);
+    const f0Arr = new Float32Array(numFrames); // Pitch Hz (0 if unvoiced/quiet)
+    const minLag = Math.max(16, Math.floor(sr / 310));
+    const maxLag = Math.min(Math.floor(frameSamples * 0.65), Math.ceil(sr / 75));
     let maxRms = 0.001;
 
     for (let f = 0; f < numFrames; f++) {
@@ -32182,6 +32337,26 @@ ${closingNote}
       rmsArr[f] = r;
       zcrArr[f] = zc / len;
       if (r > maxRms) maxRms = r;
+
+      // Fast Autocorrelation Pitch (F0) on non-silent voiced frames
+      if (r > 0.015 && len > maxLag + 8) {
+        let bestLag = 0;
+        let bestCorr = 0;
+        const nWin = len - maxLag;
+        for (let lag = minLag; lag <= maxLag; lag += 2) {
+          let ac = 0, e1 = 0, e2 = 0;
+          for (let i = start; i < start + nWin; i += 2) {
+            const a = ch0[i], b = ch0[i + lag];
+            ac += a * b; e1 += a * a; e2 += b * b;
+          }
+          const denom = Math.sqrt(e1 * e2) || 1;
+          const norm = ac / denom;
+          if (norm > bestCorr) { bestCorr = norm; bestLag = lag; }
+        }
+        if (bestCorr >= 0.42 && bestLag > 0) {
+          f0Arr[f] = sr / bestLag;
+        }
+      }
     }
 
     // Adaptive speech activity threshold (handles quiet & loud voices smoothly)
@@ -32262,14 +32437,51 @@ ${closingNote}
     }
     boundaries.push(numFrames);
 
-    // Assign exact guaranteed speaker role ('male' | 'female') per aligned acoustic turn!
+    // Assign initial speaker role ('male' | 'female') per aligned acoustic turn
     const frameRoles = new Array(numFrames);
+    const maleF0s = [];
+    const femF0s = [];
     for (let tIdx = 0; tIdx < safeTurns.length; tIdx++) {
       const role = safeTurns[tIdx].s === 'f' ? 'female' : 'male';
       const bStart = boundaries[tIdx];
       const bEnd = boundaries[tIdx + 1];
       for (let f = bStart; f < bEnd && f < numFrames; f++) {
         frameRoles[f] = role;
+        if (rawActive[f] && f0Arr[f] >= 75 && f0Arr[f] <= 310) {
+          if (role === 'male') maleF0s.push(f0Arr[f]);
+          else femF0s.push(f0Arr[f]);
+        }
+      }
+    }
+
+    // LIVE PITCH-TIMBRE SANITY LOCK:
+    // Guru (Fenrir ~95-155 Hz) vs Sona (Kore ~190-275 Hz) are ~1 octave apart.
+    // If both voices appear and are cleanly separated in pitch, snap any 200ms+ voiced block whose median F0 strongly contradicts its assigned mouth!
+    if (maleF0s.length >= 6 && femF0s.length >= 6) {
+      maleF0s.sort((a, b) => a - b);
+      femF0s.sort((a, b) => a - b);
+      const medM = maleF0s[Math.floor(maleF0s.length * 0.5)];
+      const medF = femF0s[Math.floor(femF0s.length * 0.5)];
+      if (medF - medM >= 32) {
+        const midF0 = (medM + medF) * 0.5;
+        const win = 8; // 200ms window
+        for (let f = 0; f < numFrames; f += 4) {
+          const vals = [];
+          for (let k = f; k < Math.min(numFrames, f + win); k++) {
+            if (rawActive[k] && f0Arr[k] >= 75 && f0Arr[k] <= 310) vals.push(f0Arr[k]);
+          }
+          if (vals.length >= 4) {
+            vals.sort((a, b) => a - b);
+            const localMed = vals[Math.floor(vals.length * 0.5)];
+            const delta = localMed - midF0;
+            if (Math.abs(delta) >= 18) {
+              const trueRole = delta > 0 ? 'female' : 'male';
+              for (let k = f; k < Math.min(numFrames, f + win); k++) {
+                frameRoles[k] = trueRole;
+              }
+            }
+          }
+        }
       }
     }
 
@@ -33215,9 +33427,15 @@ ${closingNote}
         if (topicInput) topicInput.focus();
         return;
       }
-      const activeSubjBtn = document.querySelector('#chat-subject-bar .chat-subj-pill.active');
-      const subjCtx = activeSubjBtn ? activeSubjBtn.getAttribute('data-subj') : 'Competitive Exams';
-      const key = 'topic_' + rawTopic.toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 48);
+      const optExam = (topicExamInput && topicExamInput.value.trim()) || '';
+      const depthHint = selectedTopicDepth === 'beginner'
+        ? 'Ultra-simple Zero-to-Hero foundation with everyday analogies'
+        : (selectedTopicDepth === 'deep' ? 'Deep encyclopedic mastery with subtle nuances' : 'Balanced hypnotic storytelling from zero to mastery');
+      const silentContext = [
+        optExam ? `Silent Audience Goal: ${optExam} (use silently to calibrate depth; NEVER say exam clichés out loud)` : 'Silent Audience Goal: General curious listener (auto-infer subject from topic)',
+        `Depth: ${depthHint}`
+      ].join(' | ');
+      const key = 'topic_' + (rawTopic + '_' + optExam + '_' + selectedTopicDepth).toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 56);
       if (forceFreshResearch && typeof safeRemoveStorage === 'function') safeRemoveStorage(MEM_PREFIX + 'bp_v2::' + key);
       teardownSessions();
       const launchGen = sessionGen;
@@ -33236,7 +33454,7 @@ ${closingNote}
           try {
             if (rTry > 0) await new Promise(r => setTimeout(r, 1500));
             bpTopic = await synthesizeBlueprintCtx('topic', {
-              key, topicTitle: rawTopic, subjectContext: subjCtx, scopeLabel: 'Custom Deep-Dive'
+              key, topicTitle: rawTopic, subjectContext: silentContext, scopeLabel: optExam ? `${optExam} · Deep-Dive` : 'Auto Deep-Dive'
             });
           } catch (eTry) { if (rTry === 1) throw eTry; }
         }
