@@ -28834,29 +28834,7 @@ body.theme-night .pm-chat-pod-btn {
 }
 .pm-topic-opt-input:focus { border-color: rgba(251, 191, 36, 0.55); }
 .pm-topic-opt-input::placeholder { color: rgba(148, 163, 184, 0.68); }
-.pm-depth-pills {
-  display: flex;
-  gap: 6px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-.pm-depth-pill {
-  appearance: none;
-  border: 1px solid rgba(148, 163, 184, 0.24);
-  background: rgba(15, 23, 42, 0.65);
-  color: #CBD5E1;
-  font-size: 0.70rem;
-  font-weight: 700;
-  padding: 5px 11px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-.pm-depth-pill.active {
-  background: rgba(251, 191, 36, 0.16);
-  border-color: rgba(251, 191, 36, 0.55);
-  color: #FDE68A;
-}
+
 .pm-topic-box.hidden { display: none !important; }
 .pm-topic-input {
   width: 100%;
@@ -29714,11 +29692,6 @@ body.theme-night .pm-chat-pod-btn {
           <div class="pm-topic-opt-row">
             <input type="text" class="pm-topic-opt-input" id="pm-topic-exam-input" placeholder="Exam / Goal (Optional — e.g., SSC CHSL, UPSC, Casual)" />
           </div>
-          <div class="pm-depth-pills" id="pm-topic-depth-pills">
-            <button type="button" class="pm-depth-pill active" data-pm-depth="auto">Auto Mode</button>
-            <button type="button" class="pm-depth-pill" data-pm-depth="beginner">Zero-to-Hero</button>
-            <button type="button" class="pm-depth-pill" data-pm-depth="deep">Deep Mastery</button>
-          </div>
         </div>
         <div class="pm-resume-banner hidden" id="pm-resume-banner"></div>
         <div class="pm-lobby-actions">
@@ -30128,16 +30101,6 @@ body.theme-night .pm-chat-pod-btn {
   const topicBox = document.getElementById('pm-topic-box');
   const topicInput = document.getElementById('pm-topic-input');
   const topicExamInput = document.getElementById('pm-topic-exam-input');
-  const topicDepthPills = document.getElementById('pm-topic-depth-pills');
-  let selectedTopicDepth = 'auto';
-  if (topicDepthPills) {
-    topicDepthPills.querySelectorAll('.pm-depth-pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        selectedTopicDepth = btn.getAttribute('data-pm-depth') || 'auto';
-        topicDepthPills.querySelectorAll('.pm-depth-pill').forEach(b => b.classList.toggle('active', b === btn));
-      });
-    });
-  }
   const scopeBarEl = document.getElementById('pm-scope-bar');
   const docPopoverEl = document.getElementById('pm-doc-popover');
   let activeCtx = null;
@@ -30820,6 +30783,15 @@ Return STRICT JSON only.`;
     document.body.style.overflow = '';
     if (miniPillEl) {
       miniPillEl.classList.add('open');
+      // Ensure orb stays safely inside viewport if previously dragged near an edge
+      if (miniPillEl.style.left) {
+        const curL = parseFloat(miniPillEl.style.left) || 16;
+        const curT = parseFloat(miniPillEl.style.top) || 84;
+        const maxX = Math.max(8, window.innerWidth - 66);
+        const maxY = Math.max(8, window.innerHeight - 66);
+        miniPillEl.style.left = Math.max(8, Math.min(maxX, curL)) + 'px';
+        miniPillEl.style.top = Math.max(8, Math.min(maxY, curT)) + 'px';
+      }
       if (miniTextEl) {
         const lbl = (liveText && liveText.textContent) ? liveText.textContent : 'LIVE';
         miniTextEl.textContent = lbl.slice(0, 7);
@@ -30875,10 +30847,13 @@ Return STRICT JSON only.`;
       restorePodcastMehfil();
     });
   }
-  if (miniStopBtn) miniStopBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    closePodcastMehfil();
-  });
+  if (miniStopBtn) {
+    miniStopBtn.addEventListener('pointerdown', (e) => { e.stopPropagation(); });
+    miniStopBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closePodcastMehfil();
+    });
+  }
 
   function arrayBufferToBase64(buffer) {
     const bytes = new Uint8Array(buffer);
@@ -31726,7 +31701,7 @@ ${closingNote}
       let cachedTopicBp = null;
       if (tVal) {
         const tExam = (topicExamInput && topicExamInput.value.trim()) || '';
-        const tKey = 'topic_' + (tVal + '_' + tExam + '_' + selectedTopicDepth).toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 56);
+        const tKey = 'topic_' + (tVal + (tExam ? '_' + tExam : '')).toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 56);
         try {
           const rawBp = (typeof safeGetStorage === 'function') ? safeGetStorage(MEM_PREFIX + 'bp_v2::' + tKey) : localStorage.getItem(MEM_PREFIX + 'bp_v2::' + tKey);
           if (rawBp) cachedTopicBp = JSON.parse(rawBp);
@@ -33428,14 +33403,11 @@ ${closingNote}
         return;
       }
       const optExam = (topicExamInput && topicExamInput.value.trim()) || '';
-      const depthHint = selectedTopicDepth === 'beginner'
-        ? 'Ultra-simple Zero-to-Hero foundation with everyday analogies'
-        : (selectedTopicDepth === 'deep' ? 'Deep encyclopedic mastery with subtle nuances' : 'Balanced hypnotic storytelling from zero to mastery');
       const silentContext = [
         optExam ? `Silent Audience Goal: ${optExam} (use silently to calibrate depth; NEVER say exam clichés out loud)` : 'Silent Audience Goal: General curious listener (auto-infer subject from topic)',
-        `Depth: ${depthHint}`
+        'Depth: Complete Zero-to-Hero foundation all the way to Deep Mastery with everyday Indian analogies'
       ].join(' | ');
-      const key = 'topic_' + (rawTopic + '_' + optExam + '_' + selectedTopicDepth).toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 56);
+      const key = 'topic_' + (rawTopic + (optExam ? '_' + optExam : '')).toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 56);
       if (forceFreshResearch && typeof safeRemoveStorage === 'function') safeRemoveStorage(MEM_PREFIX + 'bp_v2::' + key);
       teardownSessions();
       const launchGen = sessionGen;
