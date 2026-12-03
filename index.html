@@ -31068,7 +31068,7 @@ body.theme-night .pm-chat-pod-btn {
               bgKeepAliveIntentionalPause = false;
               return;
             }
-            if (activeSegTrack && !isManuallyPaused && !isPausedForDoubt && !episodeCompleted) {
+            if (activeSegTrack && !isManuallyPaused && !isPausedForDoubt && !isListening && !episodeCompleted) {
               pausePlaybackForCallOrUser('Auto-Paused (Call / Other Audio)');
             }
           });
@@ -34537,24 +34537,60 @@ ${closingNote}
 
     replyTurns = scrubRepeatedTakiyaKalam(replyTurns);
 
-    // 3. Synthesize doubt answer with fast-lite TTS first + EXACT SAME Guru & Sona voices + FULL 60fps Lip-Sync!
+    // 3. Bulletproof Doubt Reply TTS (3-attempt key-rotating retry so doubts NEVER get silently skipped!)
     updateCyberEyes('idle', 'center', 'Guru & Sona replying');
     showDoubtTypingBubble('Guru & Sona are replying');
-    try {
-      const doubtBuf = await synthesizeMultiSpeakerTts(replyTurns, apiKey, myGen, true);
+    let doubtBuf = null;
+    for (let dTry = 0; dTry < 3; dTry++) {
       if (myGen !== sessionGen || myPlayGen !== playbackGen) { hideDoubtTypingBubble(); return; }
-      hideDoubtTypingBubble();
-      appendGuruSonaVoiceNoteBubble(doubtBuf);
+      try {
+        if (dTry > 0) {
+          const nowTs = Date.now();
+          ttsCooldownUntil.forEach((exp, bkt) => { if (exp <= nowTs) ttsCooldownUntil.delete(bkt); });
+          showDoubtTypingBubble('Guru & Sona are replying');
+          await new Promise(r => setTimeout(r, dTry === 1 ? 1600 : 3200));
+          if (myGen !== sessionGen || myPlayGen !== playbackGen) { hideDoubtTypingBubble(); return; }
+        }
+        doubtBuf = await synthesizeMultiSpeakerTts(replyTurns, apiKey, myGen, dTry === 0);
+        if (doubtBuf) break;
+      } catch (err) {
+        if (myGen !== sessionGen || myPlayGen !== playbackGen) { hideDoubtTypingBubble(); return; }
+        if (err && err.isDailyQuota && dTry >= 1) break;
+      }
+    }
+
+    if (myGen !== sessionGen || myPlayGen !== playbackGen) { hideDoubtTypingBubble(); return; }
+    hideDoubtTypingBubble();
+
+    if (doubtBuf) {
+      try { appendGuruSonaVoiceNoteBubble(doubtBuf); } catch (_) {}
       playDecodedBufferWithCues(doubtBuf, replyTurns, myGen, myPlayGen, () => {
         if (myGen !== sessionGen || myPlayGen !== playbackGen) return;
         isPausedForDoubt = false;
         setSpeakingVisual(null);
+        startLiveJourneyClock();
         resumeFromInterruptBookmark(myGen);
       }, true, 0);
-    } catch (_) {
-      hideDoubtTypingBubble();
+    } else {
+      // Even if all TTS keys are momentarily rate-limited, show Guru & Sona's Hindi answer bubble so the user is NEVER ignored!
+      try {
+        if (userRibbonEl && replyTurns && replyTurns.length) {
+          const card = document.createElement('div');
+          card.className = 'pm-voice-note';
+          card.style.flexDirection = 'column';
+          card.style.alignItems = 'flex-start';
+          card.style.gap = '4px';
+          card.style.fontSize = '11.5px';
+          card.style.lineHeight = '1.42';
+          card.innerHTML = replyTurns.map(x => `<div><b style="color:${x.s === 'f' ? '#E9D5FF' : '#FDE68A'};">${x.s === 'f' ? 'Sona' : 'Guru'}:</b> ${escapeHtmlPM(stripV38VocalTags(x.t))}</div>`).join('');
+          userRibbonEl.appendChild(card);
+          userRibbonEl.classList.remove('hidden');
+          userRibbonEl.scrollTop = userRibbonEl.scrollHeight;
+        }
+      } catch (_) {}
       if (myGen !== sessionGen) return;
       isPausedForDoubt = false;
+      startLiveJourneyClock();
       resumeFromInterruptBookmark(myGen);
     }
   }
