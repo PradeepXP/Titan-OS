@@ -29878,6 +29878,60 @@ body.theme-night .pm-chat-pod-btn {
   transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.pm-status-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 4px;
+  max-width: 100%;
+}
+.pm-status-pills-row .pm-live-journey {
+  margin-top: 0;
+}
+.pm-bgm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2.5px 7px 2.5px 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.58);
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  color: #DBEAFE;
+  font-size: 0.63rem;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1;
+  transition: background 0.18s ease, border-color 0.18s ease, opacity 0.18s ease, transform 0.12s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.pm-bgm-pill:hover {
+  background: rgba(30, 41, 59, 0.78);
+  border-color: rgba(147, 197, 253, 0.48);
+}
+.pm-bgm-pill:active {
+  transform: scale(0.95);
+}
+.pm-bgm-pill.is-off {
+  border-color: rgba(255, 255, 255, 0.10);
+  color: rgba(148, 163, 184, 0.78);
+  opacity: 0.82;
+}
+.pm-bgm-lvl {
+  padding: 1px 4px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.22);
+  color: #93C5FD;
+  font-size: 0.57rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.pm-bgm-pill.is-off .pm-bgm-lvl {
+  background: rgba(148, 163, 184, 0.14);
+  color: #94A3B8;
+}
+
 /* WhatsApp-Style Live "Guru & Sona are replying..." Animated Bubble */
 .pm-typing-bubble {
   align-self: flex-start;
@@ -30557,10 +30611,17 @@ body.theme-night .pm-chat-pod-btn {
               <div class="pm-visor-status" id="pm-visor-status">Live Audio Studio</div>
             </div>
             <div class="pm-cozy-sub-hosts">Guru &amp; Sona</div>
-            <div class="pm-live-journey" id="pm-live-journey" aria-label="Podcast elapsed time">
-              <span class="pm-journey-dot" aria-hidden="true"></span>
-              <span class="pm-live-timer" id="pm-live-timer">00:00</span>
-              <span class="pm-journey-rail" aria-hidden="true"><span class="pm-journey-fill" id="pm-live-journey-fill"></span></span>
+            <div class="pm-status-pills-row">
+              <div class="pm-live-journey" id="pm-live-journey" aria-label="Podcast elapsed time">
+                <span class="pm-journey-dot" aria-hidden="true"></span>
+                <span class="pm-live-timer" id="pm-live-timer">00:00</span>
+                <span class="pm-journey-rail" aria-hidden="true"><span class="pm-journey-fill" id="pm-live-journey-fill"></span></span>
+              </div>
+              <button type="button" class="pm-bgm-pill" id="pm-bgm-pill" title="Toggle Rain Ambience & Cycle Volume (Soft / Cozy / Deep / Off)" aria-label="Background Ambience Control">
+                <span id="pm-bgm-icon" aria-hidden="true">🌧️</span>
+                <span id="pm-bgm-text">BGM</span>
+                <span class="pm-bgm-lvl" id="pm-bgm-lvl">Soft</span>
+              </button>
             </div>
           </div>
 
@@ -30836,6 +30897,7 @@ body.theme-night .pm-chat-pod-btn {
     setSpeakingVisual(null);
     updatePauseButtonUi(true);
     pauseLiveJourneyClock();
+    stopStudioBgm(false);
     stopBgKeepAlive(true);
     if (liveText) liveText.textContent = 'PAUSED';
     updateCyberEyes('idle', 'center', reasonText || 'Paused · Tap Resume');
@@ -30853,6 +30915,7 @@ body.theme-night .pm-chat-pod-btn {
     if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
     if (liveText) liveText.textContent = 'LIVE';
     startBgKeepAlive();
+    startStudioBgmIfEnabled();
     startLiveJourneyClock();
     updateCyberEyes('idle', 'center', 'Live Audio Studio');
     resumeFromInterruptBookmark(sessionGen);
@@ -31214,9 +31277,201 @@ body.theme-night .pm-chat-pod-btn {
     if (visorStatus && label) visorStatus.textContent = label;
   }
 
+  // =========================================================================
+  // OPTIONAL STUDIO RAIN & BROWNIAN AMBIENCE (VOICE-FIRST AUTO-DUCKING)
+  // Built-in 0KB seamless Brownian Rain + auto-loads ./bgm-rain.mp3 if uploaded
+  // =========================================================================
+  const BGM_LEVELS = ['soft', 'cozy', 'deep', 'off'];
+  const BGM_GAIN_TABLE = {
+    soft: { talk: 0.085, gap: 0.15, label: 'Soft' },
+    cozy: { talk: 0.145, gap: 0.24, label: 'Cozy' },
+    deep: { talk: 0.21,  gap: 0.32, label: 'Deep' },
+    off:  { talk: 0,     gap: 0,    label: 'Off'  }
+  };
+  let bgmMode = 'soft';
+  try {
+    const savedBgm = (typeof safeGetStorage === 'function') ? safeGetStorage(MEM_PREFIX + 'bgm_mode') : null;
+    if (savedBgm && BGM_GAIN_TABLE[savedBgm]) bgmMode = savedBgm;
+  } catch (_) {}
+
+  let bgmGainNode = null;
+  let bgmSourceNode = null;
+  let bgmBuffer = null;
+  let bgmCustomAttempted = false;
+  let bgmIsSpeakingNow = false;
+  let bgmStarting = false;
+
+  function updateBgmPillUi() {
+    const pill = document.getElementById('pm-bgm-pill');
+    const icon = document.getElementById('pm-bgm-icon');
+    const lvl = document.getElementById('pm-bgm-lvl');
+    if (!pill) return;
+    const isOff = (bgmMode === 'off');
+    pill.classList.toggle('is-off', isOff);
+    if (icon) icon.textContent = isOff ? '🔇' : '🌧️';
+    if (lvl) lvl.textContent = (BGM_GAIN_TABLE[bgmMode] || BGM_GAIN_TABLE.soft).label;
+  }
+
+  function applyBgmDucking(isSpeaking) {
+    bgmIsSpeakingNow = !!isSpeaking;
+    if (!bgmGainNode || !playCtx) return;
+    const cfg = BGM_GAIN_TABLE[bgmMode] || BGM_GAIN_TABLE.soft;
+    const target = (bgmMode === 'off' || isManuallyPaused || episodeCompleted || isListening) ? 0 : (bgmIsSpeakingNow ? cfg.talk : cfg.gap);
+    try {
+      bgmGainNode.gain.setTargetAtTime(target, playCtx.currentTime, 0.32);
+    } catch (_) {}
+  }
+
+  function buildProceduralBrownianRainBuffer(ctx) {
+    const sr = ctx.sampleRate || 24000;
+    const sec = 12;
+    const len = sr * sec;
+    const buf = ctx.createBuffer(2, len, sr);
+    for (let ch = 0; ch < 2; ch++) {
+      const data = buf.getChannelData(ch);
+      let lastOut = 0;
+      let dropletEnv = 0;
+      let nextDrop = Math.floor(sr * (0.04 + Math.random() * 0.14));
+      for (let i = 0; i < len; i++) {
+        const white = Math.random() * 2 - 1;
+        lastOut = (lastOut + (0.022 * white)) / 1.022;
+        let sample = lastOut * 2.6;
+        if (i >= nextDrop) {
+          dropletEnv = 0.045 + Math.random() * 0.06;
+          nextDrop = i + Math.floor(sr * (0.03 + Math.random() * 0.16));
+        }
+        dropletEnv *= 0.996;
+        sample += (Math.random() * 2 - 1) * dropletEnv;
+        const t = i / sr;
+        sample += (Math.sin(2 * Math.PI * 65.41 * t) * 0.012) + (Math.sin(2 * Math.PI * 98.0 * t) * 0.008);
+        data[i] = Math.max(-0.45, Math.min(0.45, sample));
+      }
+      const fade = Math.floor(sr * 0.6);
+      for (let i = 0; i < fade; i++) {
+        const g = i / fade;
+        const tailIdx = len - fade + i;
+        const mixed = data[i] * g + data[tailIdx] * (1 - g);
+        data[i] = mixed;
+        data[tailIdx] = mixed;
+      }
+    }
+    return buf;
+  }
+
+  async function ensureBgmBuffer(ctx) {
+    if (bgmBuffer) return bgmBuffer;
+    if (!bgmCustomAttempted) {
+      bgmCustomAttempted = true;
+      try {
+        const resp = await fetch('./bgm-rain.mp3', { cache: 'force-cache' });
+        if (resp && resp.ok) {
+          const arr = await resp.arrayBuffer();
+          const decoded = await ctx.decodeAudioData(arr);
+          if (decoded && decoded.duration > 1.5) {
+            try {
+              const fadeSamples = Math.min(Math.floor(decoded.sampleRate * 0.4), Math.floor(decoded.length * 0.15));
+              for (let ch = 0; ch < decoded.numberOfChannels; ch++) {
+                const d = decoded.getChannelData(ch);
+                for (let i = 0; i < fadeSamples; i++) {
+                  const g = i / fadeSamples;
+                  const tailIdx = decoded.length - fadeSamples + i;
+                  const mixed = d[i] * g + d[tailIdx] * (1 - g);
+                  d[i] = mixed;
+                  d[tailIdx] = mixed;
+                }
+              }
+            } catch (_) {}
+            bgmBuffer = decoded;
+            return bgmBuffer;
+          }
+        }
+      } catch (_) {}
+    }
+    bgmBuffer = buildProceduralBrownianRainBuffer(ctx);
+    return bgmBuffer;
+  }
+
+  async function startStudioBgmIfEnabled() {
+    updateBgmPillUi();
+    if (bgmMode === 'off' || isManuallyPaused || episodeCompleted) return;
+    if (bgmSourceNode) {
+      applyBgmDucking(bgmIsSpeakingNow);
+      return;
+    }
+    if (bgmStarting) return;
+    bgmStarting = true;
+    const myBgmGen = sessionGen;
+    try {
+      const ctx = ensurePlayCtx();
+      if (!ctx) return;
+      const buf = await ensureBgmBuffer(ctx);
+      if (!buf || myBgmGen !== sessionGen || bgmMode === 'off' || isManuallyPaused || episodeCompleted || bgmSourceNode) return;
+      const lpf = ctx.createBiquadFilter();
+      lpf.type = 'lowpass';
+      lpf.frequency.value = 1150;
+      const voiceNotch = ctx.createBiquadFilter();
+      voiceNotch.type = 'peaking';
+      voiceNotch.frequency.value = 1450;
+      voiceNotch.Q.value = 0.9;
+      voiceNotch.gain.value = -6.0;
+      bgmGainNode = ctx.createGain();
+      bgmGainNode.gain.value = 0;
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.loop = true;
+      src.connect(lpf);
+      lpf.connect(voiceNotch);
+      voiceNotch.connect(bgmGainNode);
+      bgmGainNode.connect(ctx.destination);
+      src.start(0);
+      bgmSourceNode = src;
+      applyBgmDucking(bgmIsSpeakingNow);
+    } catch (_) {
+    } finally {
+      bgmStarting = false;
+    }
+  }
+
+  function stopStudioBgm(immediate) {
+    if (bgmGainNode && playCtx) {
+      try {
+        if (immediate) bgmGainNode.gain.setValueAtTime(0, playCtx.currentTime);
+        else bgmGainNode.gain.setTargetAtTime(0, playCtx.currentTime, 0.18);
+      } catch (_) {}
+    }
+    if (immediate && bgmSourceNode) {
+      try { bgmSourceNode.stop(); } catch (_) {}
+      try { bgmSourceNode.disconnect(); } catch (_) {}
+      bgmSourceNode = null;
+      bgmGainNode = null;
+    }
+  }
+
+  const bgmPillEl = document.getElementById('pm-bgm-pill');
+  if (bgmPillEl) {
+    updateBgmPillUi();
+    bgmPillEl.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const idx = BGM_LEVELS.indexOf(bgmMode);
+      bgmMode = BGM_LEVELS[(idx + 1) % BGM_LEVELS.length];
+      try { if (typeof safeSetStorage === 'function') safeSetStorage(MEM_PREFIX + 'bgm_mode', bgmMode); } catch (_) {}
+      updateBgmPillUi();
+      if (bgmMode === 'off') {
+        stopStudioBgm(false);
+      } else {
+        startStudioBgmIfEnabled();
+      }
+      if (typeof showToast === 'function') {
+        const lbl = BGM_GAIN_TABLE[bgmMode].label;
+        showToast(bgmMode === 'off' ? 'Studio Ambience Off' : `Rain Ambience: ${lbl} (Voice-Clarity Auto-Duck)`);
+      }
+    });
+  }
+
   function setSpeakingVisual(speaker) {
     const cozyEl = document.getElementById('pm-cozy-studio');
     if (cozyEl) cozyEl.classList.toggle('is-live-audio', !!speaker);
+    applyBgmDucking(!!speaker);
     if (isListening) {
       updateCyberEyes('listening', 'center', 'Listening...');
       return;
@@ -32364,6 +32619,7 @@ ${remainingBlock}
     else { stopLoaderAnimations(); pmLoaderStartedAt = 0; }
     if (mode === 'error' || mode === 'ready') {
       if (typeof pauseLiveJourneyClock === 'function') pauseLiveJourneyClock();
+      if (typeof stopStudioBgm === 'function') stopStudioBgm(mode === 'ready');
       if (typeof stopBgKeepAlive === 'function') stopBgKeepAlive(mode === 'error');
     }
     if (stateReady) stateReady.classList.toggle('hidden', mode !== 'ready');
@@ -33731,6 +33987,7 @@ ${closingNote}
   function markEpisodeCompleteAndRevealNotes() {
     episodeCompleted = true;
     pauseLiveJourneyClock();
+    stopStudioBgm(false);
     stopBgKeepAlive(false);
     stopLipSyncRaf();
     setSpeakingVisual(null);
@@ -33834,6 +34091,7 @@ ${closingNote}
     }
     if (liveText) liveText.textContent = 'LIVE';
     startBgKeepAlive();
+    startStudioBgmIfEnabled();
     startLiveJourneyClock();
     if (miniTextEl && isMinimized) {
       miniTextEl.textContent = `🎙️ ${(activeCtx && activeCtx.chapterTitle) ? activeCtx.chapterTitle.slice(0, 22) : 'Podcast Mehfil'} · LIVE`;
@@ -34285,6 +34543,7 @@ ${closingNote}
     stopLoaderAnimations();
     hideDoubtTypingBubble();
     resetLiveJourneyClock();
+    stopStudioBgm(true);
     stopBgKeepAlive(false);
     stopMic(false);
     stopAllAudioPlayback();
