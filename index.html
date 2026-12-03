@@ -29482,6 +29482,165 @@ body.theme-night .pm-chat-pod-btn {
   justify-content: center;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
 }
+
+/* === ULTRA-EXTREME ANIMATED COZY RAINY-WINDOW PODCAST CINEMA === */
+.pm-cozy-studio {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #070C1A 0%, #101830 58%, #19132B 100%);
+  border: 1px solid rgba(251, 191, 36, 0.30);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), 0 0 28px rgba(139, 92, 246, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.pm-cozy-scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10.2;
+  min-height: 200px;
+  max-height: 265px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 34%, rgba(56, 189, 248, 0.15), rgba(7, 12, 26, 0.98));
+}
+#pm-rain-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+.pm-cozy-svg {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+@keyframes pmSteamRise {
+  0% { transform: translateY(2px) scaleX(0.9); opacity: 0; }
+  22% { opacity: 0.72; }
+  75% { opacity: 0.34; }
+  100% { transform: translateY(-18px) scaleX(1.35); opacity: 0; }
+}
+.pm-steam { animation: pmSteamRise 2.7s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
+.pm-steam.s2 { animation-delay: 0.95s; }
+.pm-steam.s3 { animation-delay: 1.85s; }
+@keyframes pmTwinkle {
+  0%, 100% { opacity: 0.45; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+.pm-fairy { animation: pmTwinkle 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.pm-fairy.f2 { animation-delay: 0.65s; }
+.pm-fairy.f3 { animation-delay: 1.3s; }
+.pm-fairy.f4 { animation-delay: 1.95s; }
+@keyframes pmLampBreathe {
+  0%, 100% { opacity: 0.78; transform: scale(0.97); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+.pm-lamp-halo { animation: pmLampBreathe 4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes pmPlantSway {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(2deg); }
+}
+.pm-plant { animation: pmPlantSway 5.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
+@keyframes pmHostSway {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  35% { transform: translateY(-2.2px) rotate(1.1deg); }
+  70% { transform: translateY(-1px) rotate(-0.5deg); }
+}
+@keyframes pmHostNod {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  40% { transform: translateY(-2px) rotate(-1.1deg); }
+  75% { transform: translateY(-0.8px) rotate(0.6deg); }
+}
+.pm-cozy-studio.is-live-audio .pm-host-sona-sil { animation: pmHostSway 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
+.pm-cozy-studio.is-live-audio .pm-host-guru-sil { animation: pmHostNod 2.9s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
+@keyframes pmGestureLeft {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  45% { transform: rotate(-9deg) translateY(-2px); }
+  75% { transform: rotate(3deg) translateY(0.5px); }
+}
+@keyframes pmGestureRight {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  50% { transform: rotate(8deg) translateY(-2.5px); }
+  80% { transform: rotate(-2deg) translateY(0.5px); }
+}
+.pm-cozy-studio.is-live-audio .pm-hand-sona { animation: pmGestureLeft 1.85s ease-in-out infinite; transform-box: fill-box; transform-origin: left bottom; }
+.pm-cozy-studio.is-live-audio .pm-hand-guru { animation: pmGestureRight 2.05s ease-in-out infinite; transform-box: fill-box; transform-origin: right bottom; }
+@keyframes pmHeadLed {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+.pm-cozy-studio.is-live-audio .pm-hp-led { animation: pmHeadLed 1.3s ease-in-out infinite; }
+.pm-cozy-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, rgba(10, 15, 30, 0.92), rgba(7, 11, 23, 0.98));
+  border-top: 1px solid rgba(251, 191, 36, 0.16);
+}
+.pm-cozy-eq {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 24px;
+  min-width: 56px;
+}
+.pm-cozy-eq-bar {
+  width: 3.5px;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #FDE68A, #C084FC);
+  transition: height 0.08s ease-out, opacity 0.15s ease;
+  opacity: 0.42;
+}
+.pm-cozy-studio.is-live-audio .pm-cozy-eq-bar { opacity: 0.98; }
+.pm-cozy-status-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+}
+.pm-cozy-studio .pm-visor-shell {
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  min-height: 0;
+}
+.pm-cozy-studio .pm-visor-status {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #F8FAFC;
+  letter-spacing: 0.01em;
+}
+.pm-cozy-sub-hosts {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: rgba(203, 213, 225, 0.72);
+}
+.pm-cozy-mic-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.pm-cozy-mic-wrap .pm-mic-btn {
+  width: 44px;
+  height: 44px;
+}
+.pm-cozy-mic-wrap .pm-mic-label {
+  font-size: 0.62rem;
+  white-space: nowrap;
+}
 </style>
 
 <!-- Doc Reader Podcast Mode Popover -->
@@ -29778,205 +29937,174 @@ body.theme-night .pm-chat-pod-btn {
       </div>
     </div>
 
-    <!-- State 3: Connected Live Studio -->
+    <!-- State 3: Connected Live Studio (Cozy Rainy-Window Cinema) -->
     <div class="pm-connected hidden" id="pm-state-connected">
-      <div class="pm-stage">
-        <!-- Left: Sona Avatar (Purple) -->
-        <div class="pm-host-col sona" id="pm-col-sona">
-          <div class="pm-avatar-wrap">
-            <div class="pm-avatar-ring"></div>
-            <svg width="80" height="80" viewBox="0 0 96 96" fill="none" aria-label="Sona Co-host">
-  <defs>
-    <radialGradient id="pmSonaBgS" cx="50%" cy="32%" r="68%">
-      <stop offset="0%" stop-color="#581C87"/>
-      <stop offset="65%" stop-color="#2E1065"/>
-      <stop offset="100%" stop-color="#140A29"/>
-    </radialGradient>
-    <linearGradient id="pmSonaSkinS" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#FDE4CF"/>
-      <stop offset="100%" stop-color="#F2B892"/>
-    </linearGradient>
-    <linearGradient id="pmSonaHairS" x1="20%" y1="0%" x2="80%" y2="100%">
-      <stop offset="0%" stop-color="#271636"/>
-      <stop offset="100%" stop-color="#11091C"/>
-    </linearGradient>
-    <linearGradient id="pmSonaHpS" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#E879F9"/>
-      <stop offset="100%" stop-color="#9333EA"/>
-    </linearGradient>
-    <clipPath id="pmSonaClipS"><circle cx="48" cy="48" r="43"/></clipPath>
-  </defs>
-  <circle cx="48" cy="48" r="44" fill="url(#pmSonaBgS)" stroke="#C084FC" stroke-width="2.2"/>
-  <g clip-path="url(#pmSonaClipS)">
-    <!-- Soft Studio Rim Glow -->
-    <circle cx="48" cy="44" r="28" fill="#A855F7" fill-opacity="0.18"/>
-    <!-- Shoulders / Cozy Studio Top -->
-    <path d="M18 96 C20 75 31 69 48 69 C65 69 76 75 78 96 Z" fill="#6B21A8"/>
-    <path d="M38 69 Q48 76 58 69 L55 77 Q48 81 41 77 Z" fill="#C084FC" fill-opacity="0.35"/>
-    <!-- Flowing Back Hair -->
-    <path d="M22 44 C20 23 32 16 48 16 C64 16 76 23 74 44 C76 62 73 74 68 82 L28 82 C23 74 20 62 22 44 Z" fill="url(#pmSonaHairS)"/>
-    <!-- Neck -->
-    <rect x="42" y="59" width="12" height="12" rx="5" fill="#E8A87C"/>
-    <!-- Headphone Band -->
-    <path d="M21 48 C21 26 33 17 48 17 C63 17 75 26 75 48" stroke="url(#pmSonaHpS)" stroke-width="4.2" stroke-linecap="round" fill="none"/>
-    <!-- Face -->
-    <ellipse cx="48" cy="45" rx="18.5" ry="20.5" fill="url(#pmSonaSkinS)"/>
-    <!-- Soft Warm Cheek Blush -->
-    <ellipse cx="36.5" cy="50" rx="3.8" ry="2.1" fill="#F472B6" fill-opacity="0.28"/>
-    <ellipse cx="59.5" cy="50" rx="3.8" ry="2.1" fill="#F472B6" fill-opacity="0.28"/>
-    <!-- Swept Front Hair Fringe -->
-    <path d="M28 42 C29 27 38 22 49 23 C60 23 67 29 68 41 C62 33 54 31 46 31 C38 31 33 35 28 42 Z" fill="url(#pmSonaHairS)"/>
-    <!-- Small Cute Bindi -->
-    <circle cx="48" cy="36.2" r="1.35" fill="#C026D3"/>
-    <!-- Expressive Eyes with Highlights -->
-    <g class="pm-eye">
-      <ellipse cx="40.5" cy="44" rx="2.9" ry="3.4" fill="#1E1B4B"/>
-      <circle cx="41.4" cy="42.8" r="1.05" fill="#FFFFFF"/>
-      <path d="M36.5 41.2 Q40.5 39 44.2 41.4" stroke="#1E1B4B" stroke-width="1.3" stroke-linecap="round" fill="none"/>
-    </g>
-    <g class="pm-eye">
-      <ellipse cx="55.5" cy="44" rx="2.9" ry="3.4" fill="#1E1B4B"/>
-      <circle cx="56.4" cy="42.8" r="1.05" fill="#FFFFFF"/>
-      <path d="M51.8 41.4 Q55.5 39 59.5 41.2" stroke="#1E1B4B" stroke-width="1.3" stroke-linecap="round" fill="none"/>
-    </g>
-    <!-- Subtle Nose & Warm Genuine Smile -->
-    <path d="M47.8 46.5 Q49 49.5 47.4 50.5" stroke="#C88B66" stroke-width="1.2" stroke-linecap="round" fill="none"/>
-    <path class="pm-smile-idle" d="M41.5 54.2 Q48 59.4 54.5 54.2" stroke="#9D174D" stroke-width="2.1" stroke-linecap="round" fill="none"/>
-              <ellipse class="pm-mouth-talk" cx="48" cy="55.8" rx="4.2" ry="2.4" fill="#9D174D" stroke="#F472B6" stroke-width="1"/>
-    <!-- Studio Headphone Earcups -->
-    <rect x="20" y="39" width="8.5" height="17" rx="4.2" fill="url(#pmSonaHpS)" stroke="#F5D0FE" stroke-width="1.1"/>
-    <rect x="67.5" y="39" width="8.5" height="17" rx="4.2" fill="url(#pmSonaHpS)" stroke="#F5D0FE" stroke-width="1.1"/>
-    <!-- Studio Boom Mic -->
-    <path d="M25 54 Q30 62 41 59.5" stroke="#E2E8F0" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-    <circle cx="42.2" cy="59.4" r="2.2" fill="#E879F9"/>
-  </g>
-</svg>
-          </div>
-          <div class="pm-host-name">Sona</div>
-          <svg width="34" height="12" viewBox="0 0 34 12" fill="#D8B4FE" aria-hidden="true">
-            <rect class="pm-mouth-bar" x="3" y="3" width="3" height="6" rx="1.5"/>
-            <rect class="pm-mouth-bar" x="9" y="2" width="3" height="8" rx="1.5"/>
-            <rect class="pm-mouth-bar" x="15" y="1" width="3" height="10" rx="1.5"/>
-            <rect class="pm-mouth-bar" x="21" y="2" width="3" height="8" rx="1.5"/>
-            <rect class="pm-mouth-bar" x="27" y="3" width="3" height="6" rx="1.5"/>
+      <div class="pm-cozy-studio" id="pm-cozy-studio">
+        <!-- Hidden legacy speaker markers kept for zero-breakage compatibility -->
+        <span id="pm-col-sona" class="hidden" aria-hidden="true"></span>
+        <span id="pm-col-guru" class="hidden" aria-hidden="true"></span>
+
+        <div class="pm-cozy-scene">
+          <canvas id="pm-rain-canvas" aria-hidden="true"></canvas>
+          <svg class="pm-cozy-svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-label="Guru and Sona Cozy Rainy-Window Podcast Studio">
+            <defs>
+              <linearGradient id="pmWallGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#11162B"/>
+                <stop offset="100%" stop-color="#080C18"/>
+              </linearGradient>
+              <linearGradient id="pmSkyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#071022" stop-opacity="0.72"/>
+                <stop offset="55%" stop-color="#112240" stop-opacity="0.58"/>
+                <stop offset="100%" stop-color="#1B2845" stop-opacity="0.65"/>
+              </linearGradient>
+              <radialGradient id="pmLampGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.55"/>
+                <stop offset="55%" stop-color="#F59E0B" stop-opacity="0.16"/>
+                <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="pmLampCone" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="pmTableGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#523A2E"/>
+                <stop offset="100%" stop-color="#271B15"/>
+              </linearGradient>
+              <linearGradient id="pmSonaJacket" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#9333EA"/>
+                <stop offset="100%" stop-color="#4C1D95"/>
+              </linearGradient>
+              <linearGradient id="pmGuruJacket" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#334155"/>
+                <stop offset="100%" stop-color="#1E293B"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Wall Frame Around Panoramic Window (Center window transparent so live Canvas rain shines through!) -->
+            <path d="M0 0 H480 V300 H0 Z M52 18 V196 H428 V18 Z" fill="url(#pmWallGrad)" fill-rule="evenodd"/>
+            <!-- Subtle Twilight Glass Tint -->
+            <rect x="52" y="18" width="376" height="178" rx="10" fill="url(#pmSkyGrad)" stroke="#334155" stroke-width="4.5"/>
+
+            <!-- Window Crossbars & Glass Reflections -->
+            <line x1="240" y1="18" x2="240" y2="196" stroke="#1E293B" stroke-width="4"/>
+            <line x1="52" y1="108" x2="428" y2="108" stroke="#1E293B" stroke-width="2.2" stroke-opacity="0.65"/>
+            <line x1="74" y1="30" x2="118" y2="74" stroke="#E0F2FE" stroke-width="1.2" stroke-opacity="0.14" stroke-linecap="round"/>
+            <line x1="262" y1="32" x2="310" y2="80" stroke="#E0F2FE" stroke-width="1.2" stroke-opacity="0.12" stroke-linecap="round"/>
+
+            <!-- Cozy Fairy Lights String Draped Along Top of Window -->
+            <path d="M52 24 Q145 46 240 24 Q335 46 428 24" stroke="#64748B" stroke-width="1" fill="none" stroke-opacity="0.7"/>
+            <circle class="pm-fairy" cx="88" cy="32" r="2.8" fill="#FDE68A"/>
+            <circle class="pm-fairy f2" cx="145" cy="36" r="3" fill="#FBBF24"/>
+            <circle class="pm-fairy f3" cx="202" cy="31" r="2.8" fill="#C084FC"/>
+            <circle class="pm-fairy f4" cx="278" cy="31" r="2.8" fill="#FDE68A"/>
+            <circle class="pm-fairy f2" cx="335" cy="36" r="3" fill="#FBBF24"/>
+            <circle class="pm-fairy f3" cx="392" cy="32" r="2.8" fill="#E879F9"/>
+
+            <!-- Window Wooden Sill + Swaying Potted Plant (Right Sill) -->
+            <rect x="44" y="194" width="392" height="10" rx="3" fill="#3B2A20"/>
+            <g class="pm-plant">
+              <path d="M402 194 L416 194 L413 178 L405 178 Z" fill="#9A3412"/>
+              <path d="M409 178 Q401 164 394 166 Q403 174 409 178 Z" fill="#22C55E"/>
+              <path d="M409 178 Q409 158 411 154 Q413 166 409 178 Z" fill="#16A34A"/>
+              <path d="M409 178 Q419 162 425 166 Q417 174 409 178 Z" fill="#4ADE80"/>
+            </g>
+
+            <!-- Warm Cozy Studio Desk Lamp + Volumetric Light Cone (Left) -->
+            <circle class="pm-lamp-halo" cx="46" cy="132" r="82" fill="url(#pmLampGlow)"/>
+            <polygon points="44,140 165,245 78,255 30,145" fill="url(#pmLampCone)"/>
+            <path d="M18 194 L22 146 L40 132" stroke="#475569" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M30 130 L52 122 L56 142 L34 146 Z" fill="#F59E0B" stroke="#FDE68A" stroke-width="1"/>
+
+            <!-- Left Lounge Sofa & Sona (3/4 Back-Side Conversation Angle) -->
+            <g class="pm-host-sona-sil">
+              <rect x="52" y="218" width="92" height="62" rx="14" fill="#2A1B4E" stroke="#7E22CE" stroke-width="1.5"/>
+              <path d="M84 228 C82 204 95 190 118 190 C138 190 148 205 144 238 L86 244 Z" fill="url(#pmSonaJacket)"/>
+              <circle cx="118" cy="166" r="19" fill="#1E1030"/>
+              <path d="M100 166 C98 188 104 205 114 212 L130 206 C126 190 128 178 134 168 Z" fill="#170B26"/>
+              <path d="M104 166 C104 148 124 145 133 158" stroke="#E879F9" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+              <rect x="108" y="160" width="9" height="14" rx="4" fill="#A855F7" stroke="#F5D0FE" stroke-width="1"/>
+              <circle class="pm-hp-led" cx="112.5" cy="167" r="2.1" fill="#F0ABFC"/>
+              <path class="pm-hand-sona" d="M138 214 Q158 206 168 196" stroke="#F2B892" stroke-width="5" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <!-- Right Lounge Sofa & Guru (3/4 Back-Side Conversation Angle) -->
+            <g class="pm-host-guru-sil">
+              <rect x="336" y="218" width="92" height="62" rx="14" fill="#1E293B" stroke="#D97706" stroke-width="1.5"/>
+              <path d="M336 238 C332 205 344 188 366 188 C389 188 400 204 398 236 Z" fill="url(#pmGuruJacket)"/>
+              <circle cx="362" cy="164" r="18.5" fill="#1C1917"/>
+              <path d="M348 158 C356 144 376 147 377 166" stroke="#FBBF24" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+              <rect x="362" y="159" width="9" height="14" rx="4" fill="#D97706" stroke="#FEF3C7" stroke-width="1"/>
+              <circle class="pm-hp-led" cx="366.5" cy="166" r="2.1" fill="#FDE68A"/>
+              <path class="pm-hand-guru" d="M340 212 Q320 202 310 194" stroke="#DDA273" stroke-width="5.2" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <!-- Center Coffee Table + Steaming Chai Cups + Studio Mics -->
+            <rect x="170" y="232" width="140" height="12" rx="5" fill="url(#pmTableGrad)" stroke="#785A46" stroke-width="1"/>
+            <rect x="192" y="244" width="8" height="38" rx="3" fill="#271B15"/>
+            <rect x="280" y="244" width="8" height="38" rx="3" fill="#271B15"/>
+
+            <!-- Left Chai Cup + 3-Strand Steam -->
+            <rect x="196" y="218" width="16" height="14" rx="3" fill="#F8FAFC"/>
+            <path d="M212 221 C216 221 216 229 212 229" stroke="#F8FAFC" stroke-width="2" fill="none"/>
+            <path class="pm-steam" d="M200 215 Q197 207 202 200" stroke="#E2E8F0" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <path class="pm-steam s2" d="M204 215 Q208 207 204 198" stroke="#F8FAFC" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+            <path class="pm-steam s3" d="M208 215 Q205 208 210 201" stroke="#CBD5E1" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+
+            <!-- Right Chai Cup + 3-Strand Steam -->
+            <rect x="268" y="218" width="16" height="14" rx="3" fill="#FEF3C7"/>
+            <path d="M268 221 C264 221 264 229 268 229" stroke="#FEF3C7" stroke-width="2" fill="none"/>
+            <path class="pm-steam" d="M272 215 Q269 207 274 200" stroke="#FDE68A" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <path class="pm-steam s2" d="M276 215 Q280 207 276 198" stroke="#FEF3C7" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+            <path class="pm-steam s3" d="M280 215 Q277 208 282 201" stroke="#FCD34D" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+
+            <!-- Table Studio Condenser Mics -->
+            <line x1="224" y1="232" x2="216" y2="205" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="211" y="198" width="9" height="12" rx="4.5" fill="#1E293B" stroke="#C084FC" stroke-width="1.2"/>
+            <line x1="256" y1="232" x2="264" y2="205" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="260" y="198" width="9" height="12" rx="4.5" fill="#1E293B" stroke="#FBBF24" stroke-width="1.2"/>
           </svg>
         </div>
 
-        <!-- Center: User Interactive Mic -->
-        <div class="pm-mic-col">
-          <button type="button" class="pm-mic-btn" id="pm-btn-mic" title="Tap to interrupt anytime">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
-              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/>
-            </svg>
-          </button>
-          <div class="pm-mic-label" id="pm-mic-label">Tap to Interrupt</div>
-        </div>
-
-        <!-- Right: Guru Avatar (Gold) -->
-        <div class="pm-host-col guru" id="pm-col-guru">
-          <div class="pm-avatar-wrap">
-            <div class="pm-avatar-ring"></div>
-            <svg width="80" height="80" viewBox="0 0 96 96" fill="none" aria-label="Guru Co-host">
-  <defs>
-    <radialGradient id="pmGuruBgS" cx="50%" cy="32%" r="68%">
-      <stop offset="0%" stop-color="#78350F"/>
-      <stop offset="65%" stop-color="#3B1A08"/>
-      <stop offset="100%" stop-color="#170B04"/>
-    </radialGradient>
-    <linearGradient id="pmGuruSkinS" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#F6CEAA"/>
-      <stop offset="100%" stop-color="#DDA273"/>
-    </linearGradient>
-    <linearGradient id="pmGuruHpS" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FCD34D"/>
-      <stop offset="100%" stop-color="#D97706"/>
-    </linearGradient>
-    <clipPath id="pmGuruClipS"><circle cx="48" cy="48" r="43"/></clipPath>
-  </defs>
-  <circle cx="48" cy="48" r="44" fill="url(#pmGuruBgS)" stroke="#FBBF24" stroke-width="2.2"/>
-  <g clip-path="url(#pmGuruClipS)">
-    <circle cx="48" cy="44" r="28" fill="#F59E0B" fill-opacity="0.16"/>
-    <!-- Shoulders / Warm Studio Hoodie -->
-    <path d="M16 96 C19 74 31 68 48 68 C65 68 77 74 80 96 Z" fill="#1E293B"/>
-    <path d="M37 68 L48 79 L59 68" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <!-- Neck -->
-    <rect x="41.5" y="58" width="13" height="12" rx="5" fill="#CF9162"/>
-    <!-- Headphone Band -->
-    <path d="M21 47 C21 25 33 16 48 16 C63 16 75 25 75 47" stroke="url(#pmGuruHpS)" stroke-width="4.4" stroke-linecap="round" fill="none"/>
-    <!-- Face -->
-    <ellipse cx="48" cy="45" rx="18.5" ry="20.5" fill="url(#pmGuruSkinS)"/>
-    <!-- Styled Indian Male Hair -->
-    <path d="M29 41 C28 24 38 19 49 19 C60 19 68 25 67 41 C63 32 56 29 48 29 C39 29 33 33 29 41 Z" fill="#1C1917"/>
-    <!-- Light Friendly Beard / Stubble Contour -->
-    <path d="M31.5 51 C33 61 40 65.5 48 65.5 C56 65.5 63 61 64.5 51 C61 56 55 59.5 48 59.5 C41 59.5 35 56 31.5 51 Z" fill="#292524" fill-opacity="0.58"/>
-    <!-- Expressive Eyebrows & Warm Eyes -->
-    <path d="M35.5 39.2 Q40.5 37.2 44.5 39" stroke="#1C1917" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-    <path d="M51.5 39 Q55.5 37.2 60.5 39.2" stroke="#1C1917" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-    <g class="pm-eye">
-      <ellipse cx="40.5" cy="44" rx="2.8" ry="3.2" fill="#1C1917"/>
-      <circle cx="41.4" cy="42.9" r="1.0" fill="#FFFFFF"/>
-    </g>
-    <g class="pm-eye">
-      <ellipse cx="55.5" cy="44" rx="2.8" ry="3.2" fill="#1C1917"/>
-      <circle cx="56.4" cy="42.9" r="1.0" fill="#FFFFFF"/>
-    </g>
-    <!-- Nose & Confident Warm Smile -->
-    <path d="M48 46.2 Q49.2 49.4 47.6 50.4" stroke="#B57B52" stroke-width="1.3" stroke-linecap="round" fill="none"/>
-    <path class="pm-smile-idle" d="M41.2 54 Q48 59.2 54.8 54" stroke="#78350F" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-              <ellipse class="pm-mouth-talk" cx="48" cy="55.6" rx="4.4" ry="2.5" fill="#78350F" stroke="#FBBF24" stroke-width="1"/>
-    <!-- Studio Headphone Earcups -->
-    <rect x="20" y="38.5" width="8.5" height="17" rx="4.2" fill="url(#pmGuruHpS)" stroke="#FEF3C7" stroke-width="1.1"/>
-    <rect x="67.5" y="38.5" width="8.5" height="17" rx="4.2" fill="url(#pmGuruHpS)" stroke="#FEF3C7" stroke-width="1.1"/>
-    <!-- Studio Boom Mic -->
-    <path d="M71 53.5 Q66 61.5 55 59" stroke="#E2E8F0" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-    <circle cx="53.8" cy="58.9" r="2.2" fill="#FBBF24"/>
-  </g>
-</svg>
+        <!-- Unified Studio Control Bar: Audio-Reactive EQ + Status + Tap-to-Interrupt Mic -->
+        <div class="pm-cozy-bar">
+          <div class="pm-cozy-eq" id="pm-cozy-eq" aria-hidden="true">
+            <span class="pm-cozy-eq-bar"></span>
+            <span class="pm-cozy-eq-bar"></span>
+            <span class="pm-cozy-eq-bar"></span>
+            <span class="pm-cozy-eq-bar"></span>
+            <span class="pm-cozy-eq-bar"></span>
+            <span class="pm-cozy-eq-bar"></span>
+            <span class="pm-cozy-eq-bar"></span>
+            <span class="pm-cozy-eq-bar"></span>
           </div>
-          <div class="pm-host-name">Guru</div>
-          <svg width="34" height="12" viewBox="0 0 34 12" fill="#FDE68A" aria-hidden="true">
-            <rect class="pm-mouth-bar" x="3" y="3" width="3" height="6" rx="1.5"/>
-            <rect class="pm-mouth-bar" x="9" y="2" width="3" height="8" rx="1.5"/>
-            <rect class="pm-mouth-bar" x="15" y="1" width="3" height="10" rx="1.5"/>
-            <rect class="pm-mouth-bar" x="21" y="2" width="3" height="8" rx="1.5"/>
-            <rect class="pm-mouth-bar" x="27" y="3" width="3" height="6" rx="1.5"/>
-          </svg>
+
+          <div class="pm-cozy-status-col">
+            <div class="pm-visor-shell" id="pm-visor-shell" data-mood="idle" data-gaze="center">
+              <div class="pm-visor-status" id="pm-visor-status">Live Audio Studio</div>
+            </div>
+            <div class="pm-cozy-sub-hosts">Guru &amp; Sona</div>
+          </div>
+
+          <div class="pm-cozy-mic-wrap">
+            <button type="button" class="pm-mic-btn" id="pm-btn-mic" title="Tap to interrupt anytime">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/>
+              </svg>
+            </button>
+            <div class="pm-mic-label" id="pm-mic-label">Tap to Interrupt</div>
+          </div>
         </div>
       </div>
 
-      <!-- Clean Zero-Spoiler Live Stage + Biker LED Cyber Eyes + Colorful Notes -->
-      <div class="pm-transcript" id="pm-transcript">
+      <!-- End-Only Notes Toolbar & Drawer (Strictly hidden until 100% episode completion) -->
+      <div class="pm-transcript" id="pm-transcript" style="margin-top:8px;">
         <div class="pm-stage-toolbar hidden" id="pm-stage-toolbar">
           <span class="pm-stage-pill" id="pm-stage-pill">✓ Episode Complete</span>
           <button type="button" class="pm-notes-toggle-btn hidden" id="pm-btn-gen-final-notes">✨ Notes</button>
         </div>
-        <div class="pm-empty-stage" id="pm-empty-stage">
-          <div class="pm-visor-shell" id="pm-visor-shell" data-mood="idle" data-gaze="center">
-            <svg class="pm-visor-svg" viewBox="0 0 120 48" fill="none" aria-hidden="true">
-              <!-- Left Sleek Floating Glowing Eye -->
-              <g class="pm-led-eye-group">
-                <path class="pm-eye-shape" d="M12 24 Q29 7 48 24 Q29 41 12 24 Z" fill="var(--led-main)" fill-opacity="0.20" stroke="var(--led-main)" stroke-width="2" stroke-linejoin="round"/>
-                <g class="pm-led-iris">
-                  <ellipse cx="30" cy="24" rx="6.2" ry="8.5" fill="var(--led-main)"/>
-                  <circle cx="30" cy="24" r="3.1" fill="var(--led-core)"/>
-                  <circle cx="28" cy="21" r="1.4" fill="#FFFFFF" fill-opacity="0.9"/>
-                </g>
-              </g>
-              <!-- Right Sleek Floating Glowing Eye -->
-              <g class="pm-led-eye-group">
-                <path class="pm-eye-shape" d="M72 24 Q91 7 108 24 Q91 41 72 24 Z" fill="var(--led-main)" fill-opacity="0.20" stroke="var(--led-main)" stroke-width="2" stroke-linejoin="round"/>
-                <g class="pm-led-iris">
-                  <ellipse cx="90" cy="24" rx="6.2" ry="8.5" fill="var(--led-main)"/>
-                  <circle cx="90" cy="24" r="3.1" fill="var(--led-core)"/>
-                  <circle cx="88" cy="21" r="1.4" fill="#FFFFFF" fill-opacity="0.9"/>
-                </g>
-              </g>
-            </svg>
-            <div class="pm-visor-status" id="pm-visor-status">Live Audio Studio</div>
-          </div>
-          <div class="pm-user-ribbon" id="pm-user-ribbon"></div>
-        </div>
+        <div class="pm-empty-stage hidden" id="pm-empty-stage" aria-hidden="true"></div>
+        <div class="pm-user-ribbon" id="pm-user-ribbon"></div>
         <div class="pm-notes-drawer" id="pm-notes-drawer"></div>
       </div>
 
@@ -30307,26 +30435,152 @@ body.theme-night .pm-chat-pod-btn {
   }
 
   function setSpeakingVisual(speaker) {
-    if (colGuru) colGuru.classList.toggle('is-speaking', speaker === 'male');
-    if (colSona) colSona.classList.toggle('is-speaking', speaker === 'female');
+    const cozyEl = document.getElementById('pm-cozy-studio');
+    if (cozyEl) cozyEl.classList.toggle('is-live-audio', !!speaker);
     if (isListening) {
       updateCyberEyes('listening', 'center', 'Listening...');
       return;
     }
-    if (speaker && speaker !== lastVisualSpeaker) {
-      lastVisualSpeaker = speaker;
-      if (speaker === 'male') {
-        updateCyberEyes('guru', 'right', 'Guru Speaking');
-        if (miniTextEl && isMinimized) miniTextEl.textContent = '🎙️ Guru Speaking...';
-      } else {
-        updateCyberEyes('sona', 'left', 'Sona Speaking');
-        if (miniTextEl && isMinimized) miniTextEl.textContent = '🎙️ Sona Speaking...';
+    if (speaker) {
+      if (lastVisualSpeaker !== 'live') {
+        lastVisualSpeaker = 'live';
+        updateCyberEyes('idle', 'center', 'Live Conversation');
+        if (miniTextEl && isMinimized) miniTextEl.textContent = 'LIVE';
       }
-    } else if (!speaker) {
+    } else {
       lastVisualSpeaker = null;
       updateCyberEyes('idle', 'center', 'Live Audio Studio');
+      const bars = document.querySelectorAll('#pm-cozy-eq .pm-cozy-eq-bar');
+      bars.forEach(b => { b.style.height = '6px'; });
     }
   }
+
+  // ULTRA-EXTREME 60fps Rainy-Window Cinema Canvas (Parallax Rain + Glass Droplets + City Bokeh + Subtle Lightning)
+  (function initCozyRainLoop() {
+    const canvas = document.getElementById('pm-rain-canvas');
+    if (!canvas) return;
+    const ctx2d = canvas.getContext('2d');
+    if (!ctx2d) return;
+
+    const bokeh = [
+      { x: 0.22, y: 0.36, r: 16, c: '251,191,36', ph: 0.0 },
+      { x: 0.38, y: 0.30, r: 22, c: '56,189,248', ph: 1.2 },
+      { x: 0.62, y: 0.42, r: 19, c: '192,132,252', ph: 2.5 },
+      { x: 0.77, y: 0.34, r: 14, c: '253,224,71', ph: 3.7 },
+      { x: 0.50, y: 0.25, r: 24, c: '96,165,250', ph: 4.8 }
+    ];
+    const farDrops = Array.from({ length: 48 }, () => ({
+      x: 0.10 + Math.random() * 0.82, y: Math.random() * 0.64,
+      len: 7 + Math.random() * 7, spd: 0.008 + Math.random() * 0.006, a: 0.10 + Math.random() * 0.14
+    }));
+    const nearDrops = Array.from({ length: 38 }, () => ({
+      x: 0.10 + Math.random() * 0.82, y: Math.random() * 0.64,
+      len: 14 + Math.random() * 14, spd: 0.017 + Math.random() * 0.013, a: 0.24 + Math.random() * 0.32
+    }));
+    const glassBeads = Array.from({ length: 18 }, () => ({
+      x: 0.13 + Math.random() * 0.74,
+      y: 0.09 + Math.random() * 0.50,
+      r: 1.1 + Math.random() * 1.5,
+      vy: 0.00025 + Math.random() * 0.0012
+    }));
+    let tick = 0;
+    let flashAlpha = 0;
+    let nextFlashAt = 480;
+
+    const drawRain = () => {
+      if (modal && modal.classList.contains('open') && stateConnected && !stateConnected.classList.contains('hidden')) {
+        tick++;
+        const w = canvas.width = canvas.clientWidth || 360;
+        const h = canvas.height = canvas.clientHeight || 220;
+        ctx2d.clearRect(0, 0, w, h);
+
+        // Clip inside panoramic window pane
+        ctx2d.save();
+        ctx2d.beginPath();
+        ctx2d.rect(w * 0.108, h * 0.06, w * 0.784, h * 0.594);
+        ctx2d.clip();
+
+        // 1. Subtle distant twilight lightning mist
+        if (tick >= nextFlashAt) {
+          flashAlpha = 0.28;
+          nextFlashAt = tick + 540 + Math.floor(Math.random() * 520);
+        }
+        if (flashAlpha > 0.005) {
+          ctx2d.fillStyle = `rgba(186, 230, 253, ${flashAlpha})`;
+          ctx2d.fillRect(w * 0.10, h * 0.06, w * 0.80, h * 0.60);
+          flashAlpha *= 0.88;
+        }
+
+        // 2. Soft shimmering city bokeh lights outside in rain
+        for (let i = 0; i < bokeh.length; i++) {
+          const bk = bokeh[i];
+          const pulse = 0.10 + 0.07 * Math.sin(tick * 0.03 + bk.ph);
+          const g = ctx2d.createRadialGradient(bk.x * w, bk.y * h, 1, bk.x * w, bk.y * h, bk.r);
+          g.addColorStop(0, `rgba(${bk.c}, ${pulse + 0.14})`);
+          g.addColorStop(1, `rgba(${bk.c}, 0)`);
+          ctx2d.fillStyle = g;
+          ctx2d.beginPath();
+          ctx2d.arc(bk.x * w, bk.y * h, bk.r, 0, Math.PI * 2);
+          ctx2d.fill();
+        }
+
+        // 3. Distant skyline silhouette
+        ctx2d.fillStyle = 'rgba(7, 13, 28, 0.68)';
+        ctx2d.fillRect(w * 0.11, h * 0.52, w * 0.09, h * 0.14);
+        ctx2d.fillRect(w * 0.21, h * 0.46, w * 0.08, h * 0.20);
+        ctx2d.fillRect(w * 0.31, h * 0.50, w * 0.10, h * 0.16);
+        ctx2d.fillRect(w * 0.55, h * 0.48, w * 0.09, h * 0.18);
+        ctx2d.fillRect(w * 0.66, h * 0.44, w * 0.08, h * 0.22);
+        ctx2d.fillRect(w * 0.76, h * 0.51, w * 0.12, h * 0.15);
+
+        // 4. Far + Near Parallax Rain Streaks
+        ctx2d.lineCap = 'round';
+        ctx2d.lineWidth = 0.9;
+        for (let i = 0; i < farDrops.length; i++) {
+          const d = farDrops[i];
+          d.y += d.spd; d.x -= d.spd * 0.16;
+          if (d.y > 0.66) { d.y = 0.05; d.x = 0.11 + Math.random() * 0.80; }
+          ctx2d.strokeStyle = `rgba(148, 163, 184, ${d.a})`;
+          ctx2d.beginPath();
+          ctx2d.moveTo(d.x * w, d.y * h);
+          ctx2d.lineTo(d.x * w - d.len * 0.16, d.y * h + d.len);
+          ctx2d.stroke();
+        }
+        ctx2d.lineWidth = 1.35;
+        for (let i = 0; i < nearDrops.length; i++) {
+          const d = nearDrops[i];
+          d.y += d.spd; d.x -= d.spd * 0.20;
+          if (d.y > 0.66) { d.y = 0.04; d.x = 0.11 + Math.random() * 0.80; }
+          ctx2d.strokeStyle = `rgba(186, 230, 253, ${d.a})`;
+          ctx2d.beginPath();
+          ctx2d.moveTo(d.x * w, d.y * h);
+          ctx2d.lineTo(d.x * w - d.len * 0.20, d.y * h + d.len);
+          ctx2d.stroke();
+        }
+
+        // 5. Glistening water beads sliding down window glass
+        for (let i = 0; i < glassBeads.length; i++) {
+          const b = glassBeads[i];
+          b.y += b.vy;
+          if (b.y > 0.64) { b.y = 0.08; b.x = 0.13 + Math.random() * 0.74; }
+          const gx = b.x * w, gy = b.y * h;
+          ctx2d.fillStyle = 'rgba(224, 242, 254, 0.34)';
+          ctx2d.beginPath();
+          ctx2d.arc(gx, gy, b.r, 0, Math.PI * 2);
+          ctx2d.fill();
+          ctx2d.strokeStyle = 'rgba(224, 242, 254, 0.16)';
+          ctx2d.lineWidth = 0.8;
+          ctx2d.beginPath();
+          ctx2d.moveTo(gx, gy - b.r * 5);
+          ctx2d.lineTo(gx, gy);
+          ctx2d.stroke();
+        }
+        ctx2d.restore();
+      }
+      requestAnimationFrame(drawRain);
+    };
+    requestAnimationFrame(drawRain);
+  })();
 
   function renderColorfulNotes(targetEl) {
     const hostEl = targetEl || notesDrawerEl;
@@ -31239,7 +31493,7 @@ ${remainingBlock}
 
   async function synthesizeBlueprintCtx(mode, meta) {
     // Check if cached blueprint already exists in storage for Resume!
-    const safeKey = MEM_PREFIX + 'bp_v2::' + meta.key;
+    const safeKey = MEM_PREFIX + 'bp_v3::' + meta.key;
     try {
       const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(safeKey) : null;
       if (cached) {
@@ -31274,7 +31528,7 @@ ANTI-LAZINESS ATOMIC EXTRACTION LAW (CRITICAL — ZERO SHALLOW SUMMARIES!):
   3. Output counts:
      - Narrow Pointer Spot: 4 to 8 atomic checkpoints.
      - Dense Full Document Page: MINIMUM 10 to 22 atomic checkpoints covering EVERY heading, sub-bullet, table row, diagram, numbered type, formula, and exam stamp on the page!
-     - Broad Custom Topic: MINIMUM 10 to 18 structured checkpoints from absolute zero basics to complete mastery.
+     - Broad Custom Topic: MINIMUM 16 to 22 exhaustive atomic checkpoints covering Origins & Basics -> Core Principles/Events -> Key Figures/Articles/Codes -> Exact Dates/Numbers/Formulas -> Subtle Exceptions & Real-World Impact -> Complete Synthesis. NEVER compress or skip exam-relevant facts!
 For EVERY checkpoint, pair the exact authoritative fact/value/code with a vivid, ultra-simple everyday Indian real-life mental movie that makes even a total beginner understand it effortlessly and remember it for life.
 STRICT ZERO-LABEL JSON RULE: NEVER prefix any JSON field value with meta-labels like "Checkpoint 1:", "Concept 1:", "Trap:", "Hook:", "Analogy:", "Key Fact:", or "Deeper Why:" — write pure, clean natural text only.
 Return STRICT JSON ONLY (no markdown fences) with this schema:
@@ -31512,6 +31766,58 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     });
   }
 
+  function dedupeRepeatedTurnsAndSentences(turns) {
+    if (!Array.isArray(turns) || !turns.length) return [];
+    const normSentence = (s) => String(s || '')
+      .toLowerCase()
+      .replace(/^(?:अरे|देखो|सुनो|हाँ|जी|बिल्कुल|मतलब|तो|अच्छा|वैसे|और)[,\s।!?-]*/g, '')
+      .replace(/[।.,!?;:"'()\[\]—–-]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const tokenSet = (s) => new Set(normSentence(s).split(' ').filter(w => w.length >= 2));
+    const isNearDup = (a, b) => {
+      const na = normSentence(a), nb = normSentence(b);
+      if (!na || !nb) return false;
+      if (na === nb) return true;
+      if (na.length >= 18 && nb.length >= 18 && (na.includes(nb) || nb.includes(na))) return true;
+      const sa = tokenSet(a), sb = tokenSet(b);
+      if (sa.size < 4 || sb.size < 4) return false;
+      let inter = 0;
+      sa.forEach(w => { if (sb.has(w)) inter++; });
+      const jaccard = inter / (sa.size + sb.size - inter);
+      return jaccard >= 0.68;
+    };
+
+    const recentSentences = [];
+    const deduped = [];
+    for (let i = 0; i < turns.length; i++) {
+      const row = turns[i];
+      if (!row || !row.t) continue;
+      const parts = String(row.t).split(/(?<=[।!?])\s+/).map(x => x.trim()).filter(Boolean);
+      const kept = [];
+      for (let p = 0; p < parts.length; p++) {
+        const sent = parts[p];
+        const dup = recentSentences.some(prev => isNearDup(sent, prev));
+        if (!dup) {
+          kept.push(sent);
+          if (normSentence(sent).length >= 10) {
+            recentSentences.push(sent);
+            if (recentSentences.length > 14) recentSentences.shift();
+          }
+        }
+      }
+      const joined = kept.join(' ').trim();
+      if (!joined || joined.length < 4) continue;
+      if (deduped.length && deduped[deduped.length - 1].s === row.s) {
+        deduped[deduped.length - 1].t = (deduped[deduped.length - 1].t + ' ' + joined).trim();
+        if (typeof row.c === 'number') deduped[deduped.length - 1].c = row.c;
+      } else {
+        deduped.push({ s: row.s, t: joined, c: row.c });
+      }
+    }
+    return deduped;
+  }
+
   function polishMasterScriptTurns(rawTurns, ctx) {
     const out = [];
     for (const row of rawTurns) {
@@ -31527,18 +31833,18 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         out.push({ s: spk, t: txt, c: cIdx });
       }
     }
-    return scrubRepeatedTakiyaKalam(out);
+    return dedupeRepeatedTurnsAndSentences(scrubRepeatedTakiyaKalam(out));
   }
 
   async function synthesizeMasterScript(ctx, forceFresh, launchGen) {
-    const scriptKey = MEM_PREFIX + 'script_v7::' + ctx.memKey;
+    const scriptKey = MEM_PREFIX + 'script_v9::' + ctx.memKey;
     if (!forceFresh) {
       try {
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(scriptKey) : localStorage.getItem(scriptKey);
         if (cached) {
           const parsed = JSON.parse(cached);
           if (parsed && parsed.fingerprint === ctx.fingerprint && Array.isArray(parsed.turns) && parsed.turns.length >= 2) {
-            return parsed.turns;
+            return dedupeRepeatedTurnsAndSentences(parsed.turns);
           }
         }
       } catch (_) {}
@@ -31555,7 +31861,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     let allRawTurns = [];
     let prevTail = [];
 
-    const scriptSysPrompt = `तुम भारत के सबसे दमदार, हिप्नोटिक हिंदी स्टोरीटेलर पॉडकास्ट लेखक हो — जिसका समझाने का अंदाज़ इतना देसी, ज़मीनी और शीशे जैसा साफ़ है (जैसे पटना के किसी मस्त गली-मोहल्ले के गुरुजी चाय पीते-पीते रॉकेट साइंस समझा दें) कि जिसने कभी किताब न खोली हो, वह भी पहली बार सुनते ही बोले — "अरे! इतना आसान था ये?!"
+    const scriptSysPrompt = `तुम भारत के सबसे दमदार, हिप्नोटिक हिंदी स्टोरीटेलर पॉडकास्ट लेखक हो — जिसका समझाने का अंदाज़ इतना देसी, ज़मीनी और शीशे जैसा साफ़ है कि चाय की टपरी पर बैठा इंसान या जिसने कभी किताब न खोली हो, वह भी पहली बार सुनते ही बोले — "अरे! इतना आसान था ये?!"
 
 तुम्हें दो जिगरी दोस्तों — गुरु ("m", पुरुष) और सोना ("f", महिला) — के बीच एक सम्मोहक, जीवंत, कहानी जैसी बातचीत लिखनी है जिसे एक तीसरा दोस्त आराम से सुन रहा है। कभी भी "श्रोता", "श्रोता दोस्त", या "भाई" मत लिखना — पूरे हिस्से में ज़्यादा से ज़्यादा 1–2 बार स्वाभाविक रूप से सिर्फ़ "दोस्त" इस्तेमाल करना।
 
@@ -31568,7 +31874,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
    - सोना या गुरु कभी भी exam-चर्चा या मेटा-तकिया कलाम मत बोलें! ये वाक्य 100% बैन हैं: "परीक्षा में अक्सर यही सवाल घूम फिरा कर आता है", "एग्जाम में अक्सर यही सवाल...", "एग्जाम में ऐसे ही छपेगा", "सीधे नंबर दिलाता है", "कॉम्पिटिटिव एग्जाम में...", "स्वागत है", "आज हम बात करेंगे", "अरे वाह", "बिल्कुल सही", "बहुत बढ़िया", "सही पकड़ा", "चलिए आगे बढ़ते हैं", "पॉइंट 1", "कॉन्सेप्ट", "एग्जाम ट्रैप"।
    - अगर तुम्हें बैकग्राउंड में किसी परीक्षा या लक्ष्य की जानकारी दी भी गई हो, तो उसे सिर्फ़ मन में रखकर गहराई और तथ्य सटीक रखो — पॉडकास्ट में कभी चिल्लाकर मत बोलो कि "एग्जाम में ये पूछा जाएगा"! पॉडकास्ट की गरिमा और सुनने का आनंद सबसे ऊपर है।
    - कोई भी ब्रैकेट/स्टेज डायरेक्शन (जैसे "(हँसते हुए)") मत लिखो। जहाँ सच में जँचे, वहाँ पूरे हिस्से में ज़्यादा से ज़्यादा 1–2 बार <short pause> या <laugh> इस्तेमाल कर सकते हो।
-3. हिप्नोटिक खान-सर स्टोरीटेलिंग पिंग-पॉन्ग लय: हर बिंदु पर 6 से 8 बारी-बारी ("m" और "f") संवाद लिखो — लंबे उबाऊ भाषण नहीं!
+3. हिप्नोटिक देसी स्टोरीटेलिंग पिंग-पॉन्ग लय: हर बिंदु पर 6 से 8 बारी-बारी ("m" और "f") संवाद लिखो — लंबे उबाऊ भाषण नहीं!
    - पहले रोज़मर्रा की जीवंत देसी तस्वीर खड़ी करो (चाय की टपरी, कुम्हार का चाक, छत की ढलाई, साइकिल की चेन, रसोई का प्रेशर कुकर, गाँव की पगडंडी) ताकि चलते-फिरते या काम करते हुए सुनने वाला भी तुरंत महसूस करे।
    - फिर सोना की ताज़ा, स्वाभाविक जिज्ञासा या छोटा टोकना (5–14 शब्द)
    - फिर गुरु का "अरे असली राज़ तो ये है..." वाला एकदम आसान, गहरा और दिल को छूने वाला खुलासा + सटीक तथ्य/आँकड़ा
@@ -31623,7 +31929,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
       const continuityNote = ch === 0
         ? 'यह एपिसोड की शुरुआत है — बिना किसी "स्वागत है" या भूमिका के सीधे एक दिलचस्प रोज़मर्रा के सवाल या तस्वीर से Cold-Open करो!'
-        : `पिछले भाग के आख़िरी 2 संवाद (इनके ठीक आगे से बिना रुके बातचीत जोड़ो):\n${prevTail.map(x => `${x.s === 'm' ? 'गुरु' : 'सोना'}: ${x.t}`).join('\n')}`;
+        : `पिछले भाग में ये 2 संवाद पहले ही बोले जा चुके हैं (इन्हें या इनके किसी भी वाक्य को दोबारा बिल्कुल मत दोहराना — सीधे इनसे आगे की बिल्कुल नई बात शुरू करो):\n${prevTail.map(x => `${x.s === 'm' ? 'गुरु' : 'सोना'}: ${x.t}`).join('\n')}`;
       const closingNote = (ch === totalChunks - 1)
         ? 'यह आख़िरी भाग है — आख़िरी कॉन्सेप्ट पूरा करने के बाद 2 शांत, प्यारे वाक्यों में दोस्त से पूछो कि क्या कोई सवाल बचा है और स्नेह से समापन करो।'
         : 'आख़िरी लाइन पर चर्चा स्वाभाविक रूप से खुली छोड़ो ताकि अगला भाग मक्खन की तरह जुड़ सके।';
@@ -31655,8 +31961,8 @@ ${closingNote}
       }
       if (!chunkTurns || !chunkTurns.length) chunkTurns = buildFallbackTurns(slice);
       const cleanChunk = polishMasterScriptTurns(chunkTurns, ctx);
-      allRawTurns = allRawTurns.concat(cleanChunk);
-      prevTail = cleanChunk.slice(-2);
+      allRawTurns = dedupeRepeatedTurnsAndSentences(allRawTurns.concat(cleanChunk));
+      prevTail = allRawTurns.slice(-2);
     }
     if (partChipsEl) {
       partChipsEl.querySelectorAll('.pm-part-chip').forEach(el => {
@@ -31703,7 +32009,7 @@ ${closingNote}
         const tExam = (topicExamInput && topicExamInput.value.trim()) || '';
         const tKey = 'topic_' + (tVal + (tExam ? '_' + tExam : '')).toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 56);
         try {
-          const rawBp = (typeof safeGetStorage === 'function') ? safeGetStorage(MEM_PREFIX + 'bp_v2::' + tKey) : localStorage.getItem(MEM_PREFIX + 'bp_v2::' + tKey);
+          const rawBp = (typeof safeGetStorage === 'function') ? safeGetStorage(MEM_PREFIX + 'bp_v3::' + tKey) : localStorage.getItem(MEM_PREFIX + 'bp_v3::' + tKey);
           if (rawBp) cachedTopicBp = JSON.parse(rawBp);
         } catch (_) {}
       }
@@ -31762,7 +32068,7 @@ ${closingNote}
       const docKey = 'doc_' + (customDocData.docName + '_p' + customDocData.pageNum + '_' + customDocData.mode).toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 52);
       let cachedBp = null;
       try {
-        const rawBp = (typeof safeGetStorage === 'function') ? safeGetStorage(MEM_PREFIX + 'bp_v2::' + docKey) : localStorage.getItem(MEM_PREFIX + 'bp_v2::' + docKey);
+        const rawBp = (typeof safeGetStorage === 'function') ? safeGetStorage(MEM_PREFIX + 'bp_v3::' + docKey) : localStorage.getItem(MEM_PREFIX + 'bp_v3::' + docKey);
         if (rawBp) cachedBp = JSON.parse(rawBp);
       } catch (e) {}
       if (contextSub) contextSub.textContent = `${customDocData.docName} · Page ${customDocData.pageNum}`;
@@ -31861,13 +32167,13 @@ ${closingNote}
       if (currentUniverseMode === 'topic' && topicInput && topicInput.value.trim()) {
         const tKey = 'topic_' + topicInput.value.trim().toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 48);
         if (typeof safeRemoveStorage === 'function') {
-          safeRemoveStorage(MEM_PREFIX + 'bp_v2::' + tKey);
+          safeRemoveStorage(MEM_PREFIX + 'bp_v3::' + tKey);
           safeRemoveStorage(MEM_PREFIX + 'ep::' + tKey);
         }
       } else if (currentUniverseMode === 'doc' && customDocData) {
         const dKey = 'doc_' + (customDocData.docName + '_p' + customDocData.pageNum + '_' + customDocData.mode).toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 52);
         if (typeof safeRemoveStorage === 'function') {
-          safeRemoveStorage(MEM_PREFIX + 'bp_v2::' + dKey);
+          safeRemoveStorage(MEM_PREFIX + 'bp_v3::' + dKey);
           safeRemoveStorage(MEM_PREFIX + 'ep::' + dKey);
         }
       }
@@ -32281,17 +32587,14 @@ ${closingNote}
   // + spectral brightness (ZCR) transitions -> 0% wrong-host mouth, 0% drift!
   // =========================================================================
   function analyzeAudioSpeakerTimeline(audioBuf, turns) {
+    // Ultra-fast (< 8ms) 25ms RMS envelope for zero-freeze mobile segment transitions & unified studio equalizer
     const sr = audioBuf.sampleRate || 24000;
     const ch0 = audioBuf.getChannelData(0);
-    const frameSec = 0.025; // 25ms ultra-crisp lip-sync resolution (40 fps!)
+    const frameSec = 0.025;
     const frameSamples = Math.max(128, Math.round(sr * frameSec));
     const numFrames = Math.max(1, Math.ceil(ch0.length / frameSamples));
-
     const rmsArr = new Float32Array(numFrames);
-    const zcrArr = new Float32Array(numFrames);
-    const f0Arr = new Float32Array(numFrames); // Pitch Hz (0 if unvoiced/quiet)
-    const minLag = Math.max(16, Math.floor(sr / 310));
-    const maxLag = Math.min(Math.floor(frameSamples * 0.65), Math.ceil(sr / 75));
+    const rawActive = new Uint8Array(numFrames);
     let maxRms = 0.001;
 
     for (let f = 0; f < numFrames; f++) {
@@ -32300,167 +32603,20 @@ ${closingNote}
       const len = end - start;
       if (len <= 1) continue;
       let sumSq = 0;
-      let zc = 0;
-      let prev = ch0[start];
-      for (let i = start; i < end; i++) {
+      for (let i = start; i < end; i += 2) {
         const v = ch0[i];
         sumSq += v * v;
-        if ((v >= 0 && prev < 0) || (v < 0 && prev >= 0)) zc++;
-        prev = v;
       }
-      const r = Math.sqrt(sumSq / len);
+      const r = Math.sqrt((sumSq * 2) / len);
       rmsArr[f] = r;
-      zcrArr[f] = zc / len;
       if (r > maxRms) maxRms = r;
-
-      // Fast Autocorrelation Pitch (F0) on non-silent voiced frames
-      if (r > 0.015 && len > maxLag + 8) {
-        let bestLag = 0;
-        let bestCorr = 0;
-        const nWin = len - maxLag;
-        for (let lag = minLag; lag <= maxLag; lag += 2) {
-          let ac = 0, e1 = 0, e2 = 0;
-          for (let i = start; i < start + nWin; i += 2) {
-            const a = ch0[i], b = ch0[i + lag];
-            ac += a * b; e1 += a * a; e2 += b * b;
-          }
-          const denom = Math.sqrt(e1 * e2) || 1;
-          const norm = ac / denom;
-          if (norm > bestCorr) { bestCorr = norm; bestLag = lag; }
-        }
-        if (bestCorr >= 0.42 && bestLag > 0) {
-          f0Arr[f] = sr / bestLag;
-        }
-      }
     }
 
-    // Adaptive speech activity threshold (handles quiet & loud voices smoothly)
     const activeThr = Math.max(0.012, maxRms * 0.075);
-    const rawActive = new Uint8Array(numFrames);
     for (let f = 0; f < numFrames; f++) {
       rawActive[f] = rmsArr[f] >= activeThr ? 1 : 0;
     }
-
-    // Find true start and end of speech in the buffer
-    let speechStart = 0;
-    while (speechStart < numFrames - 1 && !rawActive[speechStart]) speechStart++;
-    let speechEnd = numFrames - 1;
-    while (speechEnd > speechStart && !rawActive[speechEnd]) speechEnd--;
-    const speechSpan = Math.max(1, speechEnd - speechStart);
-
-    const safeTurns = (Array.isArray(turns) && turns.length)
-      ? turns
-      : [{ s: 'm', t: 'default' }];
-
-    // Compute realistic spoken duration weight for every turn (accounting for Hindi syllables, punctuation & vocal cues)
-    const weights = safeTurns.map(t => {
-      const txt = String(t.t || '');
-      const cleanLen = stripV38VocalTags(txt).length;
-      const pauseBonus = (txt.match(/<short pause>|<laugh>|<sigh>/gi) || []).length * 10;
-      const punctBonus = (txt.match(/[।?!,]/g) || []).length * 4;
-      return Math.max(14, cleanLen + pauseBonus + punctBonus);
-    });
-    const totalW = weights.reduce((a, b) => a + b, 0) || 1;
-
-    // Detect all contiguous silence valleys (duration >= 100ms = 4 frames) inside the speech span
-    const valleys = [];
-    let vi = speechStart;
-    while (vi < speechEnd) {
-      if (rawActive[vi]) { vi++; continue; }
-      let vj = vi;
-      while (vj < speechEnd && !rawActive[vj]) vj++;
-      const vLen = vj - vi;
-      if (vLen >= 4) {
-        const mid = Math.floor((vi + vj) / 2);
-        // Measure average ZCR before vs after valley (female voice has distinctly higher spectral ZCR than male!)
-        let zBefore = 0, cBefore = 0, zAfter = 0, cAfter = 0;
-        for (let k = Math.max(speechStart, vi - 16); k < vi; k++) { if (rawActive[k]) { zBefore += zcrArr[k]; cBefore++; } }
-        for (let k = vj; k < Math.min(speechEnd, vj + 16); k++) { if (rawActive[k]) { zAfter += zcrArr[k]; cAfter++; } }
-        const zJump = (cBefore > 0 && cAfter > 0) ? Math.abs((zBefore / cBefore) - (zAfter / cAfter)) : 0;
-        valleys.push({ mid, len: vLen, zJump });
-      }
-      vi = vj;
-    }
-
-    // Snap each of the (N - 1) turn boundaries to the best real acoustic silence valley near its expected position!
-    const boundaries = [0];
-    let cumW = 0;
-    let prevBound = speechStart;
-    for (let tIdx = 0; tIdx < safeTurns.length - 1; tIdx++) {
-      cumW += weights[tIdx];
-      const expectedFrame = speechStart + Math.round((cumW / totalW) * speechSpan);
-      const halfWin = Math.max(16, Math.round(speechSpan * 0.22 / Math.max(1, safeTurns.length * 0.45)));
-      const minF = Math.max(prevBound + 8, expectedFrame - halfWin);
-      const maxF = Math.min(speechEnd - 8, expectedFrame + halfWin);
-
-      let bestFrame = Math.max(prevBound + 6, Math.min(speechEnd - 6, expectedFrame));
-      let bestScore = -1e9;
-      for (let v = 0; v < valleys.length; v++) {
-        const val = valleys[v];
-        if (val.mid < minF || val.mid > maxF) continue;
-        const distPenalty = Math.abs(val.mid - expectedFrame) / Math.max(1, halfWin);
-        const pauseReward = Math.min(2.2, val.len / 8.0);
-        const timbreReward = Math.min(1.5, val.zJump * 18.0);
-        const score = pauseReward + timbreReward - distPenalty * 1.35;
-        if (score > bestScore) {
-          bestScore = score;
-          bestFrame = val.mid;
-        }
-      }
-      boundaries.push(bestFrame);
-      prevBound = bestFrame;
-    }
-    boundaries.push(numFrames);
-
-    // Assign initial speaker role ('male' | 'female') per aligned acoustic turn
-    const frameRoles = new Array(numFrames);
-    const maleF0s = [];
-    const femF0s = [];
-    for (let tIdx = 0; tIdx < safeTurns.length; tIdx++) {
-      const role = safeTurns[tIdx].s === 'f' ? 'female' : 'male';
-      const bStart = boundaries[tIdx];
-      const bEnd = boundaries[tIdx + 1];
-      for (let f = bStart; f < bEnd && f < numFrames; f++) {
-        frameRoles[f] = role;
-        if (rawActive[f] && f0Arr[f] >= 75 && f0Arr[f] <= 310) {
-          if (role === 'male') maleF0s.push(f0Arr[f]);
-          else femF0s.push(f0Arr[f]);
-        }
-      }
-    }
-
-    // LIVE PITCH-TIMBRE SANITY LOCK:
-    // Guru (Fenrir ~95-155 Hz) vs Sona (Kore ~190-275 Hz) are ~1 octave apart.
-    // If both voices appear and are cleanly separated in pitch, snap any 200ms+ voiced block whose median F0 strongly contradicts its assigned mouth!
-    if (maleF0s.length >= 6 && femF0s.length >= 6) {
-      maleF0s.sort((a, b) => a - b);
-      femF0s.sort((a, b) => a - b);
-      const medM = maleF0s[Math.floor(maleF0s.length * 0.5)];
-      const medF = femF0s[Math.floor(femF0s.length * 0.5)];
-      if (medF - medM >= 32) {
-        const midF0 = (medM + medF) * 0.5;
-        const win = 8; // 200ms window
-        for (let f = 0; f < numFrames; f += 4) {
-          const vals = [];
-          for (let k = f; k < Math.min(numFrames, f + win); k++) {
-            if (rawActive[k] && f0Arr[k] >= 75 && f0Arr[k] <= 310) vals.push(f0Arr[k]);
-          }
-          if (vals.length >= 4) {
-            vals.sort((a, b) => a - b);
-            const localMed = vals[Math.floor(vals.length * 0.5)];
-            const delta = localMed - midF0;
-            if (Math.abs(delta) >= 18) {
-              const trueRole = delta > 0 ? 'female' : 'male';
-              for (let k = f; k < Math.min(numFrames, f + win); k++) {
-                frameRoles[k] = trueRole;
-              }
-            }
-          }
-        }
-      }
-    }
-
-    return { frameRoles, rawActive, numFrames, frameSec, boundaries };
+    return { rmsArr, maxRms, rawActive, numFrames, frameSec };
   }
 
   let activeSegTrack = null;
@@ -32540,32 +32696,27 @@ ${closingNote}
     else src.start(startAt);
     nextStartTime = startAt + remainingDur;
 
-    // Real-time 60fps Audio-Locked Lip-Sync Loop (25ms frame precision, ZERO drift, ZERO wrong-host!)
-    let prevSpk = null;
-    let prevSilent = false;
-    const tickLipSync = () => {
+    // Real-time 60fps Audio-Reactive Unified Equalizer Loop (zero per-host swap, zero CPU lag!)
+    setSpeakingVisual('live');
+    const eqBars = document.querySelectorAll('#pm-cozy-eq .pm-cozy-eq-bar');
+    const tickCozyEq = () => {
       if (doneFired || myGen !== sessionGen || myPlayGen !== playbackGen || (!allowWhileDoubt && isPausedForDoubt)) {
         stopLipSyncRaf();
         return;
       }
       const elapsed = (ctx.currentTime - startAt) + safeOffset;
-      if (elapsed >= safeOffset && elapsed < audioBuf.duration) {
+      if (elapsed >= safeOffset && elapsed < audioBuf.duration && eqBars.length) {
         const fIdx = Math.min(timeline.numFrames - 1, Math.floor(elapsed / timeline.frameSec));
-        const spk = timeline.frameRoles[fIdx] || prevSpk || ((turns && turns[0] && turns[0].s === 'f') ? 'female' : 'male');
-        const isSilent = !timeline.rawActive[fIdx];
-        if (spk !== prevSpk) {
-          prevSpk = spk;
-          setSpeakingVisual(spk);
-        }
-        if (isSilent !== prevSilent) {
-          prevSilent = isSilent;
-          if (colSona) colSona.classList.toggle('mouth-silent', isSilent);
-          if (colGuru) colGuru.classList.toggle('mouth-silent', isSilent);
+        const norm = Math.min(1, (timeline.rmsArr[fIdx] || 0) / Math.max(0.02, timeline.maxRms * 0.72));
+        for (let b = 0; b < eqBars.length; b++) {
+          const wave = 0.55 + 0.45 * Math.sin(elapsed * 9.5 + b * 0.85);
+          const hPx = Math.round(5 + norm * wave * 17);
+          eqBars[b].style.height = hPx + 'px';
         }
       }
-      lipSyncRafId = requestAnimationFrame(tickLipSync);
+      lipSyncRafId = requestAnimationFrame(tickCozyEq);
     };
-    lipSyncRafId = requestAnimationFrame(tickLipSync);
+    lipSyncRafId = requestAnimationFrame(tickCozyEq);
   }
 
   function markEpisodeCompleteAndRevealNotes() {
@@ -32829,9 +32980,9 @@ ${closingNote}
             appendTranscript('user', heardText);
           }
           if (Array.isArray(parsed.turns) && parsed.turns.length) {
-            replyTurns = parsed.turns
+            replyTurns = dedupeRepeatedTurnsAndSentences(parsed.turns
               .map(x => ({ s: (x.s === 'f' ? 'f' : 'm'), t: cleanSpokenScriptLine(x.t) }))
-              .filter(x => x.t);
+              .filter(x => x.t));
           }
         }
       }
@@ -33408,7 +33559,7 @@ ${closingNote}
         'Depth: Complete Zero-to-Hero foundation all the way to Deep Mastery with everyday Indian analogies'
       ].join(' | ');
       const key = 'topic_' + (rawTopic + (optExam ? '_' + optExam : '')).toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 56);
-      if (forceFreshResearch && typeof safeRemoveStorage === 'function') safeRemoveStorage(MEM_PREFIX + 'bp_v2::' + key);
+      if (forceFreshResearch && typeof safeRemoveStorage === 'function') safeRemoveStorage(MEM_PREFIX + 'bp_v3::' + key);
       teardownSessions();
       const launchGen = sessionGen;
       setLoaderStep(0);
@@ -33451,7 +33602,7 @@ ${closingNote}
 
     if (currentUniverseMode === 'doc' && customDocData) {
       const key = 'doc_' + (customDocData.docName + '_p' + customDocData.pageNum + '_' + customDocData.mode).toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 52);
-      if (forceFreshResearch && typeof safeRemoveStorage === 'function') safeRemoveStorage(MEM_PREFIX + 'bp_v2::' + key);
+      if (forceFreshResearch && typeof safeRemoveStorage === 'function') safeRemoveStorage(MEM_PREFIX + 'bp_v3::' + key);
       teardownSessions();
       const launchGen = sessionGen;
       setLoaderStep(0);
