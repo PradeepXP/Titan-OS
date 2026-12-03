@@ -28611,6 +28611,14 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
   pointer-events: none;
 }
 .pm-mic-btn.is-listening::after { animation-delay: 0.7s; }
+.pm-mic-label.is-listening {
+  color: #6EE7B7 !important;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  padding: 2px 10px;
+  border-radius: 999px;
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
+}
 .pm-mic-label { font-size: 0.68rem; font-weight: 700; color: rgba(226, 232, 240, 0.72); }
 
 /* Live Transcript Feed */
@@ -30584,7 +30592,7 @@ Return STRICT JSON only.`;
   function deletePodcastHistoryItem(id) {
     const hist = loadPodcastHistory().filter(x => x.id !== id);
     savePodcastHistory(hist);
-    [id, MEM_PREFIX + 'script_v5::' + id, MEM_PREFIX + 'ainotes_v1::' + id].forEach(k => {
+    [id, MEM_PREFIX + 'script_v6::' + id, MEM_PREFIX + 'ainotes_v1::' + id].forEach(k => {
       try {
         if (typeof safeRemoveStorage === 'function') safeRemoveStorage(k);
         else localStorage.removeItem(k);
@@ -31289,8 +31297,8 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   // =========================================================================
   // STAGE 2: CHUNKED LADDER MASTER SCRIPTWRITER (15-30 MIN YOUTUBE-GRADE HINDI)
   // =========================================================================
-  function stripV38VocalTags(s) {
-    return String(s || '').replace(/<(?:laugh|sigh|short pause|breath)>/gi, ' ').replace(/\s+/g, ' ').trim();
+  function stripV38VocalTags(txt) {
+    return String(txt || '').replace(/<(?:laugh|chuckle|gasp|sigh|short pause|long pause|breath|hmm|whisper|pause|yawn|cough)>/gi, ' ').replace(/\s+/g, ' ').trim();
   }
   function cleanSpokenScriptLine(raw) {
     return String(raw || '')
@@ -31398,7 +31406,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   }
 
   async function synthesizeMasterScript(ctx, forceFresh, launchGen) {
-    const scriptKey = MEM_PREFIX + 'script_v5::' + ctx.memKey;
+    const scriptKey = MEM_PREFIX + 'script_v6::' + ctx.memKey;
     if (!forceFresh) {
       try {
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(scriptKey) : localStorage.getItem(scriptKey);
@@ -31709,7 +31717,7 @@ ${closingNote}
   function restartBatchEpisodeFresh() {
     userSessionDoubts = [];
     if (activeCtx) {
-      const sk = MEM_PREFIX + 'script_v5::' + activeCtx.memKey;
+      const sk = MEM_PREFIX + 'script_v6::' + activeCtx.memKey;
       const nk = MEM_PREFIX + 'ainotes_v1::' + activeCtx.memKey;
       try {
         if (typeof safeRemoveStorage === 'function') { safeRemoveStorage(sk); safeRemoveStorage(nk); }
@@ -31893,7 +31901,7 @@ ${closingNote}
 
   function buildSegmentsFromScript(turns) {
     if (!Array.isArray(turns) || !turns.length) return [];
-    // Free-Tier & Zero-Voice-Swap Sweet Spot: 8-10 turns (~1,150 chars = ~55-75s continuous audio per call)
+    // Gemini 3.8 Zero-Voice-Swap Sweet Spot: 4-6 turns (<= 650 chars = ~30-42s audio per call -> ZERO mid-segment male/female voice swap + razor-sharp lip-sync!)
     const rawGroups = [];
     let cur = null;
     for (let i = 0; i < turns.length; i++) {
@@ -31901,8 +31909,8 @@ ${closingNote}
       if (!row || !row.t) continue;
       const cIdx = (typeof row.c === 'number' && row.c >= 0) ? row.c : 0;
       const curChars = cur ? cur.turns.reduce((a, x) => a + x.t.length, 0) : 0;
-      const tooManyTurns = cur && cur.turns.length >= 10;
-      const tooLongChars = cur && cur.turns.length >= 5 && (curChars + row.t.length > 1150);
+      const tooManyTurns = cur && cur.turns.length >= 6;
+      const tooLongChars = cur && cur.turns.length >= 3 && (curChars + row.t.length > 650);
       if (!cur || tooManyTurns || tooLongChars) {
         if (cur && cur.turns.length) rawGroups.push(cur);
         cur = { conceptIdx: cIdx, conceptIndices: [cIdx], turns: [row] };
@@ -32257,18 +32265,66 @@ ${closingNote}
     return { frameRoles, rawActive, numFrames, frameSec, boundaries };
   }
 
-  function playDecodedBufferWithCues(audioBuf, turns, myGen, myPlayGen, onDone, allowWhileDoubt) {
+  let activeSegTrack = null;
+  let pausedSegmentBookmark = null;
+
+  function playSoftStudioChime() {
+    try {
+      const ctx = ensurePlayCtx();
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      const t0 = ctx.currentTime;
+      osc.frequency.setValueAtTime(520, t0);
+      osc.frequency.exponentialRampToValueAtTime(740, t0 + 0.11);
+      g.gain.setValueAtTime(0.001, t0);
+      g.gain.linearRampToValueAtTime(0.045, t0 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.14);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + 0.15);
+    } catch (_) {}
+  }
+
+  function snapshotInterruptBookmark() {
+    if (!activeSegTrack || !playCtx) return;
+    const playedSec = Math.max(0, (playCtx.currentTime - activeSegTrack.startAt) + activeSegTrack.offsetSec);
+    const remSec = activeSegTrack.audioBuf.duration - playedSec;
+    if (remSec >= 2.0) {
+      pausedSegmentBookmark = {
+        segIdx: activeSegTrack.segIdx,
+        offsetSec: Math.max(0, playedSec - 0.6),
+        audioBuf: activeSegTrack.audioBuf,
+        turns: activeSegTrack.turns
+      };
+    } else {
+      pausedSegmentBookmark = { segIdx: activeSegTrack.segIdx + 1, offsetSec: 0, audioBuf: null, turns: null };
+    }
+  }
+
+  function playDecodedBufferWithCues(audioBuf, turns, myGen, myPlayGen, onDone, allowWhileDoubt, startOffsetSec, segIdxForTrack) {
     stopLipSyncRaf();
     const ctx = ensurePlayCtx();
     if (ctx.state === 'suspended') ctx.resume().catch(() => {});
 
+    const safeOffset = Math.max(0, Math.min(Number(startOffsetSec) || 0, Math.max(0, audioBuf.duration - 0.25)));
+    const remainingDur = Math.max(0.1, audioBuf.duration - safeOffset);
     const timeline = analyzeAudioSpeakerTimeline(audioBuf, turns);
     const src = ctx.createBufferSource();
     src.buffer = audioBuf;
     src.connect(masterGain);
     activeSources.add(src);
 
-    const startAt = allowWhileDoubt ? (ctx.currentTime + 0.015) : Math.max(ctx.currentTime + 0.015, nextStartTime);
+    const startAt = (allowWhileDoubt || safeOffset > 0)
+      ? (ctx.currentTime + 0.015)
+      : Math.max(ctx.currentTime + 0.015, nextStartTime);
+
+    if (!allowWhileDoubt && typeof segIdxForTrack === 'number') {
+      activeSegTrack = { segIdx: segIdxForTrack, startAt, offsetSec: safeOffset, audioBuf, turns };
+    }
+
     let doneFired = false;
     const finishOnce = () => {
       if (doneFired) return;
@@ -32282,8 +32338,9 @@ ${closingNote}
       if (typeof onDone === 'function') onDone();
     };
     src.onended = finishOnce;
-    src.start(startAt);
-    nextStartTime = startAt + audioBuf.duration;
+    if (safeOffset > 0) src.start(startAt, safeOffset);
+    else src.start(startAt);
+    nextStartTime = startAt + remainingDur;
 
     // Real-time 60fps Audio-Locked Lip-Sync Loop (25ms frame precision, ZERO drift, ZERO wrong-host!)
     let prevSpk = null;
@@ -32293,8 +32350,8 @@ ${closingNote}
         stopLipSyncRaf();
         return;
       }
-      const elapsed = ctx.currentTime - startAt;
-      if (elapsed >= 0 && elapsed < audioBuf.duration) {
+      const elapsed = (ctx.currentTime - startAt) + safeOffset;
+      if (elapsed >= safeOffset && elapsed < audioBuf.duration) {
         const fIdx = Math.min(timeline.numFrames - 1, Math.floor(elapsed / timeline.frameSec));
         const spk = timeline.frameRoles[fIdx] || prevSpk || ((turns && turns[0] && turns[0].s === 'f') ? 'female' : 'male');
         const isSilent = !timeline.rawActive[fIdx];
@@ -32361,7 +32418,7 @@ ${closingNote}
     throw lastErr || new Error('Segment synthesis failed');
   }
 
-  async function playSegmentAt(segIdx, myGen) {
+  async function playSegmentAt(segIdx, myGen, resumeOffsetSec, preloadedBuf) {
     if (myGen !== sessionGen || isPausedForDoubt) return;
     if (segIdx >= masterSegments.length) {
       markEpisodeCompleteAndRevealNotes();
@@ -32371,22 +32428,21 @@ ${closingNote}
     const seg = masterSegments[segIdx];
     const myPlayGen = ++playbackGen;
 
-    // If next segment is still fetching/buffering, clear active speaking glow so no host looks stuck talking in silence!
-    if (!segmentAudioCache.has(segIdx)) {
-      setSpeakingVisual(null);
-    }
-    let audioBuf = null;
-    try {
-      audioBuf = await fetchSegmentWithAutoHeal(segIdx, myGen);
-    } catch (err) {
+    let audioBuf = preloadedBuf || null;
+    if (!audioBuf) {
+      if (!segmentAudioCache.has(segIdx)) setSpeakingVisual(null);
+      try {
+        audioBuf = await fetchSegmentWithAutoHeal(segIdx, myGen);
+      } catch (err) {
       if (myGen !== sessionGen || myPlayGen !== playbackGen || isPausedForDoubt) return;
-      if (errorTitle) errorTitle.textContent = 'नेटवर्क अस्थायी रूप से रुक गया';
+      if (errorTitle) errorTitle.textContent = 'Connection Interrupted';
       if (errorDesc) errorDesc.textContent = 'ऑटो-रिकनेक्ट के बाद भी इंटरनेट जवाब नहीं दे रहा — कृपया इंटरनेट जांचकर Reconnect दबाएँ, Progress सुरक्षित है।';
       const saved = episodeMem ? episodeMem.coveredIndices.length : 0;
       if (btnRetryLabel) btnRetryLabel.textContent = saved > 0 ? `Reconnect & Continue (#${saved + 1})` : 'Reconnect';
       if (btnErrRestart) btnErrRestart.classList.toggle('hidden', saved === 0);
       setUiState('error');
       return;
+      }
     }
 
     if (myGen !== sessionGen || myPlayGen !== playbackGen || isPausedForDoubt) return;
@@ -32433,26 +32489,76 @@ ${closingNote}
         renderProgressStrip();
         upsertPodcastHistory(activeCtx, episodeMem);
       }
+      activeSegTrack = null;
       segmentAudioCache.delete(segIdx);
       playSegmentAt(segIdx + 1, myGen);
-    });
+    }, false, resumeOffsetSec || 0, segIdx);
   }
 
   // =========================================================================
   // LIVE REASONING DOUBT INTERRUPTION (CHAT + VOICE MIC)
   // =========================================================================
+  async function fastDoubtTextCall(parts, sysPrompt, apiKey) {
+    const fastModels = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
+    for (let i = 0; i < fastModels.length; i++) {
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${fastModels[i]}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const resp = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: sysPrompt }] },
+            contents: [{ role: 'user', parts }],
+            generationConfig: { temperature: 0.42, maxOutputTokens: 380 }
+          })
+        });
+        if (!resp.ok) continue;
+        const data = await resp.json();
+        const txt = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
+          ? data.candidates[0].content.parts.map(p => p.text || '').join('').trim()
+          : '';
+        if (txt) return txt;
+      } catch (_) {}
+    }
+    if (window.__titanBatchApi && typeof window.__titanBatchApi.callText === 'function') {
+      return await window.__titanBatchApi.callText(parts, sysPrompt, [], {
+        temperature: 0.42,
+        maxOutputTokens: 480,
+        thinkingLevel: 'low'
+      });
+    }
+    return '';
+  }
+
+  function resumeFromInterruptBookmark(myGen) {
+    const bm = pausedSegmentBookmark;
+    pausedSegmentBookmark = null;
+    if (bm && bm.audioBuf && bm.segIdx < masterSegments.length) {
+      playSegmentAt(bm.segIdx, myGen, bm.offsetSec, bm.audioBuf);
+    } else if (bm && bm.segIdx < masterSegments.length) {
+      playSegmentAt(bm.segIdx, myGen);
+    } else if (!episodeCompleted && segmentCursor < masterSegments.length) {
+      playSegmentAt(segmentCursor, myGen);
+    } else {
+      setSpeakingVisual(null);
+      updateCyberEyes('idle', 'center', 'Episode Complete · Ask anything');
+    }
+  }
+
   async function handleLiveUserDoubt(doubtText, audioInlinePart) {
     const myGen = sessionGen;
     const apiKey = getApiKeySafe();
     if (!apiKey) return;
 
-    // 1. Immediately pause main podcast with smooth 160ms fade-out
+    // 1. Bookmark EXACT playback timestamp before pausing so we resume RIGHT where user paused (never restart segment!)
+    if (!pausedSegmentBookmark) snapshotInterruptBookmark();
     isPausedForDoubt = true;
     const myPlayGen = ++playbackGen;
     clearSegmentTimers();
-    fadeOutAndStopAudio(160);
+    fadeOutAndStopAudio(140);
+    playSoftStudioChime();
     setSpeakingVisual(null);
-    updateCyberEyes('listening', 'center', '🧠 Live Reasoning · जवाब तैयार हो रहा है...');
+    updateCyberEyes('listening', 'center', 'Thinking...');
 
     if (doubtText) {
       if (!userSessionDoubts.includes(doubtText)) {
@@ -32493,12 +32599,8 @@ ${closingNote}
     let replyTurns = null;
     let heardText = doubtText || '';
     try {
-      if (window.__titanBatchApi && typeof window.__titanBatchApi.callText === 'function') {
-        const raw = await window.__titanBatchApi.callText(parts, doubtSysPrompt, [], {
-          temperature: 0.42,
-          maxOutputTokens: 640,
-          thinkingLevel: 'low'
-        });
+      {
+        const raw = await fastDoubtTextCall(parts, doubtSysPrompt, apiKey);
         const cleanJson = String(raw || '').replace(/```json|```/gi, '').trim();
         const sBrace = cleanJson.indexOf('{');
         const eBrace = cleanJson.lastIndexOf('}');
@@ -32536,7 +32638,7 @@ ${closingNote}
     replyTurns = scrubRepeatedTakiyaKalam(replyTurns);
 
     // 3. Synthesize doubt answer with fast-lite TTS first + EXACT SAME Guru & Sona voices + FULL 60fps Lip-Sync!
-    updateCyberEyes('idle', 'center', '🎙️ Guru & Sona जवाब दे रहे हैं...');
+    updateCyberEyes('idle', 'center', 'Guru & Sona replying');
     try {
       const doubtBuf = await synthesizeMultiSpeakerTts(replyTurns, apiKey, myGen, true);
       if (myGen !== sessionGen || myPlayGen !== playbackGen) return;
@@ -32544,20 +32646,12 @@ ${closingNote}
         if (myGen !== sessionGen || myPlayGen !== playbackGen) return;
         isPausedForDoubt = false;
         setSpeakingVisual(null);
-        if (!episodeCompleted && segmentCursor < masterSegments.length) {
-          playSegmentAt(segmentCursor, myGen);
-        } else {
-          updateCyberEyes('idle', 'center', '✓ कोई और सवाल है तो पूछिए');
-        }
-      }, true);
+        resumeFromInterruptBookmark(myGen);
+      }, true, 0);
     } catch (_) {
       if (myGen !== sessionGen) return;
       isPausedForDoubt = false;
-      if (!episodeCompleted && segmentCursor < masterSegments.length) {
-        playSegmentAt(segmentCursor, myGen);
-      } else {
-        updateCyberEyes('idle', 'center', '✓ Ready · कोई सवाल पूछिए');
-      }
+      resumeFromInterruptBookmark(myGen);
     }
   }
 
@@ -32572,12 +32666,25 @@ ${closingNote}
     if (micSilenceInterval) { clearInterval(micSilenceInterval); micSilenceInterval = null; }
   }
 
+  const MIC_SVG_IDLE = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>';
+  const MIC_SVG_SEND = '<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>';
+
+  function setMicListeningVisual(active, labelTxt) {
+    if (btnMic) {
+      btnMic.classList.toggle('is-listening', !!active);
+      btnMic.innerHTML = active ? MIC_SVG_SEND : MIC_SVG_IDLE;
+    }
+    if (micLabel) {
+      micLabel.classList.toggle('is-listening', !!active);
+      micLabel.textContent = labelTxt || (active ? 'Tap to Send' : 'Tap to Interrupt');
+    }
+  }
+
   function stopMic(manualFinish) {
     clearMicTimers();
     micUserRequestedSend = !!manualFinish;
     isListening = false;
-    if (btnMic) btnMic.classList.remove('listening');
-    if (micLabel) micLabel.textContent = 'Tap to Interrupt';
+    setMicListeningVisual(false, 'Tap to Interrupt');
 
     if (speechRec) {
       const rec = speechRec;
@@ -32603,7 +32710,8 @@ ${closingNote}
     }
     const myGen = sessionGen;
     ensurePlayCtx();
-    // Immediately pause current audio so user can speak cleanly
+    // Bookmark EXACT position & pause current audio so user can speak cleanly
+    snapshotInterruptBookmark();
     isPausedForDoubt = true;
     playbackGen++;
     clearSegmentTimers();
@@ -32612,9 +32720,8 @@ ${closingNote}
 
     isListening = true;
     micUserRequestedSend = false;
-    if (btnMic) btnMic.classList.add('listening');
-    if (micLabel) micLabel.textContent = 'Tap to Send';
-    updateCyberEyes('listening', 'center', '🎙️ सुन रहे हैं — बोलिए दोस्त...');
+    setMicListeningVisual(true, 'Tap to Send');
+    updateCyberEyes('listening', 'center', 'Listening — speak now...');
 
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SR) {
@@ -32633,16 +32740,14 @@ ${closingNote}
           const rec = speechRec;
           speechRec = null;
           isListening = false;
-          if (btnMic) btnMic.classList.remove('listening');
-          if (micLabel) micLabel.textContent = 'Tap to Interrupt';
+          setMicListeningVisual(false, 'Tap to Interrupt');
           if (rec) { try { rec.onend = null; rec.stop(); } catch (_) {} }
           if (myGen !== sessionGen) return;
           if (spoken.length >= 2) {
             handleLiveUserDoubt(spoken, null);
           } else {
             isPausedForDoubt = false;
-            if (!episodeCompleted && segmentCursor < masterSegments.length) playSegmentAt(segmentCursor, myGen);
-            else updateCyberEyes('idle', 'center', '✓ Ready · कोई सवाल पूछिए');
+            resumeFromInterruptBookmark(myGen);
           }
         };
 
@@ -32774,6 +32879,8 @@ ${closingNote}
     stopAllAudioPlayback();
     setSpeakingVisual(null);
     segmentAudioCache.clear();
+    activeSegTrack = null;
+    pausedSegmentBookmark = null;
     lastInterruptedSnippet = '';
     if (autoCloseTimer) { clearTimeout(autoCloseTimer); autoCloseTimer = null; }
   }
@@ -32795,7 +32902,7 @@ ${closingNote}
 
     if (!masterScript.length && activeCtx && activeCtx.items && activeCtx.items.length) {
       try {
-        const sk = MEM_PREFIX + 'script_v5::' + activeCtx.memKey;
+        const sk = MEM_PREFIX + 'script_v6::' + activeCtx.memKey;
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(sk) : localStorage.getItem(sk);
         if (cached) {
           const parsed = JSON.parse(cached);
@@ -33066,14 +33173,14 @@ ${closingNote}
       const launchGen = sessionGen;
       setLoaderStep(1);
       setUiState('connecting');
-      if (connectingMsg) connectingMsg.textContent = `Guru & Sona की Studio Dialogue तैयार हो रही है (${activeCtx.count} Concepts)...`;
+      if (connectingMsg) connectingMsg.textContent = `Crafting Studio Dialogue (${activeCtx.count} Concepts)...`;
       try {
         masterScript = await synthesizeMasterScript(activeCtx, forceFreshResearch, launchGen);
         if (launchGen !== sessionGen || (!modal.classList.contains('open') && !isMinimized)) return;
         startMultiSpeakerStudio(false);
       } catch (e) {
         if (launchGen !== sessionGen || (!modal.classList.contains('open') && !isMinimized)) return;
-        if (errorTitle) errorTitle.textContent = 'Studio Dialogue तैयार नहीं हो पाई';
+        if (errorTitle) errorTitle.textContent = 'Could Not Prepare Studio Dialogue';
         if (errorDesc) errorDesc.textContent = 'कृपया इंटरनेट या API Key जांचकर दोबारा कोशिश करें।';
         setUiState('error');
       }
@@ -33100,7 +33207,7 @@ ${closingNote}
           setLoaderStep(1);
         }
       }, 750);
-      if (connectingMsg) connectingMsg.textContent = `"${rawTopic}" पर Deep Research & Episode Blueprint तैयार हो रहा है...`;
+      if (connectingMsg) connectingMsg.textContent = `Running Deep Research on "${rawTopic}"...`;
       try {
         let bpTopic = null;
         for (let rTry = 0; rTry < 2 && !bpTopic; rTry++) {
