@@ -29654,10 +29654,10 @@ body.theme-night .pm-chat-pod-btn {
           <span class="pm-loader-bar"></span>
         </div>
       </div>
-      <div style="font-weight:800;font-size:0.94rem;color:#F8FAFC;max-width:340px;" id="pm-connecting-msg">Studio तैयार हो रहा है...</div>
+      <div style="font-weight:800;font-size:0.94rem;color:#F8FAFC;max-width:340px;" id="pm-connecting-msg">Preparing Studio...</div>
       <div class="pm-meter-wrap" id="pm-meter-wrap">
         <div class="pm-meter-meta">
-          <span class="pm-meter-ticker" id="pm-loader-ticker">🔍 Topic का syllabus और core depth scan हो रहा है...</span>
+          <span class="pm-meter-ticker" id="pm-loader-ticker">Scanning topic depth...</span>
           <span class="pm-meter-stats"><span id="pm-loader-pct">12%</span> · <span id="pm-loader-timer">00:00</span></span>
         </div>
         <div class="pm-meter-track">
@@ -29676,8 +29676,8 @@ body.theme-night .pm-chat-pod-btn {
     <div class="pm-state-box hidden" id="pm-state-playready">
       <div class="pm-ready-play-card">
         <span class="pm-ready-badge">✓ Studio Mastered &amp; Ready</span>
-        <div style="font-weight:800;font-size:1.0rem;color:#F8FAFC;line-height:1.3;" id="pm-ready-play-title">Episode तैयार है!</div>
-        <div style="font-size:0.78rem;color:rgba(226,232,240,0.74);line-height:1.45;" id="pm-ready-play-sub">Guru और Sona पूरी तैयारी के साथ लाइव आने के लिए तैयार हैं — जब आप तैयार हों, Play दबाएँ।</div>
+        <div style="font-weight:800;font-size:1.0rem;color:#F8FAFC;line-height:1.3;" id="pm-ready-play-title">Episode Ready</div>
+        <div style="font-size:0.78rem;color:rgba(226,232,240,0.74);line-height:1.45;" id="pm-ready-play-sub">Guru &amp; Sona are ready · Tap Play to begin</div>
         <button type="button" class="pm-play-big-btn" id="pm-btn-play-now">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
           <span>Play Episode</span>
@@ -29688,8 +29688,8 @@ body.theme-night .pm-chat-pod-btn {
     <!-- State 2: Error / Reconnect / Key Needed -->
     <div class="pm-state-box hidden" id="pm-state-error">
       <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/></svg>
-      <div style="font-weight:800;font-size:0.96rem;color:#FDE68A;" id="pm-error-title">सत्र रुक गया है</div>
-      <div style="font-size:0.80rem;color:rgba(226,232,240,0.78);max-width:360px;" id="pm-error-desc">मेमोरी सुरक्षित है — Reconnect करते ही गुरु और सोना ठीक वहीं से आगे बढ़ेंगे।</div>
+      <div style="font-weight:800;font-size:0.96rem;color:#FDE68A;" id="pm-error-title">Session Paused</div>
+      <div style="font-size:0.80rem;color:rgba(226,232,240,0.78);max-width:360px;" id="pm-error-desc">Your progress is saved. Tap Reconnect to continue.</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px;">
         <button type="button" class="pm-action-btn" id="pm-btn-retry">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
@@ -29790,7 +29790,7 @@ body.theme-night .pm-chat-pod-btn {
 
         <!-- Center: User Interactive Mic -->
         <div class="pm-mic-col">
-          <button type="button" class="pm-mic-btn" id="pm-btn-mic" title="Mic On/Off — बीच में कभी भी बोलें">
+          <button type="button" class="pm-mic-btn" id="pm-btn-mic" title="Tap to interrupt anytime">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
               <path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/>
@@ -30014,8 +30014,8 @@ body.theme-night .pm-chat-pod-btn {
   ];
   const TTS_VOICE_GURU = 'Fenrir';
   const TTS_VOICE_SONA = 'Kore';
-  const TTS_STYLE_GURU = 'Authentic warm North-Indian Hindi male podcast host, friendly mentor tone, lively natural conversational Indian rhythm, clear Indian-English pronunciation for technical terms.';
-  const TTS_STYLE_SONA = 'Authentic warm North-Indian Hindi female podcast co-host, curious expressive friendly tone, lively natural Indian conversational rhythm, clear Indian-English pronunciation for technical terms.';
+  const TTS_STYLE_GURU = 'Deep, warm adult male North-Indian Hindi podcast host (strictly masculine baritone timbre), friendly mentor tone, lively natural conversational Indian rhythm, clear Indian-English pronunciation for technical terms.';
+  const TTS_STYLE_SONA = 'Bright, warm adult female North-Indian Hindi podcast co-host (strictly feminine timbre), curious expressive friendly tone, lively natural Indian conversational rhythm, clear Indian-English pronunciation for technical terms.';
   const ttsCooldownUntil = new Map(); // modelId -> epochMs for instant 429 Free-Tier rotation
   const MEM_PREFIX = 'titan_pm_mem_v2::';
 
@@ -30261,7 +30261,7 @@ body.theme-night .pm-chat-pod-btn {
     if (!items.length) {
       const empty = document.createElement('div');
       empty.className = 'pm-note-card c-cyan';
-      empty.innerHTML = '<div class="pm-note-title">✨ Key Points Notes</div><div class="pm-note-bullet">जैसे ही सेशन शुरू होगा, इस टॉपिक के मुख्य Key Points यहाँ साफ़ bullet points में दिखेंगे।</div>';
+      empty.innerHTML = '<div class="pm-note-title">✨ Key Points Notes</div><div class="pm-note-bullet">Key concepts will appear here once the episode starts.</div>';
       hostEl.appendChild(empty);
       return;
     }
@@ -30465,7 +30465,7 @@ body.theme-night .pm-chat-pod-btn {
     }
 
     if (triggerBtn) { triggerBtn.disabled = true; triggerBtn.innerHTML = '<span>⏳ Creating Notes...</span>'; }
-    hostEl.innerHTML = '<div class="pm-note-card kw-dark"><div class="pm-note-bullet">✨ पूरे सेशन और आपके पूछे गए डाउट्स से साफ़ Colorful Keyword Notes तैयार हो रहे हैं...</div></div>';
+    hostEl.innerHTML = '<div class="pm-note-card kw-dark"><div class="pm-note-bullet">✨ Generating colorful study notes from your session...</div></div>';
     hostEl.classList.add('open');
     if (hostEl === notesDrawerEl && emptyStageEl) emptyStageEl.style.display = 'none';
 
@@ -30632,7 +30632,7 @@ Return STRICT JSON only.`;
     if (!hist.length) {
       const emp = document.createElement('div');
       emp.className = 'pm-note-card kw-dark';
-      emp.innerHTML = '<div class="pm-note-bullet">अभी कोई सेव किया हुआ पॉडकास्ट नहीं है। कोई भी एपिसोड शुरू करते ही वह यहाँ सुरक्षित हो जाएगा।</div>';
+      emp.innerHTML = '<div class="pm-note-bullet">No saved episodes yet. Start any session to save it here.</div>';
       historyPanelEl.appendChild(emp);
       return;
     }
@@ -31244,7 +31244,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       try {
         if (att > 0) {
           const tkEl = document.getElementById('pm-loader-ticker');
-          if (tkEl) tkEl.textContent = '↻ Smart Retry — Deep Blueprint को stabilize किया जा रहा है...';
+          if (tkEl) tkEl.textContent = 'Stabilizing episode outline...';
           await new Promise(r => setTimeout(r, 1200));
         }
         const rawResp = await window.__titanBatchApi.callText(parts, sysPrompt, [], attemptsCfg[att]);
@@ -31472,14 +31472,14 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         });
       }
       if (connectingMsg) {
-        connectingMsg.textContent = `Guru & Sona की Studio Dialogue तैयार हो रही है (Part ${ch + 1}/${totalChunks})...`;
+        connectingMsg.textContent = `Writing Studio Dialogue (${ch + 1}/${totalChunks})...`;
       }
       if (miniTextEl && isMinimized) {
         miniTextEl.textContent = `🎙️ Studio Dialogue ${ch + 1}/${totalChunks}...`;
       }
       const tkEl = document.getElementById('pm-loader-ticker');
       if (tkEl) {
-        tkEl.textContent = `🎙️ Part ${ch + 1}/${totalChunks}: "${sanitizeForSpokenContext(slice[0].topic).slice(0, 42)}" को गहराई और आसान उदाहरणों में ढाला जा रहा है...`;
+        tkEl.textContent = `Part ${ch + 1}/${totalChunks} · ${sanitizeForSpokenContext(slice[0].topic).slice(0, 42)}`;
       }
 
       const itemsBlock = slice.map(it => {
@@ -31797,17 +31797,17 @@ ${closingNote}
 
   const PM_TICKER_LINES = {
     0: [
-      '🔍 पूरे विषय की गहराई और हर ज़रूरी बिंदु का विश्लेषण हो रहा है...',
-      '📑 सटीक तथ्य, उदाहरण और परीक्षा की बारीकियाँ सजाई जा रही हैं...'
+      'Mapping core concepts...',
+      'Structuring episode outline...'
     ],
     1: [
-      '✍️ Guru और Sona की स्वाभाविक, जीवंत बातचीत बुनी जा रही है...',
-      '🎬 रोज़मर्रा के आसान देसी उदाहरणों से हर कठिन बात सरल बन रही है...',
-      '🎙️ दोनों आवाज़ों की लय और सहज टाइमिंग तैयार हो रही है...'
+      'Writing host dialogue...',
+      'Adding crisp real-world examples...',
+      'Tuning conversational rhythm...'
     ],
     2: [
-      '🎧 ऑडियो स्टूडियो में Guru और Sona जुड़ रहे हैं...',
-      '✨ आवाज़ की गर्माहट और शून्य-गैप लाइव प्लेबैक तैयार है...'
+      'Mastering studio voices...',
+      'Warming up live playback...'
     ]
   };
 
@@ -31901,7 +31901,7 @@ ${closingNote}
 
   function buildSegmentsFromScript(turns) {
     if (!Array.isArray(turns) || !turns.length) return [];
-    // Gemini 3.8 Zero-Voice-Swap Sweet Spot: 4-6 turns (<= 650 chars = ~30-42s audio per call -> ZERO mid-segment male/female voice swap + razor-sharp lip-sync!)
+    // Free-Tier Quota + Zero-Voice-Swap Equilibrium: up to 8 turns (<= 920 chars = ~45-58s audio per call -> cuts TTS calls ~45% while staying safely below voice-swap threshold!)
     const rawGroups = [];
     let cur = null;
     for (let i = 0; i < turns.length; i++) {
@@ -31909,8 +31909,8 @@ ${closingNote}
       if (!row || !row.t) continue;
       const cIdx = (typeof row.c === 'number' && row.c >= 0) ? row.c : 0;
       const curChars = cur ? cur.turns.reduce((a, x) => a + x.t.length, 0) : 0;
-      const tooManyTurns = cur && cur.turns.length >= 6;
-      const tooLongChars = cur && cur.turns.length >= 3 && (curChars + row.t.length > 650);
+      const tooManyTurns = cur && cur.turns.length >= 8;
+      const tooLongChars = cur && cur.turns.length >= 4 && (curChars + row.t.length > 920);
       if (!cur || tooManyTurns || tooLongChars) {
         if (cur && cur.turns.length) rawGroups.push(cur);
         cur = { conceptIdx: cIdx, conceptIndices: [cIdx], turns: [row] };
@@ -32061,6 +32061,8 @@ ${closingNote}
     ];
 
     let lastErr = null;
+    let rateLimitHits = 0;
+    let dailyQuotaHits = 0;
     for (let m = 0; m < ordered.length; m++) {
       if (myGen !== sessionGen) throw new Error('cancelled');
       const entry = ordered[m];
@@ -32079,6 +32081,12 @@ ${closingNote}
             const errTxt = await resp.text().catch(() => '');
             lastErr = new Error(`TTS ${entry.id} HTTP ${resp.status}: ${errTxt.slice(0, 140)}`);
             if (resp.status === 429 || resp.status === 403) {
+              rateLimitHits++;
+              lastErr.isRateLimit = true;
+              if (/perday|per_day|daily|rpd|requestsperday/i.test(errTxt)) {
+                dailyQuotaHits++;
+                lastErr.isDailyQuota = true;
+              }
               // Immediately cool down this Free-Tier bucket & rotate to next model with 0 wasted delay!
               ttsCooldownUntil.set(entry.id, Date.now() + 65000);
               break;
@@ -32102,7 +32110,10 @@ ${closingNote}
         }
       }
     }
-    throw lastErr || new Error('Multi-Speaker TTS failed');
+    const finalErr = lastErr || new Error('Multi-Speaker TTS failed');
+    if (rateLimitHits > 0) finalErr.isRateLimit = true;
+    if (dailyQuotaHits >= ordered.length) finalErr.isDailyQuota = true;
+    throw finalErr;
   }
 
   function getApiKeySafe() {
@@ -32393,18 +32404,26 @@ ${closingNote}
       miniTextEl.textContent = '✓ Episode Complete · Notes Ready';
     }
     if (typeof showToast === 'function') {
-      showToast('✨ पूरा Episode समाप्त हुआ! अब आप ✨ Notes खोल सकते हैं या कोई भी Doubt पूछ सकते हैं।');
+      showToast('Episode complete — open Notes or ask a doubt anytime.');
     }
   }
 
   async function fetchSegmentWithAutoHeal(segIdx, myGen) {
     let lastErr = null;
-    for (let cycle = 0; cycle < 3; cycle++) {
+    for (let cycle = 0; cycle < 4; cycle++) {
       if (myGen !== sessionGen) throw new Error('cancelled');
       try {
         if (cycle > 0) {
           segmentAudioCache.delete(segIdx);
-          await new Promise(r => setTimeout(r, 1800 * cycle));
+          const isRL = !!(lastErr && lastErr.isRateLimit);
+          const waitMs = isRL ? Math.min(18000, 6000 * cycle) : (1800 * cycle);
+          const tkEl = document.getElementById('pm-loader-ticker');
+          if (tkEl && stateConnecting && !stateConnecting.classList.contains('hidden')) {
+            tkEl.textContent = isRL ? 'Syncing studio audio...' : 'Reconnecting studio audio...';
+          } else if (stateConnected && !stateConnected.classList.contains('hidden')) {
+            updateCyberEyes('thinking', 'center', isRL ? 'Syncing audio...' : 'Reconnecting...');
+          }
+          await new Promise(r => setTimeout(r, waitMs));
         }
         const p = prefetchSegmentAudio(segIdx, myGen);
         if (!p) throw new Error('No API key');
@@ -32413,6 +32432,8 @@ ${closingNote}
         lastErr = err;
         segmentAudioCache.delete(segIdx);
         if (myGen !== sessionGen) throw err;
+        // Fail fast if daily RPD quota is confirmed exhausted across all models
+        if (err && err.isDailyQuota && cycle >= 1) throw err;
       }
     }
     throw lastErr || new Error('Segment synthesis failed');
@@ -32435,8 +32456,11 @@ ${closingNote}
         audioBuf = await fetchSegmentWithAutoHeal(segIdx, myGen);
       } catch (err) {
       if (myGen !== sessionGen || myPlayGen !== playbackGen || isPausedForDoubt) return;
-      if (errorTitle) errorTitle.textContent = 'Connection Interrupted';
-      if (errorDesc) errorDesc.textContent = 'ऑटो-रिकनेक्ट के बाद भी इंटरनेट जवाब नहीं दे रहा — कृपया इंटरनेट जांचकर Reconnect दबाएँ, Progress सुरक्षित है।';
+      const isQuotaErr = !!(err && (err.isDailyQuota || err.isRateLimit));
+      if (errorTitle) errorTitle.textContent = isQuotaErr ? 'Free-Tier Audio Limit Reached' : 'Studio Connection Paused';
+      if (errorDesc) errorDesc.textContent = isQuotaErr
+        ? 'Voice quota is temporarily full on this API key. Retry in a minute or switch key — progress is saved.'
+        : 'Progress is saved. Check your connection and tap Reconnect to continue.';
       const saved = episodeMem ? episodeMem.coveredIndices.length : 0;
       if (btnRetryLabel) btnRetryLabel.textContent = saved > 0 ? `Reconnect & Continue (#${saved + 1})` : 'Reconnect';
       if (btnErrRestart) btnErrRestart.classList.toggle('hidden', saved === 0);
@@ -32463,7 +32487,7 @@ ${closingNote}
     }
     if (segIdx + 2 < masterSegments.length && !segmentAudioCache.has(segIdx + 2)) {
       // Free-Tier 3 RPM Guard: space segIdx+2 prefetch to ~42% of current segment (~18-26s) so Point 5 & 10 never hit 429 cooldown!
-      const paceMs = audioBuf.duration > 20 ? Math.max(18000, Math.round(audioBuf.duration * 420)) : (audioBuf.duration > 8 ? 6000 : 1200);
+      const paceMs = audioBuf.duration > 20 ? Math.max(22000, Math.round(audioBuf.duration * 500)) : (audioBuf.duration > 8 ? 8000 : 1500);
       const pfTimer = setTimeout(() => {
         activeSegTimers.delete(pfTimer);
         if (myGen === sessionGen && !isPausedForDoubt && !segmentAudioCache.has(segIdx + 2)) {
@@ -32802,7 +32826,7 @@ ${closingNote}
               if (myGen !== sessionGen) return;
               isPausedForDoubt = false;
               if (!episodeCompleted && segmentCursor < masterSegments.length) playSegmentAt(segmentCursor, myGen);
-              if (typeof showToast === 'function') showToast('माइक की अनुमति नहीं मिली — आप नीचे लिखकर भी पूछ सकते हैं।');
+              if (typeof showToast === 'function') showToast('Mic permission unavailable — type your doubt below.');
               return;
             }
             finishAndDispatch();
@@ -32862,7 +32886,7 @@ ${closingNote}
       stopMic(false);
       isPausedForDoubt = false;
       if (myGen === sessionGen && !episodeCompleted && segmentCursor < masterSegments.length) playSegmentAt(segmentCursor, myGen);
-      if (typeof showToast === 'function') showToast('माइक की अनुमति नहीं मिली — आप नीचे लिखकर भी पूछ सकते हैं।');
+      if (typeof showToast === 'function') showToast('Mic permission unavailable — type your doubt below.');
     }
   }
 
@@ -32920,8 +32944,8 @@ ${closingNote}
 
     const apiKey = getApiKeySafe();
     if (!apiKey) {
-      if (errorTitle) errorTitle.textContent = 'Gemini API Key आवश्यक है';
-      if (errorDesc) errorDesc.textContent = 'Guru और Sona की लाइव ड्यूल-AI वॉयस महफ़िल चलाने के लिए पहले अपनी Gemini API Key सेट करें।';
+      if (errorTitle) errorTitle.textContent = 'Gemini API Key Required';
+      if (errorDesc) errorDesc.textContent = 'Add your Gemini API Key to start the live dual-host studio.';
       if (btnSetKey) btnSetKey.classList.remove('hidden');
       if (btnErrRestart) btnErrRestart.classList.add('hidden');
       if (btnRetryLabel) btnRetryLabel.textContent = 'Retry';
@@ -32955,7 +32979,7 @@ ${closingNote}
         btnGenFinalNotes.classList.remove('hidden');
         btnGenFinalNotes.textContent = '✨ Notes';
       }
-      updateCyberEyes('idle', 'center', '✓ Episode Complete · Doubt पूछिए या Notes देखें');
+      updateCyberEyes('idle', 'center', '✓ Episode Complete · Notes Ready');
       return;
     }
 
@@ -32982,33 +33006,27 @@ ${closingNote}
     pmLoaderPct = 82;
     paintLoaderMeter();
     if (connectingMsg) {
-      connectingMsg.textContent = 'Studio Audio Mastering चल रही है (Zero-Gap Buffer)...';
+      connectingMsg.textContent = 'Mastering Studio Audio...';
     }
     const tkEl = document.getElementById('pm-loader-ticker');
-    if (tkEl) tkEl.textContent = '🎧 Guru & Sona के शुरुआती हिस्से पहले से मास्टर किए जा रहे हैं ताकि बिना रुके शो चले...';
+    if (tkEl) tkEl.textContent = 'Preparing opening segment...';
 
-    // PRE-BUFFER FIRST 2 SEGMENTS (Segment 0 & Segment 1) IN RAM BEFORE SHOWING PLAY BUTTON!
+    // FAST FREE-TIER STARTUP: Pre-buffer ONLY Segment 0 before Play Gate (cuts startup wait by 50% & protects 3 RPM quota; Seg 1 prefetches calmly once Play starts!)
     (async () => {
       try {
         await fetchSegmentWithAutoHeal(startSeg, myGen);
-        if (myGen !== sessionGen) return;
-        pmLoaderPct = 92;
-        paintLoaderMeter();
-        if (startSeg + 1 < masterSegments.length) {
-          if (tkEl) tkEl.textContent = '✨ दूसरा हिस्सा भी बैकग्राउंड में तैयार हो रहा है — अब ज़ीरो-गैप शो मिलेगा...';
-          // Warm up segment #2 cleanly (non-blocking if it takes long, or await for buttery smooth start)
-          try { await fetchSegmentWithAutoHeal(startSeg + 1, myGen); } catch (_) {}
-        }
         if (myGen !== sessionGen) return;
         pmLoaderPct = 100;
         paintLoaderMeter();
 
         // Show Studio Ready Play Gate (NEVER auto-play unexpectedly!)
-        if (readyPlayTitle) readyPlayTitle.textContent = activeCtx ? activeCtx.chapterTitle : 'Episode तैयार है!';
+        if (readyPlayTitle) readyPlayTitle.textContent = activeCtx ? activeCtx.chapterTitle : 'Episode Ready';
         if (readyPlaySub) {
           readyPlaySub.textContent = startSeg > 0
-            ? `Saved Progress से आगे का शो तैयार है — जब आप तैयार हों, Play दबाएँ।`
-            : `Guru और Sona पूरे ${activeCtx ? activeCtx.count : ''} कॉन्सेप्ट्स के साथ तैयार हैं — जब आप तैयार हों, Play दबाएँ।`;
+            ? 'Saved progress ready · Tap Play to resume'
+            : (activeCtx && activeCtx.count
+                ? `${activeCtx.count} concepts ready · Tap Play to begin`
+                : 'Guru & Sona are ready · Tap Play to begin');
         }
         if (miniTextEl && isMinimized) {
           miniTextEl.textContent = '✓ Episode Ready · Tap to Play';
@@ -33016,8 +33034,11 @@ ${closingNote}
         setUiState('playready');
       } catch (err) {
         if (myGen !== sessionGen) return;
-        if (errorTitle) errorTitle.textContent = 'Studio Audio तैयार नहीं हो पाया';
-        if (errorDesc) errorDesc.textContent = 'ऑटो-रिकनेक्ट के बाद भी इंटरनेट जवाब नहीं दे रहा — कृपया इंटरनेट या API Key जांचकर Reconnect दबाएँ।';
+        const isQuotaErr = !!(err && (err.isDailyQuota || err.isRateLimit));
+        if (errorTitle) errorTitle.textContent = isQuotaErr ? 'Free-Tier Audio Limit Reached' : 'Studio Audio Unavailable';
+        if (errorDesc) errorDesc.textContent = isQuotaErr
+          ? 'Voice quota is temporarily full on this API key. Retry in a minute or switch key — progress is saved.'
+          : 'Check your connection or API key and tap Reconnect.';
         setUiState('error');
       }
     })();
@@ -33098,7 +33119,7 @@ ${closingNote}
         docPopoverEl.classList.remove('open');
         const imgB64 = captureDocReaderImage(mode);
         if (!imgB64) {
-          if (typeof showToast === 'function') showToast('पहले Doc Reader में कोई PDF या Image पेज खोलें।');
+          if (typeof showToast === 'function') showToast('Open a PDF or image page in Doc Reader first.');
           return;
         }
         openPodcastMehfil('batch', {
@@ -33154,8 +33175,8 @@ ${closingNote}
   async function launchCurrentUniverseMehfil(forceFreshResearch) {
     const apiKey = getApiKeySafe();
     if (!apiKey) {
-      if (errorTitle) errorTitle.textContent = 'Gemini API Key आवश्यक है';
-      if (errorDesc) errorDesc.textContent = 'Guru और Sona की लाइव ड्यूल-AI वॉयस महफ़िल चलाने के लिए पहले अपनी Gemini API Key सेट करें।';
+      if (errorTitle) errorTitle.textContent = 'Gemini API Key Required';
+      if (errorDesc) errorDesc.textContent = 'Add your Gemini API Key to start the live dual-host studio.';
       if (btnSetKey) btnSetKey.classList.remove('hidden');
       if (btnErrRestart) btnErrRestart.classList.add('hidden');
       if (btnRetryLabel) btnRetryLabel.textContent = 'Retry';
@@ -33181,7 +33202,7 @@ ${closingNote}
       } catch (e) {
         if (launchGen !== sessionGen || (!modal.classList.contains('open') && !isMinimized)) return;
         if (errorTitle) errorTitle.textContent = 'Could Not Prepare Studio Dialogue';
-        if (errorDesc) errorDesc.textContent = 'कृपया इंटरनेट या API Key जांचकर दोबारा कोशिश करें।';
+        if (errorDesc) errorDesc.textContent = 'Check your connection or API key and try again.';
         setUiState('error');
       }
       return;
@@ -33190,7 +33211,7 @@ ${closingNote}
     if (currentUniverseMode === 'topic') {
       const rawTopic = (topicInput && topicInput.value.trim()) || '';
       if (!rawTopic) {
-        if (typeof showToast === 'function') showToast('कृपया पहले कोई Topic लिखें।');
+        if (typeof showToast === 'function') showToast('Enter a topic to start.');
         if (topicInput) topicInput.focus();
         return;
       }
@@ -33231,8 +33252,8 @@ ${closingNote}
         startMultiSpeakerStudio(false);
       } catch (e) {
         if (launchGen !== sessionGen || (!modal.classList.contains('open') && !isMinimized)) return;
-        if (errorTitle) errorTitle.textContent = 'Deep Research पूरा नहीं हो पाया';
-        if (errorDesc) errorDesc.textContent = 'कृपया इंटरनेट या API Key जांचकर दोबारा कोशिश करें।';
+        if (errorTitle) errorTitle.textContent = 'Research Interrupted';
+        if (errorDesc) errorDesc.textContent = 'Check your connection or API key and try again.';
         setUiState('error');
       }
       return;
@@ -33250,7 +33271,7 @@ ${closingNote}
           setLoaderStep(1);
         }
       }, 900);
-      if (connectingMsg) connectingMsg.textContent = `Page ${customDocData.pageNum} (${customDocData.mode === 'pointer' ? 'Pointer Area' : 'Full Page'}) का Deep Analysis चल रहा है...`;
+      if (connectingMsg) connectingMsg.textContent = `Analyzing Page ${customDocData.pageNum} (${customDocData.mode === 'pointer' ? 'Pointer Area' : 'Full Page'})...`;
       try {
         let bpDoc = null;
         for (let rTry = 0; rTry < 2 && !bpDoc; rTry++) {
@@ -33279,8 +33300,8 @@ ${closingNote}
         startMultiSpeakerStudio(false);
       } catch (e) {
         if (launchGen !== sessionGen || (!modal.classList.contains('open') && !isMinimized)) return;
-        if (errorTitle) errorTitle.textContent = 'Page Analysis पूरा नहीं हो पाया';
-        if (errorDesc) errorDesc.textContent = 'कृपया इंटरनेट या API Key जांचकर दोबारा कोशिश करें।';
+        if (errorTitle) errorTitle.textContent = 'Page Analysis Failed';
+        if (errorDesc) errorDesc.textContent = 'Check your connection or API key and try again.';
         setUiState('error');
       }
     }
