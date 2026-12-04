@@ -29971,7 +29971,28 @@ body.theme-night .pm-chat-pod-btn {
   display: flex;
   justify-content: flex-start;
   align-items: center;
+  gap: 6px;
 }
+.pm-replay-mini-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.68);
+  color: #E2E8F0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+.pm-replay-mini-btn:hover {
+  background: rgba(99, 102, 241, 0.26);
+  border-color: rgba(165, 180, 252, 0.55);
+  color: #FDE68A;
+}
+.pm-replay-mini-btn:active { transform: scale(0.92); }
 .pm-deck-center {
   display: flex;
   flex-direction: column;
@@ -31408,6 +31429,9 @@ body.theme-night .pm-chat-pod-btn {
                 <span id="pm-bgm-icon" aria-hidden="true">🌧️</span>
                 <span id="pm-bgm-text">BGM</span>
                 <span class="pm-bgm-lvl" id="pm-bgm-lvl">Soft</span>
+              </button>
+              <button type="button" class="pm-replay-mini-btn" id="pm-btn-live-replay" title="Replay this episode from Start (Part 1)" aria-label="Replay from Start">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
               </button>
             </div>
             <div class="pm-deck-center">
@@ -33540,7 +33564,7 @@ Return STRICT JSON only.`;
       const q = selectedQs[i] || {};
       const qEn = stripHtml(q.en || q.question || q.q || '');
       const qHi = stripHtml(q.hi || '');
-      const qText = (qEn || qHi).slice(0, 200);
+      const qText = (qHi || qEn).slice(0, 200);
       const opts = Array.isArray(q.opts) ? q.opts : (Array.isArray(q.options) ? q.options : []);
       const ansIdx = typeof q.ans === 'number' ? q.ans : (typeof q.correctIndex === 'number' ? q.correctIndex : -1);
       const ans = (ansIdx >= 0 && opts[ansIdx] != null) ? sanitizeForSpokenContext(opts[ansIdx]).slice(0, 120) : '';
@@ -34676,7 +34700,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       return polishMasterScriptTurns(buildFallbackTurns(ctx.items), ctx);
     }
 
-    const CHUNK_SIZE = (ctx.isTopicMastery && ctx.items.length > 10) ? 3 : 2;
+    const CHUNK_SIZE = 2;
     const totalChunks = Math.max(1, Math.ceil(ctx.items.length / CHUNK_SIZE));
     const partialKey = MEM_PREFIX + 'script_partial_v13::' + ctx.memKey;
     let allRawTurns = [];
@@ -34785,8 +34809,11 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 ${topicMasteryNote}
 ${continuityNote}
 
-⚠️ सख़्त हिंदी नियम: नीचे दिए कच्चे बिंदुओं में यदि कोई अंग्रेज़ी वाक्य या व्याख्या हो, तो उसे 100% सरल बोलचाल की देसी हिंदी में बदलकर ही संवाद लिखना — कभी अंग्रेज़ी वाक्य मत दोहराना!
-इस भाग के बिंदु (हर बिंदु पर 6–8 जीवंत पिंग-पॉन्ग संवाद लिखो और सही "c" इंडेक्स रखो):
+⚠️ सख़्त हिंदी और शांत रफ़्तार नियम:
+- नीचे दिए बिंदुओं में कोई भी अंग्रेज़ी वाक्य हो, तो उसे 100% सरल रोज़मर्रा की बोलचाल वाली हिंदी में बदलकर ही संवाद लिखना — कभी अंग्रेज़ी शब्द या तकिया कलाम मत ठूँसना।
+- धीमी, शांत, और सांस लेने लायक रफ़्तार रखो: हर संवाद छोटा और शीशे जैसा साफ़ हो (एक लाइन में एक ही बात)।
+- अगर इस भाग के दोनों बिंदु एक ही तथ्य से जुड़े हों, तो एक ही बात को दो बार मत दोहराना — उन्हें मिलाकर एक ही सहज कहानी में समझाओ।
+इस भाग के बिंदु (हर बिंदु पर सिर्फ़ 4–5 शांत, स्वाभाविक और गहरे संवाद लिखो और सही "c" इंडेक्स रखो):
 ${itemsBlock}
 
 ${closingNote}
@@ -36779,15 +36806,21 @@ ${closingNote}
     ensurePlayCtx();
     if (!activeCtx && currentUniverseMode === 'pyq') activeCtx = collectDynamicBatchContext(currentScope);
     if (!activeCtx) { launchCurrentUniverseMehfil(false); return; }
+    teardownSessions();
     episodeMem = loadEpisodeMemory(activeCtx);
     episodeMem.coveredIndices = [];
     episodeMem.scriptCursor = 0;
+    episodeMem.elapsedMs = 0;
+    liveJourneyElapsedMs = 0;
     saveEpisodeMemory(activeCtx, episodeMem);
     masterScript = [];
     segmentAudioCache.clear();
+    if (typeof showToast === 'function') showToast('Replaying episode from Part 1...');
     launchCurrentUniverseMehfil(false);
   }
   if (btnReplaySame) btnReplaySame.addEventListener('click', replaySamePodcastFromStart);
+  const btnLiveReplay = document.getElementById('pm-btn-live-replay');
+  if (btnLiveReplay) btnLiveReplay.addEventListener('click', replaySamePodcastFromStart);
   if (btnRestartFresh) btnRestartFresh.addEventListener('click', restartBatchEpisodeFresh);
   if (btnErrRestart) btnErrRestart.addEventListener('click', restartBatchEpisodeFresh);
   if (btnRetry) btnRetry.addEventListener('click', () => {
