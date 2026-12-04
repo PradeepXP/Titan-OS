@@ -31903,7 +31903,7 @@ body.theme-night .pm-chat-pod-btn {
     { id: 'gemini-3.1-flash-tts-preview', schema: 'legacy' },
     { id: 'gemini-2.5-flash-preview-tts', schema: 'legacy' }
   ];
-  const TTS_VOICE_GURU = 'Fenrir';
+  const TTS_VOICE_GURU = 'Charon';
   const TTS_VOICE_SONA = 'Kore';
   const TTS_STYLE_GURU = 'Deep resonant adult male North-Indian Hindi podcast host (strictly masculine baritone chest voice, zero female pitch drift), friendly calm mentor tone, lively natural conversational Indian rhythm, clear Indian-English pronunciation for technical terms.';
   const TTS_STYLE_SONA = 'Bright clear young adult female North-Indian Hindi podcast co-host (strictly feminine soprano-alto timbre, zero masculine pitch drift), curious expressive friendly tone, lively natural Indian conversational rhythm, clear Indian-English pronunciation for technical terms.';
@@ -36181,7 +36181,7 @@ ${closingNote}
 
     // Legacy 3.1 / 2.5 schema: strip v38 <laugh>/<short pause> tags and use single-block Speaker: text format
     const lines = norm.map(item => `${item.speaker}: ${stripV38VocalTags(item.text)}`).filter(Boolean);
-    const styleLead = 'Speak this natural, warm, lively everyday North-Indian Hindi podcast conversation between two close friends Guru (male) and Sona (female) with authentic Indian conversational rhythm and zero robotic pauses:';
+    const styleLead = 'Speak this deeply expressive, warm, natural North-Indian Hindi podcast conversation between two close friends — Guru (strictly deep resonant adult male baritone voice, never thin or high-pitched) and Sona (strictly bright clear sweet adult female voice, never deep or masculine). Keep their vocal identities 100% distinct and consistent on every line with full human emotion, natural smiles, breathing rhythm, and zero robotic pauses:';
     return {
       contents: [{ parts: [{ text: `${styleLead}\n\n${lines.join('\n')}` }] }],
       generationConfig: {
@@ -36243,12 +36243,20 @@ ${closingNote}
     const keysToTry = pool.length ? pool : (apiKey ? [apiKey] : []);
     if (!keysToTry.length) throw new Error('No API key');
 
-    const baseList = preferFastLite
+    const rawList = preferFastLite
       ? [
           ...TTS_MODELS.filter(m => m.id.includes('lite')),
           ...TTS_MODELS.filter(m => !m.id.includes('lite'))
         ]
       : TTS_MODELS;
+    // Episode Model Lock: keep the same TTS model across the entire episode so voice texture never changes mid-podcast
+    const lockedId = (window.__pmLockedModelGen === myGen && window.__pmLockedModelId) ? window.__pmLockedModelId : '';
+    const baseList = lockedId
+      ? [
+          ...rawList.filter(m => m.id === lockedId),
+          ...rawList.filter(m => m.id !== lockedId)
+        ]
+      : rawList;
 
     // Round-Robin Key Rotation: distribute load evenly across ALL configured API keys from Segment 0!
     if (typeof window.__pmKeyRrIdx !== 'number') window.__pmKeyRrIdx = 0;
@@ -36325,6 +36333,10 @@ ${closingNote}
           if (!audioPart) {
             lastErr = new Error('No audio inlineData returned');
             break;
+          }
+          if (myGen === sessionGen) {
+            window.__pmLockedModelGen = myGen;
+            window.__pmLockedModelId = entry.id;
           }
           return await decodeTtsInlineAudio(audioPart.inlineData);
         } catch (err) {
