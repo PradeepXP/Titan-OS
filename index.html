@@ -39921,7 +39921,7 @@ body.titan-univ-academic #genie-lamp-dock:hover {
 /* === TITAN PRECISION V3: 100% ACADEMIC ISOLATION + AUDIO CONTRAST + SVG CRAFT === */
 
 /* 1. Zero Competitive Bleed inside Academic Mode (NO Batch 1/2, NO Safari Dash, NO MCQ Cards!) */
-body.titan-univ-academic .mcq-only-el,
+body.titan-univ-academic .mcq-only-el:not(#titan-master-topbar),
 body.titan-univ-academic #safari-dashboard,
 body.titan-univ-academic #batch-nav-strip,
 body.titan-univ-academic #batch-stepper,
@@ -40979,6 +40979,33 @@ body.theme-night .acad-unlock-victory-txt { color: #6EE7B7; }
   color: var(--muted);
 }
 
+
+/* === MASTER TOPBAR ALWAYS VISIBLE IN ACADEMIC + CRISP SOUND OFF CONTRAST === */
+body.titan-univ-academic:not([data-universe="pdf"]):not([data-universe="chat"]) #titan-master-topbar {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+body[data-universe="pdf"] #titan-academic-home,
+body[data-universe="chat"] #titan-academic-home,
+body[data-universe="pdf"] #titan-master-topbar,
+body[data-universe="chat"] #titan-master-topbar {
+  display: none !important;
+}
+#btn-toggle-sound:not(.active),
+#titan-slot-audio-theme #btn-toggle-sound:not(.active) {
+  background: #E2E8F0 !important;
+  color: #0F172A !important;
+  border-color: #94A3B8 !important;
+  opacity: 1 !important;
+}
+body.theme-night #btn-toggle-sound:not(.active),
+body.theme-night #titan-slot-audio-theme #btn-toggle-sound:not(.active) {
+  background: #1E293B !important;
+  color: #F8FAFC !important;
+  border-color: #475569 !important;
+  opacity: 1 !important;
+}
 </style>
 
 <div class="ol-studio-modal no-print" id="ol-studio-modal" role="dialog" aria-label="Colorful One-Liner Notes Studio">
@@ -43066,6 +43093,13 @@ Rules:
   });
 
 
+  window.__titanGetActiveAcademicPodcastTopic = function() {
+    const vault = loadAcadVault();
+    const bk = vault.find(b => b.id === activeBookId) || vault[0];
+    if (!bk) return '';
+    const u = (bk.units && bk.units[activeUnitIdx]) || (bk.units && bk.units[0]);
+    return u ? `${bk.subject} — Unit ${u.unitNo || (activeUnitIdx + 1)}: ${u.title || ''}`.trim() : String(bk.subject || '');
+  };
   window.openAcademicSemesterStudio = function(bookId) {
     if (typeof window.__titanSetStudyUniverse === 'function') window.__titanSetStudyUniverse('academic');
     if (bookId) { activeBookId = bookId; activeUnitIdx = 0; activeNoteIdx = 0; }
