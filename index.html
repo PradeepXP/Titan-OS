@@ -42534,7 +42534,7 @@ ${closingNote}
       : (d.scanMode === 'pasted'
           ? '📋 Official Pasted Syllabus Locked'
           : (isUnverifiedDraft
-              ? '⚠️ Exact PDF not on web — Upload syllabus'
+              ? '⚠️ Syllabus PDF not public on web'
               : `🌐 Web-Verified${d.verifiedSource ? ' · ' + esc(d.verifiedSource.slice(0, 38)) : ''}`)));
 
     const unitsHtml = (d.units || []).map((u, i) => `
@@ -42613,6 +42613,21 @@ ${closingNote}
     });
 
     document.getElementById('acad-reupload-syllabus-btn')?.addEventListener('click', () => {
+      const inp = document.getElementById('ts-acad-syllabus-file');
+      if (isUnverifiedDraft && inp) {
+        // 1-Tap Direct Upload -> Auto Smart-Snipe & Instant Re-Scan (zero extra modal clicks!)
+        const onDirectPick = () => {
+          inp.removeEventListener('change', onDirectPick);
+          setTimeout(() => {
+            if (window.__titanAcadSyllabusFileData && typeof window.__titanLaunchAcademicScanner === 'function') {
+              window.__titanLaunchAcademicScanner();
+            }
+          }, 260);
+        };
+        inp.addEventListener('change', onDirectPick, { once: true });
+        inp.click();
+        return;
+      }
       const openBtn = document.getElementById('topic-sniper-btn');
       if (openBtn) openBtn.click();
       const cat = document.getElementById('ts-category');
