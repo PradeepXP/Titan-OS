@@ -14707,6 +14707,161 @@ body.theme-night #titan-academic-home .acad-truth-banner.is-warn {
   opacity: 1;
 }
 </style>
+<style id="acad-unit-builder-styles">
+/* === INTERACTIVE UNIT-WISE SYLLABUS BUILDER (ALL 4 THEMES) === */
+@keyframes tsUnitIn {
+  from { opacity: 0; transform: translateY(-6px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.ts-ub-wrap {
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--t-acad-bd, rgba(124, 58, 237, 0.28));
+  background: var(--t-acad-soft, rgba(124, 58, 237, 0.06));
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.ts-ub-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ts-ub-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+.ts-ub-title svg {
+  color: var(--t-acad-ink, #7c3aed);
+  flex-shrink: 0;
+}
+.ts-ub-badge {
+  font-size: 0.67rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(124, 58, 237, 0.14);
+  color: var(--t-acad-ink, #7c3aed);
+  border: 1px solid rgba(124, 58, 237, 0.26);
+}
+.ts-ub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ts-unit-row {
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: var(--card, #ffffff);
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: tsUnitIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+body[data-theme="dark"] .ts-unit-row,
+body.theme-night .ts-unit-row {
+  background: rgba(15, 23, 42, 0.72);
+  border-color: rgba(148, 163, 184, 0.20);
+}
+.ts-unit-row:focus-within {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14);
+}
+.ts-unit-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ts-unit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  padding: 3px 9px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(99, 102, 241, 0.28);
+}
+.ts-unit-del {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  background: rgba(239, 68, 68, 0.08);
+  color: #ef4444;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.ts-unit-del:hover {
+  background: rgba(239, 68, 68, 0.18);
+  transform: scale(1.06);
+}
+.ts-unit-input {
+  width: 100%;
+  box-sizing: border-box;
+  border: none;
+  outline: none;
+  resize: vertical;
+  min-height: 46px;
+  max-height: 140px;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.80rem;
+  line-height: 1.42;
+  padding: 2px 1px;
+}
+.ts-unit-input::placeholder {
+  color: var(--muted);
+  opacity: 0.78;
+}
+.ts-add-unit-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  border: 1.5px dashed rgba(124, 58, 237, 0.45);
+  background: rgba(124, 58, 237, 0.07);
+  color: var(--t-acad-ink, #7c3aed);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.ts-add-unit-btn:hover {
+  background: rgba(124, 58, 237, 0.15);
+  border-color: #7c3aed;
+  transform: translateY(-1px);
+}
+.ts-ub-hint {
+  font-size: 0.69rem;
+  color: var(--muted);
+  line-height: 1.35;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+</style>
 </head>
 <body data-universe="mcq">
 <div id="top-progress-bar"></div>
@@ -30139,21 +30294,35 @@ ${chosenLens}
             </div>
             <div class="ts-acad-auto-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Includes Exam Q&amp;A + All Objective MCQs</div>
           </div>
-          <details class="ts-acad-details">
-            <summary><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg> Paste Exact Syllabus (Optional)</span><span style="font-size:0.68rem;color:var(--muted);">Auto-fetch if blank</span></summary>
-                        <div class="ts-acad-upload-row">
-              <button type="button" class="ts-acad-upload-btn" id="ts-acad-file-btn">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                <span>Snap / Upload Syllabus Photo or PDF</span>
-              </button>
-              <input type="file" id="ts-acad-syllabus-file" accept="image/*,application/pdf" style="display:none;">
-              <span class="ts-acad-file-pill" id="ts-acad-file-pill">
-                <span id="ts-acad-file-name">syllabus.jpg</span>
-                <button type="button" class="ts-acad-file-clear" id="ts-acad-file-clear" title="Remove file">✕</button>
+          <div class="ts-ub-wrap" id="ts-acad-unit-builder">
+            <div class="ts-ub-head">
+              <span class="ts-ub-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                <span>Unit-Wise Syllabus Lock</span>
               </span>
+              <span class="ts-ub-badge" id="ts-ub-count-badge">Auto-Fetch if blank</span>
             </div>
-            <textarea class="ts-acad-textarea" id="ts-acad-syllabus-paste" placeholder="Paste your official Unit 1–5+ syllabus text here, or upload ANY size university PDF above (auto-snipes your exact paper!)..."></textarea>
-          </details>
+            <div class="ts-ub-list" id="ts-ub-list">
+              <div class="ts-unit-row" data-unit-row="1">
+                <div class="ts-unit-row-top">
+                  <span class="ts-unit-pill">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    <span class="ts-unit-num-lbl">Unit 1</span>
+                  </span>
+                </div>
+                <textarea class="ts-unit-input" rows="2" placeholder="Write Unit 1 title or syllabus (e.g., Emergence of Sociology: Enlightenment, French & Industrial Revolution)..."></textarea>
+              </div>
+            </div>
+            <button type="button" class="ts-add-unit-btn" id="ts-add-unit-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+              <span>Add Another Unit</span>
+            </button>
+            <div class="ts-ub-hint">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>Write 1 unit for 1-unit notes, tap + for more units, or leave blank for auto-fetch.</span>
+            </div>
+            <textarea id="ts-acad-syllabus-paste" style="display:none;" aria-hidden="true"></textarea>
+          </div>
         </div>
         <div class="ts-field" id="ts-exam-wrap">
           <label for="ts-exam"><span>Target Exam</span></label>
@@ -42532,9 +42701,9 @@ ${closingNote}
       : (d.scanMode === 'photo'
       ? '📷 Official Syllabus Photo/PDF Locked'
       : (d.scanMode === 'pasted'
-          ? '📋 Official Pasted Syllabus Locked'
+          ? `✨ Exact Unit Lock · ${(d.units || []).length} Unit${(d.units || []).length === 1 ? '' : 's'} Ready`
           : (isUnverifiedDraft
-              ? '⚠️ Syllabus PDF not public on web'
+              ? '⚠️ AI Draft — Tap ✎ Edit to adjust any unit'
               : `🌐 Web-Verified${d.verifiedSource ? ' · ' + esc(d.verifiedSource.slice(0, 38)) : ''}`)));
 
     const unitsHtml = (d.units || []).map((u, i) => `
@@ -42554,7 +42723,7 @@ ${closingNote}
     bodyEl.innerHTML = `
       <div class="acad-truth-banner${isUnverifiedDraft ? ' is-warn' : ''}">
         <span class="acad-truth-text">${truthLabel}</span>
-        <button type="button" class="acad-truth-action" id="acad-reupload-syllabus-btn">${isUnverifiedDraft ? '📷 Upload PDF' : '↺ Rescan'}</button>
+        <button type="button" class="acad-truth-action" id="acad-reupload-syllabus-btn">↺ Rescan</button>
       </div>
       ${unitsHtml}
       <div style="display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:6px;">
@@ -42613,27 +42782,13 @@ ${closingNote}
     });
 
     document.getElementById('acad-reupload-syllabus-btn')?.addEventListener('click', () => {
-      const inp = document.getElementById('ts-acad-syllabus-file');
-      if (isUnverifiedDraft && inp) {
-        // 1-Tap Direct Upload -> Auto Smart-Snipe & Instant Re-Scan (zero extra modal clicks!)
-        const onDirectPick = () => {
-          inp.removeEventListener('change', onDirectPick);
-          setTimeout(() => {
-            if (window.__titanAcadSyllabusFileData && typeof window.__titanLaunchAcademicScanner === 'function') {
-              window.__titanLaunchAcademicScanner();
-            }
-          }, 260);
-        };
-        inp.addEventListener('change', onDirectPick, { once: true });
-        inp.click();
-        return;
-      }
       const openBtn = document.getElementById('topic-sniper-btn');
       if (openBtn) openBtn.click();
       const cat = document.getElementById('ts-category');
       if (cat) { cat.value = 'Academic Semester Exam'; cat.dispatchEvent(new Event('change')); }
-      const fBtn = document.getElementById('ts-acad-file-btn');
-      if (fBtn) setTimeout(() => { fBtn.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 180);
+      const ub = document.getElementById('ts-acad-unit-builder');
+      const firstInp = ub ? ub.querySelector('.ts-unit-input') : null;
+      if (ub) setTimeout(() => { ub.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (firstInp) firstInp.focus(); }, 180);
     });
     document.getElementById('acad-cancel-preview')?.addEventListener('click', () => {
       pendingScanDraft = null;
@@ -43174,7 +43329,11 @@ ${closingNote}
     const semester = document.getElementById('ts-acad-sem')?.value || 'Semester 1';
     const pattern = getAcadPattern();
     const lang = getAcadLang();
-    const pastedSyllabus = (document.getElementById('ts-acad-syllabus-paste')?.value || '').trim();
+    const customUnitsList = typeof window.__titanGetCustomUnitInputs === 'function' ? window.__titanGetCustomUnitInputs() : [];
+    const customUnitsBlock = customUnitsList.length
+      ? customUnitsList.map(u => `Unit ${u.unitNo}: ${u.text}`).join('\n')
+      : '';
+    const pastedSyllabus = customUnitsBlock || (document.getElementById('ts-acad-syllabus-paste')?.value || '').trim();
     const topicFilter = (document.getElementById('ts-topic')?.value || '').trim();
 
     const api = window.__titanBatchApi;
@@ -43240,7 +43399,7 @@ CRITICAL ZERO-TRUNCATION & ACCURACY LAWS:
         : (uploadedFile
             ? `Extract 100% VERBATIM EVERY SINGLE UNIT (Unit 1, 2, 3, 4, 5... — DO NOT stop at 4 units!) from this attached official syllabus document/image for:\nUniversity: ${university}\nDegree & Semester: ${degree} — ${semester}\nPaper Code: ${codeVarStr}\nSubject: ${subject}\nDo NOT reorder units, omit any unit, or mix topics from another semester.`
             : (pastedSyllabus
-                ? `Extract 100% VERBATIM EVERY SINGLE UNIT (Unit 1, 2, 3, 4, 5... — DO NOT stop at 4 units!) from this pasted official syllabus for:\nUniversity: ${university}\nDegree & Semester: ${degree} — ${semester}\nPaper Code: ${codeVarStr}\nSubject: ${subject}\n\nOFFICIAL PASTED SYLLABUS:\n${pastedSyllabus.slice(0, 12000)}`
+                ? `The student explicitly locked ${customUnitsList.length ? 'EXACTLY ' + customUnitsList.length + ' UNIT(S)' : 'their Official Syllabus'} below for:\nUniversity: ${university}\nDegree & Semester: ${degree} — ${semester}\nPaper Code: ${codeVarStr}\nSubject: ${subject}\n\nSTRICT 1-TO-1 LOCK RULES:\n1. ${customUnitsList.length ? `Output EXACTLY ${customUnitsList.length} unit(s) — NEVER invent extra units beyond what the student entered! (If the student entered only 1 unit, output ONLY 1 unit!)` : 'Extract EVERY unit entered without dropping any unit.'}\n2. Lock EVERY Unit number and Unit title 100% VERBATIM as written by the student.\n3. If a unit entry contains only a short title/thinker name, auto-expand 4 to 6 authentic, high-yield university exam sub-topics strictly for THAT unit; if sub-topics are already written, preserve every sub-topic verbatim!\n\nSTUDENT LOCKED UNITS:\n${pastedSyllabus.slice(0, 12000)}`
                 : `RUN MULTIPLE GOOGLE SEARCHES to find the EXACT official unit-by-unit syllabus PDF/page for:\nUniversity: ${university}\nDegree & Semester: ${degree} — ${semester}\nPaper Code Variants (search ALL of these — Indian university PDFs often omit hyphens or trailing 'N'!): ${codeVarStr}\nSubject: ${subject}\nExam Pattern: ${pattern}\n\nREQUIRED SEARCH STRATEGY:\n1. Search "${subject}" "Unit I" "Unit II" "Unit III" "Unit IV" "${university}"\n2. Search each paper code variant (${codeVarStr}) with "${subject}" syllabus units PDF\n3. Open/read the official syllabus URL found so you capture EVERY SINGLE UNIT (Unit 1, 2, 3, 4, 5...) in exact official order without mixing other semesters or papers.`));
 
       const extractUnitsBulletproof = (rawText) => {
@@ -43947,6 +44106,94 @@ Rules:
         if (pill) pill.classList.remove('show');
       });
     }
+  })();
+
+
+  // --- Interactive Unit-Wise Syllabus Builder Wiring ---
+  (function initAcadUnitBuilder() {
+    const listEl = document.getElementById('ts-ub-list');
+    const addBtn = document.getElementById('ts-add-unit-btn');
+    const badgeEl = document.getElementById('ts-ub-count-badge');
+    if (!listEl || !addBtn || addBtn.dataset.bound) return;
+    addBtn.dataset.bound = '1';
+
+    const syncUnitNumbers = () => {
+      const rows = Array.from(listEl.querySelectorAll('.ts-unit-row'));
+      let filled = 0;
+      rows.forEach((row, idx) => {
+        const n = idx + 1;
+        row.setAttribute('data-unit-row', String(n));
+        const lbl = row.querySelector('.ts-unit-num-lbl');
+        if (lbl) lbl.textContent = `Unit ${n}`;
+        const ta = row.querySelector('.ts-unit-input');
+        if (ta) {
+          if (ta.value.trim()) filled++;
+          if (n > 1 && !ta.getAttribute('data-custom-ph')) {
+            ta.placeholder = `Write Unit ${n} title or syllabus topics...`;
+          }
+        }
+        const del = row.querySelector('.ts-unit-del');
+        if (del) del.style.display = rows.length > 1 ? 'inline-flex' : 'none';
+      });
+      if (badgeEl) {
+        badgeEl.textContent = filled > 0
+          ? `${filled} Unit${filled > 1 ? 's' : ''} Locked`
+          : 'Auto-Fetch if blank';
+      }
+      addBtn.style.display = rows.length >= 10 ? 'none' : 'inline-flex';
+    };
+
+    const createRow = (num) => {
+      const row = document.createElement('div');
+      row.className = 'ts-unit-row';
+      row.setAttribute('data-unit-row', String(num));
+      row.innerHTML = `
+        <div class="ts-unit-row-top">
+          <span class="ts-unit-pill">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span class="ts-unit-num-lbl">Unit ${num}</span>
+          </span>
+          <button type="button" class="ts-unit-del" title="Remove Unit" aria-label="Remove Unit">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <textarea class="ts-unit-input" rows="2" placeholder="Write Unit ${num} title or syllabus topics..."></textarea>
+      `;
+      row.querySelector('.ts-unit-del').addEventListener('click', () => {
+        row.remove();
+        syncUnitNumbers();
+      });
+      row.querySelector('.ts-unit-input').addEventListener('input', syncUnitNumbers);
+      return row;
+    };
+
+    // Bind initial Unit 1 input
+    listEl.querySelectorAll('.ts-unit-input').forEach(ta => ta.addEventListener('input', syncUnitNumbers));
+
+    addBtn.addEventListener('click', () => {
+      const curCount = listEl.querySelectorAll('.ts-unit-row').length;
+      if (curCount >= 10) return;
+      const newRow = createRow(curCount + 1);
+      listEl.appendChild(newRow);
+      syncUnitNumbers();
+      const ta = newRow.querySelector('.ts-unit-input');
+      if (ta) {
+        ta.focus();
+        newRow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+
+    // Global getter used by __titanLaunchAcademicScanner
+    window.__titanGetCustomUnitInputs = function () {
+      const rows = Array.from(listEl.querySelectorAll('.ts-unit-row'));
+      const out = [];
+      rows.forEach((row, idx) => {
+        const val = (row.querySelector('.ts-unit-input')?.value || '').trim();
+        if (val) out.push({ unitNo: idx + 1, text: val });
+      });
+      return out;
+    };
+    syncUnitNumbers();
   })();
 
   window.__titanGetActiveAcademicHeader = function() {
