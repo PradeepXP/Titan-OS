@@ -40149,10 +40149,10 @@ Return STRICT JSON only.`;
     savePodcastHistory(hist);
     [
       id,
-      MEM_PREFIX + 'script_v21::' + id,
-      MEM_PREFIX + 'script_partial_v21::' + id,
-      MEM_PREFIX + 'script_v21::' + id,
-      MEM_PREFIX + 'script_partial_v21::' + id,
+      MEM_PREFIX + 'script_v22::' + id,
+      MEM_PREFIX + 'script_partial_v22::' + id,
+      MEM_PREFIX + 'script_v22::' + id,
+      MEM_PREFIX + 'script_partial_v22::' + id,
       MEM_PREFIX + 'script_v13::' + id,
       MEM_PREFIX + 'script_partial_v13::' + id,
       MEM_PREFIX + 'script_v6::' + id,
@@ -42364,7 +42364,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
   async function synthesizeMasterScript(ctx, forceFresh, launchGen) {
     const isAcadDeep = !!ctx.isAcademicDeep;
-    const scriptKey = MEM_PREFIX + 'script_v21::' + ctx.memKey;
+    const scriptKey = MEM_PREFIX + 'script_v22::' + ctx.memKey;
     if (!forceFresh) {
       try {
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(scriptKey) : localStorage.getItem(scriptKey);
@@ -42386,7 +42386,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     }
 
     const CHUNK_SIZE = isAcadDeep ? 1 : 2;
-    const partialKey = MEM_PREFIX + 'script_partial_v21::' + ctx.memKey;
+    const partialKey = MEM_PREFIX + 'script_partial_v22::' + ctx.memKey;
     let allRawTurns = [];
     let prevTail = [];
     let startChunk = 0;
@@ -42539,29 +42539,25 @@ Return ONLY strict JSON:
 
     const totalChunks = Math.max(1, Math.ceil(workingItems.length / CHUNK_SIZE));
 
-    const scriptSysPrompt = `तुम भारत के सर्वश्रेष्ठ, सबसे आत्मीय और हिप्नोटिक हिंदी ऑडियो स्टोरीटेलर हो — गुरु ("m", शांत, गर्मजोशी से भरा, मुस्कुराता हुआ दोस्त) और सोना ("f", जिंदादिल, तेज़ दिमाग़, बराबरी की जिगरी दोस्त) के बीच शाम की चाय जैसी ऐसी दिलकश, सुकून भरी बातचीत लिखो कि सुनने वाला आँखें बंद करके पूरी दुनिया भूल जाए।
+    const scriptSysPrompt = `तुम भारत के सबसे सहज, मज़ेदार और हिप्नोटिक हिंदी ऑडियो स्टोरीटेलर हो — गुरु ("m", पुरुष — पुल्लिंग क्रियाएँ) और सोना ("f", महिला — हमेशा स्पष्ट स्त्रीलिंग क्रियाएँ जैसे "समझी", "कहती हूँ", "सोच रही थी") दो जिगरी दोस्त हैं जो रात को आराम से बैठकर ऐसे बात कर रहे हैं जैसे दो असली यार गप्पें मारते-मारते कोई मुश्किल चीज़ मक्खन की तरह समझा देते हैं।
 
-Broadcast v21.0 Eternal Lock — अटल नियम (100% पालन अनिवार्य):
-1. ज़ीरो रिपीट और A -> B -> C रैखिक बहाव:
-   - यह किसी कोचिंग क्लास, यूनिवर्सिटी या एग्जाम गाइड का लेक्चर नहीं, बल्कि कालजयी ज्ञान-कहानी का पॉडकास्ट है। परीक्षा, नंबर, कॉपी, टेबल, प्रोफेसर, यूनिवर्सिटी, "यूनिट एक", "अगली यूनिट", या "पिछले लेक्चर" जैसी बातें सख़्त मना हैं।
-   - जो तथ्य, साल, कोड या थिंकर पहले पढ़ाए जा चुके हैं या callbackOnly में हैं, उन्हें दोबारा कभी शून्य से मत समझाओ — ज़रूरत हो तो केवल 3–5 शब्दों में सहज संदर्भ देकर आगे बढ़ो।
-2. दो-तरफ़ा बराबरी की केमिस्ट्री (टीचर-स्टूडेंट सख़्त मना):
-   - सोना केवल सवाल पूछने या गुरु की बात दोहराने वाली स्टूडेंट नहीं है। दिए गए interactionMode का सख़्त पालन करो:
-     * guru_leads: गुरु कहानी का दृश्य खोले, सोना पैना तर्क, नया उदाहरण या मज़ेदार काउंटर-सवाल जोड़े।
-     * sona_leads (Reverse Gear): सोना खुद किसी रियल-लाइफ़ किस्से, डेटा या अनुभव से शुरुआत करे, और गुरु सच्ची जिज्ञासा से पूछे या उस पर गहरी परत जोड़े।
-     * friendly_debate: दोनों प्यार से दो अलग पक्ष लेकर हल्की नोकझोंक करें और फिर सच्चाई पर एक साथ आएँ।
-   - हर सीन में कम से कम एक बार गुरु खुद सोना से उसकी राय पूछे या उसकी किसी तेज़ बात पर सचमुच चौंके। गुरु के मुँह से "शाबाश", "बहुत अच्छे", "बिल्कुल सही समझी" जैसे क्लासरूम शब्द सख़्त मना हैं।
-3. 4-स्तरीय सीढ़ी (कमज़ोर छात्र से टॉपर तक):
-   - पहले सीन की शुरुआत 12 सेकंड के एक मुस्कुराने वाले रोज़मर्रा के जिज्ञासा सवाल (Cold Open) से करो।
-   - हर कॉन्सेप्ट को 4 कदम में खोलो: (क) 10 सेकंड का सरल रोज़मर्रा का दृश्य → (ख) असली "क्यों?" और ज़मीनी कहानी → (ग) सटीक तकनीकी टर्म, साल, कोड, फ़ॉर्मूला या ड्रग नाम पूरा और साफ़ बोलकर 1 आसान लाइन में खोलना → (घ) किसी कॉमन कन्फ्यूजन या ट्रैप को नैचुरल बातचीत में तोड़ना।
-4. शब्द-चयन के 3 स्तर:
-   - सख़्त मना (Tier 1): बनावटी शायराना/भारी उर्दू (दंश, फ़लक, तकाज़ा, रूहानी, आलम, फ़रमाया, नब्ज़) और बोझिल किताबी संस्कृत (अवधारणा, प्रतिमान, कंक्रीटीकरण, पदानुक्रम, विघटन, सावयवी सादृश्यता, उत्तरजीविता)।
-   - सीमित छूट (Tier 2): भावुक मोड़ पर आम बोलचाल के प्यारे, सुकून भरे हिंदी शब्द (छांव, जड़ें, मिठास, सुकून, आईना) 1–2 बार।
-   - अनिवार्य सटीकता (Tier 3): सिलेबस के हर तकनीकी शब्द को पूरा और सटीक बोलो — कभी अधूरा मत काटो।
-5. ज़िंदा रफ़्तार और विविध रिएक्शन (कोई रटा-रटाया जुमला नहीं):
-   - संवादों की लय में असली उतार-चढ़ाव रखो: ~30% छोटे स्वाभाविक रिएक्शन (4–12 शब्द — कभी हैरानी जताकर बीच में टोकना, कभी हल्की हँसी, कभी मज़ाकिया शक, कभी शांत सहमति, कभी एक कदम आगे का सवाल) + ~70% आराम से बहने वाले 25–42 शब्दों के दृश्य-प्रधान संवाद ("..." और "—" के स्वाभाविक ठहराव के साथ)।
-   - एक ही शुरुआती शब्द (बिल्कुल, अच्छा, यानी, मतलब, सही, वाह, ओह, हाँ) को पूरे सीन में 1 बार से ज़्यादा मत दोहराओ। "पूरी तस्वीर साफ़", "रुकिए-रुकिए", "सही पकड़ी", "सही फरमाया", "यही तो असली पेंच" सख़्त मना हैं।
-   - हर संवाद की शुरुआत सामने वाले के नाम से मत करो। गुरु सामने वाले को सिर्फ़ "सोना" कह सकता है, और सोना सिर्फ़ "गुरु" कह सकती है।
+Broadcast v22.0 Real Friends Masterclass — अटल नियम (100% पालन अनिवार्य):
+1. ज़ीरो स्टेज-डायरेक्शन (100% सख़्त बैन!):
+   - कभी भी संवाद में नाटक वाले एक्शन मत लिखो! जैसे: "(मुस्कुराते हुए)", "*सिर हिलाते हुए*", "चाय की चुस्की लेते हुए,", "चौंककर,", "भौचक्का होकर,", "पलकें झपकते हुए,", "माथा खुजाते हुए,", "कप रखते हुए," — एक भी शब्द नहीं! सिर्फ़ वही लिखो जो इंसान मुँह से बोलता है।
+2. दूरदर्शन/किताबी हिंदी सख़्त मना — असली बोलचाल की हिप्नोटिक हिंदी:
+   - भारी, नाटकीय या किताबी शब्द बिल्कुल बंद: त्रासदी, कोलाहल, मलबे, मुकम्मल, सैद्धांतिक दीवार, कागज़ी अनुबंध, अवधारणा, कार्बनिक सादृश्यता, सावयवी सादृश्यता, योग्यतम की उत्तरजीविता, नंगा नाच, पैगंबर, प्रतिमान, विघटन, पदानुक्रम, दंश, फ़लक, तकाज़ा।
+   - छोटे, हल्के, साँस लेने लायक बोलचाल के वाक्य लिखो (8–16 शब्द प्रति वाक्य) कि हर बात फ़िल्म की तरह दिमाग़ में छप जाए और प्रेशर में भी अपने आप याद आए।
+   - जब भी कोई ज़रूरी अंग्रेज़ी/टेक्निकल टर्म, थिंकर, साल, किताब, IS कोड, फ़ॉर्मूला या ड्रग नाम आए, तो उसे साफ़ और पूरा बोलो और तुरंत 1 बेहद आसान रोज़मर्रा के वाक्य में खोल दो।
+3. ज़ीरो रिपीट और ज़ीरो बीच का अलविदा:
+   - परीक्षा, छात्र, नंबर, कॉपी, प्रोफेसर, यूनिवर्सिटी या "यूनिट एक" जैसे शब्द सख़्त मना हैं।
+   - बीच के किसी भी सीन में कभी "अगली चाय पर", "अगली बैठक में" या "इस पन्ने को यहीं मोड़ते हैं" मत बोलो!
+   - जो तथ्य पहले पढ़ाए जा चुके हैं या callbackOnly में हैं, उन्हें दोबारा कभी शून्य से मत समझाओ — ज़रूरत हो तो बस 3–5 शब्दों में संदर्भ दो।
+4. दो-तरफ़ा असली दोस्ती (टीचर-स्टूडेंट बंद):
+   - दिए गए interactionMode (guru_leads / sona_leads / friendly_debate) का सख़्त पालन करो।
+   - सोना हमेशा स्पष्ट स्त्रीलिंग हिंदी क्रियाएँ इस्तेमाल करे ताकि आवाज़ की पहचान 100% पक्की रहे। गुरु के मुँह से "शाबाश", "बहुत अच्छे", "सही पकड़ी", "सटीक बात पकड़ी", "वही तो असली पेंच है" सख़्त मना हैं।
+5. ज़िंदा रफ़्तार और विविध रिएक्शन:
+   - ~30% छोटे स्वाभाविक रिएक्शन (4–12 शब्द) + ~70% आराम से बहने वाले 22–38 शब्दों के छोटे-छोटे वाक्यों वाले संवाद ("..." और "—" के साथ)।
+   - एक ही शुरुआती शब्द (बिल्कुल, अच्छा, यानी, मतलब, सही, वाह, ओह, हाँ) को पूरे सीन में 1 बार से ज़्यादा मत दोहराओ। हर संवाद की शुरुआत नाम से मत करो और संवाद के अंदर कोलन (:) कभी मत लिखो।
 6. हर संवाद में सटीक व विविध "e" चुनो:
    "warm_story", "curious", "aha_excited", "soft_secret", "playful_tease", "deep_awe", "gentle_reassure", "thoughtful_sigh", "genuine_surprise"।
 
@@ -43035,8 +43031,8 @@ ${closingNote}
     const hasPartial = doneCount > 0 && doneCount < activeCtx.count;
     let hasSavedScript = false;
     try {
-      const sk14 = MEM_PREFIX + 'script_v21::' + activeCtx.memKey;
-      const skp14 = MEM_PREFIX + 'script_partial_v21::' + activeCtx.memKey;
+      const sk14 = MEM_PREFIX + 'script_v22::' + activeCtx.memKey;
+      const skp14 = MEM_PREFIX + 'script_partial_v22::' + activeCtx.memKey;
       const raw14 = (typeof safeGetStorage === 'function') ? (safeGetStorage(sk14) || safeGetStorage(skp14)) : (localStorage.getItem(sk14) || localStorage.getItem(skp14));
       hasSavedScript = Boolean(raw14);
     } catch (_) {}
@@ -43083,10 +43079,10 @@ ${closingNote}
     segmentAudioCache.clear();
     if (activeCtx) {
       const keysToWipe = [
-        MEM_PREFIX + 'script_v21::' + activeCtx.memKey,
-        MEM_PREFIX + 'script_partial_v21::' + activeCtx.memKey,
-        MEM_PREFIX + 'script_v21::' + activeCtx.memKey,
-        MEM_PREFIX + 'script_partial_v21::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_v22::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_partial_v22::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_v22::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_partial_v22::' + activeCtx.memKey,
         MEM_PREFIX + 'script_v13::' + activeCtx.memKey,
         MEM_PREFIX + 'script_partial_v13::' + activeCtx.memKey,
         MEM_PREFIX + 'script_v6::' + activeCtx.memKey,
@@ -43356,6 +43352,19 @@ ${closingNote}
       }
       return s.replace(/\s+/g, ' ').trim();
     };
+    const stripStageDirections = (line) => {
+      let s = String(line || '');
+      s = s.replace(/\[[^\]]{1,90}\]\s*:?/g, ' ');
+      s = s.replace(/\([^)]{1,90}\)\s*[,:\-—]*/g, ' ');
+      s = s.replace(/\*[^*]{1,90}\*\s*[,:\-—]*/g, ' ');
+      const stageRx = /^(?:(?:चाय\s+(?:की|का)\s+|हाथ\s+में\s+चाय\s+का\s+|कप\s+टेबल\s+पर\s+|चाय\s+की\s+प्याली\s+मेज़\s+पर\s+|सिर\s+|आँखें\s+|पलकें\s+|माथा\s+|आगे\s+|सोच\s+में\s+|तुलना\s+|हल्का\s+|धीरे\s+)?(?:मुस्कुराते\s+हुए|मुस्कुराती\s+हुई|हँसते\s+हुए|हँसती\s+हुई|हिलाते\s+हुए|हिलाती\s+हुई|चमकाते\s+हुए|चमकाती\s+हुई|झपकते\s+हुए|झपकती\s+हुई|खुजाते\s+हुए|खुजाती\s+हुई|झुकते\s+हुए|झुकती\s+हुई|डूबते\s+हुए|डूबती\s+हुई|देखते\s+हुए|देखती\s+हुई|तुलना\s+करते\s+हुए|(?:चुस्की|आखिरी\s+घूँट)\s+(?:लेते|भरते)\s+हुए|(?:कप|प्याली)\s*(?:मेज़\s+पर\s+|टेबल\s+पर\s+)?(?:रखते|उठाते)\s+हुए|भौचक्का\s+होकर|चौंककर|मुस्कुराकर|हँसकर|रुककर|झुककर|शालीनता\s+से|गंभीरता\s+से|धीमे\s+से|हल्के\s+से|उत्सुकता\s+से|हैरानी\s+से|गहरी\s+साँस\s+लेकर))\s*[,!।:\-—]+\s*/i;
+      for (let k = 0; k < 2; k++) {
+        const ns = s.replace(stageRx, '').trim();
+        if (ns === s) break;
+        s = ns;
+      }
+      return s.replace(/(?<!\d):(?!\d)/g, ' — ').replace(/\s+/g, ' ').trim();
+    };
     const applyTtsPhonetics = (line) => {
       let s = String(line || '');
       const fixes = [
@@ -43379,7 +43388,7 @@ ${closingNote}
     };
     for (let i = 0; i < turns.length; i++) {
       const spk = turns[i].s === 'f' ? 'Sona' : 'Guru';
-      const t = applyTtsPhonetics(fixVocativeSelfAddress(spk, cleanSpokenScriptLine(turns[i].t)));
+      const t = applyTtsPhonetics(fixVocativeSelfAddress(spk, stripStageDirections(cleanSpokenScriptLine(turns[i].t))));
       if (!t) continue;
       if (spk === 'Guru') hasGuru = true;
       else hasSona = true;
@@ -43430,7 +43439,7 @@ ${closingNote}
 
     // Legacy 3.1 / 2.5 schema: strip v38 <laugh>/<short pause> tags and use single-block Speaker: text format
     const lines = norm.map(item => `${item.speaker}: ${stripV38VocalTags(item.text)}`).filter(Boolean);
-    const styleLead = 'Perform this deeply soothing, warm, smiling everyday North-Indian Hindi podcast conversation between two affectionate close friends Guru (warm velvety male voice) and Sona (soft bright expressive female voice). Use natural human vocal expressions — gentle smiles, soft chuckles on humor, genuine curiosity on questions, calm pauses on "...", and unhurried late-night radio warmth. NEVER sound like a flat news anchor reading a script:';
+    const styleLead = 'Read this natural, warm, relaxed everyday North-Indian Hindi podcast conversation between Guru (strictly adult MALE warm baritone voice) and Sona (strictly young adult FEMALE bright warm voice). CRITICAL: Keep Guru strictly MALE and Sona strictly FEMALE on every single line — NEVER flip or blend speaker genders! Speak like two relaxed lifelong friends talking comfortably over late-night chai — zero theatrical drama, zero flat news-anchor tone:';
     return {
       contents: [{ parts: [{ text: `${styleLead}\n\n${lines.join('\n')}` }] }],
       generationConfig: {
@@ -44586,7 +44595,7 @@ ${closingNote}
 
     if (!masterScript.length && activeCtx && activeCtx.items && activeCtx.items.length) {
       try {
-        const sk = MEM_PREFIX + 'script_v21::' + activeCtx.memKey;
+        const sk = MEM_PREFIX + 'script_v22::' + activeCtx.memKey;
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(sk) : localStorage.getItem(sk);
         if (cached) {
           const parsed = JSON.parse(cached);
