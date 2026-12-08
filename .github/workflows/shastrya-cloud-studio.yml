@@ -1,0 +1,41 @@
+name: Shastrya Cloud Podcast Studio
+
+on:
+  workflow_dispatch:
+    inputs:
+      payload_path:
+        description: "Path to queued unit JSON payload"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  craft-podcast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout Shastrya Repository
+        uses: actions/checkout@v4
+
+      - name: Verify Python & ffmpeg
+        run: |
+          python3 --version
+          ffmpeg -version | head -n 1
+
+      - name: Run Broadcast v17 Cloud Podcast Worker
+        env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+        run: |
+          python3 cloud_podcast_worker.py --job-path "${{ inputs.payload_path }}"
+
+      - name: Clean Up Queued Job & Publish Mastered MP3
+        run: |
+          rm -f "${{ inputs.payload_path }}"
+          git config user.name "Shastrya Cloud Studio"
+          git config user.email "studio@shastrya.local"
+          git add cloud_podcasts/
+          git add -u cloud_jobs/ || true
+          git commit -m "Cloud Studio: Mastered Podcast Ready [skip ci]" || exit 0
+          git push
