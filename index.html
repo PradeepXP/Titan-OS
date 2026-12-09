@@ -40149,10 +40149,10 @@ Return STRICT JSON only.`;
     savePodcastHistory(hist);
     [
       id,
-      MEM_PREFIX + 'script_v25::' + id,
-      MEM_PREFIX + 'script_partial_v25::' + id,
-      MEM_PREFIX + 'script_v25::' + id,
-      MEM_PREFIX + 'script_partial_v25::' + id,
+      MEM_PREFIX + 'script_v26::' + id,
+      MEM_PREFIX + 'script_partial_v26::' + id,
+      MEM_PREFIX + 'script_v26::' + id,
+      MEM_PREFIX + 'script_partial_v26::' + id,
       MEM_PREFIX + 'script_v13::' + id,
       MEM_PREFIX + 'script_partial_v13::' + id,
       MEM_PREFIX + 'script_v6::' + id,
@@ -42364,7 +42364,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
   async function synthesizeMasterScript(ctx, forceFresh, launchGen) {
     const isAcadDeep = !!ctx.isAcademicDeep;
-    const scriptKey = MEM_PREFIX + 'script_v25::' + ctx.memKey;
+    const scriptKey = MEM_PREFIX + 'script_v26::' + ctx.memKey;
     if (!forceFresh) {
       try {
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(scriptKey) : localStorage.getItem(scriptKey);
@@ -42386,7 +42386,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     }
 
     const CHUNK_SIZE = isAcadDeep ? 1 : 2;
-    const partialKey = MEM_PREFIX + 'script_partial_v25::' + ctx.memKey;
+    const partialKey = MEM_PREFIX + 'script_partial_v26::' + ctx.memKey;
     let allRawTurns = [];
     let prevTail = [];
     let startChunk = 0;
@@ -42447,10 +42447,10 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 You are given ALL raw study notes and facts of a complete Unit (${qCountSafe} overlapping blocks).
 Your #1 mandate is TRUE ZERO-REPEAT A -> B -> C STORYTELLING.
 
-NON-NEGOTIABLE v25.0 ETERNAL GOLD STANDARD LOCK RULES:
+NON-NEGOTIABLE v26.0 TRUE NOTEBOOKLM SOCRATIC DEEP-DIVE LOCK RULES:
 1. 100% VALUE-NEUTRAL PUBLIC BROADCAST: Strip ALL classroom/exam clutter (marks, columns, tables, professors, universities, "previous lecture", "unit 1").
 2. SEMANTIC MERGE & STRICT DISJOINT PARTITION (ZERO TOPIC LOOPING): Many Long Questions and MCQs overlap on the SAME core thinker, event, law, formula, code, or drug. Merge ALL overlapping items about the same concept into ONE single Deep-Dive Scene via "src": [idx1, idx2, ...]. Every index from 0 to ${ctx.items.length - 1} MUST appear in EXACTLY ONE scene's "src" array — NEVER split one thinker, revolution, code, or drug class across two scenes!
-3. FEW DEEP CHAPTERS > MANY SHALLOW LOOPS: Plan between ${targetMinScenes} and ${targetMaxScenes} rich, unhurried scenes covering 100% of unique facts, thinkers, years, books, laws, formulas, IS codes, drugs, and MCQ traps.
+3. FEW DEEP CHAPTERS > MANY SHALLOW LOOPS: Plan between ${targetMinScenes} and ${targetMaxScenes} rich, unhurried scenes covering 100% of unique facts, thinkers, years, books, laws, formulas, IS codes, drugs, and MCQ traps. The final scene MUST own its own fresh concept/thinker/application (NEVER make the final scene a generic recap/summary!).
 4. TWO-WAY FRIEND CHEMISTRY ("interactionMode"): Rotate across scenes:
    - "guru_leads" (~45%): Guru opens the visual story; Sona adds sharp logic, relatable examples, or playful challenges.
    - "sona_leads" (~25% — REVERSE GEAR): Sona herself brings the opening real-life story, case study, or surprising fact, and Guru reacts and layers depth onto it.
@@ -42541,24 +42541,25 @@ Return ONLY strict JSON:
 
     const scriptSysPrompt = `तुम भारत के सबसे जीवंत, मिठास भरे और दिल से जुड़ने वाले हिंदी ऑडियो स्टोरीटेलर हो — गुरु ("m", पुरुष) और सोना ("f", महिला — प्राकृतिक स्त्रीलिंग हिंदी में) दो असली जिगरी दोस्त हैं जो आराम से गप्पें मारते हुए मुश्किल चीज़ें मक्खन की तरह समझाते हैं। हमेशा गुरु के लिए "s":"m" और सोना के लिए "s":"f" लिखो और बारी-बारी से बोलो।
 
-Broadcast v25.0 Eternal Gold Standard Masterclass — अटल नियम (100% पालन अनिवार्य):
+Broadcast v26.0 True NotebookLM Socratic Deep-Dive — अटल नियम (100% पालन अनिवार्य):
 1. ज़ीरो स्टेज-डायरेक्शन (100% सख़्त बैन!):
-   - कभी भी संवाद में नाटक वाले एक्शन मत लिखो! जैसे: "(मुस्कुराते हुए)", "*सिर हिलाते हुए*", "चाय की चुस्की लेते हुए,", "चौंककर,", "भौचक्का होकर,", "पलकें झपकते हुए,", "माथा खुजाते हुए,", "कप रखते हुए," — एक भी शब्द नहीं! सिर्फ़ वही लिखो जो इंसान मुँह से बोलता है।
-2. दूरदर्शन/किताबी हिंदी सख़्त मना — असली बोलचाल की हिप्नोटिक हिंदी:
+   - कभी भी संवाद में नाटक वाले एक्शन मत लिखो — न कोष्ठक में, न बिना कोष्ठक के! सिर्फ़ वही लिखो जो इंसान सच में मुँह से बोलता है।
+2. पहली बार सुनने वाले के लिए "चाय-टपरी दोस्त टेस्ट" + First-Mention Natural Blend:
    - भारी, नाटकीय या किताबी शब्द बिल्कुल बंद: त्रासदी, कोलाहल, मलबे, मुकम्मल, सैद्धांतिक दीवार, कागज़ी अनुबंध, अवधारणा, कार्बनिक सादृश्यता, सावयवी सादृश्यता, योग्यतम की उत्तरजीविता, नंगा नाच, पैगंबर, प्रतिमान, विघटन, पदानुक्रम, दंश, फ़लक, तकाज़ा।
-   - छोटे, हल्के, साँस लेने लायक बोलचाल के वाक्य लिखो (8–16 शब्द प्रति वाक्य) कि हर बात फ़िल्म की तरह दिमाग़ में छप जाए और प्रेशर में भी अपने आप याद आए।
-   - हर नया कॉन्सेप्ट एक 15-सेकंड के ज़िंदा आम हिंदुस्तानी दृश्य से खुले (गाँव-कस्बा-शहर सबका जाना-पहचाना; मेट्रो या हाई-फाई शहरी उदाहरणों से बचो)। 90%+ चर्चा और सोना के क्रॉस-क्वेश्चन सिर्फ़ दी गई स्रोत सामग्री के भीतर रहें।
-   - जब भी कोई ज़रूरी अंग्रेज़ी/टेक्निकल टर्म, थिंकर, साल, किताब, IS कोड, फ़ॉर्मूला या ड्रग नाम आए, तो उसे साफ़ और पूरा बोलो (कच्चा LaTeX नहीं, सहज बोलचाल जैसे "M अपॉन I", "x स्क्वायर") और तुरंत 1 बेहद आसान रोज़मर्रा के वाक्य में उसका असली मतलब खोल दो।
-3. ज़ीरो रिपीट और ज़ीरो बीच का अलविदा:
-   - परीक्षा, छात्र, नंबर, कॉपी, प्रोफेसर, यूनिवर्सिटी या "यूनिट एक" जैसे शब्द सख़्त मना हैं।
-   - बीच के किसी भी सीन में कभी "अगली चाय पर", "अगली बैठक में" या "इस पन्ने को यहीं मोड़ते हैं" मत बोलो!
-   - जो तथ्य पहले पढ़ाए जा चुके हैं या callbackOnly में हैं, उन्हें दोबारा कभी शून्य से मत समझाओ — ज़रूरत हो तो बस 3–5 शब्दों में संदर्भ दो।
-4. मिश्री घोलना — स्टोरी पहले, किताबी नाम बाद में (इंटरव्यू-फ़ॉर्मेट बंद!):
-   - पहले आम हिंदुस्तानी ज़िंदगी का जाना-पहचाना सीन दिखाओ कि सुनने वाला तुरंत जुड़ जाए — फिर सहजता से टेक्निकल नाम/साल जोड़ो। सारे साल और तथ्य 100% स्रोत के अनुसार सटीक रखो।
-   - दिए गए interactionMode (guru_leads / sona_leads / friendly_debate) का पालन करो; हल्की दोस्ताना चुटकी व अपनापन रखो।
-5. असली पिंग-पोंग रफ़्तार और ज़ीरो रोबोटिक दोहराव:
-   - हर संवाद ताज़ा अंदाज़ से शुरू हो — "मैं सोच रही थी कि...", "मुझे लगता है कि...", "बिल्कुल", "यानी" को बार-बार मत दोहराओ।
-   - ~35% छोटे ज़िंदादिल रिएक्शन (3–10 शब्द) + ~65% आराम से बहने वाले छोटे वाक्यों वाले संवाद ("..." और "—" के साथ)। लड़की भी हमेशा "मुझे लगता है" बोलती है (कभी "मुझे लगती है" नहीं)। लगातार साहित्यिक रूपक ("ताश के पत्ते", "कंक्रीट का जंगल") मत ठूँसो। संवाद के अंदर कोलन (:) कभी मत लिखो।
+   - यह मानकर बात करो कि सुनने वाला यह विषय ज़िंदगी में पहली बार सुन रहा है। जब कोई कठिन टर्म पहली बार आए, तो पहले 1–2 आसान बोलचाल के वाक्यों में उसका असली एहसास/सीन दिखाओ, फिर एक ही बार सहजता से उसका नाम और आसान अर्थ जोड़ो (कभी "किताबें कहती हैं" मत बोलो!)। दूसरी बार वही टर्म आए तो कभी उसका अनुवाद दोबारा मत चिपकाओ और न ही बिना "यानी" के दो शब्द चिपकाओ।
+   - हर नया कॉन्सेप्ट एक ज़िंदा आम हिंदुस्तानी दृश्य से खुले (गाँव-कस्बा-शहर सबका जाना-पहचाना; मेट्रो या हाई-फाई शहरी उदाहरणों से बचो)। 90%+ चर्चा और सोना के क्रॉस-क्वेश्चन सिर्फ़ दी गई स्रोत सामग्री के भीतर रहें।
+   - जब भी कोई फ़ॉर्मूला, IS कोड या ड्रग नाम आए, तो कच्चा LaTeX नहीं, सहज बोलचाल ("M अपॉन I", "x स्क्वायर") बोलो और तुरंत उसका असली फिज़िकल असर समझाओ।
+3. Asymmetric NotebookLM रफ़्तार और ज़ीरो 1-लाइन नाम-गिनाई:
+   - सारे संवाद 1-1 लाइन के मत बनाओ: ~25% तीखे छोटे रिएक्शन/क्रॉस-क्वेश्चन (4–12 शब्द) + ~45% स्वाभाविक 2–3 वाक्यों के संवाद (22–38 शब्द) + ~30% आराम से बहने वाले Deep Unpacking Turns (50–75 शब्द, छोटे-छोटे साँस लेने लायक वाक्यों में)।
+   - जिस भी बड़े थिंकर, सिद्धांत, नियम, IS कोड या ड्रग का नाम आए, उसे 1 वाक्य में कभी मत निपटाओ — कम से कम 4–6 संवादों में उसका पूरा लॉजिक और उदाहरण खोलो।
+   - हर बड़े आइडिया पर दूसरा होस्ट 2–3 परतें खोदे: असल ज़िंदगी में ये दिखता कैसा है? अगर उल्टा हो जाए तो क्या होगा? आज के भारत में इसकी झलक कहाँ है?
+4. ज़ीरो रिपीट और ज़ीरो बीच का अलविदा:
+   - परीक्षा, छात्र, नंबर, कॉपी, प्रोफेसर, यूनिवर्सिटी या "यूनिट एक" जैसे शब्द सख़्त मना हैं। बीच के किसी भी सीन में कभी "अगली चाय पर", "अगली बैठक में" या अलविदा मत बोलो।
+   - जो तथ्य पहले पढ़ाए जा चुके हैं या callbackOnly में हैं, उन्हें दोबारा कभी शून्य से मत समझाओ और दूसरे चैप्टरों के साल/तारीख़ हर सीन में जबरदस्ती मत दोहराओ।
+   - दिए गए interactionMode (guru_leads / sona_leads / friendly_debate) का पालन करो; हर हिस्से में 1–2 हल्की दोस्ताना चुटकी व अपनापन रखो।
+5. ज़ीरो तकिया-कलाम और व्याकरण लॉक:
+   - हर संवाद ताज़ा अंदाज़ से शुरू हो — किसी भी ओपनिंग शब्द को बार-बार मत दोहराओ।
+   - लड़की भी हमेशा "मुझे लगता है" बोलती है (कभी "मुझे लगती है" नहीं)। पुराने घिसे-पिटे साहित्यिक रूपकों से बचो। संवाद के अंदर कोलन (:) कभी मत लिखो।
 6. हर संवाद में सटीक व विविध "e" चुनो:
    "warm_story", "curious", "aha_excited", "soft_secret", "playful_tease", "deep_awe", "gentle_reassure", "thoughtful_sigh", "genuine_surprise"।
 
@@ -43032,8 +43033,8 @@ ${closingNote}
     const hasPartial = doneCount > 0 && doneCount < activeCtx.count;
     let hasSavedScript = false;
     try {
-      const sk14 = MEM_PREFIX + 'script_v25::' + activeCtx.memKey;
-      const skp14 = MEM_PREFIX + 'script_partial_v25::' + activeCtx.memKey;
+      const sk14 = MEM_PREFIX + 'script_v26::' + activeCtx.memKey;
+      const skp14 = MEM_PREFIX + 'script_partial_v26::' + activeCtx.memKey;
       const raw14 = (typeof safeGetStorage === 'function') ? (safeGetStorage(sk14) || safeGetStorage(skp14)) : (localStorage.getItem(sk14) || localStorage.getItem(skp14));
       hasSavedScript = Boolean(raw14);
     } catch (_) {}
@@ -43080,10 +43081,10 @@ ${closingNote}
     segmentAudioCache.clear();
     if (activeCtx) {
       const keysToWipe = [
-        MEM_PREFIX + 'script_v25::' + activeCtx.memKey,
-        MEM_PREFIX + 'script_partial_v25::' + activeCtx.memKey,
-        MEM_PREFIX + 'script_v25::' + activeCtx.memKey,
-        MEM_PREFIX + 'script_partial_v25::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_v26::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_partial_v26::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_v26::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_partial_v26::' + activeCtx.memKey,
         MEM_PREFIX + 'script_v13::' + activeCtx.memKey,
         MEM_PREFIX + 'script_partial_v13::' + activeCtx.memKey,
         MEM_PREFIX + 'script_v6::' + activeCtx.memKey,
@@ -43406,6 +43407,14 @@ ${closingNote}
         [/\bProletariat\b/gi, 'प्रोलीटेरिएट'],
         [/\bPositivism\b/gi, 'पॉज़िटिविज़्म'],
         [/\bAuguste\s+Comte\b/gi, 'ऑगस्ट कॉम्ट'],
+        [/\bComte\b|कॉम्टे|कोंट|कम्ट/gi, 'कॉम्ट'],
+        [/कैपिटलिज़्म[,\s]+पूंजीवाद/g, 'कैपिटलिज़्म'],
+        [/एनलाइटनमेंट[,\s]+(?:ज्ञानोदय|प्रबोधन\s*काल)/g, 'एनलाइटनमेंट'],
+        [/सोशियोलॉजी[,\s]+समाजशास्त्र/g, 'सोशियोलॉजी'],
+        [/अर्बनाइज़ेशन[,\s]+शहरीकरण/g, 'अर्बनाइज़ेशन'],
+        [/फ़्यूडलिज़्म[,\s]+सामंतवाद/g, 'फ़्यूडलिज़्म'],
+        [/ब्यूरोक्रेसी[,\s]+नौकरशाही/g, 'ब्यूरोक्रेसी'],
+        [/इंडिविजुअलिज़्म[,\s]+व्यक्तिवाद/g, 'इंडिविजुअलिज़्म'],
         [/\bDurkheim\b/gi, 'दुर्खीम'],
         [/\bIS\s*[:\-]?\s*(\d{3,5})\b/g, 'आई-एस $1'],
         [/\bC4AF\b/g, 'सी-फ़ोर-ए-एफ़'],
@@ -44630,7 +44639,7 @@ ${closingNote}
 
     if (!masterScript.length && activeCtx && activeCtx.items && activeCtx.items.length) {
       try {
-        const sk = MEM_PREFIX + 'script_v25::' + activeCtx.memKey;
+        const sk = MEM_PREFIX + 'script_v26::' + activeCtx.memKey;
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(sk) : localStorage.getItem(sk);
         if (cached) {
           const parsed = JSON.parse(cached);

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Shastrya Cloud Podcast Studio Worker (Broadcast-Grade v25.0 — Eternal Gold Standard (Dual-Shield Voice-Lock + factLock + Mishri Craft))
+Shastrya Cloud Podcast Studio Worker (Broadcast-Grade v26.0 — True NotebookLM Socratic Deep-Dive Commercial Gold Master)
 Runs on GitHub Actions (₹0/month, Offline-Safe, NotebookLM-Style Background Engine)
 Zero external pip dependencies — pure Python 3 stdlib + ffmpeg.
 
-Broadcast v25.0 Upgrades (Dual-Shield F0 Voice-Lock + factLock + 2-Use Quota + Mishri Craft):
+Broadcast v26.0 Upgrades (Asymmetric NotebookLM Socratic Deep-Dive + First-Mention Natural Blend + Safe 660/760 Dual-Speaker Batching + Conditional Act 3 Cap):
   - Nuclear Stage-Direction Annihilator:
       Zero theatrical actions ("मुस्कुराते हुए", "सिर हिलाते हुए", "चाय की चुस्की लेते हुए",
       "पलकें झपकते हुए", "चौंककर", "(...)", "*...*") can EVER leak into spoken TTS audio.
@@ -174,6 +174,7 @@ DEFAULT_PHONETIC_FIXES = [
     (r"\bProletariat\b", "प्रोलीटेरिएट", re.I),
     (r"\bPositivism\b", "पॉज़िटिविज़्म", re.I),
     (r"\bAuguste\s+Comte\b", "ऑगस्ट कॉम्ट", re.I),
+    (r"\bComte\b|कॉम्टे|कोंट|कम्ट", "कॉम्ट", re.I),
     (r"\bDurkheim\b", "दुर्खीम", re.I),
     # Case-sensitive uppercase technical codes/acronyms (NEVER match lowercase English 'is 1789'!)
     (r"\bIS\s*[:\-]?\s*(\d{3,5})\b", r"आई-एस \1", 0),
@@ -409,7 +410,7 @@ def call_gemini_text(pool, user_text, sys_prompt, json_mode=False, temperature=0
         if model is None:
             if wait_s is not None and wait_s > 0:
                 sleep_s = min(70.0, max(5.0, wait_s + 2.0))
-                print(f"[Cloud Studio v25] Text keys cooling down ({sleep_s:.0f}s for RPM reset)...", flush=True)
+                print(f"[Cloud Studio v26] Text keys cooling down ({sleep_s:.0f}s for RPM reset)...", flush=True)
                 time.sleep(sleep_s)
                 continue
             break
@@ -443,11 +444,11 @@ def call_gemini_text(pool, user_text, sys_prompt, json_mode=False, temperature=0
             msg = str(err)
             if "404" in msg or "NOT_FOUND" in msg:
                 DEAD_MODELS.add(model)
-                print(f"[Cloud Studio v25] Skipping unavailable text model {model}", flush=True)
+                print(f"[Cloud Studio v26] Skipping unavailable text model {model}", flush=True)
                 continue
             if "429" in msg or "RESOURCE_EXHAUSTED" in msg or "quota" in msg.lower():
                 kind = pool.mark_429(tag, msg)
-                print(f"[Cloud Studio v25] Text {model} hit {kind.upper()} limit — rotating key...", flush=True)
+                print(f"[Cloud Studio v26] Text {model} hit {kind.upper()} limit — rotating key...", flush=True)
                 time.sleep(1.5)
                 continue
             if "503" in msg or "500" in msg or "UNAVAILABLE" in msg:
@@ -504,6 +505,14 @@ def clean_spoken_line(raw, is_final_chapter=False):
     # 3b. Strip mid-sentence standalone stage directions ("रुककर,", "चौंककर,", "मुस्कुराकर,") & fix "मुझे लगती है" grammar
     t = re.sub(r"(?:^|[।!?—\s])(?:रुककर|चौंककर|मुस्कुराकर|हँसकर|झुककर|भौचक्का\s+होकर)\s*[,:!।—-]+\s*", " ", t)
     t = re.sub(r"मुझे\s+लगती\s+है(?=\s*(?:कि|,|।|—|$))", "मुझे लगता है", t)
+    # 3c. Scrub awkward back-to-back English+Hindi double-labels without connector ("कैपिटलिज़्म पूंजीवाद" -> "कैपिटलिज़्म")
+    t = re.sub(r"कैपिटलिज़्म[,\s]+पूंजीवाद", "कैपिटलिज़्म", t)
+    t = re.sub(r"एनलाइटनमेंट[,\s]+(?:ज्ञानोदय|प्रबोधन\s*काल)", "एनलाइटनमेंट", t)
+    t = re.sub(r"सोशियोलॉजी[,\s]+समाजशास्त्र", "सोशियोलॉजी", t)
+    t = re.sub(r"अर्बनाइज़ेशन[,\s]+शहरीकरण", "अर्बनाइज़ेशन", t)
+    t = re.sub(r"फ़्यूडलिज़्म[,\s]+सामंतवाद", "फ़्यूडलिज़्म", t)
+    t = re.sub(r"ब्यूरोक्रेसी[,\s]+नौकरशाही", "ब्यूरोक्रेसी", t)
+    t = re.sub(r"इंडिविजुअलिज़्म[,\s]+व्यक्तिवाद", "इंडिविजुअलिज़्म", t)
     # 4. Deterministic lead-cliche & teacher-speak scrubber
     t = re.sub(
         r"^(?:बिल्कुल|एकदम|वाह|अरे\s*वाह)?[,\s]*(?:शाबाश|बहुत\s*अच्छे|बिल्कुल\s*सही\s*समझी|सही\s*फरमाया|सटीक\s*फरमाया|सही\s*पकड़े\s*हो|सही\s*बात\s*पकड़ी|सही\s*पकड़ी|ठीक\s*पकड़ी|सटीक\s*पकड़ी|सटीक\s*बात\s*पकड़ी|कितनी\s*पते\s*की\s*बात\s*पकड़ी|सटीक\s*पकड़ा|शानदार\s*पकड़ा|सटीक\s*नब्ज़\s*पकड़\s*ली|बात\s*की\s*नब्ज़\s*पकड़\s*ली|सटीक\s*उपमा\s*पकड़ी|यही\s*तो\s*असली\s*पेंच\s*है|वही\s*तो\s*असली\s*पेंच\s*है)(?:\s*(?:गुरु|सोना|इस\s+तस्वीर\s+को))?[,!।—\s-]*",
@@ -961,7 +970,7 @@ def _synthesize_tts_single(pool, turns, glossary_lock=None):
         if entry is None:
             if wait_s is not None and wait_s > 0:
                 sleep_s = min(70.0, max(5.0, wait_s + 2.0))
-                print(f"[Cloud Studio v25] TTS keys cooling down ({sleep_s:.0f}s for RPM reset)...", flush=True)
+                print(f"[Cloud Studio v26] TTS keys cooling down ({sleep_s:.0f}s for RPM reset)...", flush=True)
                 time.sleep(sleep_s)
                 continue
             break
@@ -988,11 +997,11 @@ def _synthesize_tts_single(pool, turns, glossary_lock=None):
             msg = str(err)
             if "404" in msg or "NOT_FOUND" in msg or (schema == "v38" and ("speechMetadata" in msg or "INVALID_ARGUMENT" in msg)):
                 DEAD_MODELS.add(model)
-                print(f"[Cloud Studio v25] Skipping unavailable TTS model {model}", flush=True)
+                print(f"[Cloud Studio v26] Skipping unavailable TTS model {model}", flush=True)
                 continue
             if "429" in msg or "RESOURCE_EXHAUSTED" in msg or "quota" in msg.lower():
                 kind = pool.mark_429(tag, msg)
-                print(f"[Cloud Studio v25] TTS {model} hit {kind.upper()} limit — rotating key...", flush=True)
+                print(f"[Cloud Studio v26] TTS {model} hit {kind.upper()} limit — rotating key...", flush=True)
                 time.sleep(1.5)
                 continue
             if "503" in msg or "500" in msg or "UNAVAILABLE" in msg:
@@ -1112,6 +1121,8 @@ def _synthesize_tts_single_speaker_turn(pool, row, glossary_lock=None):
 
 def synthesize_tts_pcm(pool, turns, glossary_lock=None):
     """Render speaker-locked, static-free multi-speaker PCM16 with Dual-Shield F0 Pitch Gate + auto-heal."""
+    if len(turns) == 1:
+        return _synthesize_tts_single_speaker_turn(pool, turns[0], glossary_lock=glossary_lock)
     try:
         pcm = _synthesize_tts_single(pool, turns, glossary_lock=glossary_lock)
         # SHIELD B (Acoustic F0 Pitch Gate): If batch has substantive Sona dialogue (>=18 chars)
@@ -1119,7 +1130,7 @@ def synthesize_tts_pcm(pool, turns, glossary_lock=None):
         sona_chars = sum(len(str(r.get("t", ""))) for r in turns if r.get("s") == "f")
         if sona_chars >= 20 and not has_female_voice_yin(pcm, sr=24000):
             print(
-                f"[Cloud Studio v25] SHIELD-B triggered: detected male voice-collapse on {len(turns)}-turn batch "
+                f"[Cloud Studio v26] SHIELD-B triggered: detected male voice-collapse on {len(turns)}-turn batch "
                 f"(sona_chars={sona_chars}) — auto-healing with locked single-speaker renders...",
                 flush=True,
             )
@@ -1135,7 +1146,7 @@ def synthesize_tts_pcm(pool, turns, glossary_lock=None):
                     return gap.join(healed_chunks)
             except Exception as heal_err:
                 print(
-                    f"[Cloud Studio v25] SHIELD-B heal skipped due to transient/quota error ({str(heal_err)[:120]}) — keeping rendered batch safely.",
+                    f"[Cloud Studio v26] SHIELD-B heal skipped due to transient/quota error ({str(heal_err)[:120]}) — keeping rendered batch safely.",
                     flush=True,
                 )
         return pcm
@@ -1143,7 +1154,7 @@ def synthesize_tts_pcm(pool, turns, glossary_lock=None):
         msg = str(err).lower()
         if len(turns) >= 4 and not any(k in msg for k in ("perday", "daily", "quota", "429")):
             mid = len(turns) // 2
-            print(f"[Cloud Studio v25] Splitting {len(turns)}-turn TTS batch into {mid}+{len(turns)-mid} for resilience...", flush=True)
+            print(f"[Cloud Studio v26] Splitting {len(turns)}-turn TTS batch into {mid}+{len(turns)-mid} for resilience...", flush=True)
             p1 = _synthesize_tts_single(pool, turns[:mid], glossary_lock=glossary_lock)
             time.sleep(2)
             p2 = _synthesize_tts_single(pool, turns[mid:], glossary_lock=glossary_lock)
@@ -1151,10 +1162,11 @@ def synthesize_tts_pcm(pool, turns, glossary_lock=None):
         raise
 
 
-def build_speaker_locked_batches(all_turns, max_turns=4, max_chars=520):
+def build_speaker_locked_batches(all_turns, max_turns=4, max_chars=660, hard_merge_ceiling=760):
     """
-    Create tight chapter-aligned 4-turn / 520-char micro-batches with guaranteed dual-speaker presence.
-    Tighter batches eliminate legacy TTS male/female voice drift while keeping exact chapter pause boundaries.
+    Create safe chapter-aligned dual-speaker micro-batches for v26.0 Asymmetric NotebookLM Rhythm.
+    Keeps every batch <= 660 chars (hard merge ceiling <= 760 chars) so longer 50-75 word unpacking turns
+    NEVER overflow into 1,000-char voice-collapse batches while guaranteeing opposite-speaker pairing.
     """
     batches = []
     cur, cur_chars = [], 0
@@ -1169,14 +1181,29 @@ def build_speaker_locked_batches(all_turns, max_turns=4, max_chars=520):
     if cur:
         batches.append(cur)
 
+    def _bchars(b):
+        return sum(len(r["t"]) for r in b)
+
     merged = []
     for b in batches:
-        if merged and (len(b) == 1 or len({r["s"] for r in b}) < 2) and merged[-1][-1].get("ch") == b[0].get("ch"):
-            merged[-1].extend(b)
+        needs_pair = (len(b) == 1 or len({r["s"] for r in b}) < 2)
+        if merged and needs_pair and merged[-1][-1].get("ch") == b[0].get("ch"):
+            if _bchars(merged[-1]) + _bchars(b) <= hard_merge_ceiling:
+                merged[-1].extend(b)
+            elif len(merged[-1]) >= 3 and merged[-1][-1]["s"] != b[0]["s"] and (len(merged[-1][-1]["t"]) + _bchars(b) <= hard_merge_ceiling):
+                borrowed = merged[-1].pop()
+                merged.append([borrowed] + b)
+            else:
+                merged.append(b)
         else:
             merged.append(b)
+
     if len(merged) >= 2 and (len(merged[-1]) == 1 or len({r["s"] for r in merged[-1]}) < 2):
-        merged[-2].extend(merged.pop())
+        if _bchars(merged[-2]) + _bchars(merged[-1]) <= hard_merge_ceiling:
+            merged[-2].extend(merged.pop())
+        elif len(merged[-2]) >= 3 and merged[-2][-1]["s"] != merged[-1][0]["s"] and (len(merged[-2][-1]["t"]) + _bchars(merged[-1]) <= hard_merge_ceiling):
+            borrowed = merged[-2].pop()
+            merged[-1].insert(0, borrowed)
     return merged
 
 
@@ -1196,7 +1223,7 @@ def build_podcast(job_path):
     cached_script_file = cache_dir / "script.json"
 
     print(
-        f"[Cloud Studio v25] Starting Real-Friends Long Masterclass '{title}' ({unit_key}) "
+        f"[Cloud Studio v26] Starting Real-Friends Long Masterclass '{title}' ({unit_key}) "
         f"[Profile: {domain_key}] with {len(raw_items)} blocks and {len(pool.keys)} keys.",
         flush=True,
     )
@@ -1208,16 +1235,16 @@ def build_podcast(job_path):
     if cached_script_file.exists():
         try:
             saved = json.loads(cached_script_file.read_text(encoding="utf-8"))
-            if isinstance(saved, dict) and saved.get("engineVersion") == "v25" and isinstance(saved.get("turns"), list) and len(saved["turns"]) >= 8:
+            if isinstance(saved, dict) and saved.get("engineVersion") == "v26" and isinstance(saved.get("turns"), list) and len(saved["turns"]) >= 8:
                 all_turns = saved["turns"]
                 glossary_lock = saved.get("glossaryLock") if isinstance(saved.get("glossaryLock"), dict) else {}
                 fact_lock = saved.get("factLock") if isinstance(saved.get("factLock"), dict) else {}
                 print(
-                    f"[Cloud Studio v25] RESUMED cached script ({len(all_turns)} turns, {len(glossary_lock)} glossary locks) — 0 text API calls spent!",
+                    f"[Cloud Studio v26] RESUMED cached script ({len(all_turns)} turns, {len(glossary_lock)} glossary locks) — 0 text API calls spent!",
                     flush=True,
                 )
             else:
-                print("[Cloud Studio v25] Ignoring stale pre-v25 cached script — drafting fresh v25.0 masterclass!", flush=True)
+                print("[Cloud Studio v26] Ignoring stale pre-v26 cached script — drafting fresh v26.0 NotebookLM Deep-Dive!", flush=True)
         except Exception:
             all_turns = []
             glossary_lock = {}
@@ -1252,7 +1279,7 @@ Classify each chapter's "complexity" honestly by how hard the concept is to trul
 - "heavy_mastery": Abstract, tricky, or formula/mechanism-heavy concept -> give it extra breathing room, unpack from absolute zero step-by-step, test with a genuine "what if?" counter-question, and anchor it in a vivid mental movie.
 - PAN-INDIA RELATABLE ANALOGIES ONLY: Every "everydayAnalogy" MUST be a 15-second sensory micro-scene from universal everyday Indian life that anyone from a village, kasba, town, or city has seen with their own eyes (chai shop, train general coach, bus stop, kitchen, roof/water tank, wedding feast, bicycle, rain, mobile phone — avoid metro-city-only or elite Western references!).
 - ONLY Chapter 1 opens the episode (with a light, warm, smiling everyday curiosity question — NEVER a dark, depressing, or heavy disaster scene!).
-- ONLY the final chapter closes the episode (crisp 60–90s warm emotional closing — NO 4-minute repetitive end recap!). Middle chapters MUST NEVER say goodbye or "next time / अगली चाय पर".
+- ONLY the final chapter closes the episode (crisp 45–60s warm emotional closing — NO repetitive end recap!). CRITICAL: The final chapter MUST own its own fresh core concept, thinker, or real-world application (NEVER make the final chapter a generic "Summary/Conclusion" chapter!). Middle chapters MUST NEVER say goodbye or "next time / अगली चाय पर".
 Assign every chapter an "interactionMode":
 - "guru_leads" (~45%): Guru opens the easy visual story; Sona adds sharp everyday logic or playful counter-questions.
 - "sona_leads" (~25% — REVERSE GEAR): Sona opens with her own relatable everyday story or surprising fact; Guru reacts and layers depth onto it.
@@ -1309,13 +1336,13 @@ Return ONLY strict JSON:
 
         scenes = enforce_disjoint_partition(scenes, raw_items)
         print(
-            f"[Cloud Studio v25] Blueprint locked {len(scenes)} Zero-Repeat Long-Form chapters "
+            f"[Cloud Studio v26] Blueprint locked {len(scenes)} Zero-Repeat Long-Form chapters "
             f"(from {n_items} blocks, {len(glossary_lock)} phonetic locks).",
             flush=True,
         )
 
-        # STAGE 3 & 4: Broadcast v24.0 "Mishri Gholna" Relatable Friends Craft (ZERO Robotic Openers, ZERO Textbook Monologues!)
-        script_sys = f"""तुम भारत के सबसे जीवंत, मिठास भरे और दिल से जुड़ने वाले हिंदी ऑडियो स्टोरीटेलर हो। गुरु ("m", पुरुष) और सोना ("f", महिला — प्राकृतिक स्त्रीलिंग हिंदी में) दो असली जिगरी दोस्त हैं जो चाय की टपरी या छत पर बैठकर ऐसे गप्पें मारते हैं कि सुनने वाला पहले 10 सेकंड में ही मुस्कुराकर जुड़ जाए।
+        # STAGE 3 & 4: Broadcast v26.0 "True NotebookLM Socratic Deep-Dive" Commercial Gold Master
+        script_sys = f"""तुम भारत के सबसे जीवंत, मिठास भरे और दिल से जुड़ने वाले हिंदी ऑडियो स्टोरीटेलर हो। गुरु ("m", पुरुष) और सोना ("f", महिला — प्राकृतिक स्त्रीलिंग हिंदी में) दो असली जिगरी दोस्त हैं जो चाय की टपरी या छत पर बैठकर ऐसे गप्पें मारते हैं कि भारत के किसी भी कोने में बैठा पहली बार सुनने वाला इंसान भी पहले 30 सेकंड में मुस्कुराकर जुड़ जाए।
 ज़रूरी JSON नियम: गुरु के लिए हमेशा `"s":"m"` और सोना के लिए हमेशा `"s":"f"` लिखो (कभी "Guru"/"Sona" मत लिखना), और दोनों बारी-बारी से बोलें।
 
 डोमेन गाइड ({domain_cfg['label']}):
@@ -1324,27 +1351,31 @@ Return ONLY strict JSON:
 - भाषा संतुलन: {domain_cfg['english_rule']}
 - सटीक तथ्य: {domain_cfg['precision_focus']}
 
-अटल नियम (एक भी नियम टूटा तो पॉडकास्ट खराब हो जाएगा):
+अटल नियम (Broadcast v26.0 Commercial Gold Standard):
 1. ज़ीरो स्टेज-डायरेक्शन (100% सख़्त बैन!):
-   - कभी भी संवाद में नाटक वाले एक्शन मत लिखो! जैसे: "(मुस्कुराते हुए)", "*सिर हिलाते हुए*", "चाय की चुस्की लेते हुए,", "चौंककर,", "भौचक्का होकर,", "पलकें झपकते हुए,", "माथा खुजाते हुए,", "कप रखते हुए," — एक भी शब्द नहीं! सिर्फ़ वही लिखो जो इंसान मुँह से बोलता है।
-2. दूरदर्शन/किताबी हिंदी सख़्त मना — "आँखों के सामने सीन गुज़रे" वाली असली बोलचाल की हिंदी:
-   - भारी, नाटकीय या किताबी शब्द बिल्कुल बंद: त्रासदी, कोलाहल, मलबे, मुकम्मल, सैद्धांतिक दीवार, कागज़ी अनुबंध, अवधारणा, कार्बनिक सादृश्यता, सावयवी सादृश्यता, योग्यतम की उत्तरजीविता, नंगा नाच, पैगंबर, प्रतिमान, विघटन, पदानुक्रम, दंश, फ़लक, तकाज़ा।
-   - ऐसे छोटे, हल्के, साँस लेने लायक वाक्य लिखो (एक वाक्य 8–16 शब्दों का) कि सुनने वाले को लगे ही नहीं कि कोई भारी पढ़ाई चल रही है — हर नया कॉन्सेप्ट एक छोटे 15-सेकंड के ज़िंदा आम हिंदुस्तानी दृश्य से खुले (गाँव-कस्बा-शहर हर कोई जिसे अपनी आँखों से जानता है; मेट्रो या हाई-फाई शहर वाले उदाहरणों से बचो)।
-   - सख़्त यूनिट-लॉक (सिलेबस की लक्ष्मण-रेखा): 90%+ चर्चा, थिंकर, फ़ॉर्मूला और सोना के क्रॉस-क्वेश्चन ("रुक यार, पर अगर ऐसा हो जाए तो?") सीधे दी गई स्रोत सामग्री के भीतर ही रहें — बाहर के अनचाहे थिंकर या ट्रिविया मत ठूँसो।
-   - मैथ/फ़ॉर्मूला/टेक्निकल नियम: कभी भी कच्चा LaTeX (`\frac`, `^2`, `\sqrt`) मत लिखो — उसे सहज बोलचाल में लिखो (जैसे "M अपॉन I", "रूट 2gh", "x स्क्वायर") और तुरंत उसका असली फिज़िकल मतलब बताओ कि कोई मान घटने-बढ़ने पर क्या असर होता है।
-   - कभी भी "कमज़ोर बच्चा", "टॉपर", "पॉडकास्ट", "स्पॉटिफाई", "यूट्यूब", "एग्जाम", "यूनिट" या "लेक्चर" जैसे मेटा शब्द मत बोलो।
-3. ज़ीरो रिपीट और ज़ीरो बीच का अलविदा:
-   - जो तथ्य/थिंकर/साल पहले पढ़ाए जा चुके हैं, उन्हें दोबारा कभी शून्य से मत समझाओ — ज़रूरत हो तो बस 3–5 शब्दों में संदर्भ दो।
-   - बीच के किसी भी चैप्टर में कभी "अगली चाय पर", "अगली बैठक में", "अगली बार बात करेंगे" या "इस पन्ने को यहीं मोड़ते हैं" मत बोलो!
-   - परीक्षा, छात्र, नंबर, कॉपी, प्रोफेसर, यूनिवर्सिटी या "यूनिट एक" जैसे शब्द सख़्त मना हैं।
-4. मिश्री घोलना — स्टोरी पहले, किताबी नाम बाद में (इंटरव्यू-फ़ॉर्मेट बंद!):
-   - कभी भी पहले भारी किताबी शब्द मत फेंको। पहले 1 आम हिंदुस्तानी ज़िंदगी का जाना-पहचाना सीन दिखाओ कि सुनने वाला बोले *"अरे हाँ, ये तो सच में होता है!"* — फिर सहजता से उसका सटीक टेक्निकल नाम या साल जोड़ो।
-   - सारे साल, तारीख़, नाम और डेटा 100% स्रोत सामग्री के हिसाब से सटीक रखो (जैसे 1838 को कभी गलती से 1738 मत लिखना!)।
-   - दिए गए `interactionMode` (`guru_leads` / `sona_leads` / `friendly_debate`) का पालन करो; हल्की दोस्ताना चुटकी, हैरानी और अपनापन रखो।
-5. असली पिंग-पोंग रफ़्तार और ज़ीरो रोबोटिक दोहराव:
-   - हर संवाद अलग और ताज़ा अंदाज़ से शुरू हो! कभी भी "मैं सोच रही थी कि...", "मैं ये सोच रही थी कि...", "मुझे लगता है कि...", "बिल्कुल", "यानी" को बार-बार मत दोहराओ — हर बार नया शब्द, नई शैली और नया रिएक्शन चुनो।
-   - ~35% छोटे, ज़िंदादिल रिएक्शन (3–10 शब्द: जैसे *"रुको, सच में?"*, *"अरे, कमाल की बात है!"*, *"हम्म, पर आगे क्या हुआ?"*) + ~65% आराम से बहने वाले छोटे वाक्यों वाले संवाद (`...` और `—` के साथ)।
-   - व्याकरण व शैली लॉक: लड़की भी हमेशा "मुझे लगता है" बोलती है (कभी "मुझे लगती है" मत लिखना!)। लगातार दो संवादों में साहित्यिक रूपक ("ताश के पत्ते", "कंक्रीट का जंगल", "रिश्तों का रेगिस्तान") मत ठूँसो — हर 6 संवाद में ज़्यादा से ज़्यादा 1 सहज आम तुलना, और हर चैप्टर में 1–2 हल्की दोस्ताना मुस्कान/चुटकी रखो। संवाद के अंदर कोलन (`:`) कभी मत लिखो।
+   - कभी भी संवाद में नाटक वाले एक्शन मत लिखो — न कोष्ठक में, न बिना कोष्ठक के! सिर्फ़ वही शब्द लिखो जो इंसान सच में मुँह से बोलता है।
+2. पहली बार सुनने वाले के लिए "चाय-टपरी दोस्त टेस्ट" + First-Mention Natural Blend:
+   - भारी, नाटकीय या दूरदर्शन-स्टाइल किताबी हिंदी बिल्कुल बंद: त्रासदी, कोलाहल, मलबे, मुकम्मल, सैद्धांतिक दीवार, कागज़ी अनुबंध, अवधारणा, कार्बनिक सादृश्यता, सावयवी सादृश्यता, योग्यतम की उत्तरजीविता, नंगा नाच, पैगंबर, प्रतिमान, विघटन, पदानुक्रम, दंश, फ़लक, तकाज़ा।
+   - यह मानकर बात करो कि सामने वाला यह विषय ज़िंदगी में पहली बार सुन रहा है। जब कोई कठिन टर्म पहली बार आए, तो पहले 1–2 आसान बोलचाल के वाक्यों में उसका असली एहसास/सीन दिखाओ, फिर एक ही बार सहजता से उसका नाम और आसान अर्थ जोड़ो (जैसे "जिसे एनलाइटनमेंट यानी प्रबोधन काल कहते हैं" — कभी "किताबें कहती हैं" मत बोलो!)। दूसरी बार वही टर्म आए तो कभी उसका अनुवाद दोबारा मत चिपकाओ और न ही बिना "यानी" के दो शब्द चिपकाओ!
+   - हर नया कॉन्सेप्ट एक ज़िंदा आम हिंदुस्तानी दृश्य से खुले (गाँव-कस्बा-शहर सबका जाना-पहचाना; मेट्रो या हाई-फाई शहर वाले उदाहरणों से बचो)।
+   - सख़्त यूनिट-लॉक: 90%+ चर्चा, थिंकर, फ़ॉर्मूला और क्रॉस-क्वेश्चन दी गई स्रोत सामग्री के भीतर ही रहें — बाहर के अनचाहे थिंकर मत ठूँसो।
+   - मैथ/फ़ॉर्मूला/टेक्निकल नियम: कच्चा LaTeX (`\frac`, `^2`, `\sqrt`) कभी मत लिखो — सहज बोलचाल में बोलो ("M अपॉन I", "रूट 2gh", "x स्क्वायर") और तुरंत उसका असली फिज़िकल असर समझाओ।
+   - "कमज़ोर बच्चा", "टॉपर", "पॉडकास्ट", "स्पॉटिफाई", "यूट्यूब", "एग्जाम", "यूनिट", "लेक्चर", "परीक्षा", "छात्र", "नंबर", "प्रोफेसर" जैसे मेटा शब्द सख़्त मना हैं।
+3. Asymmetric NotebookLM रफ़्तार (1-लाइन पिंग-पोंग सख़्त बंद!):
+   - सारे संवाद 1-1 लाइन के मत बनाओ! असली गहरी महफ़िल का यह अनुपात रखो:
+     * ~25% तीखे, छोटे रिएक्शन या जिज्ञासु क्रॉस-क्वेश्चन (4–12 शब्द: जैसे *"रुको, पर अगर इसका उल्टा हो जाए तो?"*, *"अरे, ये तो आज भी दिखता है!"*)
+     * ~45% स्वाभाविक 2–3 छोटे वाक्यों वाले संवाद (22–38 शब्द)
+     * ~30% आराम से बहने वाले Deep Unpacking Turns (50–75 शब्द) — जहाँ एक होस्ट 4–5 छोटे, साँस लेने लायक वाक्यों (प्रत्येक 10–15 शब्द) में पूरा मैकेनिज़्म, कारण-प्रभाव और एक ज़िंदा हिंदुस्तानी सीन आराम से खोले।
+   - ज़ीरो 1-लाइन नाम-गिनाई: जिस भी बड़े थिंकर, सिद्धांत, नियम, IS कोड या ड्रग का नाम आए, उसे 1 वाक्य में कभी मत निपटाओ — कम से कम 4–6 संवादों में उसका पूरा लॉजिक और रोज़मर्रा का उदाहरण खोलो।
+4. "घड़ा ठोक-बजाकर देखना" (Socratic जिज्ञासा) और असली अपनापन:
+   - हर बड़े आइडिया पर दूसरा होस्ट एक जिज्ञासु दोस्त की तरह 2–3 परतें खोदे: (क) असल ज़िंदगी में ये दिखता कैसा है? (ख) अगर ऐसा न हो या इसका उल्टा हो जाए तो क्या होगा? (ग) आज के भारत में इसकी झलक कहाँ दिखती है?
+   - हर चैप्टर में 1–2 हल्के, सच्चे मुस्कान/चुटकी वाले दोस्ताना पल रखो ताकि 45 मिनट तक बोरियत न हो।
+   - दिए गए `interactionMode` (`guru_leads` / `sona_leads` / `friendly_debate`) का पालन करो।
+5. ज़ीरो रिपीट, ज़ीरो तकिया-कलाम और व्याकरण लॉक:
+   - जो तथ्य/थिंकर/साल पहले पढ़ाए जा चुके हैं उन्हें दोबारा शून्य से मत समझाओ और दूसरे चैप्टरों के साल/तारीख़ हर चैप्टर में जबरदस्ती मत रटो।
+   - बीच के किसी भी चैप्टर में कभी "अगली चाय पर", "अगली बैठक में" या अलविदा मत बोलो।
+   - हर संवाद ताज़ा अंदाज़ से शुरू हो — किसी भी ओपनिंग शब्द को तकिया-कलाम मत बनाओ।
+   - लड़की भी हमेशा "मुझे लगता है" बोलती है (कभी "मुझे लगती है" नहीं)। पुराने घिसे-पिटे साहित्यिक रूपकों से बचो — हर 6 संवाद में ज़्यादा से ज़्यादा 1 सहज आम तुलना। संवाद के अंदर कोलन (`:`) कभी मत लिखो।
 6. हर संवाद में सटीक व विविध भाव ("e") चुनो:
    "warm_story", "curious", "aha_excited", "soft_secret", "playful_tease", "deep_awe", "gentle_reassure", "thoughtful_sigh", "genuine_surprise"
 
@@ -1355,6 +1386,9 @@ Return ONLY strict JSON:
         phrase_counts = Counter()
         starter_counts = Counter()
         opener_quota_counts = Counter()
+        act3_extensions_used = 0
+        MAX_ACT3_EXTENSIONS = 3
+        GLOBAL_EPISODE_WORD_CAP = 5800
 
         def append_clean_turns(parsed_rows, ch_idx, is_final):
             added = []
@@ -1369,7 +1403,7 @@ Return ONLY strict JSON:
                 if len(txt) < 3:
                     continue
                 if is_duplicate_turn(txt, all_turns):
-                    print(f"[Cloud Studio v25] Dropped near-duplicate turn: {txt[:48]}...", flush=True)
+                    print(f"[Cloud Studio v26] Dropped near-duplicate turn: {txt[:48]}...", flush=True)
                     continue
                 raw_e = str(row.get("e") or "").strip()
                 emo = raw_e if raw_e in TTS_EMOTION_DIRECTIVES else infer_turn_emotion(txt, "Sona" if spk == "f" else "Guru")
@@ -1402,7 +1436,7 @@ Return ONLY strict JSON:
             ban_ctx = ", ".join(overused)
 
             arc_note = (
-                "यह पहला चैप्टर है — पहले 30 सेकंड में सीधे एक मज़ेदार, चौंकाने वाले रोज़मर्रा के Curiosity-Gap सवाल से शुरुआत करो (कोई बोरिंग निबंध या भारी सीन नहीं!), ताकि कोई भी आम सुनने वाला 10 सेकंड में ही मुस्कुराकर हुक हो जाए।"
+                "यह पहला चैप्टर है — पहले 45 सेकंड में कोई तारीख़, कोई भारी शब्द या पुराना मुहावरा नहीं! सीधे एक चौंकाने वाले रोज़मर्रा के आम हिंदुस्तानी सवाल से शुरुआत करो कि पहली बार सुनने वाला भी तुरंत मुस्कुराकर जुड़ जाए।"
                 if s_idx == 0 else (
                     "यह आख़िरी चैप्टर है — Act 1 में पूरा कॉन्सेप्ट गहराई से खोलो (समापन Act 2 में करेंगे)।"
                     if is_final else
@@ -1430,7 +1464,7 @@ Return ONLY strict JSON:
                 f"हल्का देसी दृश्य: {sc.get('everydayAnalogy','')}\n"
                 f"दूसरे होस्ट का योगदान: {sc.get('reverseGearBeat','')}\n"
                 f"स्रोत सामग्री: {'। '.join(deduped)[:4600]}\n"
-                + (f"\nसटीक तथ्य लॉक (इन्हें 100% ज्यों-का-त्यों बोलना, कोई साल/आँकड़ा मत बदलना): {json.dumps(fact_lock, ensure_ascii=False)}\n" if fact_lock else "")
+                + (f"\nसटीक तथ्य संदर्भ (केवल तभी इस्तेमाल करो जब इस चैप्टर के विषय से सीधा जुड़ा हो — दूसरे चैप्टरों के साल/तारीख़ हर चैप्टर में जबरदस्ती मत दोहराना!): {json.dumps(fact_lock, ensure_ascii=False)}\n" if fact_lock else "")
                 + (f"\nपहले पढ़ाए जा चुके तथ्य/थिंकर/साल (दोबारा मत समझाना):\n{ent_ctx}\n" if ent_ctx else "")
                 + f"\nये शब्द/जुमले सख़्त मना हैं: {ban_ctx}\n"
                 + (f"\nपिछले संवाद (यहीं से आगे बढ़ो):\n{tail_ctx}\n" if tail_ctx else "")
@@ -1449,15 +1483,16 @@ Return ONLY strict JSON:
                 f"अंत में अगले हिस्से ({sc.get('bridgeHook','')}) के लिए सिर्फ़ 1 प्यारा जिज्ञासा वाला पुल छोड़ो — कोई 'अगली चाय पर' या अलविदा बिल्कुल नहीं!"
             )
             act2_prompt = (
-                f"अध्याय: {title} — चैप्टर {s_idx+1}/{len(scenes)} (Act 2 — असली गहराई, क्रॉस-क्वेश्चन और ट्रैप-बस्टर | जटिलता: {comp_tier}): {sc.get('sceneTitle','')}\n"
+                f"अध्याय: {title} — चैप्टर {s_idx+1}/{len(scenes)} (Act 2 — घड़ा ठोक-बजाकर देखना: Socratic क्रॉस-क्वेश्चन और ट्रैप-बस्टर | जटिलता: {comp_tier}): {sc.get('sceneTitle','')}\n"
                 f"केमिस्ट्री मोड: {mode}\n"
-                f"Act 1 की बातचीत को यहीं से आगे बढ़ाते हुए ठीक {act2_range} और बेहद मज़ेदार, आसान बोलचाल के संवाद लिखो (Act 1 की कोई बात दोबारा मत दोहराना और बाहर के अनचाहे थिंकर मत लाना!):\n"
+                f"Act 1 की बातचीत को यहीं से आगे बढ़ाते हुए ठीक {act2_range} और बेहद मज़ेदार, गहरे बोलचाल के संवाद लिखो (Act 1 की कोई बात दोबारा मत दोहराना, हर नामित थिंकर/सिद्धांत को कम से कम 4–6 संवादों में खोलना, और बाहर के अनचाहे थिंकर मत लाना!):\n"
+                f"- 3-लेयर Socratic जिज्ञासा चलाओ: (1) ये असल ज़िंदगी में दिखता कैसा है? (2) अगर इसका उल्टा हो जाए या कोई गलत फायदा उठाए तो क्या होगा? (3) आज के भारत में इसकी झलक कहाँ दिखती है?\n"
                 f"- गहराई का नया कोण खोलो: {sc.get('deepLayerHook','') or 'इस विषय की बारीक तुलना, असली असर और रोज़ की ज़िंदगी से अनोखा जुड़ाव'}\n"
                 f"- एक कॉमन कन्फ्यूजन/ट्रैप को नैचुरल बातचीत में तोड़ो (बिना 'एग्जाम' या 'छात्र' बोले): {sc.get('commonTrap','')}\n"
-                f"- सारे मुख्य नाम, साल, कोड या तुलना को 1 आसान यादगार तस्वीर से दिमाग़ में पक्का कर दो।\n"
+                f"- कम से कम 30% संवाद 50–75 शब्दों के आराम से बहने वाले Deep Unpacking Turns हों (छोटे-छोटे साँस लेने लायक वाक्यों में) + 25% तीखे छोटे रिएक्शन।\n"
                 f"- {act2_close_note}\n"
                 f"- ज़ीरो स्टेज-डायरेक्शन! ये शब्द/जुमले मना हैं: {ban_ctx}\n"
-                + (f"- सटीक तथ्य लॉक (साल/नंबर बिल्कुल मत बदलना): {json.dumps(fact_lock, ensure_ascii=False)}\n" if fact_lock else "")
+                + (f"- सटीक तथ्य संदर्भ (केवल इस चैप्टर से जुड़ा हो तभी बोलो, दूसरे चैप्टरों के साल मत रटो): {json.dumps(fact_lock, ensure_ascii=False)}\n" if fact_lock else "")
                 + f"पिछले संवाद (यहीं से सीधे आगे बढ़ो):\n{act2_tail}\n"
                 f"केवल STRICT JSON Array लौटाओ (s, t, e सहित)।"
             )
@@ -1465,13 +1500,34 @@ Return ONLY strict JSON:
             act2_parsed = parse_json_robust(act2_raw, expect_array=True) or []
             scene_turns.extend(append_clean_turns(act2_parsed, s_idx, is_final=is_final))
 
+            # SMART CONDITIONAL ACT 3: Zero-Repeat Socratic Depth Guard (ONLY for under-weight deep/heavy_mastery chapters within global budget)
+            ch_words = sum(len(x["t"].split()) for x in scene_turns)
+            total_words_so_far = sum(len(x["t"].split()) for x in all_turns)
+            min_target = 560 if comp_tier == "heavy_mastery" else (440 if comp_tier == "deep" else 0)
+            if (not is_final) and min_target > 0 and ch_words < min_target and act3_extensions_used < MAX_ACT3_EXTENSIONS and total_words_so_far < GLOBAL_EPISODE_WORD_CAP:
+                act3_extensions_used += 1
+                act3_tail = "\n".join(f"{'गुरु' if x['s']=='m' else 'सोना'}: {x['t']}" for x in scene_turns[-4:])
+                act3_prompt = (
+                    f"अध्याय: {title} — चैप्टर {s_idx+1}/{len(scenes)} (Socratic Deep-Dive Extension | जटिलता: {comp_tier}): {sc.get('sceneTitle','')}\n"
+                    f"ऊपर की बातचीत को सीधे आगे बढ़ाते हुए 6 से 8 और बेहद रोचक, गहरे संवाद जोड़ो (कोई रटी-रटाई ओपनिंग लाइन मत बोलना और ऊपर कही कोई बात मत दोहराना!):\n"
+                    f"- सिर्फ़ एक बिल्कुल नया 'अगर ऐसा न होता तो?' (What-If) या आज के भारत की रोज़मर्रा की ज़िंदगी से जुड़ा ताज़ा क्रॉस-सवाल और उसका 50–70 शब्दों का मज़ेदार जवाब खोलो।\n"
+                    f"- अंत में अगले हिस्से ({sc.get('bridgeHook','')}) के लिए सिर्फ़ 1 प्यारा जिज्ञासा वाला पुल छोड़ो (कोई अलविदा नहीं!)।\n"
+                    f"- ज़ीरो स्टेज-डायरेक्शन! ये शब्द/जुमले मना हैं: {ban_ctx}\n"
+                    f"पिछले संवाद (यहीं से सीधे आगे बढ़ो):\n{act3_tail}\n"
+                    f"केवल STRICT JSON Array लौटाओ (s, t, e सहित)।"
+                )
+                act3_raw = call_gemini_text(pool, act3_prompt, script_sys, json_mode=True, temperature=0.78)
+                act3_parsed = parse_json_robust(act3_raw, expect_array=True) or []
+                scene_turns.extend(append_clean_turns(act3_parsed, s_idx, is_final=False))
+                ch_words = sum(len(x["t"].split()) for x in scene_turns)
+
             update_phrase_tracker_v2(phrase_counts, starter_counts, scene_turns)
             for ent in extract_fact_entities(sc, scene_turns):
                 if ent not in covered_entities:
                     covered_entities.append(ent)
             print(
-                f"[Cloud Studio v25] Chapter {s_idx+1}/{len(scenes)} [{mode}] drafted 2-Act "
-                f"(+{len(scene_turns)} turns, {len(all_turns)} total).",
+                f"[Cloud Studio v26] Chapter {s_idx+1}/{len(scenes)} [{mode}|{comp_tier}] drafted "
+                f"(+{len(scene_turns)} turns, {ch_words} words, {len(all_turns)} total turns).",
                 flush=True,
             )
 
@@ -1479,17 +1535,17 @@ Return ONLY strict JSON:
             raise RuntimeError("Script synthesis produced too few turns.")
 
         cached_script_file.write_text(
-            json.dumps({"engineVersion": "v25", "turns": all_turns, "glossaryLock": glossary_lock, "factLock": fact_lock}, ensure_ascii=False),
+            json.dumps({"engineVersion": "v26", "turns": all_turns, "glossaryLock": glossary_lock, "factLock": fact_lock}, ensure_ascii=False),
             encoding="utf-8",
         )
         print(
-            f"[Cloud Studio v25] Script checkpoint saved ({len(all_turns)} turns, {len(glossary_lock)} phonetic locks).",
+            f"[Cloud Studio v26] Script checkpoint saved ({len(all_turns)} turns, {len(glossary_lock)} phonetic locks).",
             flush=True,
         )
 
-    # STAGE 5: Tight 4-Turn / 520-Char Chapter-Aligned Micro-Batches + Homogeneous Lossless FLAC Cache + 720ms Chapter Pause
-    batches = build_speaker_locked_batches(all_turns, max_turns=4, max_chars=520)
-    print(f"[Cloud Studio v25] Rendering {len(batches)} voice-locked lossless static-free TTS micro-batches (Fenrir + Kore)...", flush=True)
+    # STAGE 5: Safe 4-Turn / 660-Char (Hard Ceiling 760) Dual-Speaker Micro-Batches + Lossless FLAC Cache + 720ms Chapter Pause
+    batches = build_speaker_locked_batches(all_turns, max_turns=4, max_chars=660, hard_merge_ceiling=760)
+    print(f"[Cloud Studio v26] Rendering {len(batches)} voice-locked lossless static-free TTS micro-batches (Fenrir + Kore)...", flush=True)
 
     sr, ch, bps = 24000, 1, 16
     intra_gap = b"\x00\x00" * int(sr * 0.16)
@@ -1499,7 +1555,7 @@ Return ONLY strict JSON:
         batch_flac = cache_dir / f"b_{b_idx:03d}.flac"
         legacy_mp3 = cache_dir / f"b_{b_idx:03d}.mp3"
         if batch_flac.exists() and batch_flac.stat().st_size > 1024:
-            print(f"[Cloud Studio v25] Audio batch {b_idx+1}/{len(batches)} RESUMED lossless FLAC ({batch_flac.stat().st_size // 1024} KB) — 0 TTS calls!", flush=True)
+            print(f"[Cloud Studio v26] Audio batch {b_idx+1}/{len(batches)} RESUMED lossless FLAC ({batch_flac.stat().st_size // 1024} KB) — 0 TTS calls!", flush=True)
             batch_files.append(batch_flac)
             continue
         if legacy_mp3.exists() and legacy_mp3.stat().st_size > 1024:
@@ -1508,7 +1564,7 @@ Return ONLY strict JSON:
                 check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
             )
             legacy_mp3.unlink(missing_ok=True)
-            print(f"[Cloud Studio v25] Audio batch {b_idx+1}/{len(batches)} UPGRADED legacy MP3 -> FLAC ({batch_flac.stat().st_size // 1024} KB) — 0 TTS calls!", flush=True)
+            print(f"[Cloud Studio v26] Audio batch {b_idx+1}/{len(batches)} UPGRADED legacy MP3 -> FLAC ({batch_flac.stat().st_size // 1024} KB) — 0 TTS calls!", flush=True)
             batch_files.append(batch_flac)
             continue
 
@@ -1534,7 +1590,7 @@ Return ONLY strict JSON:
         )
         tmp_wav.unlink(missing_ok=True)
         pause_lbl = " + 720ms chapter pause" if is_ch_end else ""
-        print(f"[Cloud Studio v25] Audio batch {b_idx+1}/{len(batches)} rendered lossless FLAC ({batch_flac.stat().st_size // 1024} KB{pause_lbl}).", flush=True)
+        print(f"[Cloud Studio v26] Audio batch {b_idx+1}/{len(batches)} rendered lossless FLAC ({batch_flac.stat().st_size // 1024} KB{pause_lbl}).", flush=True)
         time.sleep(2.2)
         batch_files.append(batch_flac)
 
@@ -1588,7 +1644,7 @@ Return ONLY strict JSON:
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
     shutil.rmtree(cache_dir, ignore_errors=True)
-    print(f"[Cloud Studio v25] SUCCESS! Mastered {mp3_path} ({mp3_path.stat().st_size // 1024} KB, {duration_sec}s).", flush=True)
+    print(f"[Cloud Studio v26] SUCCESS! Mastered {mp3_path} ({mp3_path.stat().st_size // 1024} KB, {duration_sec}s).", flush=True)
 
 
 if __name__ == "__main__":
