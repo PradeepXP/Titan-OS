@@ -384,14 +384,14 @@ class KeyPool:
         )
         strikes = self.rpm_strikes.get(tag, 0) + 1
         self.rpm_strikes[tag] = strikes
-        if is_daily or strikes >= 6:
+        if is_daily or strikes >= 2:
             self.daily_exhausted.add(tag)
             return "daily"
         m_retry = re.search(r"retry(?:delay| in)[^0-9]{0,12}(\d+(?:\.\d+)?)", low)
         if m_retry:
-            cd = min(72.0, max(20.0, float(m_retry.group(1)) + 4.0))
+            cd = min(35.0, max(12.0, float(m_retry.group(1)) + 2.0))
         else:
-            cd = 32.0 if strikes == 1 else (55.0 if strikes == 2 else 68.0)
+            cd = 22.0
         self.cooldown_until[tag] = time.time() + cd
         return "rpm"
 
@@ -454,16 +454,25 @@ def call_gemini_text(
 ):
     global _LAST_TEXT_CALL_TS
     last_err = None
-    max_rounds = (
-        int(max_rounds_override)
-        if max_rounds_override is not None
-        else max(12, len(pool.keys) * len(TEXT_MODELS) * 3)
-    )
-    for _ in range(max_rounds):
+    call_start = time.time()
+    max_wall_s = 210.0  # Hard 3.5-min Fast-Fail guard so exhausted daily quotas NEVER hang for 1h+
+    default_rounds = min(max(12, len(pool.keys) * 4), len(pool.keys) * len(TEXT_MODELS) * 2)
+    max_rounds = int(max_rounds_override) if max_rounds_override is not None else default_rounds
+    attempts = 0
+    dead_skips = 0
+    while attempts < max_rounds and dead_skips <= len(TEXT_MODELS) + 2:
+        elapsed_call = time.time() - call_start
+        if elapsed_call >= max_wall_s:
+            print(f"[Cloud Studio v33.0] Text call hit {int(max_wall_s)}s Fast-Fail quota guard — saving checkpoint cleanly.", flush=True)
+            break
         model, key, wait_s = pool.pick_available(TEXT_MODELS)
         if model is None:
             if wait_s is not None and wait_s > 0:
-                sleep_s = min(72.0, max(5.0, wait_s + 2.0))
+                rem_budget = max_wall_s - (time.time() - call_start)
+                if rem_budget <= 6.0:
+                    print(f"[Cloud Studio v33.0] Text keys exhausted within {int(max_wall_s)}s budget — stopping cleanly.", flush=True)
+                    break
+                sleep_s = min(30.0, rem_budget - 2.0, max(5.0, wait_s + 1.5))
                 print(f"[Cloud Studio v33.0] Text keys cooling down ({sleep_s:.0f}s for RPM reset)...", flush=True)
                 time.sleep(sleep_s)
                 continue
@@ -497,6 +506,7 @@ def call_gemini_text(
                 if txt:
                     pool.mark_success(tag)
                     return txt
+            attempts += 1
             last_err = RuntimeError("Empty candidate text")
             time.sleep(2)
         except Exception as err:
@@ -504,8 +514,10 @@ def call_gemini_text(
             msg = str(err)
             if "404" in msg or "NOT_FOUND" in msg:
                 DEAD_MODELS.add(model)
+                dead_skips += 1
                 print(f"[Cloud Studio v33.0] Skipping unavailable text model {model}", flush=True)
                 continue
+            attempts += 1
             if "429" in msg or "RESOURCE_EXHAUSTED" in msg or "quota" in msg.lower():
                 kind = pool.mark_429(tag, msg)
                 print(f"[Cloud Studio v33.0] Text {model} hit {kind.upper()} limit — rotating key...", flush=True)
@@ -1308,12 +1320,23 @@ def build_tts_payload(turns, schema, glossary_lock=None):
 
 def _synthesize_tts_single(pool, turns, glossary_lock=None):
     last_err = None
-    max_rounds = max(14, len(pool.keys) * len(TTS_MODELS) * 3)
-    for _ in range(max_rounds):
+    call_start = time.time()
+    max_wall_s = 240.0  # Hard 4-min Fast-Fail guard so dead TTS quotas save FLAC checkpoints cleanly
+    max_rounds = min(max(14, len(pool.keys) * 4), len(pool.keys) * len(TTS_MODELS) * 2)
+    attempts = 0
+    dead_skips = 0
+    while attempts < max_rounds and dead_skips <= len(TTS_MODELS) + 2:
+        if (time.time() - call_start) >= max_wall_s:
+            print(f"[Cloud Studio v33.0] TTS batch hit {int(max_wall_s)}s Fast-Fail quota guard — preserving FLAC cache cleanly.", flush=True)
+            break
         entry, key, wait_s = pool.pick_available(TTS_MODELS)
         if entry is None:
             if wait_s is not None and wait_s > 0:
-                sleep_s = min(70.0, max(5.0, wait_s + 2.0))
+                rem_budget = max_wall_s - (time.time() - call_start)
+                if rem_budget <= 6.0:
+                    print(f"[Cloud Studio v33.0] TTS keys exhausted within {int(max_wall_s)}s budget — stopping cleanly.", flush=True)
+                    break
+                sleep_s = min(30.0, rem_budget - 2.0, max(5.0, wait_s + 1.5))
                 print(f"[Cloud Studio v33.0] TTS keys cooling down ({sleep_s:.0f}s for RPM reset)...", flush=True)
                 time.sleep(sleep_s)
                 continue
@@ -1334,6 +1357,7 @@ def _synthesize_tts_single(pool, turns, glossary_lock=None):
                     if b64:
                         pool.mark_success(tag)
                         return polish_tts_pcm(base64.b64decode(b64), sr=24000)
+            attempts += 1
             last_err = RuntimeError(f"Empty audio response from {model}")
             time.sleep(2)
         except Exception as err:
@@ -1341,8 +1365,10 @@ def _synthesize_tts_single(pool, turns, glossary_lock=None):
             msg = str(err)
             if "404" in msg or "NOT_FOUND" in msg or (schema == "v38" and ("speechMetadata" in msg or "INVALID_ARGUMENT" in msg)):
                 DEAD_MODELS.add(model)
+                dead_skips += 1
                 print(f"[Cloud Studio v33.0] Skipping unavailable TTS model {model}", flush=True)
                 continue
+            attempts += 1
             if "429" in msg or "RESOURCE_EXHAUSTED" in msg or "quota" in msg.lower():
                 kind = pool.mark_429(tag, msg)
                 print(f"[Cloud Studio v33.0] TTS {model} hit {kind.upper()} limit — rotating key...", flush=True)
