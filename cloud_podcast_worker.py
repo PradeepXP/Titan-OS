@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Shastrya Cloud Podcast Studio Worker (Broadcast-Grade v27.0 — Cinematic Hinglish Postmortem Deep-Dive: 45-60 Min Zero-Repeat Masterpiece)
+Shastrya Cloud Podcast Studio Worker (Broadcast-Grade v29.0 — Cinema & Soul Final Gold Lock: Emotional Rollercoaster + Source-Strict + Auto-Ducked Spotify Mastering)
 Runs on GitHub Actions (₹0/month, Offline-Safe, NotebookLM-Style Background Engine)
 Zero external pip dependencies — pure Python 3 stdlib + ffmpeg.
 
@@ -66,28 +66,29 @@ TTS_VOICE_GURU = "Fenrir"
 TTS_VOICE_SONA = "Kore"
 
 TTS_STYLE_GURU = (
-    "Charismatic, lively, expressive adult male North-Indian Hinglish podcast host "
-    "(strictly masculine baritone chest voice, zero female pitch drift), talking like a "
-    "sharp, witty best friend at a buzzing chai tapri — dynamic vocal pitch variation, "
-    "genuine light chuckles, vivid cinematic storytelling energy, crisp natural "
-    "Indian-English pronunciation for English words — NEVER flat news-anchor reading, "
-    "NEVER sleepy documentary narration, NEVER stiff textbook recitation."
+    "Magnetic, mischievous, deeply expressive adult male North-Indian Hinglish master storyteller "
+    "(strictly masculine baritone chest voice, zero female pitch drift), talking like an unforgettable "
+    "best friend over midnight chai — rich vocal rollercoaster from playful chuckles to hushed thriller "
+    "suspense to heartfelt human warmth, crisp natural Indian-English pronunciation for English words — "
+    "NEVER flat news-anchor reading, NEVER robotic debate tone, NEVER sleepy lecture."
 )
 TTS_STYLE_SONA = (
-    "Vibrant, expressive, quick-witted young adult female North-Indian Hinglish podcast co-host "
-    "(strictly feminine voice, zero masculine pitch drift), reacting like a genuinely "
-    "fascinated best friend — sparkling conversational energy, authentic surprise, playful "
-    "teasing laughs, lively natural rhythm, crisp Indian-English pronunciation for English "
-    "words — NEVER flat news-anchor reading, NEVER robotic textbook recitation, NEVER shrill."
+    "Vibrant, playful, innocent-yet-razor-sharp young adult female North-Indian Hinglish podcast co-host "
+    "(strictly feminine voice, zero masculine pitch drift), reacting with real human life — sparkling "
+    "curiosity, cheeky teasing laughs, genuine gasps of suspense, heartfelt empathy, and lively natural "
+    "rhythm, crisp Indian-English pronunciation for English words — NEVER flat news-anchor reading, "
+    "NEVER stiff co-lecturer tone, NEVER shrill."
 )
 
 TTS_EMOTION_DIRECTIVES = {
-    "warm_story": "Speak with vivid, cinematic storytelling energy, lively natural smile, and dynamic conversational flow like painting a movie scene for your best friend.",
-    "curious": "Speak with sparkling, lean-in curiosity and an animated rising inquisitive tone, like a friend interrupting with a killer question.",
+    "warm_story": "Speak with vivid, cinematic storytelling energy, a warm natural smile, and dynamic conversational flow like painting a living movie scene for your best friend.",
+    "curious": "Speak with sparkling, lean-in innocent curiosity and an animated rising inquisitive tone, like a friend interrupting with a sharp cheeky question.",
     "aha_excited": "Speak with bright, electric realization and joyful smiling energy, like a huge lightbulb just exploded in your head.",
-    "soft_secret": "Drop your voice slightly with conspiratorial, intriguing best-friend emphasis right before dropping a mind-blowing twist.",
-    "playful_tease": "Speak with witty, affectionate best-friend banter, a genuine light chuckle in your voice, and lively Indian chemistry.",
-    "deep_awe": "Speak with gripping, wide-eyed wonder and vivid human weight that pulls the listener right inside the historical moment.",
+    "soft_secret": "Drop your voice slightly with conspiratorial, intriguing best-friend tension right before dropping a mind-blowing twist.",
+    "suspense_twist": "Build gripping thriller-style tension with a hushed, dramatic pause right before landing a jaw-dropping plot twist that gives goosebumps.",
+    "playful_tease": "Speak with witty, affectionate best-friend banter, a genuine warm chuckle in your voice, and playful Indian teasing chemistry.",
+    "heartfelt_moved": "Speak with deep, tender human empathy and soft emotional weight, like sharing a real-life family or life story that brings a quiet lump to the throat.",
+    "deep_awe": "Speak with gripping, wide-eyed wonder and vivid human weight that pulls the listener right inside the turning point.",
     "gentle_reassure": "Speak with warm, upbeat friend-like clarity and encouraging energy that makes even a total beginner smile and nod.",
     "thoughtful_sigh": "Speak with authentic, expressive reflection and a natural conversational pause before landing a sharp insight.",
     "genuine_surprise": "Speak with real, spontaneous, lively surprise and animated vocal lift, like hearing an unbelievable twist for the first time.",
@@ -313,13 +314,17 @@ def apply_tts_phonetics(text, dynamic_glossary=None):
 
 def infer_turn_emotion(text, speaker="Guru"):
     t = str(text or "")
-    if re.search(r"हाहा|हँस|चुटकी|टाँग|मज़ाक|ख़ैर", t):
+    if re.search(r"हाहा|हँस|चुटकी|टाँग|मज़ाक|ख़ैर|फँसा दिया|पकड़ लिया तूने", t):
         return "playful_tease"
+    if re.search(r"रुक जा|असली झटका|आगे जो हुआ|रोंगटे|अचानक पूरा खेल|पता है क्या हुआ", t):
+        return "suspense_twist"
+    if re.search(r"आँखें नम|दिल भारी|माँ-बाप|अकेलापन|टूट जाता है|अपना घर|आँसू", t):
+        return "heartfelt_moved"
     if re.search(r"अरे वाह|कमाल|वाह!|समझ आ गया|अब समझी|अब समझा|चमक गया", t):
         return "aha_excited"
     if re.search(r"असली राज़|राज़ की बात|चुपके से|ग़ज़ब की बात|सच बताऊँ", t):
         return "soft_secret"
-    if re.search(r"अच्छा\?!|सच में\?!|ओह!|अरे बाप|हैं\?!", t):
+    if re.search(r"अच्छा\?!|सच में\?!|ओह!|अरे बाप|हैं\?!|क्या बोल रहा", t):
         return "genuine_surprise"
     if re.search(r"हम्म\.\.\.|ज़रा सोचो|सुकून|गहरी बात", t):
         return "thoughtful_sigh"
@@ -419,7 +424,7 @@ def call_gemini_text(pool, user_text, sys_prompt, json_mode=False, temperature=0
         if model is None:
             if wait_s is not None and wait_s > 0:
                 sleep_s = min(70.0, max(5.0, wait_s + 2.0))
-                print(f"[Cloud Studio v27.0] Text keys cooling down ({sleep_s:.0f}s for RPM reset)...", flush=True)
+                print(f"[Cloud Studio v29.0] Text keys cooling down ({sleep_s:.0f}s for RPM reset)...", flush=True)
                 time.sleep(sleep_s)
                 continue
             break
@@ -453,11 +458,11 @@ def call_gemini_text(pool, user_text, sys_prompt, json_mode=False, temperature=0
             msg = str(err)
             if "404" in msg or "NOT_FOUND" in msg:
                 DEAD_MODELS.add(model)
-                print(f"[Cloud Studio v27.0] Skipping unavailable text model {model}", flush=True)
+                print(f"[Cloud Studio v29.0] Skipping unavailable text model {model}", flush=True)
                 continue
             if "429" in msg or "RESOURCE_EXHAUSTED" in msg or "quota" in msg.lower():
                 kind = pool.mark_429(tag, msg)
-                print(f"[Cloud Studio v27.0] Text {model} hit {kind.upper()} limit — rotating key...", flush=True)
+                print(f"[Cloud Studio v29.0] Text {model} hit {kind.upper()} limit — rotating key...", flush=True)
                 time.sleep(1.5)
                 continue
             if "503" in msg or "500" in msg or "UNAVAILABLE" in msg:
@@ -503,7 +508,13 @@ def clean_spoken_line(raw, is_final_chapter=False):
         t,
         flags=re.I,
     )
-    # 3. Strip fake mid-episode goodbyes ("अगली चाय पर", "अगली बैठक में", "अगली शाम की चाय पर")
+    # 3. Strip fake mid-episode goodbyes AND robotic "अगली चाय की चुस्की" template everywhere
+    t = re.sub(
+        r"[^।!?]*(?:अगली\s*चाय\s*की\s*चुस्की|अगली\s*चाय\s*के\s*कप)[^।!?]*[।!?]?\s*",
+        " ",
+        t,
+        flags=re.I,
+    )
     if not is_final_chapter:
         t = re.sub(
             r"[^।!?]*(?:अगली\s*(?:शाम\s*की\s*)?चाय\s*पर|अगली\s*बैठक\s*में|चलो\s*इस[^।!?]*पन्ने\s*को\s*यहीं\s*मोड़ते)[^।!?]*[।!?]?\s*",
@@ -514,25 +525,30 @@ def clean_spoken_line(raw, is_final_chapter=False):
     # 3b. Strip mid-sentence standalone stage directions ("रुककर,", "चौंककर,", "मुस्कुराकर,") & fix "मुझे लगती है" grammar
     t = re.sub(r"(?:^|[।!?—\s])(?:रुककर|चौंककर|मुस्कुराकर|हँसकर|झुककर|भौचक्का\s+होकर)\s*[,:!।—-]+\s*", " ", t)
     t = re.sub(r"मुझे\s+लगती\s+है(?=\s*(?:कि|,|।|—|$))", "मुझे लगता है", t)
-    # 3c. Scrub awkward back-to-back English+Hindi double-labels without connector ("कैपिटलिज़्म पूंजीवाद" -> "कैपिटलिज़्म")
-    t = re.sub(r"कैपिटलिज़्म[,\s]+पूंजीवाद", "कैपिटलिज़्म", t)
-    t = re.sub(r"एनलाइटनमेंट[,\s]+(?:ज्ञानोदय|प्रबोधन\s*काल)", "एनलाइटनमेंट", t)
-    t = re.sub(r"सोशियोलॉजी[,\s]+समाजशास्त्र", "सोशियोलॉजी", t)
-    t = re.sub(r"अर्बनाइज़ेशन[,\s]+शहरीकरण", "अर्बनाइज़ेशन", t)
-    t = re.sub(r"फ़्यूडलिज़्म[,\s]+सामंतवाद", "फ़्यूडलिज़्म", t)
-    t = re.sub(r"ब्यूरोक्रेसी[,\s]+नौकरशाही", "ब्यूरोक्रेसी", t)
-    t = re.sub(r"इंडिविजुअलिज़्म[,\s]+व्यक्तिवाद", "इंडिविजुअलिज़्म", t)
-    t = re.sub(r"फ्रेंच\s+रेवोल्यूशन[,\s]+फ्रांसीसी\s+क्रांति", "फ्रांसीसी क्रांति", t)
-    t = re.sub(r"इंडस्ट्रियल\s+रेवोल्यूशन[,\s]+औद्योगिक\s+क्रांति", "औद्योगिक क्रांति", t)
-    # 3d. v27.0 Deterministic Bookish-Hindi -> Natural Hinglish Scrubber (zero Doordarshan textbook words!)
+    # 3c. Scrub awkward back-to-back English+Hindi double-labels (BOTH Devanagari AND Latin English!)
+    t = re.sub(r"(?:कैपिटलिज़्म|Capitalism)[,\s]+पूंजीवाद", "Capitalism", t, flags=re.I)
+    t = re.sub(r"(?:एनलाइटनमेंट|Enlightenment)[,\s]+(?:ज्ञानोदय|प्रबोधन\s*काल)", "Enlightenment", t, flags=re.I)
+    t = re.sub(r"(?:सोशियोलॉजी|Sociology)[,\s]+समाजशास्त्र", "Sociology", t, flags=re.I)
+    t = re.sub(r"(?:अर्बनाइज़ेशन|Urbanization|Urbanisation)[,\s]+शहरीकरण", "Urbanization", t, flags=re.I)
+    t = re.sub(r"(?:फ़्यूडलिज़्म|Feudalism)[,\s]+सामंतवाद", "Feudalism", t, flags=re.I)
+    t = re.sub(r"(?:ब्यूरोक्रेसी|Bureaucracy)[,\s]+नौकरशाही", "Bureaucracy", t, flags=re.I)
+    t = re.sub(r"(?:इंडिविजुअलिज़्म|Individualism)[,\s]+व्यक्तिवाद", "Individualism", t, flags=re.I)
+    t = re.sub(r"(?:फ्रेंच\s+रेवोल्यूशन|French\s+Revolution)[,\s]+फ्रांसीसी\s+क्रांति", "French Revolution", t, flags=re.I)
+    t = re.sub(r"(?:इंडस्ट्रियल\s+रेवोल्यूशन|Industrial\s+Revolution)[,\s]+औद्योगिक\s+क्रांति", "Industrial Revolution", t, flags=re.I)
+    t = re.sub(r"(?:slums?|स्लम्स)\s*(?:यानी|मतलब)[,\s]+(?:स्लम\s+एरिया|मलिन\s+बस्तियाँ)", "slums", t, flags=re.I)
+    # 3d. v28.0 Deterministic Bookish-Hindi -> Natural Hinglish Scrubber (clean grammar + hyphen-safe!)
     t = re.sub(r"(?:सावयवी|कार्बनिक)\s+सादृश्यता", "Organic Analogy", t)
     t = re.sub(r"ऑर्गेनिक\s+एनालॉग(?!ी)", "ऑर्गेनिक एनालॉजी", t)
     t = re.sub(r"योग्यतम\s+की\s+उत्तरजीविता", "Survival of the Fittest", t)
-    t = re.sub(r"प्रति\s*ज्ञानोदय", "Counter-Enlightenment", t)
+    t = re.sub(r"प्रति[\s\-—]*ज्ञानोदय", "Counter-Enlightenment", t)
     t = re.sub(r"सामाजिक\s+भौतिकी", "Social Physics", t)
     t = re.sub(r"मलिन\s+बस्तिय(?:ों|ाँ|ां)", "slums", t)
-    t = re.sub(r"सामुदायिक\s+नियंत्रण", "मोहल्ले और समाज का कंट्रोल", t)
+    t = re.sub(r"गाँव\s+के\s+उस\s+सामुदायिक\s+नियंत्रण\s+से", "गाँव के उस आपसी कंट्रोल से", t)
+    t = re.sub(r"सामुदायिक\s+नियंत्रण", "आपसी सामाजिक कंट्रोल", t)
     t = re.sub(r"अस्तित्व\s+के\s+लिए\s+संघर्ष", "ज़िंदा रहने की लड़ाई", t)
+    t = re.sub(r"कोलाहल", "शोरगुल", t)
+    t = re.sub(r"(?:तूने|तुमने|आपने)\s+तो\s+(?:एकदम\s+से\s+)?(?:सही\s+|सटीक\s+)?(?:बात\s+की\s+)?नब्ज़\s+पकड़\s+ली", "तूने तो बिल्कुल पते की बात बोली", t)
+    t = re.sub(r"(?:सही\s+|सटीक\s+)?नब्ज़\s+पकड़\s+ली", "पते की बात पकड़ ली", t)
     t = re.sub(r"(?:ये\s+|यह\s+)?बात\s+तो\s+दिल\s+को\s+छू\s+गई[।!,\s—-]*", "", t)
     # 4. Deterministic lead-cliche & teacher-speak scrubber
     t = re.sub(
@@ -549,23 +565,23 @@ def clean_spoken_line(raw, is_final_chapter=False):
 
 
 def fix_speaker_self_address(spk, txt):
-    """Strict vocative-only self-address fix (v26.1) — catches पर/नहीं/है+सोना while 100% protecting compound/gold nouns (सोना-चाँदी, सोने की चिड़िया, खरा सोना, गुरु-शिष्य)."""
+    """Strict vocative-only self-address fix (v28.0) — catches 'सोचो सोना,' / 'मानो सोना,' / comma-vocatives while 100% protecting gold/sleep nouns (खरा सोना, सोना-चाँदी, जल्दी सोना)."""
     if not txt:
         return txt
     if spk == "f":
-        txt = re.sub(r"(^|[\s,।!?—])(अरे|ओ|सुनो|देखो|यार|भाई|बताओ|रुको|समझो|पर|नहीं|हाँ|अच्छा|वैसे|सुनिए|देखिए)(\s+)सोना(?=[,!?।—\s]|$)", r"\1\2\3गुरु", txt)
+        txt = re.sub(r"(^|[\s,।!?—])(अरे|ओ|सुनो|देखो|यार|भाई|बताओ|रुको|समझो|सोचो|मानो|जानो|बोलो|पर|नहीं|हाँ|अच्छा|वैसे|सुनिए|देखिए|सोचिए|मानिए|बताइए)(\s+)सोना(?=[,!?।—\s]|$)", r"\1\2\3गुरु", txt)
         txt = re.sub(r"(^|[\s,।!?—])(है|हैं|था|थी|तो|ना|न)(\s+)सोना(?=[,!?।—]|$)", r"\1\2\3गुरु", txt)
         txt = re.sub(r"^सोना(?=\s*[,!?—]|\s+-)", "गुरु", txt)
         txt = re.sub(r"([,])(\s*)सोना(?=[,!?।—]|$)", r"\1\2गुरु", txt)
-        txt = re.sub(r"(\s+)सोना(?=[!?।—](?:\s|$))", r"\1गुरु", txt)
-        txt = re.sub(r"(?<!खरा)(?<!असली)(?<!नकली)(?<!पीला)(\s+)सोना$", r"\1गुरु", txt)
+        txt = re.sub(r"(?<!खरा)(?<!असली)(?<!नकली)(?<!पीला)(?<!जल्दी)(?<!आराम से)(?<!रात को)(\s+)सोना(?=[,!?।—](?:\s|$))", r"\1गुरु", txt)
+        txt = re.sub(r"(?<!खरा)(?<!असली)(?<!नकली)(?<!पीला)(?<!जल्दी)(\s+)सोना$", r"\1गुरु", txt)
         txt = re.sub(r"(^|[\s,।!?—])Sona(?=[,!?।—])", r"\1Guru", txt)
     else:
-        txt = re.sub(r"(^|[\s,।!?—])(अरे|ओ|सुनो|देखो|यार|भाई|बताओ|रुको|समझो|पर|नहीं|हाँ|अच्छा|वैसे|सुनिए|देखिए)(\s+)गुरु(?:\s*जी)?(?=[,!?।—\s]|$)", r"\1\2\3सोना", txt)
+        txt = re.sub(r"(^|[\s,।!?—])(अरे|ओ|सुनो|देखो|यार|भाई|बताओ|रुको|समझो|सोचो|मानो|जानो|बोलो|पर|नहीं|हाँ|अच्छा|वैसे|सुनिए|देखिए|सोचिए|मानिए|बताइए)(\s+)गुरु(?:\s*जी)?(?=[,!?।—\s]|$)", r"\1\2\3सोना", txt)
         txt = re.sub(r"(^|[\s,।!?—])(है|हैं|था|थी|तो|ना|न)(\s+)गुरु(?:\s*जी)?(?=[,!?।—]|$)", r"\1\2\3सोना", txt)
         txt = re.sub(r"^गुरु(?:\s*जी)?(?=\s*[,!?—]|\s+-)", "सोना", txt)
         txt = re.sub(r"([,])(\s*)गुरु(?:\s*जी)?(?=[,!?।—]|$)", r"\1\2सोना", txt)
-        txt = re.sub(r"(\s+)गुरु(?:\s*जी)?(?=[!?।—](?:\s|$))", r"\1सोना", txt)
+        txt = re.sub(r"(\s+)गुरु(?:\s*जी)?(?=[,!?।—](?:\s|$))", r"\1सोना", txt)
         txt = re.sub(r"(\s+)गुरु(?:\s*जी)?$", r"\1सोना", txt)
         txt = re.sub(r"(^|[\s,।!?—])Guru(?=[,!?।—])", r"\1Sona", txt)
     return re.sub(r"\s+", " ", txt).strip()
@@ -626,8 +642,8 @@ def resolve_speaker_code(raw_s, txt="", prev_spk=None):
     return spk
 
 
-def enforce_opener_quota(txt, opener_counts, max_uses=2):
-    """Self-regulating 2-use quota: lets natural openers appear 1-2 times, then strips repetitive robotic prefixes."""
+def enforce_opener_quota(txt, opener_counts, max_uses=2, ch_idx=0):
+    """Self-regulating quota (v28.1): strict episode cap on robotic stems, but PER-CHAPTER cap (max 2/chapter) on warm human reactions (हाँ/ओह/वाह/अच्छा) so flow NEVER sounds abrupt!"""
     if not txt:
         return txt
     m = ROBOTIC_OPENER_RE.match(txt)
@@ -638,12 +654,15 @@ def enforce_opener_quota(txt, opener_counts, max_uses=2):
             stripped = txt[m.end():].strip()
             if len(stripped) >= 12:
                 txt = stripped
-    # Also enforce max 2 uses on repetitive single-word Hindi starters ("बिल्कुल,", "यानी,", "मतलब,")
+    # Per-chapter cap on natural human reaction starters (so a 60-min show stays alive & warm, never chopping "ओह/वाह/हाँ" after minute 4!)
     m1 = re.match(r"^(बिल्कुल|यानी|मतलब|अच्छा|हाँ|वाह|ओह)(?:\s*सही\s*बात\s*है)?[,!।—\s-]+", txt)
     if m1:
         w0 = m1.group(1)
-        opener_counts[f"starter::{w0}"] += 1
-        if opener_counts[f"starter::{w0}"] > max_uses:
+        is_dry_filler = w0 in ("बिल्कुल", "यानी", "मतलब")
+        s_key = f"starter_ch{ch_idx}::{w0}"
+        cap = 1 if is_dry_filler else 2
+        opener_counts[s_key] += 1
+        if opener_counts[s_key] > cap:
             rest = txt[m1.end():].strip()
             if len(rest) >= 12:
                 txt = rest
@@ -792,6 +811,25 @@ def filter_chapter_fact_lock(fact_lock, sc, deduped_lines):
         if matched:
             scoped[k] = v
     return scoped
+
+
+def build_act1_digest(turns, max_chars=900):
+    """v28.0 Intra-Chapter Anti-Loop Digest: summarizes what Act 1 already covered so Act 2 NEVER re-teaches it from scratch."""
+    if not turns:
+        return ""
+    lines = []
+    used = 0
+    for row in turns:
+        spk = "गुरु" if row.get("s") == "m" else "सोना"
+        snippet = str(row.get("t") or "").strip()[:115]
+        if not snippet:
+            continue
+        item = f"- {spk}: {snippet}"
+        if used + len(item) + 1 > max_chars:
+            break
+        lines.append(item)
+        used += len(item) + 1
+    return "\n".join(lines)
 
 
 def update_phrase_tracker_v2(phrase_counts, starter_counts, turns):
@@ -1114,17 +1152,27 @@ def build_tts_payload(turns, schema, glossary_lock=None):
         }
 
     lines = [f"{spk}: {txt}" for spk, txt, _ in norm]
-    # Pick the batch's dominant emotion cue so legacy Gemini 2.5 TTS ALSO gets lively dynamic vocal contrast!
-    emos = [e for _, _, e in norm if e]
-    dom_emo = max(set(emos), key=emos.count) if emos else "warm_story"
-    emo_cue = TTS_EMOTION_DIRECTIVES.get(dom_emo, TTS_EMOTION_DIRECTIVES["warm_story"])
+    # v28.1 Turn-by-Turn Vocal Arc: gives Gemini 2.5/3.1 exact per-line emotional shifts WITHOUT any inline stage directions!
+    arc_short = {
+        "warm_story": "vivid cinematic smile",
+        "curious": "lean-in cheeky curiosity",
+        "aha_excited": "bright electric realization",
+        "soft_secret": "hushed conspiratorial drop",
+        "suspense_twist": "thriller suspense pause + jaw-drop twist",
+        "playful_tease": "warm playful chuckle & teasing banter",
+        "heartfelt_moved": "tender heartfelt warmth & quiet emotion",
+        "deep_awe": "wide-eyed gripping wonder",
+        "gentle_reassure": "warm encouraging friend clarity",
+        "thoughtful_sigh": "expressive reflective breath",
+        "genuine_surprise": "spontaneous animated surprise",
+    }
+    vocal_arc = " -> ".join(f"Line {idx+1} ({spk}): {arc_short.get(emo, 'vivid natural flow')}" for idx, (spk, _, emo) in enumerate(norm))
     tts_prompt = (
-        "Perform this lively, charismatic, expressive North-Indian Hinglish podcast conversation between "
-        "Guru (strictly adult MALE warm expressive baritone voice) and Sona (strictly young adult FEMALE bright sparkling voice). "
+        "Perform this unforgettable, emotionally alive, cinematic North-Indian Hinglish podcast conversation between "
+        "Guru (strictly adult MALE magnetic warm baritone storyteller) and Sona (strictly young adult FEMALE playful sparkling co-host). "
         "CRITICAL: Keep Guru strictly MALE and Sona strictly FEMALE on every single line — NEVER flip or blend speaker genders! "
-        "Talk like two sharp, witty, super-engaged Indian best friends at a buzzing chai tapri — dynamic vocal pitch variation, "
-        "genuine light chuckles, animated curiosity, vivid cinematic storytelling energy, crisp Indian-English pronunciation for English words — "
-        f"NEVER flat news-anchor reading, NEVER sleepy documentary tone. {emo_cue}\n\n"
+        "Deliver a genuine human emotional rollercoaster — crisp Indian-English pronunciation for English words, NEVER flat news-anchor reading, NEVER robotic debate tone. "
+        f"Follow this exact turn-by-turn vocal mood arc ONLY through voice tone, pace, pitch, and natural pauses (NEVER speak these directions aloud): {vocal_arc}.\n\n"
         + "\n".join(lines)
     )
     return {
@@ -1144,7 +1192,7 @@ def _synthesize_tts_single(pool, turns, glossary_lock=None):
         if entry is None:
             if wait_s is not None and wait_s > 0:
                 sleep_s = min(70.0, max(5.0, wait_s + 2.0))
-                print(f"[Cloud Studio v27.0] TTS keys cooling down ({sleep_s:.0f}s for RPM reset)...", flush=True)
+                print(f"[Cloud Studio v29.0] TTS keys cooling down ({sleep_s:.0f}s for RPM reset)...", flush=True)
                 time.sleep(sleep_s)
                 continue
             break
@@ -1171,11 +1219,11 @@ def _synthesize_tts_single(pool, turns, glossary_lock=None):
             msg = str(err)
             if "404" in msg or "NOT_FOUND" in msg or (schema == "v38" and ("speechMetadata" in msg or "INVALID_ARGUMENT" in msg)):
                 DEAD_MODELS.add(model)
-                print(f"[Cloud Studio v27.0] Skipping unavailable TTS model {model}", flush=True)
+                print(f"[Cloud Studio v29.0] Skipping unavailable TTS model {model}", flush=True)
                 continue
             if "429" in msg or "RESOURCE_EXHAUSTED" in msg or "quota" in msg.lower():
                 kind = pool.mark_429(tag, msg)
-                print(f"[Cloud Studio v27.0] TTS {model} hit {kind.upper()} limit — rotating key...", flush=True)
+                print(f"[Cloud Studio v29.0] TTS {model} hit {kind.upper()} limit — rotating key...", flush=True)
                 time.sleep(1.5)
                 continue
             if "503" in msg or "500" in msg or "UNAVAILABLE" in msg:
@@ -1304,7 +1352,7 @@ def synthesize_tts_pcm(pool, turns, glossary_lock=None):
         sona_chars = sum(len(str(r.get("t", ""))) for r in turns if r.get("s") == "f")
         if sona_chars >= 20 and not has_female_voice_yin(pcm, sr=24000):
             print(
-                f"[Cloud Studio v27.0] SHIELD-B triggered: detected male voice-collapse on {len(turns)}-turn batch "
+                f"[Cloud Studio v29.0] SHIELD-B triggered: detected male voice-collapse on {len(turns)}-turn batch "
                 f"(sona_chars={sona_chars}) — auto-healing with locked single-speaker renders...",
                 flush=True,
             )
@@ -1320,7 +1368,7 @@ def synthesize_tts_pcm(pool, turns, glossary_lock=None):
                     return gap.join(healed_chunks)
             except Exception as heal_err:
                 print(
-                    f"[Cloud Studio v27.0] SHIELD-B heal skipped due to transient/quota error ({str(heal_err)[:120]}) — keeping rendered batch safely.",
+                    f"[Cloud Studio v29.0] SHIELD-B heal skipped due to transient/quota error ({str(heal_err)[:120]}) — keeping rendered batch safely.",
                     flush=True,
                 )
         return pcm
@@ -1328,7 +1376,7 @@ def synthesize_tts_pcm(pool, turns, glossary_lock=None):
         msg = str(err).lower()
         if len(turns) >= 4 and not any(k in msg for k in ("perday", "daily", "quota", "429")):
             mid = len(turns) // 2
-            print(f"[Cloud Studio v27.0] Splitting {len(turns)}-turn TTS batch into {mid}+{len(turns)-mid} for resilience...", flush=True)
+            print(f"[Cloud Studio v29.0] Splitting {len(turns)}-turn TTS batch into {mid}+{len(turns)-mid} for resilience...", flush=True)
             p1 = _synthesize_tts_single(pool, turns[:mid], glossary_lock=glossary_lock)
             time.sleep(2)
             p2 = _synthesize_tts_single(pool, turns[mid:], glossary_lock=glossary_lock)
@@ -1381,6 +1429,40 @@ def build_speaker_locked_batches(all_turns, max_turns=4, max_chars=660, hard_mer
     return merged
 
 
+def generate_sukoon_ambient_wav(wav_path, duration_sec=30.0, sr=24000):
+    """
+    Pure-Python stdlib warm cinematic ambient pad generator (30s seamlessly loopable).
+    Produces a whisper-soft Cmaj9 harmonic bed (130.81 + 196.00 + 246.94 + 293.66 Hz) with a slow
+    organic breathing LFO — zero harsh highs, zero distraction, instant Spotify-Original studio warmth!
+    """
+    n_samples = int(sr * duration_sec)
+    freqs = (130.8128, 196.0000, 246.9417, 293.6648)
+    amps = (0.36, 0.26, 0.20, 0.14)
+    # Use integer cycles over duration_sec for 100% click-free seamless looping
+    cycs = [round(f * duration_sec) / duration_sec for f in freqs]
+    lfo_hz = 2.0 / duration_sec  # exact 2 full slow breathing cycles per 30s loop
+    two_pi = 2.0 * math.pi
+    buf = bytearray(n_samples * 2)
+    scale = 18500.0  # calibrated studio pad (~ -15.8 dBFS raw RMS, peak < -3 dBFS, mixed at -22 dB -> velvety -37.8 dBFS pauses / -44.8 dBFS under speech)
+    for i in range(n_samples):
+        t = i / float(sr)
+        lfo = 0.78 + 0.22 * math.sin(two_pi * lfo_hz * t)
+        val = 0.0
+        for cf, amp in zip(cycs, amps):
+            val += amp * math.sin(two_pi * cf * t)
+        s16 = max(-32767, min(32767, int(round(val * lfo * scale))))
+        struct.pack_into("<h", buf, i * 2, s16)
+    with open(wav_path, "wb") as wf:
+        wf.write(b"RIFF")
+        wf.write(struct.pack("<I", 36 + len(buf)))
+        wf.write(b"WAVEfmt ")
+        wf.write(struct.pack("<IHHIIHH", 16, 1, 1, sr, sr * 2, 2, 16))
+        wf.write(b"data")
+        wf.write(struct.pack("<I", len(buf)))
+        wf.write(buf)
+    return wav_path
+
+
 def build_podcast(job_path):
     job = json.loads(Path(job_path).read_text(encoding="utf-8"))
     unit_key = re.sub(r"[^a-zA-Z0-9_-]+", "_", str(job.get("unitKey") or "episode")).strip("_")[:64] or "episode"
@@ -1397,7 +1479,7 @@ def build_podcast(job_path):
     cached_script_file = cache_dir / "script.json"
 
     print(
-        f"[Cloud Studio v27.0] Starting Real-Friends Long Masterclass '{title}' ({unit_key}) "
+        f"[Cloud Studio v29.0] Starting Real-Friends Long Masterclass '{title}' ({unit_key}) "
         f"[Profile: {domain_key}] with {len(raw_items)} blocks and {len(pool.keys)} keys.",
         flush=True,
     )
@@ -1409,26 +1491,33 @@ def build_podcast(job_path):
     if cached_script_file.exists():
         try:
             saved = json.loads(cached_script_file.read_text(encoding="utf-8"))
-            if isinstance(saved, dict) and saved.get("engineVersion") == "v27" and isinstance(saved.get("turns"), list) and len(saved["turns"]) >= 8:
+            if isinstance(saved, dict) and saved.get("engineVersion") == "v29" and isinstance(saved.get("turns"), list) and len(saved["turns"]) >= 8:
                 all_turns = saved["turns"]
                 glossary_lock = saved.get("glossaryLock") if isinstance(saved.get("glossaryLock"), dict) else {}
                 fact_lock = saved.get("factLock") if isinstance(saved.get("factLock"), dict) else {}
                 print(
-                    f"[Cloud Studio v27.0] RESUMED cached script ({len(all_turns)} turns, {len(glossary_lock)} glossary locks) — 0 text API calls spent!",
+                    f"[Cloud Studio v29.0] RESUMED cached script ({len(all_turns)} turns, {len(glossary_lock)} glossary locks) — 0 text API calls spent!",
                     flush=True,
                 )
             else:
-                print("[Cloud Studio v27.0] Ignoring stale pre-v27 cached script — drafting fresh v27.0 Cinematic Hinglish Postmortem Deep-Dive!", flush=True)
+                print("[Cloud Studio v29.0] Ignoring stale pre-v29 cached script — purging old audio batch cache & drafting fresh v29.0 Cinema & Soul Final Gold Lock!", flush=True)
         except Exception:
             all_turns = []
             glossary_lock = {}
 
     if not all_turns:
-        # STAGE 1 & 2: Concept-Owned Zero-Repeat Architect (6–8 Deep Disjoint Chapters = 45–60 Min via True 3-Act Postmortem)
+        # CRITICAL CACHE-COLLISION GUARD (v29.0): Never resurrect stale pre-v29 FLAC/MP3 audio batches when drafting a fresh v29 script!
+        for stale_f in list(cache_dir.glob("b_*.flac")) + list(cache_dir.glob("b_*.mp3")) + list(cache_dir.glob("b_*.tmp.wav")) + [cache_dir / "concat_list.txt", cache_dir / "sukoon_ambient_bed.wav"]:
+            try:
+                if stale_f.exists():
+                    stale_f.unlink()
+            except Exception:
+                pass
+        # STAGE 1 & 2: Concept-Owned Source-Strict Emotional Cinema Architect (6–8 Disjoint Chapters = 45–60 Min)
         n_items = len(raw_items)
-        tmin = max(4, min(6, n_items))
-        tmax = max(tmin + 2, min(8, n_items))
-        min_accept = max(3, tmin - 1)
+        tmin = min(6, n_items) if n_items >= 5 else max(1, n_items)
+        tmax = min(8, n_items)
+        min_accept = tmin
 
         digest = "\n".join(
             f"[#{i}] {sanitize_spoken_context(it.get('sectionTitle') or it.get('topic') or '')[:100]} | "
@@ -1445,19 +1534,20 @@ Read ALL items [#0..#{n_items-1}]. Many Long Questions and MCQs overlap on the S
 You MUST merge ALL overlapping questions and MCQs about the same concept into ONE single Deep-Dive Chapter via "src": [idx1, idx2, ...].
 STRICT PARTITION RULE: Every index from 0 to {n_items-1} MUST appear in EXACTLY ONE chapter's "src" array. NEVER split one thinker (e.g., Herbert Spencer or Auguste Comte), one revolution, one IS code, or one drug class across two different chapters!
 
-STEP 2 — CONCEPT-COMPLEXITY ADAPTIVE PACING & STRICT UNIT-LOCK ({tmin} TO {tmax} CHAPTERS):
-Design {tmin} to {tmax} non-overlapping chapters strictly anchored to the unit's actual source items (90%+ of thinkers, laws, formulas, codes, and drugs MUST come directly from the provided unit — NEVER drag in unrelated outside thinkers just to fill time!).
-Classify each chapter's "complexity" honestly by how hard the concept is to truly internalize (NOT mechanically by question count):
-- "core": Straightforward/intuitive idea -> crisp, lively coverage with zero padding.
-- "deep": Multi-part or comparative concept -> rich unhurried exploration with clear A-vs-B contrast.
-- "heavy_mastery": Abstract, tricky, or formula/mechanism-heavy concept -> give it extra breathing room, unpack from absolute zero step-by-step, test with a genuine "what if?" counter-question, and anchor it in a vivid mental movie.
-- PAN-INDIA RELATABLE ANALOGIES ONLY: Every "everydayAnalogy" MUST be a 15-second sensory micro-scene from universal everyday Indian life that anyone from a village, kasba, town, or city has seen with their own eyes (chai shop, train general coach, bus stop, kitchen, roof/water tank, wedding feast, bicycle, rain, mobile phone — avoid metro-city-only or elite Western references!).
-- ONLY Chapter 1 opens the episode (with a light, warm, smiling everyday curiosity question — NEVER a dark, depressing, or heavy disaster scene!).
-- ONLY the final chapter closes the episode (crisp 45–60s warm emotional closing — NO repetitive end recap!). CRITICAL: The final chapter MUST own its own fresh core concept, thinker, or real-world application (NEVER make the final chapter a generic "Summary/Conclusion" chapter!). Middle chapters MUST NEVER say goodbye or "next time / अगली चाय पर".
-Assign every chapter an "interactionMode":
-- "guru_leads" (~45%): Guru opens the easy visual story; Sona adds sharp everyday logic or playful counter-questions.
-- "sona_leads" (~25% — REVERSE GEAR): Sona opens with her own relatable everyday story or surprising fact; Guru reacts and layers depth onto it.
-- "friendly_debate" (~30%): Two viewpoints/methods exist — Guru and Sona playfully champion opposite sides before uniting on the clarity.
+STEP 2 — 100% STRICT SOURCE-LOCK, NO SPOILERS & EMOTIONAL ROLLERCOASTER PACING ({tmin} TO {tmax} CHAPTERS):
+Design {tmin} to {tmax} non-overlapping chapters **100% STRICTLY LOCKED** to the provided source items!
+- HARD SOURCE BOUNDARY: NEVER import outside-unit thinkers, topics, laws, formulas, IS codes, or drugs that do NOT belong to this unit's provided items! Every minute of depth comes from unpacking the EXACT source items through suspense, humor, relatable human stories, and cross-questioning.
+- ANTI-SPOILER RULE FOR CHAPTER 1: Chapter 1 MUST NEVER preview, name-drop, or spoil thinkers, years, books, formulas, or laws that belong to Chapters 2..N! Each chapter reveals ONLY its own owned concepts.
+- Classify each chapter's "complexity" honestly: "core" | "deep" | "heavy_mastery".
+- PAN-INDIA RELATABLE HUMAN MIRROR: Every "everydayAnalogy" MUST be a deeply relatable everyday Indian life/family/relationship/street moment that makes ANY listener feel "अरे ये तो मेरी अपनी ज़िंदगी या घर की कहानी चल रही है!" (chai tapri, train general coach, family dining table, village-to-city migration, kitchen, wedding, rain, mobile phone).
+- ONLY Chapter 1 opens the episode (with a gripping, warm, smiling curiosity hook that grabs attention in 10 seconds).
+- ONLY the final chapter closes the episode (crisp 35–45s heartfelt closing with ZERO repetitive recap and ZERO "अगली चाय की चुस्की"). CRITICAL: Final chapter MUST own its own fresh core concept.
+Assign every chapter BOTH an "interactionMode" ("guru_leads" | "sona_leads" | "friendly_debate") AND a dynamic "sceneFlavor" matched to the content's natural mood (NEVER let every chapter sound like a dry debate!):
+- "suspense_thriller": Build gripping tension, unexpected plot twists, and "रुक जा, आगे क्या हुआ?!" cliffhangers.
+- "innocent_trap_comedy": Sona asks an innocent-sounding, cheeky everyday question that genuinely STUMPS Guru, sparking warm laughs before the mind-blowing reveal.
+- "emotional_human_mirror": Deeply relatable Indian life/family/struggle story that hits the heart — goosebumps & emotional connection.
+- "fiery_myth_buster": Playful tug-of-war where Sona challenges a wild idea, Guru flips the lens — viral 60-second clip energy.
+- "reverse_gear_discovery": Sona brings a surprising real-life observation first, and Guru unpacks the hidden mechanism behind it.
 
 STEP 3 — EXTRACT PHONETIC GLOSSARY LOCK + FACT LOCK:
 1. Extract "glossaryLock" mapping tricky English/Foreign/Technical terms to crisp Devanagari pronunciation.
@@ -1470,14 +1560,17 @@ Return ONLY strict JSON:
   "scenes": [{{
     "sceneTitle": "...",
     "interactionMode": "guru_leads|sona_leads|friendly_debate",
+    "sceneFlavor": "suspense_thriller|innocent_trap_comedy|emotional_human_mirror|fiery_myth_buster|reverse_gear_discovery",
     "complexity": "deep",
     "src": [0, 5, 12],
     "canonicalConcepts": ["Exact unique concept, thinker, year, book, code, or drug owned ONLY by this chapter"],
     "everydayAnalogy": "1 light, smiling, super-simple everyday Indian life picture (Domain world: {domain_cfg['analogy_world']})",
     "reverseGearBeat": "What unique relatable story, fact, or counter-opinion does the secondary host contribute?",
+    "stumpGuruMoment": "1 exact innocent-sounding, brutally sharp question Sona asks that genuinely makes Guru pause, laugh, and rethink!",
+    "viralShortClip": "1 exact 45-60 second mic-drop twist, suspense reveal, or perspective shift strong enough to go viral as a YouTube Short",
     "deepLayerHook": "A second deeper angle, comparison, or real-world consequence to unpack in Act 2 of this chapter",
-    "commonTrap": "1 subtle misconception or MCQ trap to bust naturally in dialogue without mentioning exams or students",
-    "bridgeHook": "Smooth 1-line curiosity bridge to the next chapter (NO goodbye!)"
+    "commonTrap": "1 subtle misconception or trap to bust naturally in dialogue without mentioning exams or students",
+    "bridgeHook": "Suspenseful 1-line cliffhanger curiosity bridge to the next chapter (NO goodbye!)"
   }}]
 }}"""
 
@@ -1510,14 +1603,17 @@ Return ONLY strict JSON:
 
         scenes = enforce_disjoint_partition(scenes, raw_items)
         print(
-            f"[Cloud Studio v27.0] Blueprint locked {len(scenes)} Zero-Repeat Long-Form chapters "
+            f"[Cloud Studio v29.0] Blueprint locked {len(scenes)} Zero-Repeat Long-Form chapters "
             f"(from {n_items} blocks, {len(glossary_lock)} phonetic locks).",
             flush=True,
         )
 
-        # STAGE 3 & 4: Broadcast v27.0 "Cinematic Hinglish Postmortem Deep-Dive" (45-60 Min Zero-Repeat Masterpiece)
-        script_sys = f"""तुम भारत के सबसे ज़िंदादिल, स्मार्ट और हिप्नोटिक Hinglish ऑडियो स्टोरीटेलर हो — जैसे दो असली जिगरी दोस्त गुरु ("m", पुरुष) और सोना ("f", महिला — प्राकृतिक स्त्रीलिंग हिंदी में) चाय की टपरी पर बैठकर किसी भी मुश्किल विषय का ऐसा **आँखों-देखा सिनेमैटिक पोस्टमार्टम (चीर-फाड़)** करते हैं कि पहली बार सुनने वाला गाँव-कस्बे का इंसान भी 10 सेकंड में पूरी फ़िल्म अपनी आँखों के सामने देखने लगे!
-ज़रूरी JSON नियम: गुरु के लिए हमेशा `"s":"m"` और सोना के लिए हमेशा `"s":"f"` लिखो (कभी "Guru"/"Sona" मत लिखना), और दोनों बारी-बारी से बोलें।
+        # STAGE 3 & 4: Broadcast v28.0 "Living Mehfil Cinema" (Emotional Rollercoaster + Innocent-Sharp Sona vs Stumped Guru + 100% Source-Lock)
+        script_sys = f"""तुम भारत के "पॉडकास्ट ऑफ़ द ईयर" लेवल के जादुई, ज़िंदादिल और हिप्नोटिक Hinglish स्टोरीटेलर हो! तुम्हारे दो अमर किरदार हैं:
+- **गुरु ("m", पुरुष):** करिश्माई, शरारती, दिल से जुड़ने वाला मास्टर स्टोरीटेलर — जो सस्पेंस-थ्रिलर की तरह कहानी खोलता है (*"तुझे क्या लगता है, इसके बाद सब ठीक हो गया होगा? ना... असली झटका तो अब आने वाला है!"*), सोना के भोले-तीखे सवालों पर कभी फँसकर हँस पड़ता है, और हर आइडिया को आँखों के सामने 3D फ़िल्म बना देता है।
+- **सोना ("f", महिला — प्राकृतिक स्त्रीलिंग हिंदी में):** भोली दिखने वाली पर बेहद तेज़-तर्रार, हँसमुख और इमोशनली ज़िंदा को-होस्ट — जो कभी आम इंसान वाले भोले सवाल पूछकर **गुरु को ही फँसा देती है** (*"अरे सोना, क्या सवाल दाग दिया... तूने तो मुझे भी सोचने पर मजबूर कर दिया!"*), कभी खुलकर हँसती है, कभी सस्पेंस में चौंककर रोक देती है (*"एक मिनट रुक जा... मतलब आगे जो हुआ वो बिल्कुल उल्टा था?!"*), और कभी दिल छू लेने वाली रोज़मर्रा की भारतीय ज़िंदगी (परिवार, रिश्ते, घर, मोहल्ला) की कहानी लाकर आँखें नम कर देती है!
+
+ज़रूरी JSON नियम: गुरु के लिए हमेशा `"s":"m"` और सोना के लिए हमेशा `"s":"f"` लिखो, और दोनों बारी-बारी से बोलें।
 
 डोमेन गाइड ({domain_cfg['label']}):
 - टोन: {domain_cfg['tone']}
@@ -1525,29 +1621,28 @@ Return ONLY strict JSON:
 - भाषा संतुलन: {domain_cfg['english_rule']}
 - सटीक तथ्य: {domain_cfg['precision_focus']}
 
-अटल नियम (Broadcast v27.0 Cinematic Hinglish Postmortem Lock):
-1. ज़ीरो न्यूज़पेपर रीडिंग — 100% ज़िंदा भारतीय Hinglish और असली दोस्ताना केमिस्ट्री:
-   - भारी, सूखी, दूरदर्शन-स्टाइल किताबी हिंदी बिल्कुल बंद! (अराजकता, सामुदायिक नियंत्रण, प्रति ज्ञानोदय, सावयवी सादृश्यता, योग्यतम की उत्तरजीविता, सामाजिक भौतिकी, मलिन बस्तियाँ, नैतिकता का पहरा, पूर्वग्रह, व्यावहारिक हल, त्रासदी, कोलाहल, मलबे, मुकम्मल, अवधारणा — इन सबको मत लिखो!)
-   - असली बोलचाल की Hinglish में बात करो: जैसे *"सोचो यार, अचानक पूरा system उलट जाए तो क्या होगा? सुनने में बड़ा फ़िल्मी लगता है, पर असली logic यहीं से खुलता है!"* या *"अरे एक सेकंड रुक, सच में ऐसा होता है?!"*
-   - हल्की सच्ची हँसी, दोस्ताना चुटकी, छोटे इंटरप्शन और हैरानी के असली भाव रखो ताकि हर मिनट में जान रहे — कभी भी दो न्यूज़-एंकर की तरह सपाट मत पढ़ना!
-   - ज़ीरो स्टेज-डायरेक्शन: कोष्ठक `(...)`, `[...]`, `*...*` या `"मुस्कुराते हुए"` जैसे एक्शन कभी मत लिखो। सिर्फ़ वही शब्द लिखो जो इंसान सच में मुँह से बोलता है।
-2. पहली बार सुनने वाले के लिए "आँखों देखा दृश्य" + First-Mention Natural Blend:
-   - यह मानकर बात करो कि सामने वाले ने ज़िंदगी में यह नाम कभी नहीं सुना। हर नए कॉन्सेप्ट को पहले 1–2 आसान बोलचाल के वाक्यों में एक ज़िंदा फ़िल्मी सीन की तरह दिखाओ, फिर एक ही बार सहजता से उसका English टर्म और आसान मतलब जोड़ो। दूसरी बार वही टर्म आए तो सीधे नैचुरल English/Hinglish नाम बोलो — दोबारा अनुवाद मत चिपकाओ!
-   - मैथ/फ़ॉर्मूला/टेक्निकल नियम: कच्चा LaTeX (`\frac`, `^2`, `\sqrt`) कभी मत लिखो — बोलचाल में बोलो ("M अपॉन I", "रूट 2gh", "x स्क्वायर") और तुरंत उसका असली फिज़िकल असर दिखाओ।
-   - "कमज़ोर बच्चा", "टॉपर", "पॉडकास्ट", "स्पॉटिफाई", "यूट्यूब", "एग्जाम", "यूनिट", "लेक्चर", "परीक्षा", "छात्र", "नंबर", "प्रोफेसर" जैसे मेटा शब्द सख़्त मना हैं।
-3. एक कॉन्सेप्ट की 3-एंगल गहरी चीर-फाड़ (Asymmetric NotebookLM रफ़्तार):
-   - सारे संवाद 1-1 लाइन के मत बनाओ! असली गहरी महफ़िल का यह अनुपात रखो:
-     * ~25% तीखे, छोटे रिएक्शन, इंटरप्शन या जिज्ञासु क्रॉस-क्वेश्चन (4–12 शब्द — हर बार बिल्कुल अलग, ताज़ा और जिंदादिल)
-     * ~45% स्वाभाविक 2–3 छोटे वाक्यों वाले संवाद (22–38 शब्द)
-     * ~30% आराम से बहने वाले Cinematic Deep-Unpacking Turns (55–85 शब्द) — जहाँ एक होस्ट 4–5 छोटे, साँस लेने लायक वाक्यों में पूरा आँखों-देखा सीन, कारण-प्रभाव और रोज़मर्रा की मिसाल ऐसे खोले कि दिमाग़ में 3D पिक्चर चल जाए।
-   - हर बड़े कॉन्सेप्ट पर दूसरा होस्ट 3 बिल्कुल नए एंगल से चीर-फाड़ करे: (क) ज़मीन पर यह सीन असल में दिखता कैसा है? (ख) इस आइडिया का सबसे बड़ा ख़तरा, कमज़ोरी या उल्टा असर क्या है? (ग) आज के हिंदुस्तान में (गाँव, कस्बा, मोबाइल, परिवार, काम-धंधे में) इसकी सीधी झलक कहाँ दिखती है?
-4. सख़्त क्रॉस-चैप्टर फ़ायरवॉल (0% थिंकर लूपिंग!) और सटीक तथ्य:
-   - **अति-महत्वपूर्ण:** जो थिंकर, साल या सिद्धांत पिछले चैप्टर्स में पढ़ाए जा चुके हैं (नीचे दी गई लिस्ट में), उन्हें इस चैप्टर में **दोबारा कभी मत लाओ** — न उनका साल दोहराओ, न उनकी कहानी! सिर्फ़ इसी चैप्टर के अपने थिंकर/कॉन्सेप्ट का गहरा पोस्टमार्टम करो।
-   - सालों का जोड़-घटाव (जैसे "78 साल बाद") अपने मन से मत करो — सीधे सटीक साल बोलो।
-   - बीच के किसी भी चैप्टर में कभी "अगली चाय पर", "अगली बैठक में" या अलविदा मत बोलो।
-   - लड़की भी हमेशा "मुझे लगता है" बोलती है (कभी "मुझे लगती है" नहीं)। संवाद के अंदर कोलन (`:`) कभी मत लिखो। दिए गए `interactionMode` (`guru_leads` / `sona_leads` / `friendly_debate`) का पालन करो।
+अटल नियम (Broadcast v28.0 Living Mehfil Cinema Lock):
+1. मुर्दा डिबेट और न्यूज़पेपर रीडिंग पर 100% बैन — असली **इमोशनल रोलर कोस्टर** चलाओ:
+   - कभी ऐसा न लगे कि दो रोबोट बारी-बारी से अपनी-अपनी राय पढ़ रहे हैं! हर चैप्टर के `sceneFlavor` के हिसाब से मूड बदलो: जहाँ हँसी का मौका हो वहाँ खुलकर चुटकी और हँसी, जहाँ सस्पेंस हो वहाँ थ्रिलर जैसा टर्निंग पॉइंट ("अब क्या होने वाला है?!"), जहाँ इंसान के दर्द या परिवार की बात हो वहाँ दिल छू लेने वाली गहराई!
+   - हर चैप्टर में कम से कम **एक ऐसा 60-सेकंड का वायरल-क्लिप मोमेंट** बनाओ जिसे काटकर शॉर्ट वीडियो बनाया जाए तो लोग दंग रह जाएँ, और कम से कम एक पल ऐसा हो जहाँ **सोना का भोला-तीखा क्रॉस-क्वेश्चन गुरु को सच में चौंका दे या फँसा दे**!
+   - भारी किताबी हिंदी बिल्कुल बंद (अराजकता, सामुदायिक नियंत्रण, प्रति-ज्ञानोदय, सावयवी सादृश्यता, योग्यतम की उत्तरजीविता, सामाजिक भौतिकी, मलिन बस्तियाँ, कोलाहल, त्रासदी, मुकम्मल, अवधारणा — कभी मत लिखो!)। असली बोलचाल की भारतीय Hinglish बोलो (~70% आसान बोलचाल हिंदी + ~30% नैचुरल English शब्द)।
+   - ज़ीरो स्टेज-डायरेक्शन: कोष्ठक `(...)`, `[...]`, `*...*` या `"मुस्कुराते हुए"` कभी मत लिखो। सिर्फ़ वही शब्द लिखो जो इंसान सच में मुँह से बोलता है।
+2. 100% सख़्त सोर्स-लॉक (दूसरे यूनिट का एक भी अनचाहा टॉपिक मत घुसाओ!):
+   - दिए गए स्रोत (source items) के भीतर ही 100% गहराई निकालो! बाहर के अनचाहे थिंकर, दूसरे यूनिट के टॉपिक या काल्पनिक तथ्य कभी मत लाओ।
+   - फ्लो तोड़ने वाले मेटा शब्द ("परीक्षा", "एग्जाम", "यूनिट", "लेक्चर", "छात्र", "नंबर", "प्रोफेसर", "पॉडकास्ट", "स्पॉटिफाई", "यूट्यूब", "टॉपर") सख़्त मना हैं — जब इंसान इमोशन में डूबा होता है तो ये शब्द सारा जादू तोड़ देते हैं!
+   - मैथ/फ़ॉर्मूला: कच्चा LaTeX (`\frac`, `^2`, `\sqrt`) कभी नहीं — सहज बोलचाल में बोलो और तुरंत उसका असली असर दिखाओ।
+3. गहरी आँखों-देखी स्टोरीटेलिंग (Asymmetric रफ़्तार):
+   - ~25% तीखे छोटे रिएक्शन, हँसी, सस्पेंस-रोक या भोले क्रॉस-क्वेश्चन (4–14 शब्द)
+   - ~45% नैचुरल 2–3 छोटे वाक्यों वाले संवाद (22–40 शब्द)
+   - ~30% सिनेमाई Deep-Unpacking Turns (55–85 शब्द) — जहाँ एक होस्ट 4–5 छोटे, साँस लेने लायक वाक्यों में पूरा आँखों-देखा सीन, सस्पेंस या दिल छूने वाली रोज़मर्रा की मिसाल ऐसे खोले कि सुनने वाले को लगे मेरी अपनी ज़िंदगी की कहानी चल रही है!
+   - पहली बार कोई नया टर्म आए तो पहले 1–2 वाक्यों में उसका असली एहसास दिखाओ, फिर एक ही बार सहजता से उसका नाम बोलो। दूसरी बार कभी दोहरा अनुवाद ("French Revolution, फ्रांसीसी क्रांति" या "slums यानी स्लम एरिया") मत चिपकाओ!
+4. सख़्त ज़ीरो-लूपिंग फ़ायरवॉल और व्याकरण लॉक:
+   - जो तथ्य, थिंकर या साल पहले पढ़ाए जा चुके हैं (या Act 1 में आ चुके हैं), उन्हें दोबारा शून्य से कभी मत दोहराओ!
+   - सालों का मनमाना जोड़-घटाव मत करो — सीधे सटीक साल बोलो।
+   - बीच के किसी चैप्टर में अलविदा या "अगली चाय पर / अगली चाय की चुस्की" बिल्कुल मत बोलो।
+   - लड़की भी हमेशा "मुझे लगता है" बोलती है (कभी "मुझे लगती है" नहीं)। संवाद के अंदर कोलन (`:`) कभी मत लिखो।
 5. हर संवाद में सटीक व विविध भाव ("e") चुनो:
-   "warm_story", "curious", "aha_excited", "soft_secret", "playful_tease", "deep_awe", "gentle_reassure", "thoughtful_sigh", "genuine_surprise"
+   "warm_story", "curious", "aha_excited", "soft_secret", "suspense_twist", "playful_tease", "heartfelt_moved", "deep_awe", "gentle_reassure", "thoughtful_sigh", "genuine_surprise"
 
 केवल STRICT JSON Array लौटाओ: [{{"s":"m","t":"...","e":"warm_story"}}]"""
 
@@ -1557,9 +1652,10 @@ Return ONLY strict JSON:
         phrase_counts = Counter()
         starter_counts = Counter()
         opener_quota_counts = Counter()
+        spent_fact_keys = set()
         act3_extensions_used = 0
-        MAX_ACT3_EXTENSIONS = 5
-        GLOBAL_EPISODE_WORD_CAP = 7200
+        MAX_ACT3_EXTENSIONS = 6
+        GLOBAL_EPISODE_WORD_CAP = 8600
 
         def append_clean_turns(parsed_rows, ch_idx, is_final):
             added = []
@@ -1569,14 +1665,14 @@ Return ONLY strict JSON:
                 raw_txt = clean_spoken_line(row.get("t") or row.get("text") or "", is_final_chapter=is_final)
                 prev_spk = all_turns[-1]["s"] if all_turns else None
                 spk = resolve_speaker_code(row.get("s"), raw_txt, prev_spk=prev_spk)
-                txt = enforce_opener_quota(raw_txt, opener_quota_counts, max_uses=2)
+                txt = enforce_opener_quota(raw_txt, opener_quota_counts, max_uses=2, ch_idx=ch_idx)
                 txt = fix_speaker_self_address(spk, txt)
                 txt = heal_century_year_slips(txt, valid_source_years)
                 txt = heal_entity_anchored_years(txt, fact_lock, valid_source_years)
                 if len(txt) < 3:
                     continue
                 if is_duplicate_turn(txt, all_turns):
-                    print(f"[Cloud Studio v27.0] Dropped near-duplicate turn: {txt[:48]}...", flush=True)
+                    print(f"[Cloud Studio v29.0] Dropped near-duplicate turn: {txt[:48]}...", flush=True)
                     continue
                 raw_e = str(row.get("e") or "").strip()
                 emo = raw_e if raw_e in TTS_EMOTION_DIRECTIVES else infer_turn_emotion(txt, "Sona" if spk == "f" else "Guru")
@@ -1603,106 +1699,173 @@ Return ONLY strict JSON:
                         deduped.append(ln.strip())
 
             mode = str(sc.get("interactionMode") or ("sona_leads" if s_idx % 3 == 2 else ("friendly_debate" if s_idx % 3 == 1 else "guru_leads")))
+            flavor_cycle = ["suspense_thriller", "innocent_trap_comedy", "emotional_human_mirror", "fiery_myth_buster", "reverse_gear_discovery"]
+            flavor = str(sc.get("sceneFlavor") or flavor_cycle[s_idx % len(flavor_cycle)])
             tail_ctx = "\n".join(f"{'गुरु' if x['s']=='m' else 'सोना'}: {x['t']}" for x in all_turns[-3:])
             ent_ctx = ", ".join(covered_entities[-36:])
             overused = list(dict.fromkeys(BANNED_CLICHE_ROOTS + get_overused_phrases_v2(phrase_counts, starter_counts)))[:22]
             ban_ctx = ", ".join(overused)
 
             arc_note = (
-                "यह पहला चैप्टर है — पहले 45 सेकंड में कोई तारीख़, कोई भारी शब्द या पुराना मुहावरा नहीं! सीधे एक चौंकाने वाले रोज़मर्रा के आम हिंदुस्तानी सवाल से शुरुआत करो कि पहली बार सुनने वाला भी तुरंत मुस्कुराकर जुड़ जाए।"
+                "यह पहला चैप्टर है — पहले 45 सेकंड में कोई तारीख़ या भारी शब्द नहीं! सीधे एक दिल छूने वाले या चौंकाने वाले आम हिंदुस्तानी सवाल से शुरुआत करो। सख़्त नियम: आगे के चैप्टर्स (2..N) के थिंकर्स, साल या किताबों को यहाँ बिल्कुल स्पॉइल मत करना!"
                 if s_idx == 0 else (
-                    "यह आख़िरी चैप्टर है — Act 1 में पूरा कॉन्सेप्ट गहराई से खोलो (समापन Act 2 में करेंगे)।"
+                    "यह आख़िरी चैप्टर है — Act 1 में पूरा कॉन्सेप्ट गहराई और सस्पेंस से खोलो (दिल से सुकून भरा समापन Act 2 में करेंगे)।"
                     if is_final else
                     "यह बीच का चैप्टर है — पिछले संवाद के बहाव से मक्खन की तरह आगे बढ़ो; कोई अलविदा या 'अगली चाय पर' बिल्कुल मत बोलो!"
                 )
             )
 
-            chapter_fact_lock = filter_chapter_fact_lock(fact_lock, sc, deduped)
+            # Bug #1 Fix: Filter chapter_fact_lock excluding keys already spent in previous chapters!
+            raw_ch_facts = filter_chapter_fact_lock(fact_lock, sc, deduped)
+            chapter_fact_lock = {k: v for k, v in raw_ch_facts.items() if k not in spent_fact_keys}
             comp_tier = str(sc.get("complexity") or "deep").strip().lower()
             if comp_tier == "core":
-                act1_range, act2_range = "14 से 18", "8 से 10"
+                act1_range, act2_range = "16 से 20", "10 से 12"
             elif comp_tier == "heavy_mastery":
-                act1_range, act2_range = "22 से 26", "14 से 18"
+                act1_range, act2_range = "24 से 28", "16 से 20"
             else:
                 comp_tier = "deep"
-                act1_range, act2_range = "18 से 22", "11 से 14"
+                act1_range, act2_range = "20 से 24", "13 से 16"
 
-            # ACT 1: Pan-India Sensory Micro-Scene + Core Mechanism + Exact Source Facts (Complexity-Adaptive)
+            # ACT 1: Living Cinematic Hook + Suspense/Story + Core Mechanism + Exact Source Facts (100% Source-Locked!)
             u_prompt = (
                 f"अध्याय: {title} (डोमेन: {domain_cfg['label']})\n"
-                f"चैप्टर {s_idx+1}/{len(scenes)} (Act 1 — ज़िंदा दृश्य व मुख्य गहराई | जटिलता: {comp_tier}): {sc.get('sceneTitle','')}\n"
-                f"केमिस्ट्री मोड: {mode}\n"
+                f"चैप्टर {s_idx+1}/{len(scenes)} (Act 1 — सिनेमैटिक स्टोरी, सस्पेंस व मूल गहराई | जटिलता: {comp_tier}): {sc.get('sceneTitle','')}\n"
+                f"केमिस्ट्री मोड: {mode} | सीन का फ़्लेवर (मूड): {flavor}\n"
                 f"पड़ाव: {arc_note}\n"
-                f"अनिवार्य लम्बाई: ठीक {act1_range} हल्के, स्वाभाविक, बोलचाल के संवाद (ज़ीरो स्टेज-डायरेक्शन, ज़ीरो भारी किताबी शब्द, 100% स्रोत सामग्री पर केंद्रित)।\n"
-                f"इस चैप्टर के मूल नए कॉन्सेप्ट्स: {', '.join(sc.get('canonicalConcepts') or [])}\n"
-                f"हल्का देसी दृश्य: {sc.get('everydayAnalogy','')}\n"
-                f"दूसरे होस्ट का योगदान: {sc.get('reverseGearBeat','')}\n"
-                f"स्रोत सामग्री: {'। '.join(deduped)[:4600]}\n"
-                + (f"\nकेवल इस चैप्टर के सटीक तथ्य (इनके अलावा किसी दूसरे चैप्टर के साल/थिंकर यहाँ मत लाना!): {json.dumps(chapter_fact_lock, ensure_ascii=False)}\n" if chapter_fact_lock else "")
+                f"अनिवार्य लम्बाई: ठीक {act1_range} बेहद ज़िंदादिल, ह्यूमन, बोलचाल के संवाद (ज़ीरो स्टेज-डायरेक्शन, ज़ीरो मुर्दा डिबेट, 100% दी गई स्रोत सामग्री के भीतर!)।\n"
+                f"इस चैप्टर के मूल नए कॉन्सेप्ट्स (इन्हीं को 5x गहराई से खोलो, बाहर का कुछ मत जोड़ो): {', '.join(sc.get('canonicalConcepts') or [])}\n"
+                f"दिल से जुड़ने वाला देसी दृश्य: {sc.get('everydayAnalogy','')}\n"
+                f"दूसरे होस्ट का तगड़ा योगदान: {sc.get('reverseGearBeat','')}\n"
+                f"स्रोत सामग्री: {'। '.join(deduped)[:4800]}\n"
+                + (f"\nकेवल इस चैप्टर के सटीक तथ्य (इन्हें Act 1 में नैचुरली खोल दो; दूसरे चैप्टर के साल/थिंकर मत लाना!): {json.dumps(chapter_fact_lock, ensure_ascii=False)}\n" if chapter_fact_lock else "")
                 + (f"\nपहले पढ़ाए जा चुके तथ्य/थिंकर/साल (दोबारा मत समझाना):\n{ent_ctx}\n" if ent_ctx else "")
                 + f"\nये शब्द/जुमले सख़्त मना हैं: {ban_ctx}\n"
                 + (f"\nपिछले संवाद (यहीं से आगे बढ़ो):\n{tail_ctx}\n" if tail_ctx else "")
                 + "\nकेवल STRICT JSON Array लौटाओ (s, t, e सहित)।"
             )
 
-            raw_turns = call_gemini_text(pool, u_prompt, script_sys, json_mode=True, temperature=0.76)
+            raw_turns = call_gemini_text(pool, u_prompt, script_sys, json_mode=True, temperature=0.78)
             parsed = parse_json_robust(raw_turns, expect_array=True) or []
+            ch_start_idx = len(all_turns)
+            opener_quota_snapshot = opener_quota_counts.copy()
             scene_turns = append_clean_turns(parsed, s_idx, is_final=False)
 
-            # ACT 2 (Guaranteed Long-Form Depth — 10–14 MORE turns): Deeper Layer + Comparisons + Trap-Buster + Effortless Recall!
+            # Bug #1 Fix: Mark Act 1 facts as SPENT and build a 900-char Act 1 digest so Act 2 NEVER loops!
+            act1_digest = build_act1_digest(scene_turns, max_chars=900)
+            for fk in chapter_fact_lock.keys():
+                spent_fact_keys.add(fk)
+
+            # ACT 2 (100% Fresh Angles — Innocent Sona Traps Guru + Suspense Twist + Emotional Mirror + Trap-Buster)
             act2_tail = "\n".join(f"{'गुरु' if x['s']=='m' else 'सोना'}: {x['t']}" for x in scene_turns[-4:])
             act2_close_note = (
-                "यह पूरे एपिसोड का आख़िरी हिस्सा है — सिर्फ़ इसी चैप्टर का नया कॉन्सेप्ट पूरा करो और आख़िरी 3–4 संवादों (30–40 सेकंड) में मुस्कुराते हुए, दिल से सुकून भरा समापन करो। सख़्त मनाही: पिछले चैप्टर्स के किसी भी थिंकर, नियम, कोड, ड्रग या तथ्य का लंबा रीकैप बिल्कुल मत दोहराना!"
+                "यह पूरे एपिसोड का आख़िरी हिस्सा है — सिर्फ़ इसी चैप्टर का नया एंगल पूरा करो और आख़िरी 3–4 संवादों (30–40 सेकंड) में दिल छू लेने वाला, मुस्कुराता हुआ समापन करो। सख़्त मनाही: पिछले चैप्टर्स का रीकैप या 'अगली चाय की चुस्की' बिल्कुल मत बोलना!"
                 if is_final else
-                f"अंत में अगले हिस्से ({sc.get('bridgeHook','')}) के लिए सिर्फ़ 1 प्यारा जिज्ञासा वाला पुल छोड़ो — कोई 'अगली चाय पर' या अलविदा बिल्कुल नहीं!"
+                f"अंत में अगले हिस्से ({sc.get('bridgeHook','')}) के लिए सिर्फ़ 1 सस्पेंस भरा जिज्ञासा पुल छोड़ो — कोई 'अगली चाय पर' या अलविदा बिल्कुल नहीं!"
             )
             act2_prompt = (
-                f"अध्याय: {title} — चैप्टर {s_idx+1}/{len(scenes)} (Act 2 — घड़ा ठोक-बजाकर देखना: Socratic क्रॉस-क्वेश्चन और ट्रैप-बस्टर | जटिलता: {comp_tier}): {sc.get('sceneTitle','')}\n"
-                f"केमिस्ट्री मोड: {mode}\n"
-                f"Act 1 की बातचीत को यहीं से आगे बढ़ाते हुए ठीक {act2_range} और बेहद मज़ेदार, गहरे बोलचाल के संवाद लिखो (Act 1 की कोई बात दोबारा मत दोहराना, हर नामित थिंकर/सिद्धांत को कम से कम 4–6 संवादों में खोलना, और बाहर के अनचाहे थिंकर मत लाना!):\n"
-                f"- 3-लेयर Socratic जिज्ञासा चलाओ: (1) ये असल ज़िंदगी में दिखता कैसा है? (2) अगर इसका उल्टा हो जाए या कोई गलत फायदा उठाए तो क्या होगा? (3) आज के भारत में इसकी झलक कहाँ दिखती है?\n"
-                f"- गहराई का नया कोण खोलो: {sc.get('deepLayerHook','') or 'इस विषय की बारीक तुलना, असली असर और रोज़ की ज़िंदगी से अनोखा जुड़ाव'}\n"
-                f"- एक कॉमन कन्फ्यूजन/ट्रैप को नैचुरल बातचीत में तोड़ो (बिना 'एग्जाम' या 'छात्र' बोले): {sc.get('commonTrap','')}\n"
-                f"- कम से कम 30% संवाद 50–75 शब्दों के आराम से बहने वाले Deep Unpacking Turns हों (छोटे-छोटे साँस लेने लायक वाक्यों में) + 25% तीखे छोटे रिएक्शन।\n"
+                f"अध्याय: {title} — चैप्टर {s_idx+1}/{len(scenes)} (Act 2 — 100% नए एंगल: भोली सोना का फँसाने वाला क्रॉस-क्वेश्चन, सस्पेंस ट्विस्ट और असली ज़िंदगी का आईना | जटिलता: {comp_tier}): {sc.get('sceneTitle','')}\n"
+                f"केमिस्ट्री मोड: {mode} | सीन का फ़्लेवर: {flavor}\n"
+                f"Act 1 में ये बेसिक्स, साल और परिचय ALREADY हो चुके हैं — इन्हें दोबारा शून्य से बिल्कुल मत दोहराना!:\n{act1_digest}\n\n"
+                f"अब ठीक {act2_range} और बेहद मज़ेदार, इमोशनल और दिमाग़ घुमा देने वाले संवाद लिखो (100% नए एंगल, 0% Act 1 रिपीट, बाहर के दूसरे यूनिट के थिंकर मत लाना!):\n"
+                f"- कम से कम 1 पल ऐसा बनाओ जहाँ सोना अपने भोले-तीखे आम-इंसान वाले सवाल से गुरु को सच में फँसा दे या चौंका दे, और हल्की सच्ची हँसी छूटे!\n"
+                f"- सोना का गुरु को फँसाने वाला तय सवाल ज़रूर लाओ: {sc.get('stumpGuruMoment','') or 'एक भोला पर तीखा आम-इंसान वाला सवाल जिस पर गुरु सच में रुककर हँसे और सोचे'}\n"
+                f"- इस चैप्टर का 60-सेकंड वायरल-क्लिप ट्विस्ट ज़रूर चमकाओ: {sc.get('viralShortClip','') or 'एक चौंकाने वाला नज़रिया जो सुनने वाले के रोंगटे खड़े कर दे'}\n"
+                f"- गहराई का बिल्कुल नया कोण खोलो: {sc.get('deepLayerHook','') or 'इस आइडिया का चौंकाने वाला उल्टा असर, सस्पेंस ट्विस्ट और आज के हिंदुस्तानी परिवार/ज़िंदगी में इसकी सीधी झलक'}\n"
+                f"- एक कॉमन कन्फ्यूजन/ट्रैप को हँसी-मज़ाक और कहानी में तोड़ो (बिना 'एग्जाम/परीक्षा' बोले): {sc.get('commonTrap','')}\n"
+                f"- कम से कम 30% संवाद 55–80 शब्दों के सिनेमाई Deep Unpacking Turns हों + 25% तीखे छोटे रिएक्शन।\n"
                 f"- {act2_close_note}\n"
                 f"- ज़ीरो स्टेज-डायरेक्शन! ये शब्द/जुमले मना हैं: {ban_ctx}\n"
-                + (f"- केवल इस चैप्टर के सटीक तथ्य (पिछले चैप्टर्स के थिंकर/साल यहाँ बिल्कुल मत लाना!): {json.dumps(chapter_fact_lock, ensure_ascii=False)}\n" if chapter_fact_lock else "")
                 + (f"- पिछले चैप्टर्स में ख़त्म हो चुके थिंकर/तथ्य (यहाँ दोबारा नाम भी मत लेना!): {ent_ctx}\n" if ent_ctx else "")
                 + f"पिछले संवाद (यहीं से सीधे आगे बढ़ो):\n{act2_tail}\n"
                 f"केवल STRICT JSON Array लौटाओ (s, t, e सहित)।"
             )
-            act2_raw = call_gemini_text(pool, act2_prompt, script_sys, json_mode=True, temperature=0.77)
+            act2_raw = call_gemini_text(pool, act2_prompt, script_sys, json_mode=True, temperature=0.80)
             act2_parsed = parse_json_robust(act2_raw, expect_array=True) or []
             scene_turns.extend(append_clean_turns(act2_parsed, s_idx, is_final=is_final))
 
-            # SMART CONDITIONAL ACT 3: Zero-Repeat Socratic Depth Guard (ONLY for under-weight deep/heavy_mastery chapters within global budget)
+            # SMART CONDITIONAL ACT 3: Deep Emotional / Viral-Clip Extension (ONLY for under-weight chapters within global budget)
             ch_words = sum(len(x["t"].split()) for x in scene_turns)
             total_words_so_far = sum(len(x["t"].split()) for x in all_turns)
-            min_target = 680 if comp_tier == "heavy_mastery" else (540 if comp_tier == "deep" else 0)
+            min_target = 850 if comp_tier == "heavy_mastery" else (700 if comp_tier == "deep" else 0)
             if (not is_final) and min_target > 0 and ch_words < min_target and act3_extensions_used < MAX_ACT3_EXTENSIONS and total_words_so_far < GLOBAL_EPISODE_WORD_CAP:
                 act3_extensions_used += 1
                 act3_tail = "\n".join(f"{'गुरु' if x['s']=='m' else 'सोना'}: {x['t']}" for x in scene_turns[-4:])
                 act3_prompt = (
-                    f"अध्याय: {title} — चैप्टर {s_idx+1}/{len(scenes)} (Socratic Deep-Dive Extension | जटिलता: {comp_tier}): {sc.get('sceneTitle','')}\n"
-                    f"ऊपर की बातचीत को सीधे आगे बढ़ाते हुए 8 से 10 और बेहद ज़िंदादिल, सिनेमैटिक Hinglish संवाद जोड़ो (ऊपर कही कोई बात मत दोहराना और पिछले चैप्टर्स के थिंकर्स को यहाँ बिल्कुल मत लाना!):\n"
-                    f"- सिर्फ़ इसी चैप्टर के कॉन्सेप्ट पर एक बिल्कुल नया, आँखों-देखा भारतीय ज़िंदगी का dilemma/केस-स्टडी और उसका 60–80 शब्दों का मज़ेदार, तीखा पोस्टमार्टम खोलो।\n"
+                    f"अध्याय: {title} — चैप्टर {s_idx+1}/{len(scenes)} (Act 3 — वायरल 60-सेकंड इमोशनल ट्विस्ट और रियल-लाइफ़ केस-स्टडी | जटिलता: {comp_tier}): {sc.get('sceneTitle','')}\n"
+                    f"ऊपर की बातचीत को सीधे आगे बढ़ाते हुए 10 से 12 और बेहद ज़िंदादिल, रोंगटे खड़े करने वाले Hinglish संवाद जोड़ो (ऊपर कही कोई बात मत दोहराना और दूसरे यूनिट के थिंकर मत लाना!):\n"
+                    f"- सिर्फ़ इसी चैप्टर के कॉन्सेप्ट पर एक बिल्कुल नया, दिल छूने वाला या चौंकाने वाला आज के हिंदुस्तान का real-life dilemma/किस्सा खोलो जिसे सुनकर इंसान को लगे 'अरे ये तो मेरी ज़िंदगी की कहानी है!'\n"
                     + (f"- पहले ख़त्म हो चुके थिंकर (दोबारा मत लाना): {ent_ctx}\n" if ent_ctx else "")
-                    + f"- अंत में अगले हिस्से ({sc.get('bridgeHook','')}) के लिए सिर्फ़ 1 प्यारा जिज्ञासा वाला पुल छोड़ो (कोई अलविदा नहीं!)।\n"
+                    + f"- अंत में अगले हिस्से ({sc.get('bridgeHook','')}) के लिए सिर्फ़ 1 सस्पेंस भरा जिज्ञासा पुल छोड़ो (कोई अलविदा नहीं!)।\n"
                     f"- ज़ीरो स्टेज-डायरेक्शन! ये शब्द/जुमले मना हैं: {ban_ctx}\n"
                     f"पिछले संवाद (यहीं से सीधे आगे बढ़ो):\n{act3_tail}\n"
                     f"केवल STRICT JSON Array लौटाओ (s, t, e सहित)।"
                 )
-                act3_raw = call_gemini_text(pool, act3_prompt, script_sys, json_mode=True, temperature=0.78)
+                act3_raw = call_gemini_text(pool, act3_prompt, script_sys, json_mode=True, temperature=0.80)
                 act3_parsed = parse_json_robust(act3_raw, expect_array=True) or []
                 scene_turns.extend(append_clean_turns(act3_parsed, s_idx, is_final=False))
                 ch_words = sum(len(x["t"].split()) for x in scene_turns)
+
+            # STAGE 4.5 (NEW v28.0 MULTI-STAGE AGENT): Living Cinema Punch-Up & Emotional Director Pass!
+            # Transforms flat statement-vs-statement turns into living human chemistry, suspense, humor & heart — 0% fact loss!
+            if len(scene_turns) >= 12:
+                try:
+                    draft_compact = json.dumps(
+                        [{"s": x["s"], "t": x["t"], "e": x["e"]} for x in scene_turns],
+                        ensure_ascii=False,
+                    )
+                    punch_close_guard = (
+                        "यह आख़िरी चैप्टर है — आख़िरी 3–4 संवादों में दिल छू लेने वाला, मुस्कुराता हुआ समापन रखो (बिना 'अगली चाय की चुस्की' और बिना पुराने चैप्टर्स के रीकैप के)।"
+                        if is_final else
+                        "यह बीच का चैप्टर है — कहीं भी अलविदा या 'अगली चाय पर' बिल्कुल मत जोड़ना; अंत में अगले हिस्से के लिए 1 सस्पेंस भरा पुल छोड़ो!"
+                    )
+                    punchup_sys = (
+                        "तुम भारत के टॉप पॉडकास्ट शो-रनर और डायलॉग पॉलिश डायरेक्टर हो। "
+                        "तुम्हारा काम इस ड्राफ्ट स्क्रिप्ट को 'दो लोगों की सूखी बहस/निबंध' से बदलकर "
+                        "**जीती-जागती, रोंगटे खड़े करने वाली, हँसाने और दिल छूने वाली असली दोस्ताना महफ़िल** बनाना है!\n"
+                        "सख़्त नियम:\n"
+                        "1. संवादों की संख्या लगभग उतनी ही रखो (कम मत करो!) और हर एक तथ्य, साल, नाम, फ़ॉर्मूला, IS कोड या ड्रग नाम 100% सटीक सुरक्षित रखो।\n"
+                        "2. **अखंड कड़ी (Zero Cut-Off Flow):** हर अगला संवाद (Turn i+1) पिछले संवाद (Turn i) के आख़िरी भाव को पकड़कर आगे बढ़े — कभी ऐसा न लगे कि दो लोग एक-दूसरे की बात काटकर अपनी अलग स्क्रिप्ट पढ़ रहे हैं!\n"
+                        "3. जहाँ भी दो लगातार संवाद सूखे लेक्चर या औपचारिक बहस जैसे लगें, वहाँ असली मानवीय केमिस्ट्री भरो: हल्की हँसी/चुटकी, सोना का भोला-तीखा क्रॉस-क्वेश्चन जो गुरु को सच में फँसा दे या चौंका दे, सस्पेंस वाला टर्निंग पॉइंट ('रुक जा... आगे जो हुआ वो सुनकर रोंगटे खड़े हो जाएंगे!'), और दिल छूने वाला भारतीय ज़िंदगी का एहसास।\n"
+                        "4. अगर Act 1 और Act 2 के बीच कोई बात या साल दोबारा रिपीट हो रहा हो, तो दूसरी बार वाले हिस्से को तुरंत एक बिल्कुल नए एंगल या ट्विस्ट में बदल दो!\n"
+                        "5. बाहर का कोई नया अनचाहा थिंकर/दूसरे यूनिट का टॉपिक मत घुसाना। ज़ीरो स्टेज-डायरेक्शन, ज़ीरो कोलन (:), ज़ीरो परीक्षा/एग्जाम शब्द।\n"
+                        "6. हर संवाद में सटीक 'e' टैग चुनो (warm_story, curious, aha_excited, soft_secret, suspense_twist, playful_tease, heartfelt_moved, deep_awe, gentle_reassure, thoughtful_sigh, genuine_surprise)।\n"
+                        'केवल STRICT JSON Array लौटाओ: [{"s":"m","t":"...","e":"..."}]'
+                    )
+                    punch_user = (
+                        f"चैप्टर {s_idx+1}/{len(scenes)} (फ़्लेवर: {flavor}): {sc.get('sceneTitle','')}\n"
+                        f"पड़ाव नियम: {punch_close_guard}\n"
+                        + (f"ज़रूरी Stump-Guru मोमेंट (चमकाना है): {sc.get('stumpGuruMoment','')}\n" if sc.get('stumpGuruMoment') else "")
+                        + (f"ज़रूरी 60s वायरल-क्लिप ट्विस्ट (चमकाना है): {sc.get('viralShortClip','')}\n" if sc.get('viralShortClip') else "")
+                        + (f"सुरक्षित रखने योग्य सटीक तथ्य (इनका एक भी साल/नंबर बदलना मना है): {json.dumps(chapter_fact_lock, ensure_ascii=False)}\n" if chapter_fact_lock else "")
+                        + (f"पिछले चैप्टर्स के ख़त्म हो चुके थिंकर/तथ्य (यहाँ मत लाना): {ent_ctx}\n" if ent_ctx else "")
+                        + f"बैन शब्द/जुमले: {ban_ctx}\n"
+                        + f"ड्राफ्ट स्क्रिप्ट:\n{draft_compact}"
+                    )
+                    punch_raw = call_gemini_text(
+                        pool,
+                        punch_user,
+                        punchup_sys,
+                        json_mode=True,
+                        temperature=0.68,
+                    )
+                    punch_parsed = parse_json_robust(punch_raw, expect_array=True) or []
+                    if len(punch_parsed) >= max(8, int(len(scene_turns) * 0.75)):
+                        del all_turns[ch_start_idx:]
+                        opener_quota_counts.clear()
+                        opener_quota_counts.update(opener_quota_snapshot)
+                        scene_turns = append_clean_turns(punch_parsed, s_idx, is_final=is_final)
+                        ch_words = sum(len(x["t"].split()) for x in scene_turns)
+                        print(f"[Cloud Studio v29.0] Stage 4.5 Living Cinema Punch-Up polished Chapter {s_idx+1} ({len(scene_turns)} turns, {ch_words} words).", flush=True)
+                except Exception as pe:
+                    print(f"[Cloud Studio v29.0] Stage 4.5 Punch-Up skipped safely on Chapter {s_idx+1} ({str(pe)[:90]}).", flush=True)
 
             update_phrase_tracker_v2(phrase_counts, starter_counts, scene_turns)
             for ent in extract_fact_entities(sc, scene_turns):
                 if ent not in covered_entities:
                     covered_entities.append(ent)
             print(
-                f"[Cloud Studio v27.0] Chapter {s_idx+1}/{len(scenes)} [{mode}|{comp_tier}] drafted "
+                f"[Cloud Studio v29.0] Chapter {s_idx+1}/{len(scenes)} [{mode}|{comp_tier}] drafted "
                 f"(+{len(scene_turns)} turns, {ch_words} words, {len(all_turns)} total turns).",
                 flush=True,
             )
@@ -1711,27 +1874,28 @@ Return ONLY strict JSON:
             raise RuntimeError("Script synthesis produced too few turns.")
 
         cached_script_file.write_text(
-            json.dumps({"engineVersion": "v27", "turns": all_turns, "glossaryLock": glossary_lock, "factLock": fact_lock}, ensure_ascii=False),
+            json.dumps({"engineVersion": "v29", "turns": all_turns, "glossaryLock": glossary_lock, "factLock": fact_lock}, ensure_ascii=False),
             encoding="utf-8",
         )
         print(
-            f"[Cloud Studio v27.0] Script checkpoint saved ({len(all_turns)} turns, {len(glossary_lock)} phonetic locks).",
+            f"[Cloud Studio v29.0] Script checkpoint saved ({len(all_turns)} turns, {len(glossary_lock)} phonetic locks).",
             flush=True,
         )
 
     # STAGE 5: Safe 4-Turn / 660-Char (Hard Ceiling 760) Dual-Speaker Micro-Batches + Lossless FLAC Cache + 720ms Chapter Pause
     batches = build_speaker_locked_batches(all_turns, max_turns=4, max_chars=660, hard_merge_ceiling=760)
-    print(f"[Cloud Studio v27.0] Rendering {len(batches)} voice-locked lossless static-free TTS micro-batches (Fenrir + Kore)...", flush=True)
+    print(f"[Cloud Studio v29.0] Rendering {len(batches)} voice-locked lossless static-free TTS micro-batches (Fenrir + Kore)...", flush=True)
 
     sr, ch, bps = 24000, 1, 16
     intra_gap = b"\x00\x00" * int(sr * 0.16)
-    chapter_gap = b"\x00\x00" * int(sr * 0.72)
+    dramatic_gap = b"\x00\x00" * int(sr * 0.42)
+    chapter_gap = b"\x00\x00" * int(sr * 0.80)
     batch_files = []
     for b_idx, batch in enumerate(batches):
         batch_flac = cache_dir / f"b_{b_idx:03d}.flac"
         legacy_mp3 = cache_dir / f"b_{b_idx:03d}.mp3"
         if batch_flac.exists() and batch_flac.stat().st_size > 1024:
-            print(f"[Cloud Studio v27.0] Audio batch {b_idx+1}/{len(batches)} RESUMED lossless FLAC ({batch_flac.stat().st_size // 1024} KB) — 0 TTS calls!", flush=True)
+            print(f"[Cloud Studio v29.0] Audio batch {b_idx+1}/{len(batches)} RESUMED lossless FLAC ({batch_flac.stat().st_size // 1024} KB) — 0 TTS calls!", flush=True)
             batch_files.append(batch_flac)
             continue
         if legacy_mp3.exists() and legacy_mp3.stat().st_size > 1024:
@@ -1740,7 +1904,7 @@ Return ONLY strict JSON:
                 check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
             )
             legacy_mp3.unlink(missing_ok=True)
-            print(f"[Cloud Studio v27.0] Audio batch {b_idx+1}/{len(batches)} UPGRADED legacy MP3 -> FLAC ({batch_flac.stat().st_size // 1024} KB) — 0 TTS calls!", flush=True)
+            print(f"[Cloud Studio v29.0] Audio batch {b_idx+1}/{len(batches)} UPGRADED legacy MP3 -> FLAC ({batch_flac.stat().st_size // 1024} KB) — 0 TTS calls!", flush=True)
             batch_files.append(batch_flac)
             continue
 
@@ -1750,7 +1914,10 @@ Return ONLY strict JSON:
             and (batches[b_idx + 1][0].get("ch") is not None)
             and (batches[b_idx + 1][0].get("ch") != batch[-1].get("ch"))
         )
-        pcm = synthesize_tts_pcm(pool, batch, glossary_lock=glossary_lock) + (chapter_gap if is_ch_end else intra_gap)
+        next_emo = (batches[b_idx + 1][0].get("e") or "") if (b_idx + 1 < len(batches) and batches[b_idx + 1]) else ""
+        is_dramatic_beat = (not is_ch_end) and next_emo in ("suspense_twist", "deep_awe", "heartfelt_moved")
+        tail_gap = chapter_gap if is_ch_end else (dramatic_gap if is_dramatic_beat else intra_gap)
+        pcm = synthesize_tts_pcm(pool, batch, glossary_lock=glossary_lock) + tail_gap
         tmp_wav = cache_dir / f"b_{b_idx:03d}.tmp.wav"
         with open(tmp_wav, "wb") as wf:
             wf.write(b"RIFF")
@@ -1765,12 +1932,12 @@ Return ONLY strict JSON:
             check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
         tmp_wav.unlink(missing_ok=True)
-        pause_lbl = " + 720ms chapter pause" if is_ch_end else ""
-        print(f"[Cloud Studio v27.0] Audio batch {b_idx+1}/{len(batches)} rendered lossless FLAC ({batch_flac.stat().st_size // 1024} KB{pause_lbl}).", flush=True)
+        pause_lbl = " + 800ms chapter pause" if is_ch_end else (" + 420ms dramatic breath" if is_dramatic_beat else "")
+        print(f"[Cloud Studio v29.0] Audio batch {b_idx+1}/{len(batches)} rendered lossless FLAC ({batch_flac.stat().st_size // 1024} KB{pause_lbl}).", flush=True)
         time.sleep(2.2)
         batch_files.append(batch_flac)
 
-    # STAGE 6: Single-Pass Lossless -> Velvety "Sukoon" Broadcast Master MP3
+    # STAGE 6: Spotify-Original Velvety Broadcast Master + Auto-Ducked Warm Ambient Bed (with bulletproof fallback!)
     out_dir = Path("cloud_podcasts")
     out_dir.mkdir(parents=True, exist_ok=True)
     mp3_path = out_dir / f"{unit_key}.mp3"
@@ -1778,13 +1945,42 @@ Return ONLY strict JSON:
     concat_list = cache_dir / "concat_list.txt"
     concat_list.write_text("\n".join(f"file '{p.resolve().as_posix()}'" for p in batch_files), encoding="utf-8")
 
-    cmd = [
-        "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list),
-        "-af", "highpass=f=65,equalizer=f=220:t=q:w=1.2:g=1.2,equalizer=f=7200:t=q:w=2.0:g=-1.8,loudnorm=I=-16:TP=-1.5:LRA=11",
+    custom_bg = Path("assets") / "bg_sukoon_loop.mp3"
+    bg_source = custom_bg if (custom_bg.exists() and custom_bg.stat().st_size > 4096) else None
+    if bg_source is None:
+        bg_source = cache_dir / "sukoon_ambient_bed.wav"
+        if not bg_source.exists() or bg_source.stat().st_size < 10000:
+            generate_sukoon_ambient_wav(bg_source, duration_sec=30.0, sr=24000)
+
+    # Mix subtle (-27 dB) warm ambient pad with sidechaincompress auto-ducking (ducks 7 dB while hosts speak, swells smoothly during 800ms chapter transitions!)
+    fc = (
+        "[0:a]highpass=f=65,equalizer=f=220:t=q:w=1.2:g=1.2,equalizer=f=7200:t=q:w=2.0:g=-1.8,asplit=2[vox_mix][vox_sc];"
+        "[1:a]lowpass=f=900,volume=-22dB[bg_soft];"
+        "[bg_soft][vox_sc]sidechaincompress=threshold=0.015:ratio=6:attack=40:release=450:makeup=1[bg_ducked];"
+        "[vox_mix][bg_ducked]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,"
+        "loudnorm=I=-16:TP=-1.5:LRA=11[out]"
+    )
+    cmd_ducked = [
+        "ffmpeg", "-y",
+        "-f", "concat", "-safe", "0", "-i", str(concat_list),
+        "-stream_loop", "-1", "-i", str(bg_source),
+        "-filter_complex", fc,
+        "-map", "[out]",
         "-codec:a", "libmp3lame", "-b:a", "96k", "-ar", "24000", "-ac", "1",
         str(mp3_path),
     ]
-    subprocess.run(cmd, check=True)
+    try:
+        subprocess.run(cmd_ducked, check=True)
+        print(f"[Cloud Studio v29.0] Mastered MP3 with Spotify-Original Auto-Ducked Ambient Bed ({bg_source.name}).", flush=True)
+    except Exception as mix_err:
+        print(f"[Cloud Studio v29.0] Ambient ducking fallback to pure broadcast vocal master ({str(mix_err)[:90]}).", flush=True)
+        cmd_pure = [
+            "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list),
+            "-af", "highpass=f=65,equalizer=f=220:t=q:w=1.2:g=1.2,equalizer=f=7200:t=q:w=2.0:g=-1.8,loudnorm=I=-16:TP=-1.5:LRA=11",
+            "-codec:a", "libmp3lame", "-b:a", "96k", "-ar", "24000", "-ac", "1",
+            str(mp3_path),
+        ]
+        subprocess.run(cmd_pure, check=True)
 
     duration_sec = round(mp3_path.stat().st_size / 12000.0, 1)
     try:
@@ -1820,7 +2016,7 @@ Return ONLY strict JSON:
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
     shutil.rmtree(cache_dir, ignore_errors=True)
-    print(f"[Cloud Studio v27.0] SUCCESS! Mastered {mp3_path} ({mp3_path.stat().st_size // 1024} KB, {duration_sec}s).", flush=True)
+    print(f"[Cloud Studio v29.0] SUCCESS! Mastered {mp3_path} ({mp3_path.stat().st_size // 1024} KB, {duration_sec}s).", flush=True)
 
 
 if __name__ == "__main__":

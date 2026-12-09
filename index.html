@@ -38264,15 +38264,17 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
   ];
   const TTS_VOICE_GURU = 'Fenrir';
   const TTS_VOICE_SONA = 'Kore';
-  const TTS_STYLE_GURU = 'Charismatic, lively, expressive adult male North-Indian Hinglish podcast host (strictly masculine baritone chest voice, zero female pitch drift), talking like a sharp, witty best friend at a buzzing chai tapri — dynamic vocal pitch variation, genuine light chuckles, vivid cinematic storytelling energy, crisp natural Indian-English pronunciation for English words — NEVER flat news-anchor reading, NEVER sleepy documentary narration.';
-  const TTS_STYLE_SONA = 'Vibrant, expressive, quick-witted young adult female North-Indian Hinglish podcast co-host (strictly feminine voice, zero masculine pitch drift), reacting like a genuinely fascinated best friend — sparkling conversational energy, authentic surprise, playful teasing laughs, lively natural rhythm, crisp Indian-English pronunciation for English words — NEVER flat news-anchor reading, NEVER robotic textbook recitation, NEVER shrill.';
+  const TTS_STYLE_GURU = 'Magnetic, mischievous, deeply expressive adult male North-Indian Hinglish master storyteller (strictly masculine baritone chest voice, zero female pitch drift), talking like an unforgettable best friend over midnight chai — rich vocal rollercoaster from playful chuckles to hushed thriller suspense to heartfelt human warmth, crisp natural Indian-English pronunciation for English words — NEVER flat news-anchor reading, NEVER robotic debate tone, NEVER sleepy lecture.';
+  const TTS_STYLE_SONA = 'Vibrant, playful, innocent-yet-razor-sharp young adult female North-Indian Hinglish podcast co-host (strictly feminine voice, zero masculine pitch drift), reacting with real human life — sparkling curiosity, cheeky teasing laughs, genuine gasps of suspense, heartfelt empathy, and lively natural rhythm, crisp Indian-English pronunciation for English words — NEVER flat news-anchor reading, NEVER stiff co-lecturer tone, NEVER shrill.';
   const TTS_EMOTION_DIRECTIVES = {
-    warm_story: 'Speak with vivid, cinematic storytelling energy, lively natural smile, and dynamic conversational flow like painting a movie scene for your best friend.',
-    curious: 'Speak with sparkling, lean-in curiosity and an animated rising inquisitive tone, like a friend interrupting with a killer question.',
+    warm_story: 'Speak with vivid, cinematic storytelling energy, a warm natural smile, and dynamic conversational flow like painting a living movie scene for your best friend.',
+    curious: 'Speak with sparkling, lean-in innocent curiosity and an animated rising inquisitive tone, like a friend interrupting with a sharp cheeky question.',
     aha_excited: 'Speak with bright, electric realization and joyful smiling energy, like a huge lightbulb just exploded in your head.',
-    soft_secret: 'Drop your voice slightly with conspiratorial, intriguing best-friend emphasis right before dropping a mind-blowing twist.',
-    playful_tease: 'Speak with witty, affectionate best-friend banter, a genuine light chuckle in your voice, and lively Indian chemistry.',
-    deep_awe: 'Speak with gripping, wide-eyed wonder and vivid human weight that pulls the listener right inside the moment.',
+    soft_secret: 'Drop your voice slightly with conspiratorial, intriguing best-friend tension right before dropping a mind-blowing twist.',
+    suspense_twist: 'Build gripping thriller-style tension with a hushed, dramatic pause right before landing a jaw-dropping plot twist that gives goosebumps.',
+    playful_tease: 'Speak with witty, affectionate best-friend banter, a genuine warm chuckle in your voice, and playful Indian teasing chemistry.',
+    heartfelt_moved: 'Speak with deep, tender human empathy and soft emotional weight, like sharing a real-life family or life story that brings a quiet lump to the throat.',
+    deep_awe: 'Speak with gripping, wide-eyed wonder and vivid human weight that pulls the listener right inside the turning point.',
     gentle_reassure: 'Speak with warm, upbeat friend-like clarity and encouraging energy that makes even a total beginner smile and nod.',
     thoughtful_sigh: 'Speak with authentic, expressive reflection and a natural conversational pause before landing a sharp insight.',
     genuine_surprise: 'Speak with real, spontaneous, lively surprise and animated vocal lift, like hearing an unbelievable twist for the first time.'
@@ -40149,9 +40151,9 @@ Return STRICT JSON only.`;
     savePodcastHistory(hist);
     [
       id,
-      MEM_PREFIX + 'script_v27::' + id,
+      MEM_PREFIX + 'script_v29::' + id,
       MEM_PREFIX + 'script_partial_v26::' + id,
-      MEM_PREFIX + 'script_v27::' + id,
+      MEM_PREFIX + 'script_v29::' + id,
       MEM_PREFIX + 'script_partial_v26::' + id,
       MEM_PREFIX + 'script_v13::' + id,
       MEM_PREFIX + 'script_partial_v13::' + id,
@@ -42364,7 +42366,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
   async function synthesizeMasterScript(ctx, forceFresh, launchGen) {
     const isAcadDeep = !!ctx.isAcademicDeep;
-    const scriptKey = MEM_PREFIX + 'script_v27::' + ctx.memKey;
+    const scriptKey = MEM_PREFIX + 'script_v29::' + ctx.memKey;
     if (!forceFresh) {
       try {
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(scriptKey) : localStorage.getItem(scriptKey);
@@ -42447,7 +42449,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 You are given ALL raw study notes and facts of a complete Unit (${qCountSafe} overlapping blocks).
 Your #1 mandate is TRUE ZERO-REPEAT A -> B -> C STORYTELLING.
 
-NON-NEGOTIABLE v27.0 CINEMATIC HINGLISH POSTMORTEM LOCK RULES:
+NON-NEGOTIABLE v29.0 CINEMA & SOUL FINAL GOLD LOCK RULES:
 1. 100% VALUE-NEUTRAL PUBLIC BROADCAST: Strip ALL classroom/exam clutter (marks, columns, tables, professors, universities, "previous lecture", "unit 1").
 2. SEMANTIC MERGE & STRICT DISJOINT PARTITION (ZERO TOPIC LOOPING): Many Long Questions and MCQs overlap on the SAME core thinker, event, law, formula, code, or drug. Merge ALL overlapping items about the same concept into ONE single Deep-Dive Scene via "src": [idx1, idx2, ...]. Every index from 0 to ${ctx.items.length - 1} MUST appear in EXACTLY ONE scene's "src" array — NEVER split one thinker, revolution, code, or drug class across two scenes!
 3. FEW DEEP CHAPTERS > MANY SHALLOW LOOPS: Plan between ${targetMinScenes} and ${targetMaxScenes} rich, unhurried scenes covering 100% of unique facts, thinkers, years, books, laws, formulas, IS codes, drugs, and MCQ traps. The final scene MUST own its own fresh concept/thinker/application (NEVER make the final scene a generic recap/summary!).
@@ -42455,7 +42457,7 @@ NON-NEGOTIABLE v27.0 CINEMATIC HINGLISH POSTMORTEM LOCK RULES:
    - "guru_leads" (~45%): Guru opens the visual story; Sona adds sharp logic, relatable examples, or playful challenges.
    - "sona_leads" (~25% — REVERSE GEAR): Sona herself brings the opening real-life story, case study, or surprising fact, and Guru reacts and layers depth onto it.
    - "friendly_debate" (~30%): Two viewpoints/methods exist — Guru and Sona playfully champion opposite sides before uniting on the truth.
-5. 12-SECOND COLD OPEN, STRICT UNIT-LOCK & PAN-INDIA SENSORY SCENES: Scene 1 opens with a warm, smiling everyday curiosity hook. 90%+ of thinkers, laws, formulas, codes, and cross-questions MUST come strictly from this unit's source blocks (never wander off to unrelated thinkers). Every scene's "sensoryMovie" MUST be a 15-second Pan-India daily-life picture anyone from a village, town, or city has seen (chai shop, train general coach, bus stop, kitchen, roof, wedding feast, bicycle, rain, mobile phone — avoid metro-city-only references). Rate "complexity" ("crisp" | "medium" | "deep") honestly by how hard the concept is to truly understand.
+5. 12-SECOND COLD OPEN, 100% STRICT SOURCE-LOCK, NO SPOILERS & EMOTIONAL ROLLERCOASTER: Scene 1 opens with a warm, gripping everyday curiosity hook and MUST NEVER spoil or name-drop thinkers/years/concepts owned by Scenes 2..N. 100% of core thinkers, laws, formulas, codes, and drugs MUST come strictly from this unit's provided source blocks (ZERO outside-unit drift!). Every scene's "sensoryMovie" MUST be a deeply relatable Pan-India daily-life/family/street mirror. Assign every scene a natural "sceneFlavor" ("suspense_thriller" | "innocent_trap_comedy" | "emotional_human_mirror" | "fiery_myth_buster" | "reverse_gear_discovery") so it NEVER feels like a flat debate. Rate "complexity" ("crisp" | "medium" | "deep") honestly.
 6. MAP "partNo" sequentially from 1 to ${qCountSafe}.
 
 Return ONLY strict JSON:
@@ -42541,7 +42543,7 @@ Return ONLY strict JSON:
 
     const scriptSysPrompt = `तुम भारत के सबसे जीवंत, मिठास भरे और दिल से जुड़ने वाले हिंदी ऑडियो स्टोरीटेलर हो — गुरु ("m", पुरुष) और सोना ("f", महिला — प्राकृतिक स्त्रीलिंग हिंदी में) दो असली जिगरी दोस्त हैं जो आराम से गप्पें मारते हुए मुश्किल चीज़ें मक्खन की तरह समझाते हैं। हमेशा गुरु के लिए "s":"m" और सोना के लिए "s":"f" लिखो और बारी-बारी से बोलो।
 
-Broadcast v27.0 Cinematic Hinglish Postmortem Deep-Dive — अटल नियम (100% पालन अनिवार्य):
+Broadcast v29.0 Cinema & Soul Final Gold Lock — अटल नियम (100% पालन अनिवार्य):
 1. ज़ीरो स्टेज-डायरेक्शन (100% सख़्त बैन!):
    - कभी भी संवाद में नाटक वाले एक्शन मत लिखो — न कोष्ठक में, न बिना कोष्ठक के! सिर्फ़ वही लिखो जो इंसान सच में मुँह से बोलता है।
 2. पहली बार सुनने वाले के लिए "चाय-टपरी दोस्त टेस्ट" + First-Mention Natural Blend:
@@ -42561,7 +42563,7 @@ Broadcast v27.0 Cinematic Hinglish Postmortem Deep-Dive — अटल निय�
    - हर संवाद ताज़ा अंदाज़ से शुरू हो — किसी भी ओपनिंग शब्द को बार-बार मत दोहराओ।
    - लड़की भी हमेशा "मुझे लगता है" बोलती है (कभी "मुझे लगती है" नहीं)। पुराने घिसे-पिटे साहित्यिक रूपकों से बचो। संवाद के अंदर कोलन (:) कभी मत लिखो।
 6. हर संवाद में सटीक व विविध "e" चुनो:
-   "warm_story", "curious", "aha_excited", "soft_secret", "playful_tease", "deep_awe", "gentle_reassure", "thoughtful_sigh", "genuine_surprise"।
+   "warm_story", "curious", "aha_excited", "soft_secret", "suspense_twist", "playful_tease", "heartfelt_moved", "deep_awe", "gentle_reassure", "thoughtful_sigh", "genuine_surprise"। हर सीन में असली इमोशनल रोलर कोस्टर (हँसी, सस्पेंस ट्विस्ट, दिल छूने वाली कहानी, और सोना के भोले-तीखे सवाल से गुरु का चौंकना) ज़रूर रहे और 100% स्रोत सामग्री के भीतर रहें!
 
 केवल STRICT JSON Array लौटाओ (कोई markdown fence नहीं):
 [{"s":"m","t":"...","c":0,"e":"warm_story"},{"s":"f","t":"...","c":0,"e":"curious"}]`;
@@ -43033,7 +43035,7 @@ ${closingNote}
     const hasPartial = doneCount > 0 && doneCount < activeCtx.count;
     let hasSavedScript = false;
     try {
-      const sk14 = MEM_PREFIX + 'script_v27::' + activeCtx.memKey;
+      const sk14 = MEM_PREFIX + 'script_v29::' + activeCtx.memKey;
       const skp14 = MEM_PREFIX + 'script_partial_v26::' + activeCtx.memKey;
       const raw14 = (typeof safeGetStorage === 'function') ? (safeGetStorage(sk14) || safeGetStorage(skp14)) : (localStorage.getItem(sk14) || localStorage.getItem(skp14));
       hasSavedScript = Boolean(raw14);
@@ -43081,9 +43083,9 @@ ${closingNote}
     segmentAudioCache.clear();
     if (activeCtx) {
       const keysToWipe = [
-        MEM_PREFIX + 'script_v27::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_v29::' + activeCtx.memKey,
         MEM_PREFIX + 'script_partial_v26::' + activeCtx.memKey,
-        MEM_PREFIX + 'script_v27::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_v29::' + activeCtx.memKey,
         MEM_PREFIX + 'script_partial_v26::' + activeCtx.memKey,
         MEM_PREFIX + 'script_v13::' + activeCtx.memKey,
         MEM_PREFIX + 'script_partial_v13::' + activeCtx.memKey,
@@ -43342,18 +43344,18 @@ ${closingNote}
     const fixVocativeSelfAddress = (spkName, line) => {
       let s = String(line || '');
       if (spkName === 'Sona') {
-        s = s.replace(/(^|[\s,।!?—])(अरे|ओ|सुनो|देखो|यार|भाई|बताओ|रुको|समझो|पर|नहीं|हाँ|अच्छा|वैसे|सुनिए|देखिए)(\s+)सोना(?=[,!?।—\s]|$)/g, '$1$2$3गुरु');
+        s = s.replace(/(^|[\s,।!?—])(अरे|ओ|सुनो|देखो|यार|भाई|बताओ|रुको|समझो|सोचो|मानो|जानो|बोलो|पर|नहीं|हाँ|अच्छा|वैसे|सुनिए|देखिए|सोचिए|मानिए|बताइए)(\s+)सोना(?=[,!?।—\s]|$)/g, '$1$2$3गुरु');
         s = s.replace(/(^|[\s,।!?—])(है|हैं|था|थी|तो|ना|न)(\s+)सोना(?=[,!?।—]|$)/g, '$1$2$3गुरु');
         s = s.replace(/^सोना(?=\s*[,!?—]|\s+-)/g, 'गुरु');
         s = s.replace(/([,])(\s*)सोना(?=[,!?।—]|$)/g, '$1$2गुरु');
-        s = s.replace(/(\s+)सोना(?=[!?।—](?:\s|$))/g, '$1गुरु');
-        s = s.replace(/(?<!खरा)(?<!असली)(?<!नकली)(?<!पीला)(\s+)सोना$/g, '$1गुरु');
+        s = s.replace(/(?<!खरा)(?<!असली)(?<!नकली)(?<!पीला)(?<!जल्दी)(?<!आराम से)(?<!रात को)(\s+)सोना(?=[,!?।—](?:\s|$))/g, '$1गुरु');
+        s = s.replace(/(?<!खरा)(?<!असली)(?<!नकली)(?<!पीला)(?<!जल्दी)(\s+)सोना$/g, '$1गुरु');
       } else {
-        s = s.replace(/(^|[\s,।!?—])(अरे|ओ|सुनो|देखो|यार|भाई|बताओ|रुको|समझो|पर|नहीं|हाँ|अच्छा|वैसे|सुनिए|देखिए)(\s+)गुरु(?:\s*जी)?(?=[,!?।—\s]|$)/g, '$1$2$3सोना');
+        s = s.replace(/(^|[\s,।!?—])(अरे|ओ|सुनो|देखो|यार|भाई|बताओ|रुको|समझो|सोचो|मानो|जानो|बोलो|पर|नहीं|हाँ|अच्छा|वैसे|सुनिए|देखिए|सोचिए|मानिए|बताइए)(\s+)गुरु(?:\s*जी)?(?=[,!?।—\s]|$)/g, '$1$2$3सोना');
         s = s.replace(/(^|[\s,।!?—])(है|हैं|था|थी|तो|ना|न)(\s+)गुरु(?:\s*जी)?(?=[,!?।—]|$)/g, '$1$2$3सोना');
         s = s.replace(/^गुरु(?:\s*जी)?(?=\s*[,!?—]|\s+-)/g, 'सोना');
         s = s.replace(/([,])(\s*)गुरु(?:\s*जी)?(?=[,!?।—]|$)/g, '$1$2सोना');
-        s = s.replace(/(\s+)गुरु(?:\s*जी)?(?=[!?।—](?:\s|$))/g, '$1सोना');
+        s = s.replace(/(\s+)गुरु(?:\s*जी)?(?=[,!?।—](?:\s|$))/g, '$1सोना');
         s = s.replace(/(\s+)गुरु(?:\s*जी)?$/g, '$1सोना');
       }
       return s.replace(/\s+/g, ' ').trim();
@@ -43412,23 +43414,29 @@ ${closingNote}
         [/\bPositivism\b/gi, 'पॉज़िटिविज़्म'],
         [/\bAuguste\s+Comte\b/gi, 'ऑगस्ट कॉम्ट'],
         [/\bComte\b|कॉम्टे|कॉम्ते|काम्टे|कोंट|कोंटे|कम्ट/gi, 'कॉम्ट'],
-        [/कैपिटलिज़्म[,\s]+पूंजीवाद/g, 'कैपिटलिज़्म'],
-        [/एनलाइटनमेंट[,\s]+(?:ज्ञानोदय|प्रबोधन\s*काल)/g, 'एनलाइटनमेंट'],
-        [/सोशियोलॉजी[,\s]+समाजशास्त्र/g, 'सोशियोलॉजी'],
-        [/अर्बनाइज़ेशन[,\s]+शहरीकरण/g, 'अर्बनाइज़ेशन'],
-        [/फ़्यूडलिज़्म[,\s]+सामंतवाद/g, 'फ़्यूडलिज़्म'],
-        [/ब्यूरोक्रेसी[,\s]+नौकरशाही/g, 'ब्यूरोक्रेसी'],
-        [/इंडिविजुअलिज़्म[,\s]+व्यक्तिवाद/g, 'इंडिविजुअलिज़्म'],
-        [/फ्रेंच\s+रेवोल्यूशन[,\s]+फ्रांसीसी\s+क्रांति/g, 'फ्रांसीसी क्रांति'],
-        [/इंडस्ट्रियल\s+रेवोल्यूशन[,\s]+औद्योगिक\s+क्रांति/g, 'औद्योगिक क्रांति'],
+        [/(?:कैपिटलिज़्म|Capitalism)[,\s]+पूंजीवाद/gi, 'Capitalism'],
+        [/(?:एनलाइटनमेंट|Enlightenment)[,\s]+(?:ज्ञानोदय|प्रबोधन\s*काल)/gi, 'Enlightenment'],
+        [/(?:सोशियोलॉजी|Sociology)[,\s]+समाजशास्त्र/gi, 'Sociology'],
+        [/(?:अर्बनाइज़ेशन|Urbanization|Urbanisation)[,\s]+शहरीकरण/gi, 'Urbanization'],
+        [/(?:फ़्यूडलिज़्म|Feudalism)[,\s]+सामंतवाद/gi, 'Feudalism'],
+        [/(?:ब्यूरोक्रेसी|Bureaucracy)[,\s]+नौकरशाही/gi, 'Bureaucracy'],
+        [/(?:इंडिविजुअलिज़्म|Individualism)[,\s]+व्यक्तिवाद/gi, 'Individualism'],
+        [/(?:फ्रेंच\s+रेवोल्यूशन|French\s+Revolution)[,\s]+फ्रांसीसी\s+क्रांति/gi, 'French Revolution'],
+        [/(?:इंडस्ट्रियल\s+रेवोल्यूशन|Industrial\s+Revolution)[,\s]+औद्योगिक\s+क्रांति/gi, 'Industrial Revolution'],
+        [/(?:slums?|स्लम्स)\s*(?:यानी|मतलब)[,\s]+(?:स्लम\s+एरिया|मलिन\s+बस्तियाँ)/gi, 'slums'],
         [/(?:सावयवी|कार्बनिक)\s+सादृश्यता/g, 'Organic Analogy'],
         [/ऑर्गेनिक\s+एनालॉग(?!ी)/g, 'ऑर्गेनिक एनालॉजी'],
         [/योग्यतम\s+की\s+उत्तरजीविता/g, 'Survival of the Fittest'],
-        [/प्रति\s*ज्ञानोदय/g, 'Counter-Enlightenment'],
+        [/प्रति[\s\-—]*ज्ञानोदय/g, 'Counter-Enlightenment'],
         [/सामाजिक\s+भौतिकी/g, 'Social Physics'],
         [/मलिन\s+बस्तिय(?:ों|ाँ|ां)/g, 'slums'],
-        [/सामुदायिक\s+नियंत्रण/g, 'मोहल्ले और समाज का कंट्रोल'],
+        [/गाँव\s+के\s+उस\s+सामुदायिक\s+नियंत्रण\s+से/g, 'गाँव के उस आपसी कंट्रोल से'],
+        [/सामुदायिक\s+नियंत्रण/g, 'आपसी सामाजिक कंट्रोल'],
         [/अस्तित्व\s+के\s+लिए\s+संघर्ष/g, 'ज़िंदा रहने की लड़ाई'],
+        [/कोलाहल/g, 'शोरगुल'],
+        [/(?:तूने|तुमने|आपने)\s+तो\s+(?:एकदम\s+से\s+)?(?:सही\s+|सटीक\s+)?(?:बात\s+की\s+)?नब्ज़\s+पकड़\s+ली/g, 'तूने तो बिल्कुल पते की बात बोली'],
+        [/(?:सही\s+|सटीक\s+)?नब्ज़\s+पकड़\s+ली/g, 'पते की बात पकड़ ली'],
+        [/[^।!?]*(?:अगली\s*चाय\s*की\s*चुस्की|अगली\s*चाय\s*के\s*कप)[^।!?]*[।!?]?\s*/gi, ' '],
         [/(?:ये\s+|यह\s+)?बात\s+तो\s+दिल\s+को\s+छू\s+गई[।!,\s—-]*/g, ''],
         [/\bDurkheim\b|दुरखाइम|दुर्खाइम|डरकाइम|डर्काइम|दुर्खाईम|दुरखीम/gi, 'दुर्खीम'],
         [/\bIS\s*[:\-]?\s*(\d{3,5})\b/g, 'आई-एस $1'],
@@ -43498,7 +43506,9 @@ ${closingNote}
 
     // Legacy 3.1 / 2.5 schema: strip v38 <laugh>/<short pause> tags and use single-block Speaker: text format
     const lines = norm.map(item => `${item.speaker}: ${stripV38VocalTags(item.text)}`).filter(Boolean);
-    const styleLead = 'Perform this lively, charismatic, expressive North-Indian Hinglish podcast conversation between Guru (strictly adult MALE warm expressive baritone voice) and Sona (strictly young adult FEMALE bright sparkling voice). CRITICAL: Keep Guru strictly MALE and Sona strictly FEMALE on every single line — NEVER flip or blend speaker genders! Talk like two sharp, witty, super-engaged Indian best friends at a buzzing chai tapri — dynamic vocal pitch variation, genuine light chuckles, animated curiosity, vivid cinematic storytelling energy, crisp Indian-English pronunciation for English words — NEVER flat news-anchor reading, NEVER sleepy documentary tone:';
+    const arcShort = { warm_story: 'vivid cinematic smile', curious: 'lean-in cheeky curiosity', aha_excited: 'bright electric realization', soft_secret: 'hushed conspiratorial drop', suspense_twist: 'thriller suspense pause + jaw-drop twist', playful_tease: 'warm playful chuckle & teasing banter', heartfelt_moved: 'tender heartfelt warmth', deep_awe: 'wide-eyed gripping wonder', gentle_reassure: 'warm encouraging clarity', thoughtful_sigh: 'expressive reflective breath', genuine_surprise: 'spontaneous animated surprise' };
+    const vocalArc = norm.map((item, idx) => `Line ${idx + 1} (${item.speaker}): ${arcShort[item.emotion] || 'vivid natural flow'}`).join(' -> ');
+    const styleLead = `Perform this unforgettable, emotionally alive, cinematic North-Indian Hinglish podcast conversation between Guru (strictly adult MALE magnetic warm baritone storyteller) and Sona (strictly young adult FEMALE playful sparkling co-host). CRITICAL: Keep Guru strictly MALE and Sona strictly FEMALE on every single line — NEVER flip or blend speaker genders! Follow this exact turn-by-turn vocal mood arc ONLY through voice tone, pace, pitch, and natural pauses (NEVER speak these directions aloud): ${vocalArc}.`;
     return {
       contents: [{ parts: [{ text: `${styleLead}\n\n${lines.join('\n')}` }] }],
       generationConfig: {
@@ -44654,7 +44664,7 @@ ${closingNote}
 
     if (!masterScript.length && activeCtx && activeCtx.items && activeCtx.items.length) {
       try {
-        const sk = MEM_PREFIX + 'script_v27::' + activeCtx.memKey;
+        const sk = MEM_PREFIX + 'script_v29::' + activeCtx.memKey;
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(sk) : localStorage.getItem(sk);
         if (cached) {
           const parsed = JSON.parse(cached);
