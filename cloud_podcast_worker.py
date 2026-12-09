@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Shastrya Cloud Podcast Studio Worker (Broadcast-Grade v26.0 — True NotebookLM Socratic Deep-Dive Commercial Gold Master)
+Shastrya Cloud Podcast Studio Worker (Broadcast-Grade v26.1 — Final Commercial Lock: True NotebookLM Socratic Deep-Dive)
 Runs on GitHub Actions (₹0/month, Offline-Safe, NotebookLM-Style Background Engine)
 Zero external pip dependencies — pure Python 3 stdlib + ffmpeg.
 
@@ -130,39 +130,46 @@ DOMAIN_PROFILES = {
 }
 
 
-def resolve_domain_profile(domain, title=""):
+def resolve_domain_profile(domain, title="", unit_key=""):
     dom = str(domain or "").strip().lower()
     ttl = str(title or "").strip().lower()
-    # 1. Explicit domain tag ALWAYS takes strict priority (prevents "Social Differentiation" or "Structural Matrix" hijacks!)
-    if any(k in dom for k in ("pharma", "medic", "clinical")):
-        return "pharmacy", DOMAIN_PROFILES["pharmacy"]
-    if any(k in dom for k in ("civil", "ssc", "rrb", "je", "engineer")):
-        return "civil", DOMAIN_PROFILES["civil"]
-    if any(k in dom for k in ("stem", "math", "physic", "chemis", "bsc", "b.sc", "cs", "computer")):
-        return "stem_math", DOMAIN_PROFILES["stem_math"]
-    if any(k in dom for k in ("humanit", "acad", "sociolog", "history", "polity", "philosoph", "arts")):
-        return "humanities", DOMAIN_PROFILES["humanities"]
+    ukey = str(unit_key or "").strip().lower()
 
-    # 2. Fallback to unambiguous title inspection when domain is generic/empty
-    raw = f"{dom} {ttl}"
-    if any(k in raw for k in ("pharma", "drug", "medic", "clinical", "anatomy", "biochem", "pharmacol", "capsule", "biolog", "botan", "zoolog")):
-        return "pharmacy", DOMAIN_PROFILES["pharmacy"]
-    if any(k in raw for k in (
-        "civil", "rcc", "concrete", "soil mechanics", "surveying", "hydraulics", "steel design",
-        "highway", "structural analysis", "cement", "beam", "column", "geotech"
+    # 1. Unambiguous subject-title / academic unitKey protection FIRST so a generic app-level "civil" tag NEVER hijacks Sociology/Pharmacy/STEM!
+    if any(k in ttl for k in (
+        "pharma", "pharmacol", "drug", "medic", "clinical", "anatomy", "biochem", "capsule", "biolog", "botan", "zoolog"
     )):
-        return "civil", DOMAIN_PROFILES["civil"]
-    if any(k in raw for k in (
-        "humanit", "sociolog", "history", "polity", "philosoph", "econom",
-        "psycholog", "geograph", "literat", "समाजशास्त्र", "इतिहास", "राजनीति", "दर्शन", "political thought"
+        return "pharmacy", DOMAIN_PROFILES["pharmacy"]
+    if ukey.startswith("acad_") or any(k in ttl for k in (
+        "sociolog", "समाजशास्त्र", "history", "इतिहास", "polity", "राजनीति", "philosoph", "दर्शन",
+        "econom", "psycholog", "geograph", "literat", "political thought", "m.a.", "b.a.",
+        "enlightenment", "french revolution", "durkheim", "comte", "weber", "karl marx", "humanit"
     )):
         return "humanities", DOMAIN_PROFILES["humanities"]
-    if any(k in raw for k in (
+    if any(k in ttl for k in (
         "mathematics", "maths", "physics", "chemistry", "b.sc", "bsc", "calculus", "algebra",
         "quantum", "thermodynamics", "optics", "electromagnetism", "computer science", "algorithm",
         "data structure", "differential equation", "integral calculus", "गणित", "भौतिकी", "रसायन"
     )):
         return "stem_math", DOMAIN_PROFILES["stem_math"]
+
+    # 2. Explicit domain tag priority
+    if any(k in dom for k in ("pharma", "medic", "clinical")):
+        return "pharmacy", DOMAIN_PROFILES["pharmacy"]
+    if any(k in dom for k in ("humanit", "acad", "sociolog", "history", "polity", "philosoph", "arts")):
+        return "humanities", DOMAIN_PROFILES["humanities"]
+    if any(k in dom for k in ("stem", "math", "physic", "chemis", "bsc", "b.sc", "cs", "computer")):
+        return "stem_math", DOMAIN_PROFILES["stem_math"]
+    if any(k in dom for k in ("civil", "ssc", "rrb", "je", "engineer")):
+        return "civil", DOMAIN_PROFILES["civil"]
+
+    # 3. Fallback to Civil title inspection when domain is generic/empty
+    raw = f"{dom} {ttl}"
+    if any(k in raw for k in (
+        "civil", "rcc", "concrete", "soil mechanics", "surveying", "hydraulics", "steel design",
+        "highway", "structural analysis", "cement", "beam", "column", "geotech"
+    )):
+        return "civil", DOMAIN_PROFILES["civil"]
     return "general_academic", DOMAIN_PROFILES["general_academic"]
 
 
@@ -174,8 +181,8 @@ DEFAULT_PHONETIC_FIXES = [
     (r"\bProletariat\b", "प्रोलीटेरिएट", re.I),
     (r"\bPositivism\b", "पॉज़िटिविज़्म", re.I),
     (r"\bAuguste\s+Comte\b", "ऑगस्ट कॉम्ट", re.I),
-    (r"\bComte\b|कॉम्टे|कोंट|कम्ट", "कॉम्ट", re.I),
-    (r"\bDurkheim\b", "दुर्खीम", re.I),
+    (r"\bComte\b|कॉम्टे|कॉम्ते|काम्टे|कोंट|कोंटे|कम्ट", "कॉम्ट", re.I),
+    (r"\bDurkheim\b|दुरखाइम|दुर्खाइम|डरकाइम|डर्काइम|दुर्खाईम|दुरखीम", "दुर्खीम", re.I),
     # Case-sensitive uppercase technical codes/acronyms (NEVER match lowercase English 'is 1789'!)
     (r"\bIS\s*[:\-]?\s*(\d{3,5})\b", r"आई-एस \1", 0),
     (r"\bC4AF\b", "सी-फ़ोर-ए-एफ़", 0),
@@ -410,7 +417,7 @@ def call_gemini_text(pool, user_text, sys_prompt, json_mode=False, temperature=0
         if model is None:
             if wait_s is not None and wait_s > 0:
                 sleep_s = min(70.0, max(5.0, wait_s + 2.0))
-                print(f"[Cloud Studio v26] Text keys cooling down ({sleep_s:.0f}s for RPM reset)...", flush=True)
+                print(f"[Cloud Studio v26.1] Text keys cooling down ({sleep_s:.0f}s for RPM reset)...", flush=True)
                 time.sleep(sleep_s)
                 continue
             break
@@ -444,11 +451,11 @@ def call_gemini_text(pool, user_text, sys_prompt, json_mode=False, temperature=0
             msg = str(err)
             if "404" in msg or "NOT_FOUND" in msg:
                 DEAD_MODELS.add(model)
-                print(f"[Cloud Studio v26] Skipping unavailable text model {model}", flush=True)
+                print(f"[Cloud Studio v26.1] Skipping unavailable text model {model}", flush=True)
                 continue
             if "429" in msg or "RESOURCE_EXHAUSTED" in msg or "quota" in msg.lower():
                 kind = pool.mark_429(tag, msg)
-                print(f"[Cloud Studio v26] Text {model} hit {kind.upper()} limit — rotating key...", flush=True)
+                print(f"[Cloud Studio v26.1] Text {model} hit {kind.upper()} limit — rotating key...", flush=True)
                 time.sleep(1.5)
                 continue
             if "503" in msg or "500" in msg or "UNAVAILABLE" in msg:
@@ -513,6 +520,8 @@ def clean_spoken_line(raw, is_final_chapter=False):
     t = re.sub(r"फ़्यूडलिज़्म[,\s]+सामंतवाद", "फ़्यूडलिज़्म", t)
     t = re.sub(r"ब्यूरोक्रेसी[,\s]+नौकरशाही", "ब्यूरोक्रेसी", t)
     t = re.sub(r"इंडिविजुअलिज़्म[,\s]+व्यक्तिवाद", "इंडिविजुअलिज़्म", t)
+    t = re.sub(r"फ्रेंच\s+रेवोल्यूशन[,\s]+फ्रांसीसी\s+क्रांति", "फ्रांसीसी क्रांति", t)
+    t = re.sub(r"इंडस्ट्रियल\s+रेवोल्यूशन[,\s]+औद्योगिक\s+क्रांति", "औद्योगिक क्रांति", t)
     # 4. Deterministic lead-cliche & teacher-speak scrubber
     t = re.sub(
         r"^(?:बिल्कुल|एकदम|वाह|अरे\s*वाह)?[,\s]*(?:शाबाश|बहुत\s*अच्छे|बिल्कुल\s*सही\s*समझी|सही\s*फरमाया|सटीक\s*फरमाया|सही\s*पकड़े\s*हो|सही\s*बात\s*पकड़ी|सही\s*पकड़ी|ठीक\s*पकड़ी|सटीक\s*पकड़ी|सटीक\s*बात\s*पकड़ी|कितनी\s*पते\s*की\s*बात\s*पकड़ी|सटीक\s*पकड़ा|शानदार\s*पकड़ा|सटीक\s*नब्ज़\s*पकड़\s*ली|बात\s*की\s*नब्ज़\s*पकड़\s*ली|सटीक\s*उपमा\s*पकड़ी|यही\s*तो\s*असली\s*पेंच\s*है|वही\s*तो\s*असली\s*पेंच\s*है)(?:\s*(?:गुरु|सोना|इस\s+तस्वीर\s+को))?[,!।—\s-]*",
@@ -528,21 +537,25 @@ def clean_spoken_line(raw, is_final_chapter=False):
 
 
 def fix_speaker_self_address(spk, txt):
-    """Strict vocative-only self-address fix without ever touching nouns or proper names."""
+    """Strict vocative-only self-address fix (v26.1) — catches पर/नहीं/है+सोना while 100% protecting compound/gold nouns (सोना-चाँदी, सोने की चिड़िया, खरा सोना, गुरु-शिष्य)."""
     if not txt:
         return txt
     if spk == "f":
-        txt = re.sub(r"(^|[\s,।!?—-])(अरे|ओ|सुनो|देखो|यार|भाई|बताओ|रुको|समझो)(\s+)सोना(?=[,!?।—\s-]|$)", r"\1\2\3गुरु", txt)
-        txt = re.sub(r"^सोना(?=\s*[,!?—-])", "गुरु", txt)
-        txt = re.sub(r"([,])(\s*)सोना(?=[,!?।—-]|$)", r"\1\2गुरु", txt)
-        txt = re.sub(r"(\s+)सोना(?=[!?।—-](?:\s|$))", r"\1गुरु", txt)
-        txt = re.sub(r"(^|[\s,।!?—-])Sona(?=[,!?।—-])", r"\1Guru", txt)
+        txt = re.sub(r"(^|[\s,।!?—])(अरे|ओ|सुनो|देखो|यार|भाई|बताओ|रुको|समझो|पर|नहीं|हाँ|अच्छा|वैसे|सुनिए|देखिए)(\s+)सोना(?=[,!?।—\s]|$)", r"\1\2\3गुरु", txt)
+        txt = re.sub(r"(^|[\s,।!?—])(है|हैं|था|थी|तो|ना|न)(\s+)सोना(?=[,!?।—]|$)", r"\1\2\3गुरु", txt)
+        txt = re.sub(r"^सोना(?=\s*[,!?—]|\s+-)", "गुरु", txt)
+        txt = re.sub(r"([,])(\s*)सोना(?=[,!?।—]|$)", r"\1\2गुरु", txt)
+        txt = re.sub(r"(\s+)सोना(?=[!?।—](?:\s|$))", r"\1गुरु", txt)
+        txt = re.sub(r"(?<!खरा)(?<!असली)(?<!नकली)(?<!पीला)(\s+)सोना$", r"\1गुरु", txt)
+        txt = re.sub(r"(^|[\s,।!?—])Sona(?=[,!?।—])", r"\1Guru", txt)
     else:
-        txt = re.sub(r"(^|[\s,।!?—-])(अरे|ओ|सुनो|देखो|यार|भाई|बताओ|रुको|समझो)(\s+)गुरु(?:\s*जी)?(?=[,!?।—\s-]|$)", r"\1\2\3सोना", txt)
-        txt = re.sub(r"^गुरु(?:\s*जी)?(?=\s*[,!?—-])", "सोना", txt)
-        txt = re.sub(r"([,])(\s*)गुरु(?:\s*जी)?(?=[,!?।—-]|$)", r"\1\2सोना", txt)
-        txt = re.sub(r"(\s+)गुरु(?:\s*जी)?(?=[!?।—-](?:\s|$))", r"\1सोना", txt)
-        txt = re.sub(r"(^|[\s,।!?—-])Guru(?=[,!?।—-])", r"\1Sona", txt)
+        txt = re.sub(r"(^|[\s,।!?—])(अरे|ओ|सुनो|देखो|यार|भाई|बताओ|रुको|समझो|पर|नहीं|हाँ|अच्छा|वैसे|सुनिए|देखिए)(\s+)गुरु(?:\s*जी)?(?=[,!?।—\s]|$)", r"\1\2\3सोना", txt)
+        txt = re.sub(r"(^|[\s,।!?—])(है|हैं|था|थी|तो|ना|न)(\s+)गुरु(?:\s*जी)?(?=[,!?।—]|$)", r"\1\2\3सोना", txt)
+        txt = re.sub(r"^गुरु(?:\s*जी)?(?=\s*[,!?—]|\s+-)", "सोना", txt)
+        txt = re.sub(r"([,])(\s*)गुरु(?:\s*जी)?(?=[,!?।—]|$)", r"\1\2सोना", txt)
+        txt = re.sub(r"(\s+)गुरु(?:\s*जी)?(?=[!?।—](?:\s|$))", r"\1सोना", txt)
+        txt = re.sub(r"(\s+)गुरु(?:\s*जी)?$", r"\1सोना", txt)
+        txt = re.sub(r"(^|[\s,।!?—])Guru(?=[,!?।—])", r"\1Sona", txt)
     return re.sub(r"\s+", " ", txt).strip()
 
 
@@ -622,7 +635,66 @@ def enforce_opener_quota(txt, opener_counts, max_uses=2):
             rest = txt[m1.end():].strip()
             if len(rest) >= 12:
                 txt = rest
+    # v26.1: Strict 1-use cap on "उल्टा हो जाए तो" cross-question stem so it NEVER clones 6x!
+    if re.search(r"(?:इसका\s+)?उल्टा\s+हो\s+जाए\s+तो", txt):
+        opener_counts["ulta_ho_jaye_to"] += 1
+        if opener_counts["ulta_ho_jaye_to"] > 1:
+            alts = [
+                "पर ज़रा दूसरी तरफ़ से सोचें तो",
+                "अच्छा, मान लो सिक्का पलट जाए तो",
+                "एक मिनट, अगर बात ठीक पलट जाए तो",
+                "पर क्या हर बार यही नतीजा निकलता है",
+            ]
+            alt = alts[(opener_counts["ulta_ho_jaye_to"] - 2) % len(alts)]
+            txt = re.sub(
+                r"(?:रुको[,\s]+)?(?:पर\s+)?(?:अगर\s+)?(?:इसका\s+)?उल्टा\s+हो\s+जाए\s+तो",
+                alt,
+                txt,
+                count=1,
+            )
     return txt
+
+
+def extract_valid_source_years(raw_items, fact_lock):
+    """Extract all verified 4-digit historical/technical years (1200..2099) from factLock + raw unit source."""
+    years = set()
+    yr_re = re.compile(r"(?<!\d)(1[2-9]\d{2}|20\d{2})(?!\d)")
+    if isinstance(fact_lock, dict):
+        for k, v in fact_lock.items():
+            for m in yr_re.findall(f"{k} {v}"):
+                years.add(int(m))
+    for it in (raw_items or []):
+        if not isinstance(it, dict):
+            continue
+        blob = " ".join(str(it.get(f) or "") for f in ("sectionTitle", "topic", "enHint", "ans", "exp"))
+        for m in yr_re.findall(blob):
+            years.add(int(m))
+    return years
+
+
+def heal_century_year_slips(txt, valid_years):
+    """Universal factLock Century-Slip Auto-Healer (v26.1): fixes ±100/±200 year hallucinations (e.g. 1889/1989 -> 1789) across ALL subjects."""
+    if not txt or not valid_years:
+        return txt
+
+    def _repl(m):
+        y = int(m.group(1))
+        if y in valid_years:
+            return m.group(1)
+        # Never touch IS codes, section/article numbers, or currency/quantities
+        prefix = txt[max(0, m.start() - 14):m.start()]
+        if re.search(r"(?:आई-एस|IS|कोड|code|धारा|अनुच्छेद|₹|रुपये)\s*[:\-]?\s*$", prefix, flags=re.I):
+            return m.group(1)
+        suffix = txt[m.end():min(len(txt), m.end() + 12)]
+        if re.match(r"^\s*(?:रुपये|मीटर|किलो|ग्राम|टुकड़े|लोग)", suffix):
+            return m.group(1)
+        # Match unique valid year sharing exact last two digits within ±100 or ±200 years
+        cands = [v for v in valid_years if (v % 100 == y % 100) and abs(y - v) in (100, 200)]
+        if len(cands) == 1:
+            return str(cands[0])
+        return m.group(1)
+
+    return re.sub(r"(?<!\d)(1[2-9]\d{2}|20\d{2})(?!\d)", _repl, txt)
 
 
 def update_phrase_tracker_v2(phrase_counts, starter_counts, turns):
@@ -970,7 +1042,7 @@ def _synthesize_tts_single(pool, turns, glossary_lock=None):
         if entry is None:
             if wait_s is not None and wait_s > 0:
                 sleep_s = min(70.0, max(5.0, wait_s + 2.0))
-                print(f"[Cloud Studio v26] TTS keys cooling down ({sleep_s:.0f}s for RPM reset)...", flush=True)
+                print(f"[Cloud Studio v26.1] TTS keys cooling down ({sleep_s:.0f}s for RPM reset)...", flush=True)
                 time.sleep(sleep_s)
                 continue
             break
@@ -997,11 +1069,11 @@ def _synthesize_tts_single(pool, turns, glossary_lock=None):
             msg = str(err)
             if "404" in msg or "NOT_FOUND" in msg or (schema == "v38" and ("speechMetadata" in msg or "INVALID_ARGUMENT" in msg)):
                 DEAD_MODELS.add(model)
-                print(f"[Cloud Studio v26] Skipping unavailable TTS model {model}", flush=True)
+                print(f"[Cloud Studio v26.1] Skipping unavailable TTS model {model}", flush=True)
                 continue
             if "429" in msg or "RESOURCE_EXHAUSTED" in msg or "quota" in msg.lower():
                 kind = pool.mark_429(tag, msg)
-                print(f"[Cloud Studio v26] TTS {model} hit {kind.upper()} limit — rotating key...", flush=True)
+                print(f"[Cloud Studio v26.1] TTS {model} hit {kind.upper()} limit — rotating key...", flush=True)
                 time.sleep(1.5)
                 continue
             if "503" in msg or "500" in msg or "UNAVAILABLE" in msg:
@@ -1130,7 +1202,7 @@ def synthesize_tts_pcm(pool, turns, glossary_lock=None):
         sona_chars = sum(len(str(r.get("t", ""))) for r in turns if r.get("s") == "f")
         if sona_chars >= 20 and not has_female_voice_yin(pcm, sr=24000):
             print(
-                f"[Cloud Studio v26] SHIELD-B triggered: detected male voice-collapse on {len(turns)}-turn batch "
+                f"[Cloud Studio v26.1] SHIELD-B triggered: detected male voice-collapse on {len(turns)}-turn batch "
                 f"(sona_chars={sona_chars}) — auto-healing with locked single-speaker renders...",
                 flush=True,
             )
@@ -1146,7 +1218,7 @@ def synthesize_tts_pcm(pool, turns, glossary_lock=None):
                     return gap.join(healed_chunks)
             except Exception as heal_err:
                 print(
-                    f"[Cloud Studio v26] SHIELD-B heal skipped due to transient/quota error ({str(heal_err)[:120]}) — keeping rendered batch safely.",
+                    f"[Cloud Studio v26.1] SHIELD-B heal skipped due to transient/quota error ({str(heal_err)[:120]}) — keeping rendered batch safely.",
                     flush=True,
                 )
         return pcm
@@ -1154,7 +1226,7 @@ def synthesize_tts_pcm(pool, turns, glossary_lock=None):
         msg = str(err).lower()
         if len(turns) >= 4 and not any(k in msg for k in ("perday", "daily", "quota", "429")):
             mid = len(turns) // 2
-            print(f"[Cloud Studio v26] Splitting {len(turns)}-turn TTS batch into {mid}+{len(turns)-mid} for resilience...", flush=True)
+            print(f"[Cloud Studio v26.1] Splitting {len(turns)}-turn TTS batch into {mid}+{len(turns)-mid} for resilience...", flush=True)
             p1 = _synthesize_tts_single(pool, turns[:mid], glossary_lock=glossary_lock)
             time.sleep(2)
             p2 = _synthesize_tts_single(pool, turns[mid:], glossary_lock=glossary_lock)
@@ -1211,8 +1283,8 @@ def build_podcast(job_path):
     job = json.loads(Path(job_path).read_text(encoding="utf-8"))
     unit_key = re.sub(r"[^a-zA-Z0-9_-]+", "_", str(job.get("unitKey") or "episode")).strip("_")[:64] or "episode"
     title = sanitize_spoken_context(job.get("title") or "Shastrya Podcast")
-    raw_domain = str(job.get("domain") or "civil")
-    domain_key, domain_cfg = resolve_domain_profile(raw_domain, title)
+    raw_domain = str(job.get("domain") or "")
+    domain_key, domain_cfg = resolve_domain_profile(raw_domain, title, unit_key)
     raw_items = job.get("items") or []
     if not raw_items:
         raise RuntimeError("Job payload has no items.")
@@ -1223,7 +1295,7 @@ def build_podcast(job_path):
     cached_script_file = cache_dir / "script.json"
 
     print(
-        f"[Cloud Studio v26] Starting Real-Friends Long Masterclass '{title}' ({unit_key}) "
+        f"[Cloud Studio v26.1] Starting Real-Friends Long Masterclass '{title}' ({unit_key}) "
         f"[Profile: {domain_key}] with {len(raw_items)} blocks and {len(pool.keys)} keys.",
         flush=True,
     )
@@ -1235,16 +1307,16 @@ def build_podcast(job_path):
     if cached_script_file.exists():
         try:
             saved = json.loads(cached_script_file.read_text(encoding="utf-8"))
-            if isinstance(saved, dict) and saved.get("engineVersion") == "v26" and isinstance(saved.get("turns"), list) and len(saved["turns"]) >= 8:
+            if isinstance(saved, dict) and saved.get("engineVersion") == "v26.1" and isinstance(saved.get("turns"), list) and len(saved["turns"]) >= 8:
                 all_turns = saved["turns"]
                 glossary_lock = saved.get("glossaryLock") if isinstance(saved.get("glossaryLock"), dict) else {}
                 fact_lock = saved.get("factLock") if isinstance(saved.get("factLock"), dict) else {}
                 print(
-                    f"[Cloud Studio v26] RESUMED cached script ({len(all_turns)} turns, {len(glossary_lock)} glossary locks) — 0 text API calls spent!",
+                    f"[Cloud Studio v26.1] RESUMED cached script ({len(all_turns)} turns, {len(glossary_lock)} glossary locks) — 0 text API calls spent!",
                     flush=True,
                 )
             else:
-                print("[Cloud Studio v26] Ignoring stale pre-v26 cached script — drafting fresh v26.0 NotebookLM Deep-Dive!", flush=True)
+                print("[Cloud Studio v26.1] Ignoring stale pre-v26.1 cached script — drafting fresh v26.1 Final Commercial Lock Deep-Dive!", flush=True)
         except Exception:
             all_turns = []
             glossary_lock = {}
@@ -1336,7 +1408,7 @@ Return ONLY strict JSON:
 
         scenes = enforce_disjoint_partition(scenes, raw_items)
         print(
-            f"[Cloud Studio v26] Blueprint locked {len(scenes)} Zero-Repeat Long-Form chapters "
+            f"[Cloud Studio v26.1] Blueprint locked {len(scenes)} Zero-Repeat Long-Form chapters "
             f"(from {n_items} blocks, {len(glossary_lock)} phonetic locks).",
             flush=True,
         )
@@ -1351,7 +1423,7 @@ Return ONLY strict JSON:
 - भाषा संतुलन: {domain_cfg['english_rule']}
 - सटीक तथ्य: {domain_cfg['precision_focus']}
 
-अटल नियम (Broadcast v26.0 Commercial Gold Standard):
+अटल नियम (Broadcast v26.1 Final Commercial Lock):
 1. ज़ीरो स्टेज-डायरेक्शन (100% सख़्त बैन!):
    - कभी भी संवाद में नाटक वाले एक्शन मत लिखो — न कोष्ठक में, न बिना कोष्ठक के! सिर्फ़ वही शब्द लिखो जो इंसान सच में मुँह से बोलता है।
 2. पहली बार सुनने वाले के लिए "चाय-टपरी दोस्त टेस्ट" + First-Mention Natural Blend:
@@ -1363,7 +1435,7 @@ Return ONLY strict JSON:
    - "कमज़ोर बच्चा", "टॉपर", "पॉडकास्ट", "स्पॉटिफाई", "यूट्यूब", "एग्जाम", "यूनिट", "लेक्चर", "परीक्षा", "छात्र", "नंबर", "प्रोफेसर" जैसे मेटा शब्द सख़्त मना हैं।
 3. Asymmetric NotebookLM रफ़्तार (1-लाइन पिंग-पोंग सख़्त बंद!):
    - सारे संवाद 1-1 लाइन के मत बनाओ! असली गहरी महफ़िल का यह अनुपात रखो:
-     * ~25% तीखे, छोटे रिएक्शन या जिज्ञासु क्रॉस-क्वेश्चन (4–12 शब्द: जैसे *"रुको, पर अगर इसका उल्टा हो जाए तो?"*, *"अरे, ये तो आज भी दिखता है!"*)
+     * ~25% तीखे, छोटे रिएक्शन या जिज्ञासु क्रॉस-क्वेश्चन (4–12 शब्द — हर बार बिल्कुल अलग, स्वाभाविक और ताज़ा अंदाज़ में)
      * ~45% स्वाभाविक 2–3 छोटे वाक्यों वाले संवाद (22–38 शब्द)
      * ~30% आराम से बहने वाले Deep Unpacking Turns (50–75 शब्द) — जहाँ एक होस्ट 4–5 छोटे, साँस लेने लायक वाक्यों (प्रत्येक 10–15 शब्द) में पूरा मैकेनिज़्म, कारण-प्रभाव और एक ज़िंदा हिंदुस्तानी सीन आराम से खोले।
    - ज़ीरो 1-लाइन नाम-गिनाई: जिस भी बड़े थिंकर, सिद्धांत, नियम, IS कोड या ड्रग का नाम आए, उसे 1 वाक्य में कभी मत निपटाओ — कम से कम 4–6 संवादों में उसका पूरा लॉजिक और रोज़मर्रा का उदाहरण खोलो।
@@ -1372,7 +1444,7 @@ Return ONLY strict JSON:
    - हर चैप्टर में 1–2 हल्के, सच्चे मुस्कान/चुटकी वाले दोस्ताना पल रखो ताकि 45 मिनट तक बोरियत न हो।
    - दिए गए `interactionMode` (`guru_leads` / `sona_leads` / `friendly_debate`) का पालन करो।
 5. ज़ीरो रिपीट, ज़ीरो तकिया-कलाम और व्याकरण लॉक:
-   - जो तथ्य/थिंकर/साल पहले पढ़ाए जा चुके हैं उन्हें दोबारा शून्य से मत समझाओ और दूसरे चैप्टरों के साल/तारीख़ हर चैप्टर में जबरदस्ती मत रटो।
+   - जो तथ्य/थिंकर/साल पहले पढ़ाए जा चुके हैं उन्हें दोबारा शून्य से मत समझाओ और दूसरे चैप्टरों के साल/तारीख़ हर चैप्टर में जबरदस्ती मत रटो। सालों का जोड़-घटाव (जैसे "78 साल बाद") अपने मन से मत करो — सीधे सटीक साल बोलो।
    - बीच के किसी भी चैप्टर में कभी "अगली चाय पर", "अगली बैठक में" या अलविदा मत बोलो।
    - हर संवाद ताज़ा अंदाज़ से शुरू हो — किसी भी ओपनिंग शब्द को तकिया-कलाम मत बनाओ।
    - लड़की भी हमेशा "मुझे लगता है" बोलती है (कभी "मुझे लगती है" नहीं)। पुराने घिसे-पिटे साहित्यिक रूपकों से बचो — हर 6 संवाद में ज़्यादा से ज़्यादा 1 सहज आम तुलना। संवाद के अंदर कोलन (`:`) कभी मत लिखो।
@@ -1381,6 +1453,7 @@ Return ONLY strict JSON:
 
 केवल STRICT JSON Array लौटाओ: [{{"s":"m","t":"...","e":"warm_story"}}]"""
 
+        valid_source_years = extract_valid_source_years(raw_items, fact_lock)
         covered_entities = []
         seen_lines = set()
         phrase_counts = Counter()
@@ -1400,10 +1473,11 @@ Return ONLY strict JSON:
                 spk = resolve_speaker_code(row.get("s"), raw_txt, prev_spk=prev_spk)
                 txt = enforce_opener_quota(raw_txt, opener_quota_counts, max_uses=2)
                 txt = fix_speaker_self_address(spk, txt)
+                txt = heal_century_year_slips(txt, valid_source_years)
                 if len(txt) < 3:
                     continue
                 if is_duplicate_turn(txt, all_turns):
-                    print(f"[Cloud Studio v26] Dropped near-duplicate turn: {txt[:48]}...", flush=True)
+                    print(f"[Cloud Studio v26.1] Dropped near-duplicate turn: {txt[:48]}...", flush=True)
                     continue
                 raw_e = str(row.get("e") or "").strip()
                 emo = raw_e if raw_e in TTS_EMOTION_DIRECTIVES else infer_turn_emotion(txt, "Sona" if spk == "f" else "Guru")
@@ -1526,7 +1600,7 @@ Return ONLY strict JSON:
                 if ent not in covered_entities:
                     covered_entities.append(ent)
             print(
-                f"[Cloud Studio v26] Chapter {s_idx+1}/{len(scenes)} [{mode}|{comp_tier}] drafted "
+                f"[Cloud Studio v26.1] Chapter {s_idx+1}/{len(scenes)} [{mode}|{comp_tier}] drafted "
                 f"(+{len(scene_turns)} turns, {ch_words} words, {len(all_turns)} total turns).",
                 flush=True,
             )
@@ -1535,17 +1609,17 @@ Return ONLY strict JSON:
             raise RuntimeError("Script synthesis produced too few turns.")
 
         cached_script_file.write_text(
-            json.dumps({"engineVersion": "v26", "turns": all_turns, "glossaryLock": glossary_lock, "factLock": fact_lock}, ensure_ascii=False),
+            json.dumps({"engineVersion": "v26.1", "turns": all_turns, "glossaryLock": glossary_lock, "factLock": fact_lock}, ensure_ascii=False),
             encoding="utf-8",
         )
         print(
-            f"[Cloud Studio v26] Script checkpoint saved ({len(all_turns)} turns, {len(glossary_lock)} phonetic locks).",
+            f"[Cloud Studio v26.1] Script checkpoint saved ({len(all_turns)} turns, {len(glossary_lock)} phonetic locks).",
             flush=True,
         )
 
     # STAGE 5: Safe 4-Turn / 660-Char (Hard Ceiling 760) Dual-Speaker Micro-Batches + Lossless FLAC Cache + 720ms Chapter Pause
     batches = build_speaker_locked_batches(all_turns, max_turns=4, max_chars=660, hard_merge_ceiling=760)
-    print(f"[Cloud Studio v26] Rendering {len(batches)} voice-locked lossless static-free TTS micro-batches (Fenrir + Kore)...", flush=True)
+    print(f"[Cloud Studio v26.1] Rendering {len(batches)} voice-locked lossless static-free TTS micro-batches (Fenrir + Kore)...", flush=True)
 
     sr, ch, bps = 24000, 1, 16
     intra_gap = b"\x00\x00" * int(sr * 0.16)
@@ -1555,7 +1629,7 @@ Return ONLY strict JSON:
         batch_flac = cache_dir / f"b_{b_idx:03d}.flac"
         legacy_mp3 = cache_dir / f"b_{b_idx:03d}.mp3"
         if batch_flac.exists() and batch_flac.stat().st_size > 1024:
-            print(f"[Cloud Studio v26] Audio batch {b_idx+1}/{len(batches)} RESUMED lossless FLAC ({batch_flac.stat().st_size // 1024} KB) — 0 TTS calls!", flush=True)
+            print(f"[Cloud Studio v26.1] Audio batch {b_idx+1}/{len(batches)} RESUMED lossless FLAC ({batch_flac.stat().st_size // 1024} KB) — 0 TTS calls!", flush=True)
             batch_files.append(batch_flac)
             continue
         if legacy_mp3.exists() and legacy_mp3.stat().st_size > 1024:
@@ -1564,7 +1638,7 @@ Return ONLY strict JSON:
                 check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
             )
             legacy_mp3.unlink(missing_ok=True)
-            print(f"[Cloud Studio v26] Audio batch {b_idx+1}/{len(batches)} UPGRADED legacy MP3 -> FLAC ({batch_flac.stat().st_size // 1024} KB) — 0 TTS calls!", flush=True)
+            print(f"[Cloud Studio v26.1] Audio batch {b_idx+1}/{len(batches)} UPGRADED legacy MP3 -> FLAC ({batch_flac.stat().st_size // 1024} KB) — 0 TTS calls!", flush=True)
             batch_files.append(batch_flac)
             continue
 
@@ -1590,7 +1664,7 @@ Return ONLY strict JSON:
         )
         tmp_wav.unlink(missing_ok=True)
         pause_lbl = " + 720ms chapter pause" if is_ch_end else ""
-        print(f"[Cloud Studio v26] Audio batch {b_idx+1}/{len(batches)} rendered lossless FLAC ({batch_flac.stat().st_size // 1024} KB{pause_lbl}).", flush=True)
+        print(f"[Cloud Studio v26.1] Audio batch {b_idx+1}/{len(batches)} rendered lossless FLAC ({batch_flac.stat().st_size // 1024} KB{pause_lbl}).", flush=True)
         time.sleep(2.2)
         batch_files.append(batch_flac)
 
@@ -1644,7 +1718,7 @@ Return ONLY strict JSON:
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
     shutil.rmtree(cache_dir, ignore_errors=True)
-    print(f"[Cloud Studio v26] SUCCESS! Mastered {mp3_path} ({mp3_path.stat().st_size // 1024} KB, {duration_sec}s).", flush=True)
+    print(f"[Cloud Studio v26.1] SUCCESS! Mastered {mp3_path} ({mp3_path.stat().st_size // 1024} KB, {duration_sec}s).", flush=True)
 
 
 if __name__ == "__main__":

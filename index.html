@@ -40149,9 +40149,9 @@ Return STRICT JSON only.`;
     savePodcastHistory(hist);
     [
       id,
-      MEM_PREFIX + 'script_v26::' + id,
+      MEM_PREFIX + 'script_v26_1::' + id,
       MEM_PREFIX + 'script_partial_v26::' + id,
-      MEM_PREFIX + 'script_v26::' + id,
+      MEM_PREFIX + 'script_v26_1::' + id,
       MEM_PREFIX + 'script_partial_v26::' + id,
       MEM_PREFIX + 'script_v13::' + id,
       MEM_PREFIX + 'script_partial_v13::' + id,
@@ -42364,7 +42364,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
   async function synthesizeMasterScript(ctx, forceFresh, launchGen) {
     const isAcadDeep = !!ctx.isAcademicDeep;
-    const scriptKey = MEM_PREFIX + 'script_v26::' + ctx.memKey;
+    const scriptKey = MEM_PREFIX + 'script_v26_1::' + ctx.memKey;
     if (!forceFresh) {
       try {
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(scriptKey) : localStorage.getItem(scriptKey);
@@ -42447,7 +42447,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 You are given ALL raw study notes and facts of a complete Unit (${qCountSafe} overlapping blocks).
 Your #1 mandate is TRUE ZERO-REPEAT A -> B -> C STORYTELLING.
 
-NON-NEGOTIABLE v26.0 TRUE NOTEBOOKLM SOCRATIC DEEP-DIVE LOCK RULES:
+NON-NEGOTIABLE v26.1 FINAL COMMERCIAL LOCK RULES:
 1. 100% VALUE-NEUTRAL PUBLIC BROADCAST: Strip ALL classroom/exam clutter (marks, columns, tables, professors, universities, "previous lecture", "unit 1").
 2. SEMANTIC MERGE & STRICT DISJOINT PARTITION (ZERO TOPIC LOOPING): Many Long Questions and MCQs overlap on the SAME core thinker, event, law, formula, code, or drug. Merge ALL overlapping items about the same concept into ONE single Deep-Dive Scene via "src": [idx1, idx2, ...]. Every index from 0 to ${ctx.items.length - 1} MUST appear in EXACTLY ONE scene's "src" array — NEVER split one thinker, revolution, code, or drug class across two scenes!
 3. FEW DEEP CHAPTERS > MANY SHALLOW LOOPS: Plan between ${targetMinScenes} and ${targetMaxScenes} rich, unhurried scenes covering 100% of unique facts, thinkers, years, books, laws, formulas, IS codes, drugs, and MCQ traps. The final scene MUST own its own fresh concept/thinker/application (NEVER make the final scene a generic recap/summary!).
@@ -42541,7 +42541,7 @@ Return ONLY strict JSON:
 
     const scriptSysPrompt = `तुम भारत के सबसे जीवंत, मिठास भरे और दिल से जुड़ने वाले हिंदी ऑडियो स्टोरीटेलर हो — गुरु ("m", पुरुष) और सोना ("f", महिला — प्राकृतिक स्त्रीलिंग हिंदी में) दो असली जिगरी दोस्त हैं जो आराम से गप्पें मारते हुए मुश्किल चीज़ें मक्खन की तरह समझाते हैं। हमेशा गुरु के लिए "s":"m" और सोना के लिए "s":"f" लिखो और बारी-बारी से बोलो।
 
-Broadcast v26.0 True NotebookLM Socratic Deep-Dive — अटल नियम (100% पालन अनिवार्य):
+Broadcast v26.1 Final Commercial Lock — अटल नियम (100% पालन अनिवार्य):
 1. ज़ीरो स्टेज-डायरेक्शन (100% सख़्त बैन!):
    - कभी भी संवाद में नाटक वाले एक्शन मत लिखो — न कोष्ठक में, न बिना कोष्ठक के! सिर्फ़ वही लिखो जो इंसान सच में मुँह से बोलता है।
 2. पहली बार सुनने वाले के लिए "चाय-टपरी दोस्त टेस्ट" + First-Mention Natural Blend:
@@ -42555,7 +42555,7 @@ Broadcast v26.0 True NotebookLM Socratic Deep-Dive — अटल नियम (1
    - हर बड़े आइडिया पर दूसरा होस्ट 2–3 परतें खोदे: असल ज़िंदगी में ये दिखता कैसा है? अगर उल्टा हो जाए तो क्या होगा? आज के भारत में इसकी झलक कहाँ है?
 4. ज़ीरो रिपीट और ज़ीरो बीच का अलविदा:
    - परीक्षा, छात्र, नंबर, कॉपी, प्रोफेसर, यूनिवर्सिटी या "यूनिट एक" जैसे शब्द सख़्त मना हैं। बीच के किसी भी सीन में कभी "अगली चाय पर", "अगली बैठक में" या अलविदा मत बोलो।
-   - जो तथ्य पहले पढ़ाए जा चुके हैं या callbackOnly में हैं, उन्हें दोबारा कभी शून्य से मत समझाओ और दूसरे चैप्टरों के साल/तारीख़ हर सीन में जबरदस्ती मत दोहराओ।
+   - जो तथ्य पहले पढ़ाए जा चुके हैं या callbackOnly में हैं, उन्हें दोबारा कभी शून्य से मत समझाओ और दूसरे चैप्टरों के साल/तारीख़ हर सीन में जबरदस्ती मत दोहराओ। सालों का जोड़-घटाव (जैसे "78 साल बाद") अपने मन से मत करो — सीधे सटीक साल बोलो।
    - दिए गए interactionMode (guru_leads / sona_leads / friendly_debate) का पालन करो; हर हिस्से में 1–2 हल्की दोस्ताना चुटकी व अपनापन रखो।
 5. ज़ीरो तकिया-कलाम और व्याकरण लॉक:
    - हर संवाद ताज़ा अंदाज़ से शुरू हो — किसी भी ओपनिंग शब्द को बार-बार मत दोहराओ।
@@ -43033,7 +43033,7 @@ ${closingNote}
     const hasPartial = doneCount > 0 && doneCount < activeCtx.count;
     let hasSavedScript = false;
     try {
-      const sk14 = MEM_PREFIX + 'script_v26::' + activeCtx.memKey;
+      const sk14 = MEM_PREFIX + 'script_v26_1::' + activeCtx.memKey;
       const skp14 = MEM_PREFIX + 'script_partial_v26::' + activeCtx.memKey;
       const raw14 = (typeof safeGetStorage === 'function') ? (safeGetStorage(sk14) || safeGetStorage(skp14)) : (localStorage.getItem(sk14) || localStorage.getItem(skp14));
       hasSavedScript = Boolean(raw14);
@@ -43081,9 +43081,9 @@ ${closingNote}
     segmentAudioCache.clear();
     if (activeCtx) {
       const keysToWipe = [
-        MEM_PREFIX + 'script_v26::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_v26_1::' + activeCtx.memKey,
         MEM_PREFIX + 'script_partial_v26::' + activeCtx.memKey,
-        MEM_PREFIX + 'script_v26::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_v26_1::' + activeCtx.memKey,
         MEM_PREFIX + 'script_partial_v26::' + activeCtx.memKey,
         MEM_PREFIX + 'script_v13::' + activeCtx.memKey,
         MEM_PREFIX + 'script_partial_v13::' + activeCtx.memKey,
@@ -43342,15 +43342,19 @@ ${closingNote}
     const fixVocativeSelfAddress = (spkName, line) => {
       let s = String(line || '');
       if (spkName === 'Sona') {
-        s = s.replace(/(^|[\s,।!?—-])(अरे|ओ|सुनो|देखो|यार|भाई|बताओ|रुको|समझो)(\s+)सोना(?=[,!?।—\s-]|$)/g, '$1$2$3गुरु');
-        s = s.replace(/^सोना(?=\s*[,!?—-])/g, 'गुरु');
-        s = s.replace(/([,])(\s*)सोना(?=[,!?।—-]|$)/g, '$1$2गुरु');
-        s = s.replace(/(\s+)सोना(?=[!?।—-](?:\s|$))/g, '$1गुरु');
+        s = s.replace(/(^|[\s,।!?—])(अरे|ओ|सुनो|देखो|यार|भाई|बताओ|रुको|समझो|पर|नहीं|हाँ|अच्छा|वैसे|सुनिए|देखिए)(\s+)सोना(?=[,!?।—\s]|$)/g, '$1$2$3गुरु');
+        s = s.replace(/(^|[\s,।!?—])(है|हैं|था|थी|तो|ना|न)(\s+)सोना(?=[,!?।—]|$)/g, '$1$2$3गुरु');
+        s = s.replace(/^सोना(?=\s*[,!?—]|\s+-)/g, 'गुरु');
+        s = s.replace(/([,])(\s*)सोना(?=[,!?।—]|$)/g, '$1$2गुरु');
+        s = s.replace(/(\s+)सोना(?=[!?।—](?:\s|$))/g, '$1गुरु');
+        s = s.replace(/(?<!खरा)(?<!असली)(?<!नकली)(?<!पीला)(\s+)सोना$/g, '$1गुरु');
       } else {
-        s = s.replace(/(^|[\s,।!?—-])(अरे|ओ|सुनो|देखो|यार|भाई|बताओ|रुको|समझो)(\s+)गुरु(?:\s*जी)?(?=[,!?।—\s-]|$)/g, '$1$2$3सोना');
-        s = s.replace(/^गुरु(?:\s*जी)?(?=\s*[,!?—-])/g, 'सोना');
-        s = s.replace(/([,])(\s*)गुरु(?:\s*जी)?(?=[,!?।—-]|$)/g, '$1$2सोना');
-        s = s.replace(/(\s+)गुरु(?:\s*जी)?(?=[!?।—-](?:\s|$))/g, '$1सोना');
+        s = s.replace(/(^|[\s,।!?—])(अरे|ओ|सुनो|देखो|यार|भाई|बताओ|रुको|समझो|पर|नहीं|हाँ|अच्छा|वैसे|सुनिए|देखिए)(\s+)गुरु(?:\s*जी)?(?=[,!?।—\s]|$)/g, '$1$2$3सोना');
+        s = s.replace(/(^|[\s,।!?—])(है|हैं|था|थी|तो|ना|न)(\s+)गुरु(?:\s*जी)?(?=[,!?।—]|$)/g, '$1$2$3सोना');
+        s = s.replace(/^गुरु(?:\s*जी)?(?=\s*[,!?—]|\s+-)/g, 'सोना');
+        s = s.replace(/([,])(\s*)गुरु(?:\s*जी)?(?=[,!?।—]|$)/g, '$1$2सोना');
+        s = s.replace(/(\s+)गुरु(?:\s*जी)?(?=[!?।—](?:\s|$))/g, '$1सोना');
+        s = s.replace(/(\s+)गुरु(?:\s*जी)?$/g, '$1सोना');
       }
       return s.replace(/\s+/g, ' ').trim();
     };
@@ -43407,7 +43411,7 @@ ${closingNote}
         [/\bProletariat\b/gi, 'प्रोलीटेरिएट'],
         [/\bPositivism\b/gi, 'पॉज़िटिविज़्म'],
         [/\bAuguste\s+Comte\b/gi, 'ऑगस्ट कॉम्ट'],
-        [/\bComte\b|कॉम्टे|कोंट|कम्ट/gi, 'कॉम्ट'],
+        [/\bComte\b|कॉम्टे|कॉम्ते|काम्टे|कोंट|कोंटे|कम्ट/gi, 'कॉम्ट'],
         [/कैपिटलिज़्म[,\s]+पूंजीवाद/g, 'कैपिटलिज़्म'],
         [/एनलाइटनमेंट[,\s]+(?:ज्ञानोदय|प्रबोधन\s*काल)/g, 'एनलाइटनमेंट'],
         [/सोशियोलॉजी[,\s]+समाजशास्त्र/g, 'सोशियोलॉजी'],
@@ -43415,7 +43419,9 @@ ${closingNote}
         [/फ़्यूडलिज़्म[,\s]+सामंतवाद/g, 'फ़्यूडलिज़्म'],
         [/ब्यूरोक्रेसी[,\s]+नौकरशाही/g, 'ब्यूरोक्रेसी'],
         [/इंडिविजुअलिज़्म[,\s]+व्यक्तिवाद/g, 'इंडिविजुअलिज़्म'],
-        [/\bDurkheim\b/gi, 'दुर्खीम'],
+        [/फ्रेंच\s+रेवोल्यूशन[,\s]+फ्रांसीसी\s+क्रांति/g, 'फ्रांसीसी क्रांति'],
+        [/इंडस्ट्रियल\s+रेवोल्यूशन[,\s]+औद्योगिक\s+क्रांति/g, 'औद्योगिक क्रांति'],
+        [/\bDurkheim\b|दुरखाइम|दुर्खाइम|डरकाइम|डर्काइम|दुर्खाईम|दुरखीम/gi, 'दुर्खीम'],
         [/\bIS\s*[:\-]?\s*(\d{3,5})\b/g, 'आई-एस $1'],
         [/\bC4AF\b/g, 'सी-फ़ोर-ए-एफ़'],
         [/\bC3A\b/g, 'सी-थ्री-ए'],
@@ -44639,7 +44645,7 @@ ${closingNote}
 
     if (!masterScript.length && activeCtx && activeCtx.items && activeCtx.items.length) {
       try {
-        const sk = MEM_PREFIX + 'script_v26::' + activeCtx.memKey;
+        const sk = MEM_PREFIX + 'script_v26_1::' + activeCtx.memKey;
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(sk) : localStorage.getItem(sk);
         if (cached) {
           const parsed = JSON.parse(cached);
@@ -51793,7 +51799,13 @@ ${docStyles}
       unitKey: uKey,
       title: ctx.chapterTitle || 'Shastrya Episode',
       targetExam: ctx.targetExam || '',
-      domain: DOMAIN_TAG,
+      domain: (() => {
+        const sig = `${uKey} ${ctx.chapterTitle || ''} ${ctx.targetExam || ''}`.toLowerCase();
+        if (/(?:pharma|pharmacol|drug|medic|clinical|anatomy|biochem)/.test(sig)) return 'pharmacy';
+        if (ctx.isAcademic || uKey.startsWith('acad_') || /(?:sociolog|समाजशास्त्र|history|इतिहास|polity|राजनीति|philosoph|दर्शन|econom|psycholog|geograph|literat|m\.a\.|b\.a\.|humanit|durkheim|comte|weber|enlightenment)/.test(sig)) return 'humanities';
+        if (/(?:mathematics|maths|physics|chemistry|calculus|algebra|quantum|algorithm|गणित|भौतिकी|रसायन|b\.sc|bsc)/.test(sig)) return 'stem_math';
+        return DOMAIN_TAG;
+      })(),
       items: ctx.items.map(it => ({
         sectionTitle: it.sectionTitle || it.topic || '',
         topic: it.topic || '',
