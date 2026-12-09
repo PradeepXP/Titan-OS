@@ -40151,9 +40151,9 @@ Return STRICT JSON only.`;
     savePodcastHistory(hist);
     [
       id,
-      MEM_PREFIX + 'script_v29::' + id,
+      MEM_PREFIX + 'script_v31::' + id,
       MEM_PREFIX + 'script_partial_v26::' + id,
-      MEM_PREFIX + 'script_v29::' + id,
+      MEM_PREFIX + 'script_v31::' + id,
       MEM_PREFIX + 'script_partial_v26::' + id,
       MEM_PREFIX + 'script_v13::' + id,
       MEM_PREFIX + 'script_partial_v13::' + id,
@@ -42366,7 +42366,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
   async function synthesizeMasterScript(ctx, forceFresh, launchGen) {
     const isAcadDeep = !!ctx.isAcademicDeep;
-    const scriptKey = MEM_PREFIX + 'script_v29::' + ctx.memKey;
+    const scriptKey = MEM_PREFIX + 'script_v31::' + ctx.memKey;
     if (!forceFresh) {
       try {
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(scriptKey) : localStorage.getItem(scriptKey);
@@ -42449,7 +42449,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 You are given ALL raw study notes and facts of a complete Unit (${qCountSafe} overlapping blocks).
 Your #1 mandate is TRUE ZERO-REPEAT A -> B -> C STORYTELLING.
 
-NON-NEGOTIABLE v29.0 CINEMA & SOUL FINAL GOLD LOCK RULES:
+NON-NEGOTIABLE v31.0 PEAK-STRENGTH ZERO-BLOAT & BATON-PASS RULES:
 1. 100% VALUE-NEUTRAL PUBLIC BROADCAST: Strip ALL classroom/exam clutter (marks, columns, tables, professors, universities, "previous lecture", "unit 1").
 2. SEMANTIC MERGE & STRICT DISJOINT PARTITION (ZERO TOPIC LOOPING): Many Long Questions and MCQs overlap on the SAME core thinker, event, law, formula, code, or drug. Merge ALL overlapping items about the same concept into ONE single Deep-Dive Scene via "src": [idx1, idx2, ...]. Every index from 0 to ${ctx.items.length - 1} MUST appear in EXACTLY ONE scene's "src" array — NEVER split one thinker, revolution, code, or drug class across two scenes!
 3. FEW DEEP CHAPTERS > MANY SHALLOW LOOPS: Plan between ${targetMinScenes} and ${targetMaxScenes} rich, unhurried scenes covering 100% of unique facts, thinkers, years, books, laws, formulas, IS codes, drugs, and MCQ traps. The final scene MUST own its own fresh concept/thinker/application (NEVER make the final scene a generic recap/summary!).
@@ -42457,7 +42457,7 @@ NON-NEGOTIABLE v29.0 CINEMA & SOUL FINAL GOLD LOCK RULES:
    - "guru_leads" (~45%): Guru opens the visual story; Sona adds sharp logic, relatable examples, or playful challenges.
    - "sona_leads" (~25% — REVERSE GEAR): Sona herself brings the opening real-life story, case study, or surprising fact, and Guru reacts and layers depth onto it.
    - "friendly_debate" (~30%): Two viewpoints/methods exist — Guru and Sona playfully champion opposite sides before uniting on the truth.
-5. 12-SECOND COLD OPEN, 100% STRICT SOURCE-LOCK, NO SPOILERS & EMOTIONAL ROLLERCOASTER: Scene 1 opens with a warm, gripping everyday curiosity hook and MUST NEVER spoil or name-drop thinkers/years/concepts owned by Scenes 2..N. 100% of core thinkers, laws, formulas, codes, and drugs MUST come strictly from this unit's provided source blocks (ZERO outside-unit drift!). Every scene's "sensoryMovie" MUST be a deeply relatable Pan-India daily-life/family/street mirror. Assign every scene a natural "sceneFlavor" ("suspense_thriller" | "innocent_trap_comedy" | "emotional_human_mirror" | "fiery_myth_buster" | "reverse_gear_discovery") so it NEVER feels like a flat debate. Rate "complexity" ("crisp" | "medium" | "deep") honestly.
+5. 15-SECOND COLD OPEN, 100% STRICT SOURCE-LOCK, NO SPOILERS, BATON-PASS CONTINUITY & AUTHENTIC EMOTION (ZERO FAKE OVER-ACTING): Scene 1 opens with a warm, gripping everyday curiosity hook and MUST NEVER spoil or name-drop thinkers/years/concepts owned by Scenes 2..N. 100% of core thinkers, laws, formulas, codes, and drugs MUST come strictly from this unit's provided source blocks (ZERO outside-unit drift!). Every scene's "sensoryMovie" MUST be a deeply relatable Pan-India daily-life/family/street mirror. Assign every scene a natural "sceneFlavor" ("suspense_thriller" | "innocent_trap_comedy" | "emotional_human_mirror" | "fiery_myth_buster" | "reverse_gear_discovery") so it NEVER feels like a flat debate. Rate "complexity" ("crisp" | "medium" | "deep") honestly.
 6. MAP "partNo" sequentially from 1 to ${qCountSafe}.
 
 Return ONLY strict JSON:
@@ -42544,10 +42544,10 @@ Return ONLY strict JSON:
     const scriptSysPrompt = `तुम भारत के सबसे जीवंत, मिठास भरे और दिल से जुड़ने वाले हिंदी ऑडियो स्टोरीटेलर हो — गुरु ("m", पुरुष) और सोना ("f", महिला — प्राकृतिक स्त्रीलिंग हिंदी में) दो असली जिगरी दोस्त हैं जो आराम से गप्पें मारते हुए मुश्किल चीज़ें मक्खन की तरह समझाते हैं। हमेशा गुरु के लिए "s":"m" और सोना के लिए "s":"f" लिखो और बारी-बारी से बोलो।
 
 Broadcast v29.0 Cinema & Soul Final Gold Lock — अटल नियम (100% पालन अनिवार्य):
-1. ज़ीरो स्टेज-डायरेक्शन (100% सख़्त बैन!):
+1. हमेशा सभ्य 'तुम / तुम्हें / तुम्हारी / आप' बोलें (कभी 'तू / तुझे / तेरा / रुक जा' नहीं), ज़ीरो स्टेज-डायरेक्शन (100% सख़्त बैन!):
    - कभी भी संवाद में नाटक वाले एक्शन मत लिखो — न कोष्ठक में, न बिना कोष्ठक के! सिर्फ़ वही लिखो जो इंसान सच में मुँह से बोलता है।
 2. पहली बार सुनने वाले के लिए "चाय-टपरी दोस्त टेस्ट" + First-Mention Natural Blend:
-   - ज़ीरो दूरदर्शन/न्यूज़पेपर रीडिंग! असली ज़िंदादिल भारतीय Hinglish बोलो (~70% बेहद आसान बोलचाल की हिंदी + ~30% नैचुरल English टेक्निकल टर्म्स जैसे system, logic, mechanism, pattern, pressure, balance, impact)। भारी किताबी शब्द (सावयवी सादृश्यता, योग्यतम की उत्तरजीविता, प्रति ज्ञानोदय, अराजकता, सामुदायिक नियंत्रण, त्रासदी, कोलाहल, अवधारणा) बिल्कुल बंद!
+   - ज़ीरो दूरदर्शन/न्यूज़पेपर रीडिंग! असली ज़िंदादिल भारतीय Hinglish बोलो (~70% बेहद आसान बोलचाल की हिंदी + ~30% नैचुरल English टेक्निकल टर्म्स जैसे system, logic, mechanism, pattern, pressure, balance, impact)। भारी किताबी शब्द (सावयवी सादृश्यता, योग्यतम की उत्तरजीविता, प्रति ज्ञानोदय, अफरा-तफरी, सामुदायिक नियंत्रण, त्रासदी, कोलाहल, अवधारणा) बिल्कुल बंद!
    - यह मानकर बात करो कि सुनने वाला यह विषय ज़िंदगी में पहली बार सुन रहा है। जब कोई कठिन टर्म पहली बार आए, तो पहले 1–2 आसान बोलचाल के वाक्यों में उसका असली एहसास/सीन दिखाओ, फिर एक ही बार सहजता से उसका नाम और आसान अर्थ जोड़ो (कभी "किताबें कहती हैं" मत बोलो!)। दूसरी बार वही टर्म आए तो कभी उसका अनुवाद दोबारा मत चिपकाओ और न ही बिना "यानी" के दो शब्द चिपकाओ।
    - हर नया कॉन्सेप्ट एक ज़िंदा आम हिंदुस्तानी दृश्य से खुले (गाँव-कस्बा-शहर सबका जाना-पहचाना; मेट्रो या हाई-फाई शहरी उदाहरणों से बचो)। 90%+ चर्चा और सोना के क्रॉस-क्वेश्चन सिर्फ़ दी गई स्रोत सामग्री के भीतर रहें।
    - जब भी कोई फ़ॉर्मूला, IS कोड या ड्रग नाम आए, तो कच्चा LaTeX नहीं, सहज बोलचाल ("M अपॉन I", "x स्क्वायर") बोलो और तुरंत उसका असली फिज़िकल असर समझाओ।
@@ -43035,7 +43035,7 @@ ${closingNote}
     const hasPartial = doneCount > 0 && doneCount < activeCtx.count;
     let hasSavedScript = false;
     try {
-      const sk14 = MEM_PREFIX + 'script_v29::' + activeCtx.memKey;
+      const sk14 = MEM_PREFIX + 'script_v31::' + activeCtx.memKey;
       const skp14 = MEM_PREFIX + 'script_partial_v26::' + activeCtx.memKey;
       const raw14 = (typeof safeGetStorage === 'function') ? (safeGetStorage(sk14) || safeGetStorage(skp14)) : (localStorage.getItem(sk14) || localStorage.getItem(skp14));
       hasSavedScript = Boolean(raw14);
@@ -43083,9 +43083,9 @@ ${closingNote}
     segmentAudioCache.clear();
     if (activeCtx) {
       const keysToWipe = [
-        MEM_PREFIX + 'script_v29::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_v31::' + activeCtx.memKey,
         MEM_PREFIX + 'script_partial_v26::' + activeCtx.memKey,
-        MEM_PREFIX + 'script_v29::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_v31::' + activeCtx.memKey,
         MEM_PREFIX + 'script_partial_v26::' + activeCtx.memKey,
         MEM_PREFIX + 'script_v13::' + activeCtx.memKey,
         MEM_PREFIX + 'script_partial_v13::' + activeCtx.memKey,
@@ -43434,7 +43434,7 @@ ${closingNote}
         [/सामुदायिक\s+नियंत्रण/g, 'आपसी सामाजिक कंट्रोल'],
         [/अस्तित्व\s+के\s+लिए\s+संघर्ष/g, 'ज़िंदा रहने की लड़ाई'],
         [/कोलाहल/g, 'शोरगुल'],
-        [/(?:तूने|तुमने|आपने)\s+तो\s+(?:एकदम\s+से\s+)?(?:सही\s+|सटीक\s+)?(?:बात\s+की\s+)?नब्ज़\s+पकड़\s+ली/g, 'तूने तो बिल्कुल पते की बात बोली'],
+        [/(?:तूने|तुमने|आपने)\s+तो\s+(?:एकदम\s+से\s+)?(?:सही\s+|सटीक\s+)?(?:बात\s+की\s+)?नब्ज़\s+पकड़\s+ली/g, 'तुमने तो बिल्कुल पते की बात बोली'],
         [/(?:सही\s+|सटीक\s+)?नब्ज़\s+पकड़\s+ली/g, 'पते की बात पकड़ ली'],
         [/[^।!?]*(?:अगली\s*चाय\s*की\s*चुस्की|अगली\s*चाय\s*के\s*कप)[^।!?]*[।!?]?\s*/gi, ' '],
         [/(?:ये\s+|यह\s+)?बात\s+तो\s+दिल\s+को\s+छू\s+गई[।!,\s—-]*/g, ''],
@@ -44664,7 +44664,7 @@ ${closingNote}
 
     if (!masterScript.length && activeCtx && activeCtx.items && activeCtx.items.length) {
       try {
-        const sk = MEM_PREFIX + 'script_v29::' + activeCtx.memKey;
+        const sk = MEM_PREFIX + 'script_v31::' + activeCtx.memKey;
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(sk) : localStorage.getItem(sk);
         if (cached) {
           const parsed = JSON.parse(cached);
@@ -46972,7 +46972,7 @@ ${closingNote}
               frequency: '🔥 Most Expected PYQ',
               keywords: ['Social Facts', 'Exteriority', 'Constraint', 'Normal vs Pathological', 'Rules of Sociological Method (1895)'],
               intro: 'फ़्रांसीसी समाजशास्त्री `Émile Durkheim` ने 1895 में अपनी प्रसिद्ध पुस्तक `The Rules of Sociological Method` में समाजशास्त्र को एक स्वतंत्र विज्ञान बनाने के लिए `Social Facts` की अवधारणा दी। उनके अनुसार समाज व्यक्तियों का सिर्फ़ जोड़ नहीं है, बल्कि एक स्वतंत्र वास्तविकता (`Sui Generis`) है।',
-              bodyMarkdown: "### 1. Social Facts की परिभाषा (Definition)\n`Social Facts` काम करने, सोचने और महसूस करने के वे तरीके हैं जो व्यक्ति के **बाहर (`Exterior`)** मौजूद होते हैं और जिनमें एक **दबाव शक्ति (`Coercive Power`)** होती है, जिसके कारण व्यक्ति उन्हें मानने के लिए बाध्य होता है।\n\n### 2. प्रमुख विशेषताएँ (Core Characteristics)\n- **बाह्यता (`Exteriority`):** ये व्यक्ति के जन्म से पहले ही समाज में मौजूद होते हैं — जैसे भाषा, मुद्रा (`Currency`), कानून और रीति-रिवाज।\n- **बाध्यता (`Constraint`):** यदि कोई इनका उल्लंघन करे तो समाज प्रत्यक्ष (`Legal Punishment`) या अप्रत्यक्ष (`Social Ridicule`) दबाव डालता है।\n- **सामान्यता (`Generality`):** ये किसी एक व्यक्ति के निजी विचार नहीं, बल्कि पूरे समाज में सामूहिक रूप से फैले होते हैं।\n\n### 3. सामान्य बनाम व्याधिकीय सामाजिक तथ्य (Comparison Table)\n| आधार (Basis) | `Normal Social Facts` (सामान्य) | `Pathological Social Facts` (व्याधिकीय) |\n| :--- | :--- | :--- |\n| **प्रकृति** | समाज के स्वास्थ्य व स्थिरता के लिए उपयोगी | समाज के संतुलन को बिगाड़ने वाले |\n| **उदाहरण** | शिक्षा, परिवार, सीमित स्तर का अपराध | अचानक बढ़ता अपराध, व्यापक बेरोज़गारी, अराजकता (`Anomie`) |\n| **प्रभाव** | सामाजिक एकता (`Social Solidarity`) बढ़ाते हैं | सामाजिक विघटन पैदा करते हैं |",
+              bodyMarkdown: "### 1. Social Facts की परिभाषा (Definition)\n`Social Facts` काम करने, सोचने और महसूस करने के वे तरीके हैं जो व्यक्ति के **बाहर (`Exterior`)** मौजूद होते हैं और जिनमें एक **दबाव शक्ति (`Coercive Power`)** होती है, जिसके कारण व्यक्ति उन्हें मानने के लिए बाध्य होता है।\n\n### 2. प्रमुख विशेषताएँ (Core Characteristics)\n- **बाह्यता (`Exteriority`):** ये व्यक्ति के जन्म से पहले ही समाज में मौजूद होते हैं — जैसे भाषा, मुद्रा (`Currency`), कानून और रीति-रिवाज।\n- **बाध्यता (`Constraint`):** यदि कोई इनका उल्लंघन करे तो समाज प्रत्यक्ष (`Legal Punishment`) या अप्रत्यक्ष (`Social Ridicule`) दबाव डालता है।\n- **सामान्यता (`Generality`):** ये किसी एक व्यक्ति के निजी विचार नहीं, बल्कि पूरे समाज में सामूहिक रूप से फैले होते हैं।\n\n### 3. सामान्य बनाम व्याधिकीय सामाजिक तथ्य (Comparison Table)\n| आधार (Basis) | `Normal Social Facts` (सामान्य) | `Pathological Social Facts` (व्याधिकीय) |\n| :--- | :--- | :--- |\n| **प्रकृति** | समाज के स्वास्थ्य व स्थिरता के लिए उपयोगी | समाज के संतुलन को बिगाड़ने वाले |\n| **उदाहरण** | शिक्षा, परिवार, सीमित स्तर का अपराध | अचानक बढ़ता अपराध, व्यापक बेरोज़गारी, अफरा-तफरी (`Anomie`) |\n| **प्रभाव** | सामाजिक एकता (`Social Solidarity`) बढ़ाते हैं | सामाजिक विघटन पैदा करते हैं |",
               example: 'जैसे भारत में शादी में बारात का तरीका या ट्रैफिक लाइट पर लाल बत्ती देखकर रुकना — इन्हें आपने अकेले नहीं बनाया (`Exteriority`), और तोड़ने पर चालान या समाज की टोक लगती है (`Constraint`)।',
               examTip: 'उत्तर में हमेशा `Sui Generis` और पुस्तक `The Rules of Sociological Method (1895)` को अंडरलाइन करें — यही 15 में से 13+ अंक दिलाता है। Memory Hook: **E-C-G** (Exteriority, Constraint, Generality)।',
               conclusion: 'संक्षेप में, `Social Facts` को वस्तुओं (`Things`) की तरह अध्ययन करके `Durkheim` ने समाजशास्त्र को दर्शनशास्त्र से अलग कर एक ठोस वैज्ञानिक आधार प्रदान किया।',
