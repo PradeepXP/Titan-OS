@@ -31,6 +31,7 @@ Broadcast v26.0 Upgrades (Asymmetric NotebookLM Socratic Deep-Dive + First-Menti
 import argparse
 import base64
 import difflib
+import hashlib
 import json
 import math
 import os
@@ -52,6 +53,8 @@ TEXT_MODELS = [
     "gemini-3.6-flash",
     "gemini-2.5-flash",
     "gemini-2.5-flash-lite",
+    "gemini-2.0-flash",
+    "gemini-2.0-flash-lite",
 ]
 TTS_MODELS = [
     {"id": "gemini-3.8-flash-tts", "schema": "v38"},
@@ -362,13 +365,21 @@ class KeyPool:
 
     def mark_429(self, tag, msg):
         low = msg.lower()
-        is_daily = any(tok in low for tok in ("perday", "per_day", "daily", "rpd", "requestsperday"))
+        is_daily = any(
+            tok in low
+            for tok in ("perday", "per_day", "daily", "rpd", "requestsperday", "generaterequestsperday")
+        )
         strikes = self.rpm_strikes.get(tag, 0) + 1
         self.rpm_strikes[tag] = strikes
-        if is_daily or strikes >= 3:
+        if is_daily or strikes >= 6:
             self.daily_exhausted.add(tag)
             return "daily"
-        self.cooldown_until[tag] = time.time() + 68.0
+        m_retry = re.search(r"retry(?:delay| in)[^0-9]{0,12}(\d+(?:\.\d+)?)", low)
+        if m_retry:
+            cd = min(72.0, max(20.0, float(m_retry.group(1)) + 4.0))
+        else:
+            cd = 32.0 if strikes == 1 else (55.0 if strikes == 2 else 68.0)
+        self.cooldown_until[tag] = time.time() + cd
         return "rpm"
 
     def mark_success(self, tag):
@@ -416,18 +427,40 @@ def http_post_json(url, payload, timeout=150):
         raise RuntimeError(f"HTTP {e.code}: {body}") from e
 
 
-def call_gemini_text(pool, user_text, sys_prompt, json_mode=False, temperature=0.72, max_tokens=16384):
+_LAST_TEXT_CALL_TS = 0.0
+
+
+def call_gemini_text(
+    pool,
+    user_text,
+    sys_prompt,
+    json_mode=False,
+    temperature=0.72,
+    max_tokens=16384,
+    max_rounds_override=None,
+):
+    global _LAST_TEXT_CALL_TS
     last_err = None
-    max_rounds = max(8, len(pool.keys) * len(TEXT_MODELS) * 2)
+    max_rounds = (
+        int(max_rounds_override)
+        if max_rounds_override is not None
+        else max(12, len(pool.keys) * len(TEXT_MODELS) * 3)
+    )
     for _ in range(max_rounds):
         model, key, wait_s = pool.pick_available(TEXT_MODELS)
         if model is None:
             if wait_s is not None and wait_s > 0:
-                sleep_s = min(70.0, max(5.0, wait_s + 2.0))
+                sleep_s = min(72.0, max(5.0, wait_s + 2.0))
                 print(f"[Cloud Studio v29.0] Text keys cooling down ({sleep_s:.0f}s for RPM reset)...", flush=True)
                 time.sleep(sleep_s)
                 continue
             break
+
+        # Gentle RPM pacing to prevent free-tier burst 429s
+        elapsed = time.time() - _LAST_TEXT_CALL_TS
+        if _LAST_TEXT_CALL_TS > 0 and elapsed < 2.2:
+            time.sleep(2.2 - elapsed)
+        _LAST_TEXT_CALL_TS = time.time()
 
         tag = f"{key}::{model}"
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
@@ -1477,6 +1510,7 @@ def build_podcast(job_path):
     cache_dir = Path("cloud_jobs") / "cache" / unit_key
     cache_dir.mkdir(parents=True, exist_ok=True)
     cached_script_file = cache_dir / "script.json"
+    partial_script_file = cache_dir / "script_partial.json"
 
     print(
         f"[Cloud Studio v29.0] Starting Real-Friends Long Masterclass '{title}' ({unit_key}) "
@@ -1485,13 +1519,16 @@ def build_podcast(job_path):
     )
 
     # ZERO-WASTE CHECKPOINT 1: Reuse already-drafted script + glossaryLock if present!
+    items_hash = hashlib.sha1(json.dumps(raw_items, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:12]
     all_turns = []
     glossary_lock = {}
     fact_lock = {}
     if cached_script_file.exists():
         try:
             saved = json.loads(cached_script_file.read_text(encoding="utf-8"))
-            if isinstance(saved, dict) and saved.get("engineVersion") == "v29" and isinstance(saved.get("turns"), list) and len(saved["turns"]) >= 8:
+            saved_hash = saved.get("itemsHash") if isinstance(saved, dict) else None
+            hash_ok = (saved_hash is None) or (saved_hash == items_hash)
+            if isinstance(saved, dict) and saved.get("engineVersion") == "v29" and hash_ok and isinstance(saved.get("turns"), list) and len(saved["turns"]) >= 8:
                 all_turns = saved["turns"]
                 glossary_lock = saved.get("glossaryLock") if isinstance(saved.get("glossaryLock"), dict) else {}
                 fact_lock = saved.get("factLock") if isinstance(saved.get("factLock"), dict) else {}
@@ -1506,13 +1543,54 @@ def build_podcast(job_path):
             glossary_lock = {}
 
     if not all_turns:
-        # CRITICAL CACHE-COLLISION GUARD (v29.0): Never resurrect stale pre-v29 FLAC/MP3 audio batches when drafting a fresh v29 script!
-        for stale_f in list(cache_dir.glob("b_*.flac")) + list(cache_dir.glob("b_*.mp3")) + list(cache_dir.glob("b_*.tmp.wav")) + [cache_dir / "concat_list.txt", cache_dir / "sukoon_ambient_bed.wav"]:
+        # ZERO-WASTE CHECKPOINT 1B: Resume partial v29.0 Blueprint / Per-Chapter Progress if prior run hit 429 or timeout!
+        partial_state = None
+        if partial_script_file.exists():
             try:
-                if stale_f.exists():
-                    stale_f.unlink()
+                ps = json.loads(partial_script_file.read_text(encoding="utf-8"))
+                ps_hash = ps.get("itemsHash") if isinstance(ps, dict) else None
+                ps_hash_ok = (ps_hash is None) or (ps_hash == items_hash)
+                if (
+                    isinstance(ps, dict)
+                    and ps.get("engineVersion") == "v29"
+                    and ps_hash_ok
+                    and isinstance(ps.get("scenes"), list)
+                    and len(ps["scenes"]) >= 1
+                ):
+                    partial_state = ps
             except Exception:
-                pass
+                partial_state = None
+
+        if partial_state is None:
+            # CRITICAL CACHE-COLLISION GUARD (v29.0): Never resurrect stale pre-v29 FLAC/MP3 audio batches when drafting a fresh v29 script!
+            for stale_f in list(cache_dir.glob("b_*.flac")) + list(cache_dir.glob("b_*.mp3")) + list(cache_dir.glob("b_*.tmp.wav")) + [cache_dir / "concat_list.txt", cache_dir / "sukoon_ambient_bed.wav"]:
+                try:
+                    if stale_f.exists():
+                        stale_f.unlink()
+                except Exception:
+                    pass
+
+        def save_partial_checkpoint(ch_done_idx, scenes_list, g_lock, f_lock, turns_list, cov_ents, s_lines, p_cnts, st_cnts, op_cnts, sp_facts, act3_used):
+            payload = {
+                "engineVersion": "v29",
+                "itemsHash": items_hash,
+                "completedChapterIdx": int(ch_done_idx),
+                "scenes": scenes_list,
+                "glossaryLock": g_lock,
+                "factLock": f_lock,
+                "turns": turns_list,
+                "coveredEntities": cov_ents,
+                "seenLines": list(s_lines),
+                "phraseCounts": dict(p_cnts),
+                "starterCounts": dict(st_cnts),
+                "openerQuotaCounts": dict(op_cnts),
+                "spentFactKeys": list(sp_facts),
+                "act3ExtensionsUsed": int(act3_used),
+            }
+            tmp_f = partial_script_file.with_suffix(".tmp")
+            tmp_f.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+            tmp_f.replace(partial_script_file)
+
         # STAGE 1 & 2: Concept-Owned Source-Strict Emotional Cinema Architect (6–8 Disjoint Chapters = 45–60 Min)
         n_items = len(raw_items)
         tmin = min(6, n_items) if n_items >= 5 else max(1, n_items)
@@ -1574,39 +1652,52 @@ Return ONLY strict JSON:
   }}]
 }}"""
 
-        scenes = []
-        for attempt in range(2):
-            extra_nudge = (
-                f"\nIMPORTANT: Output between {tmin} and {tmax} distinct, non-overlapping chapters covering every index 0..{n_items-1} exactly once."
-                if attempt == 1 else ""
+        if partial_state is not None:
+            scenes = partial_state["scenes"]
+            glossary_lock = partial_state.get("glossaryLock") if isinstance(partial_state.get("glossaryLock"), dict) else {}
+            fact_lock = partial_state.get("factLock") if isinstance(partial_state.get("factLock"), dict) else {}
+            start_ch_idx = int(partial_state.get("completedChapterIdx", -1)) + 1
+            print(
+                f"[Cloud Studio v29.0] RESUMED partial checkpoint: Blueprint + {start_ch_idx}/{len(scenes)} chapters already saved "
+                f"({len(partial_state.get('turns') or [])} turns) — 0 wasted API calls!",
+                flush=True,
             )
-            bp_raw = call_gemini_text(
-                pool,
-                f"Unit: {title} (Domain: {domain_cfg['label']})\n\n{digest}{extra_nudge}",
-                director_sys,
-                json_mode=True,
-                temperature=0.42,
-            )
-            bp = parse_json_robust(bp_raw, expect_array=False) or {}
-            if isinstance(bp.get("glossaryLock"), dict):
-                for k, v in bp["glossaryLock"].items():
-                    if isinstance(k, str) and isinstance(v, str) and len(k.strip()) >= 3 and v.strip():
-                        glossary_lock[k.strip()] = v.strip()
-            if isinstance(bp.get("factLock"), dict):
-                for k, v in bp["factLock"].items():
-                    if isinstance(k, str) and str(v).strip():
-                        fact_lock[k.strip()] = str(v).strip()
-            cand = bp.get("scenes") if isinstance(bp.get("scenes"), list) else []
-            if len(cand) >= min_accept:
-                scenes = cand[:tmax]
-                break
+        else:
+            start_ch_idx = 0
+            scenes = []
+            for attempt in range(2):
+                extra_nudge = (
+                    f"\nIMPORTANT: Output between {tmin} and {tmax} distinct, non-overlapping chapters covering every index 0..{n_items-1} exactly once."
+                    if attempt == 1 else ""
+                )
+                bp_raw = call_gemini_text(
+                    pool,
+                    f"Unit: {title} (Domain: {domain_cfg['label']})\n\n{digest}{extra_nudge}",
+                    director_sys,
+                    json_mode=True,
+                    temperature=0.42,
+                )
+                bp = parse_json_robust(bp_raw, expect_array=False) or {}
+                if isinstance(bp.get("glossaryLock"), dict):
+                    for k, v in bp["glossaryLock"].items():
+                        if isinstance(k, str) and isinstance(v, str) and len(k.strip()) >= 3 and v.strip():
+                            glossary_lock[k.strip()] = v.strip()
+                if isinstance(bp.get("factLock"), dict):
+                    for k, v in bp["factLock"].items():
+                        if isinstance(k, str) and str(v).strip():
+                            fact_lock[k.strip()] = str(v).strip()
+                cand = bp.get("scenes") if isinstance(bp.get("scenes"), list) else []
+                if len(cand) >= min_accept:
+                    scenes = cand[:tmax]
+                    break
 
-        scenes = enforce_disjoint_partition(scenes, raw_items)
-        print(
-            f"[Cloud Studio v29.0] Blueprint locked {len(scenes)} Zero-Repeat Long-Form chapters "
-            f"(from {n_items} blocks, {len(glossary_lock)} phonetic locks).",
-            flush=True,
-        )
+            scenes = enforce_disjoint_partition(scenes, raw_items)
+            print(
+                f"[Cloud Studio v29.0] Blueprint locked {len(scenes)} Zero-Repeat Long-Form chapters "
+                f"(from {n_items} blocks, {len(glossary_lock)} phonetic locks).",
+                flush=True,
+            )
+            save_partial_checkpoint(-1, scenes, glossary_lock, fact_lock, [], [], set(), Counter(), Counter(), Counter(), set(), 0)
 
         # STAGE 3 & 4: Broadcast v28.0 "Living Mehfil Cinema" (Emotional Rollercoaster + Innocent-Sharp Sona vs Stumped Guru + 100% Source-Lock)
         script_sys = f"""तुम भारत के "पॉडकास्ट ऑफ़ द ईयर" लेवल के जादुई, ज़िंदादिल और हिप्नोटिक Hinglish स्टोरीटेलर हो! तुम्हारे दो अमर किरदार हैं:
@@ -1630,7 +1721,7 @@ Return ONLY strict JSON:
 2. 100% सख़्त सोर्स-लॉक (दूसरे यूनिट का एक भी अनचाहा टॉपिक मत घुसाओ!):
    - दिए गए स्रोत (source items) के भीतर ही 100% गहराई निकालो! बाहर के अनचाहे थिंकर, दूसरे यूनिट के टॉपिक या काल्पनिक तथ्य कभी मत लाओ।
    - फ्लो तोड़ने वाले मेटा शब्द ("परीक्षा", "एग्जाम", "यूनिट", "लेक्चर", "छात्र", "नंबर", "प्रोफेसर", "पॉडकास्ट", "स्पॉटिफाई", "यूट्यूब", "टॉपर") सख़्त मना हैं — जब इंसान इमोशन में डूबा होता है तो ये शब्द सारा जादू तोड़ देते हैं!
-   - मैथ/फ़ॉर्मूला: कच्चा LaTeX (`\frac`, `^2`, `\sqrt`) कभी नहीं — सहज बोलचाल में बोलो और तुरंत उसका असली असर दिखाओ।
+   - मैथ/फ़ॉर्मूला: कच्चा LaTeX (`\\frac`, `^2`, `\\sqrt`) कभी नहीं — सहज बोलचाल में बोलो और तुरंत उसका असली असर दिखाओ।
 3. गहरी आँखों-देखी स्टोरीटेलिंग (Asymmetric रफ़्तार):
    - ~25% तीखे छोटे रिएक्शन, हँसी, सस्पेंस-रोक या भोले क्रॉस-क्वेश्चन (4–14 शब्द)
    - ~45% नैचुरल 2–3 छोटे वाक्यों वाले संवाद (22–40 शब्द)
@@ -1647,13 +1738,23 @@ Return ONLY strict JSON:
 केवल STRICT JSON Array लौटाओ: [{{"s":"m","t":"...","e":"warm_story"}}]"""
 
         valid_source_years = extract_valid_source_years(raw_items, fact_lock)
-        covered_entities = []
-        seen_lines = set()
-        phrase_counts = Counter()
-        starter_counts = Counter()
-        opener_quota_counts = Counter()
-        spent_fact_keys = set()
-        act3_extensions_used = 0
+        if partial_state is not None:
+            all_turns = list(partial_state.get("turns") or [])
+            covered_entities = list(partial_state.get("coveredEntities") or [])
+            seen_lines = set(partial_state.get("seenLines") or [])
+            phrase_counts = Counter(partial_state.get("phraseCounts") or {})
+            starter_counts = Counter(partial_state.get("starterCounts") or {})
+            opener_quota_counts = Counter(partial_state.get("openerQuotaCounts") or {})
+            spent_fact_keys = set(partial_state.get("spentFactKeys") or [])
+            act3_extensions_used = int(partial_state.get("act3ExtensionsUsed") or 0)
+        else:
+            covered_entities = []
+            seen_lines = set()
+            phrase_counts = Counter()
+            starter_counts = Counter()
+            opener_quota_counts = Counter()
+            spent_fact_keys = set()
+            act3_extensions_used = 0
         MAX_ACT3_EXTENSIONS = 6
         GLOBAL_EPISODE_WORD_CAP = 8600
 
@@ -1682,6 +1783,8 @@ Return ONLY strict JSON:
             return added
 
         for s_idx, sc in enumerate(scenes):
+            if s_idx < start_ch_idx:
+                continue
             is_final = (s_idx == len(scenes) - 1)
             src_indices = [int(x) for x in (sc.get("src") or [min(s_idx, len(raw_items) - 1)]) if isinstance(x, (int, float)) and 0 <= int(x) < len(raw_items)]
             if not src_indices:
@@ -1848,6 +1951,7 @@ Return ONLY strict JSON:
                         punchup_sys,
                         json_mode=True,
                         temperature=0.68,
+                        max_rounds_override=max(3, len(pool.keys) * 2),
                     )
                     punch_parsed = parse_json_robust(punch_raw, expect_array=True) or []
                     if len(punch_parsed) >= max(8, int(len(scene_turns) * 0.75)):
@@ -1864,8 +1968,22 @@ Return ONLY strict JSON:
             for ent in extract_fact_entities(sc, scene_turns):
                 if ent not in covered_entities:
                     covered_entities.append(ent)
+            save_partial_checkpoint(
+                s_idx,
+                scenes,
+                glossary_lock,
+                fact_lock,
+                all_turns,
+                covered_entities,
+                seen_lines,
+                phrase_counts,
+                starter_counts,
+                opener_quota_counts,
+                spent_fact_keys,
+                act3_extensions_used,
+            )
             print(
-                f"[Cloud Studio v29.0] Chapter {s_idx+1}/{len(scenes)} [{mode}|{comp_tier}] drafted "
+                f"[Cloud Studio v29.0] Chapter {s_idx+1}/{len(scenes)} [{mode}|{comp_tier}] drafted & CHECKPOINTED "
                 f"(+{len(scene_turns)} turns, {ch_words} words, {len(all_turns)} total turns).",
                 flush=True,
             )
@@ -1874,9 +1992,14 @@ Return ONLY strict JSON:
             raise RuntimeError("Script synthesis produced too few turns.")
 
         cached_script_file.write_text(
-            json.dumps({"engineVersion": "v29", "turns": all_turns, "glossaryLock": glossary_lock, "factLock": fact_lock}, ensure_ascii=False),
+            json.dumps({"engineVersion": "v29", "itemsHash": items_hash, "turns": all_turns, "glossaryLock": glossary_lock, "factLock": fact_lock}, ensure_ascii=False),
             encoding="utf-8",
         )
+        try:
+            if partial_script_file.exists():
+                partial_script_file.unlink()
+        except Exception:
+            pass
         print(
             f"[Cloud Studio v29.0] Script checkpoint saved ({len(all_turns)} turns, {len(glossary_lock)} phonetic locks).",
             flush=True,
