@@ -40149,10 +40149,10 @@ Return STRICT JSON only.`;
     savePodcastHistory(hist);
     [
       id,
-      MEM_PREFIX + 'script_v22::' + id,
-      MEM_PREFIX + 'script_partial_v22::' + id,
-      MEM_PREFIX + 'script_v22::' + id,
-      MEM_PREFIX + 'script_partial_v22::' + id,
+      MEM_PREFIX + 'script_v23::' + id,
+      MEM_PREFIX + 'script_partial_v23::' + id,
+      MEM_PREFIX + 'script_v23::' + id,
+      MEM_PREFIX + 'script_partial_v23::' + id,
       MEM_PREFIX + 'script_v13::' + id,
       MEM_PREFIX + 'script_partial_v13::' + id,
       MEM_PREFIX + 'script_v6::' + id,
@@ -42364,7 +42364,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
   async function synthesizeMasterScript(ctx, forceFresh, launchGen) {
     const isAcadDeep = !!ctx.isAcademicDeep;
-    const scriptKey = MEM_PREFIX + 'script_v22::' + ctx.memKey;
+    const scriptKey = MEM_PREFIX + 'script_v23::' + ctx.memKey;
     if (!forceFresh) {
       try {
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(scriptKey) : localStorage.getItem(scriptKey);
@@ -42386,7 +42386,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     }
 
     const CHUNK_SIZE = isAcadDeep ? 1 : 2;
-    const partialKey = MEM_PREFIX + 'script_partial_v22::' + ctx.memKey;
+    const partialKey = MEM_PREFIX + 'script_partial_v23::' + ctx.memKey;
     let allRawTurns = [];
     let prevTail = [];
     let startChunk = 0;
@@ -42447,7 +42447,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 You are given ALL raw study notes and facts of a complete Unit (${qCountSafe} overlapping blocks).
 Your #1 mandate is TRUE ZERO-REPEAT A -> B -> C STORYTELLING.
 
-NON-NEGOTIABLE v21.0 ETERNAL LOCK RULES:
+NON-NEGOTIABLE v23.0 SOUL-CONNECT UNIVERSAL LOCK RULES:
 1. 100% VALUE-NEUTRAL PUBLIC BROADCAST: Strip ALL classroom/exam clutter (marks, columns, tables, professors, universities, "previous lecture", "unit 1").
 2. SEMANTIC MERGE & STRICT DISJOINT PARTITION (ZERO TOPIC LOOPING): Many Long Questions and MCQs overlap on the SAME core thinker, event, law, formula, code, or drug. Merge ALL overlapping items about the same concept into ONE single Deep-Dive Scene via "src": [idx1, idx2, ...]. Every index from 0 to ${ctx.items.length - 1} MUST appear in EXACTLY ONE scene's "src" array — NEVER split one thinker, revolution, code, or drug class across two scenes!
 3. FEW DEEP CHAPTERS > MANY SHALLOW LOOPS: Plan between ${targetMinScenes} and ${targetMaxScenes} rich, unhurried scenes covering 100% of unique facts, thinkers, years, books, laws, formulas, IS codes, drugs, and MCQ traps.
@@ -42455,7 +42455,7 @@ NON-NEGOTIABLE v21.0 ETERNAL LOCK RULES:
    - "guru_leads" (~45%): Guru opens the visual story; Sona adds sharp logic, relatable examples, or playful challenges.
    - "sona_leads" (~25% — REVERSE GEAR): Sona herself brings the opening real-life story, case study, or surprising fact, and Guru reacts and layers depth onto it.
    - "friendly_debate" (~30%): Two viewpoints/methods exist — Guru and Sona playfully champion opposite sides before uniting on the truth.
-5. 12-SECOND COLD OPEN & 100% ORIGINAL EVERYDAY ANALOGIES: Scene 1 opens with a warm, smiling, thought-provoking 12-second everyday curiosity hook. Every scene's "sensoryMovie" MUST be a fresh, never-repeated, ultra-simple Indian daily-life picture that even a 10th-pass student visualizes in 10 seconds.
+5. 12-SECOND COLD OPEN, STRICT UNIT-LOCK & PAN-INDIA SENSORY SCENES: Scene 1 opens with a warm, smiling everyday curiosity hook. 90%+ of thinkers, laws, formulas, codes, and cross-questions MUST come strictly from this unit's source blocks (never wander off to unrelated thinkers). Every scene's "sensoryMovie" MUST be a 15-second Pan-India daily-life picture anyone from a village, town, or city has seen (chai shop, train general coach, bus stop, kitchen, roof, wedding feast, bicycle, rain, mobile phone — avoid metro-city-only references). Rate "complexity" ("crisp" | "medium" | "deep") honestly by how hard the concept is to truly understand.
 6. MAP "partNo" sequentially from 1 to ${qCountSafe}.
 
 Return ONLY strict JSON:
@@ -42541,13 +42541,14 @@ Return ONLY strict JSON:
 
     const scriptSysPrompt = `तुम भारत के सबसे सहज, मज़ेदार और हिप्नोटिक हिंदी ऑडियो स्टोरीटेलर हो — गुरु ("m", पुरुष — पुल्लिंग क्रियाएँ) और सोना ("f", महिला — हमेशा स्पष्ट स्त्रीलिंग क्रियाएँ जैसे "समझी", "कहती हूँ", "सोच रही थी") दो जिगरी दोस्त हैं जो रात को आराम से बैठकर ऐसे बात कर रहे हैं जैसे दो असली यार गप्पें मारते-मारते कोई मुश्किल चीज़ मक्खन की तरह समझा देते हैं।
 
-Broadcast v22.0 Real Friends Masterclass — अटल नियम (100% पालन अनिवार्य):
+Broadcast v23.0 Soul-Connect Universal Masterclass — अटल नियम (100% पालन अनिवार्य):
 1. ज़ीरो स्टेज-डायरेक्शन (100% सख़्त बैन!):
    - कभी भी संवाद में नाटक वाले एक्शन मत लिखो! जैसे: "(मुस्कुराते हुए)", "*सिर हिलाते हुए*", "चाय की चुस्की लेते हुए,", "चौंककर,", "भौचक्का होकर,", "पलकें झपकते हुए,", "माथा खुजाते हुए,", "कप रखते हुए," — एक भी शब्द नहीं! सिर्फ़ वही लिखो जो इंसान मुँह से बोलता है।
 2. दूरदर्शन/किताबी हिंदी सख़्त मना — असली बोलचाल की हिप्नोटिक हिंदी:
    - भारी, नाटकीय या किताबी शब्द बिल्कुल बंद: त्रासदी, कोलाहल, मलबे, मुकम्मल, सैद्धांतिक दीवार, कागज़ी अनुबंध, अवधारणा, कार्बनिक सादृश्यता, सावयवी सादृश्यता, योग्यतम की उत्तरजीविता, नंगा नाच, पैगंबर, प्रतिमान, विघटन, पदानुक्रम, दंश, फ़लक, तकाज़ा।
    - छोटे, हल्के, साँस लेने लायक बोलचाल के वाक्य लिखो (8–16 शब्द प्रति वाक्य) कि हर बात फ़िल्म की तरह दिमाग़ में छप जाए और प्रेशर में भी अपने आप याद आए।
-   - जब भी कोई ज़रूरी अंग्रेज़ी/टेक्निकल टर्म, थिंकर, साल, किताब, IS कोड, फ़ॉर्मूला या ड्रग नाम आए, तो उसे साफ़ और पूरा बोलो और तुरंत 1 बेहद आसान रोज़मर्रा के वाक्य में खोल दो।
+   - हर नया कॉन्सेप्ट एक 15-सेकंड के ज़िंदा आम हिंदुस्तानी दृश्य से खुले (गाँव-कस्बा-शहर सबका जाना-पहचाना; मेट्रो या हाई-फाई शहरी उदाहरणों से बचो)। 90%+ चर्चा और सोना के क्रॉस-क्वेश्चन सिर्फ़ दी गई स्रोत सामग्री के भीतर रहें।
+   - जब भी कोई ज़रूरी अंग्रेज़ी/टेक्निकल टर्म, थिंकर, साल, किताब, IS कोड, फ़ॉर्मूला या ड्रग नाम आए, तो उसे साफ़ और पूरा बोलो (कच्चा LaTeX नहीं, सहज बोलचाल जैसे "M अपॉन I", "x स्क्वायर") और तुरंत 1 बेहद आसान रोज़मर्रा के वाक्य में उसका असली मतलब खोल दो।
 3. ज़ीरो रिपीट और ज़ीरो बीच का अलविदा:
    - परीक्षा, छात्र, नंबर, कॉपी, प्रोफेसर, यूनिवर्सिटी या "यूनिट एक" जैसे शब्द सख़्त मना हैं।
    - बीच के किसी भी सीन में कभी "अगली चाय पर", "अगली बैठक में" या "इस पन्ने को यहीं मोड़ते हैं" मत बोलो!
@@ -43031,8 +43032,8 @@ ${closingNote}
     const hasPartial = doneCount > 0 && doneCount < activeCtx.count;
     let hasSavedScript = false;
     try {
-      const sk14 = MEM_PREFIX + 'script_v22::' + activeCtx.memKey;
-      const skp14 = MEM_PREFIX + 'script_partial_v22::' + activeCtx.memKey;
+      const sk14 = MEM_PREFIX + 'script_v23::' + activeCtx.memKey;
+      const skp14 = MEM_PREFIX + 'script_partial_v23::' + activeCtx.memKey;
       const raw14 = (typeof safeGetStorage === 'function') ? (safeGetStorage(sk14) || safeGetStorage(skp14)) : (localStorage.getItem(sk14) || localStorage.getItem(skp14));
       hasSavedScript = Boolean(raw14);
     } catch (_) {}
@@ -43079,10 +43080,10 @@ ${closingNote}
     segmentAudioCache.clear();
     if (activeCtx) {
       const keysToWipe = [
-        MEM_PREFIX + 'script_v22::' + activeCtx.memKey,
-        MEM_PREFIX + 'script_partial_v22::' + activeCtx.memKey,
-        MEM_PREFIX + 'script_v22::' + activeCtx.memKey,
-        MEM_PREFIX + 'script_partial_v22::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_v23::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_partial_v23::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_v23::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_partial_v23::' + activeCtx.memKey,
         MEM_PREFIX + 'script_v13::' + activeCtx.memKey,
         MEM_PREFIX + 'script_partial_v13::' + activeCtx.memKey,
         MEM_PREFIX + 'script_v6::' + activeCtx.memKey,
@@ -43365,8 +43366,35 @@ ${closingNote}
       }
       return s.replace(/(?<!\d):(?!\d)/g, ' — ').replace(/\s+/g, ' ').trim();
     };
+    const verbalizeMathLatex = (line) => {
+      let s = String(line || '').replace(/\$\$|\$/g, '');
+      s = s.replace(/\\int\s*_\s*\{?([^{}\s^]+)\}?\s*\^\s*\{?([^{}\s]+)\}?/g, ' $1 से $2 तक इंटीग्रल ');
+      s = s.replace(/\\sum\s*_\s*\{?([^{}\s^]+)\}?\s*\^\s*\{?([^{}\s]+)\}?/g, ' $1 से $2 तक समेशन ');
+      for (let p = 0; p < 2; p++) s = s.replace(/\\frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}/g, '$1 अपॉन $2');
+      s = s.replace(/\\sqrt\s*\{([^{}]+)\}/g, 'रूट $1');
+      const mMap = [
+        [/\\int\b/g, ' इंटीग्रल '], [/\\sum\b/g, ' समेशन '],
+        [/\\infty|∞/g, ' इनफिनिटी '],
+        [/\\alpha|α/g, ' अल्फ़ा '], [/\\beta|β/g, ' बीटा '], [/\\gamma|γ/g, ' गामा '],
+        [/\\delta|\\Delta|Δ|δ/g, ' डेल्टा '], [/\\theta|θ/g, ' थीटा '], [/\\sigma|σ/g, ' सिग्मा '],
+        [/\\lambda|λ/g, ' लैम्ब्डा '], [/\\mu|μ/g, ' म्यू '], [/\\omega|\\Omega|Ω|ω/g, ' ओमेगा '],
+        [/\\pi|π/g, ' पाई '], [/\\tau|τ/g, ' टाऊ '], [/\\phi|φ/g, ' फ़ाई '],
+        [/\\times|×/g, ' गुणा '], [/\\div|÷/g, ' डिवाइडेड बाय '], [/\\pm|±/g, ' प्लस-माइनस '],
+        [/\\leq|≤/g, ' लेस दैन ऑर इक्वल टू '], [/\\geq|≥/g, ' ग्रेटर दैन ऑर इक्वल टू '],
+        [/\\neq|≠/g, ' नॉट इक्वल टू '], [/\\approx|≈/g, ' लगभग बराबर '],
+        [/\\rightarrow|\\to|→/g, ' से बनता है '], [/\\cdot/g, ' इंटू ']
+      ];
+      for (const [rx, rep] of mMap) s = s.replace(rx, rep);
+      s = s.replace(/([A-Za-z0-9)])\s*\^\s*\{?2\}?(?![0-9])/g, '$1 स्क्वायर');
+      s = s.replace(/([A-Za-z0-9)])\s*\^\s*\{?3\}?(?![0-9])/g, '$1 क्यूब');
+      s = s.replace(/([A-Za-z0-9)])\s*\^\s*\{([^{}]+)\}/g, '$1 की पावर $2');
+      s = s.replace(/([A-Za-z0-9)])\s*\^\s*([A-Za-z0-9\-]+)/g, '$1 की पावर $2');
+      s = s.replace(/\^/g, ' की पावर ');
+      s = s.replace(/([A-Za-z])_\{([^{}]+)\}/g, '$1$2').replace(/([A-Za-z])_([A-Za-z0-9])/g, '$1$2');
+      return s.replace(/\\(?:text|mathrm|mathbf|left|right)\b/g, '').replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();
+    };
     const applyTtsPhonetics = (line) => {
-      let s = String(line || '');
+      let s = verbalizeMathLatex(line);
       const fixes = [
         [/\bAlienation\b/gi, 'एलियनेशन'],
         [/(?<!एलिय)एलियन(?=\s*(?:यानी|कहते|कहा|का\s*मतलब|की\s*भावना|या))/g, 'एलियनेशन'],
@@ -43406,12 +43434,12 @@ ${closingNote}
 
   function buildTtsRequestBody(turns, schema) {
     const norm = normalizeSegmentTurns(turns);
+    const guruCfg = { speaker: 'Guru', voiceConfig: { prebuiltVoiceConfig: { voiceName: TTS_VOICE_GURU } } };
+    const sonaCfg = { speaker: 'Sona', voiceConfig: { prebuiltVoiceConfig: { voiceName: TTS_VOICE_SONA } } };
+    const firstIsSona = norm.length > 0 && norm[0].speaker === 'Sona';
     const speechConfig = {
       multiSpeakerVoiceConfig: {
-        speakerVoiceConfigs: [
-          { speaker: 'Guru', voiceConfig: { prebuiltVoiceConfig: { voiceName: TTS_VOICE_GURU } } },
-          { speaker: 'Sona', voiceConfig: { prebuiltVoiceConfig: { voiceName: TTS_VOICE_SONA } } }
-        ]
+        speakerVoiceConfigs: firstIsSona ? [sonaCfg, guruCfg] : [guruCfg, sonaCfg]
       }
     };
 
@@ -44595,7 +44623,7 @@ ${closingNote}
 
     if (!masterScript.length && activeCtx && activeCtx.items && activeCtx.items.length) {
       try {
-        const sk = MEM_PREFIX + 'script_v22::' + activeCtx.memKey;
+        const sk = MEM_PREFIX + 'script_v23::' + activeCtx.memKey;
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(sk) : localStorage.getItem(sk);
         if (cached) {
           const parsed = JSON.parse(cached);
