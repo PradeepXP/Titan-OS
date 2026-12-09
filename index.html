@@ -40149,10 +40149,10 @@ Return STRICT JSON only.`;
     savePodcastHistory(hist);
     [
       id,
-      MEM_PREFIX + 'script_v23::' + id,
-      MEM_PREFIX + 'script_partial_v23::' + id,
-      MEM_PREFIX + 'script_v23::' + id,
-      MEM_PREFIX + 'script_partial_v23::' + id,
+      MEM_PREFIX + 'script_v25::' + id,
+      MEM_PREFIX + 'script_partial_v25::' + id,
+      MEM_PREFIX + 'script_v25::' + id,
+      MEM_PREFIX + 'script_partial_v25::' + id,
       MEM_PREFIX + 'script_v13::' + id,
       MEM_PREFIX + 'script_partial_v13::' + id,
       MEM_PREFIX + 'script_v6::' + id,
@@ -42364,7 +42364,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
   async function synthesizeMasterScript(ctx, forceFresh, launchGen) {
     const isAcadDeep = !!ctx.isAcademicDeep;
-    const scriptKey = MEM_PREFIX + 'script_v23::' + ctx.memKey;
+    const scriptKey = MEM_PREFIX + 'script_v25::' + ctx.memKey;
     if (!forceFresh) {
       try {
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(scriptKey) : localStorage.getItem(scriptKey);
@@ -42386,7 +42386,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     }
 
     const CHUNK_SIZE = isAcadDeep ? 1 : 2;
-    const partialKey = MEM_PREFIX + 'script_partial_v23::' + ctx.memKey;
+    const partialKey = MEM_PREFIX + 'script_partial_v25::' + ctx.memKey;
     let allRawTurns = [];
     let prevTail = [];
     let startChunk = 0;
@@ -42447,7 +42447,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 You are given ALL raw study notes and facts of a complete Unit (${qCountSafe} overlapping blocks).
 Your #1 mandate is TRUE ZERO-REPEAT A -> B -> C STORYTELLING.
 
-NON-NEGOTIABLE v23.0 SOUL-CONNECT UNIVERSAL LOCK RULES:
+NON-NEGOTIABLE v25.0 ETERNAL GOLD STANDARD LOCK RULES:
 1. 100% VALUE-NEUTRAL PUBLIC BROADCAST: Strip ALL classroom/exam clutter (marks, columns, tables, professors, universities, "previous lecture", "unit 1").
 2. SEMANTIC MERGE & STRICT DISJOINT PARTITION (ZERO TOPIC LOOPING): Many Long Questions and MCQs overlap on the SAME core thinker, event, law, formula, code, or drug. Merge ALL overlapping items about the same concept into ONE single Deep-Dive Scene via "src": [idx1, idx2, ...]. Every index from 0 to ${ctx.items.length - 1} MUST appear in EXACTLY ONE scene's "src" array — NEVER split one thinker, revolution, code, or drug class across two scenes!
 3. FEW DEEP CHAPTERS > MANY SHALLOW LOOPS: Plan between ${targetMinScenes} and ${targetMaxScenes} rich, unhurried scenes covering 100% of unique facts, thinkers, years, books, laws, formulas, IS codes, drugs, and MCQ traps.
@@ -42539,9 +42539,9 @@ Return ONLY strict JSON:
 
     const totalChunks = Math.max(1, Math.ceil(workingItems.length / CHUNK_SIZE));
 
-    const scriptSysPrompt = `तुम भारत के सबसे सहज, मज़ेदार और हिप्नोटिक हिंदी ऑडियो स्टोरीटेलर हो — गुरु ("m", पुरुष — पुल्लिंग क्रियाएँ) और सोना ("f", महिला — हमेशा स्पष्ट स्त्रीलिंग क्रियाएँ जैसे "समझी", "कहती हूँ", "सोच रही थी") दो जिगरी दोस्त हैं जो रात को आराम से बैठकर ऐसे बात कर रहे हैं जैसे दो असली यार गप्पें मारते-मारते कोई मुश्किल चीज़ मक्खन की तरह समझा देते हैं।
+    const scriptSysPrompt = `तुम भारत के सबसे जीवंत, मिठास भरे और दिल से जुड़ने वाले हिंदी ऑडियो स्टोरीटेलर हो — गुरु ("m", पुरुष) और सोना ("f", महिला — प्राकृतिक स्त्रीलिंग हिंदी में) दो असली जिगरी दोस्त हैं जो आराम से गप्पें मारते हुए मुश्किल चीज़ें मक्खन की तरह समझाते हैं। हमेशा गुरु के लिए "s":"m" और सोना के लिए "s":"f" लिखो और बारी-बारी से बोलो।
 
-Broadcast v23.0 Soul-Connect Universal Masterclass — अटल नियम (100% पालन अनिवार्य):
+Broadcast v25.0 Eternal Gold Standard Masterclass — अटल नियम (100% पालन अनिवार्य):
 1. ज़ीरो स्टेज-डायरेक्शन (100% सख़्त बैन!):
    - कभी भी संवाद में नाटक वाले एक्शन मत लिखो! जैसे: "(मुस्कुराते हुए)", "*सिर हिलाते हुए*", "चाय की चुस्की लेते हुए,", "चौंककर,", "भौचक्का होकर,", "पलकें झपकते हुए,", "माथा खुजाते हुए,", "कप रखते हुए," — एक भी शब्द नहीं! सिर्फ़ वही लिखो जो इंसान मुँह से बोलता है।
 2. दूरदर्शन/किताबी हिंदी सख़्त मना — असली बोलचाल की हिप्नोटिक हिंदी:
@@ -42553,12 +42553,12 @@ Broadcast v23.0 Soul-Connect Universal Masterclass — अटल नियम (1
    - परीक्षा, छात्र, नंबर, कॉपी, प्रोफेसर, यूनिवर्सिटी या "यूनिट एक" जैसे शब्द सख़्त मना हैं।
    - बीच के किसी भी सीन में कभी "अगली चाय पर", "अगली बैठक में" या "इस पन्ने को यहीं मोड़ते हैं" मत बोलो!
    - जो तथ्य पहले पढ़ाए जा चुके हैं या callbackOnly में हैं, उन्हें दोबारा कभी शून्य से मत समझाओ — ज़रूरत हो तो बस 3–5 शब्दों में संदर्भ दो।
-4. दो-तरफ़ा असली दोस्ती (टीचर-स्टूडेंट बंद):
-   - दिए गए interactionMode (guru_leads / sona_leads / friendly_debate) का सख़्त पालन करो।
-   - सोना हमेशा स्पष्ट स्त्रीलिंग हिंदी क्रियाएँ इस्तेमाल करे ताकि आवाज़ की पहचान 100% पक्की रहे। गुरु के मुँह से "शाबाश", "बहुत अच्छे", "सही पकड़ी", "सटीक बात पकड़ी", "वही तो असली पेंच है" सख़्त मना हैं।
-5. ज़िंदा रफ़्तार और विविध रिएक्शन:
-   - ~30% छोटे स्वाभाविक रिएक्शन (4–12 शब्द) + ~70% आराम से बहने वाले 22–38 शब्दों के छोटे-छोटे वाक्यों वाले संवाद ("..." और "—" के साथ)।
-   - एक ही शुरुआती शब्द (बिल्कुल, अच्छा, यानी, मतलब, सही, वाह, ओह, हाँ) को पूरे सीन में 1 बार से ज़्यादा मत दोहराओ। हर संवाद की शुरुआत नाम से मत करो और संवाद के अंदर कोलन (:) कभी मत लिखो।
+4. मिश्री घोलना — स्टोरी पहले, किताबी नाम बाद में (इंटरव्यू-फ़ॉर्मेट बंद!):
+   - पहले आम हिंदुस्तानी ज़िंदगी का जाना-पहचाना सीन दिखाओ कि सुनने वाला तुरंत जुड़ जाए — फिर सहजता से टेक्निकल नाम/साल जोड़ो। सारे साल और तथ्य 100% स्रोत के अनुसार सटीक रखो।
+   - दिए गए interactionMode (guru_leads / sona_leads / friendly_debate) का पालन करो; हल्की दोस्ताना चुटकी व अपनापन रखो।
+5. असली पिंग-पोंग रफ़्तार और ज़ीरो रोबोटिक दोहराव:
+   - हर संवाद ताज़ा अंदाज़ से शुरू हो — "मैं सोच रही थी कि...", "मुझे लगता है कि...", "बिल्कुल", "यानी" को बार-बार मत दोहराओ।
+   - ~35% छोटे ज़िंदादिल रिएक्शन (3–10 शब्द) + ~65% आराम से बहने वाले छोटे वाक्यों वाले संवाद ("..." और "—" के साथ)। लड़की भी हमेशा "मुझे लगता है" बोलती है (कभी "मुझे लगती है" नहीं)। लगातार साहित्यिक रूपक ("ताश के पत्ते", "कंक्रीट का जंगल") मत ठूँसो। संवाद के अंदर कोलन (:) कभी मत लिखो।
 6. हर संवाद में सटीक व विविध "e" चुनो:
    "warm_story", "curious", "aha_excited", "soft_secret", "playful_tease", "deep_awe", "gentle_reassure", "thoughtful_sigh", "genuine_surprise"।
 
@@ -43032,8 +43032,8 @@ ${closingNote}
     const hasPartial = doneCount > 0 && doneCount < activeCtx.count;
     let hasSavedScript = false;
     try {
-      const sk14 = MEM_PREFIX + 'script_v23::' + activeCtx.memKey;
-      const skp14 = MEM_PREFIX + 'script_partial_v23::' + activeCtx.memKey;
+      const sk14 = MEM_PREFIX + 'script_v25::' + activeCtx.memKey;
+      const skp14 = MEM_PREFIX + 'script_partial_v25::' + activeCtx.memKey;
       const raw14 = (typeof safeGetStorage === 'function') ? (safeGetStorage(sk14) || safeGetStorage(skp14)) : (localStorage.getItem(sk14) || localStorage.getItem(skp14));
       hasSavedScript = Boolean(raw14);
     } catch (_) {}
@@ -43080,10 +43080,10 @@ ${closingNote}
     segmentAudioCache.clear();
     if (activeCtx) {
       const keysToWipe = [
-        MEM_PREFIX + 'script_v23::' + activeCtx.memKey,
-        MEM_PREFIX + 'script_partial_v23::' + activeCtx.memKey,
-        MEM_PREFIX + 'script_v23::' + activeCtx.memKey,
-        MEM_PREFIX + 'script_partial_v23::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_v25::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_partial_v25::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_v25::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_partial_v25::' + activeCtx.memKey,
         MEM_PREFIX + 'script_v13::' + activeCtx.memKey,
         MEM_PREFIX + 'script_partial_v13::' + activeCtx.memKey,
         MEM_PREFIX + 'script_v6::' + activeCtx.memKey,
@@ -43364,6 +43364,9 @@ ${closingNote}
         if (ns === s) break;
         s = ns;
       }
+      s = s.replace(/(?:^|[।!?—\s])(?:रुककर|चौंककर|मुस्कुराकर|हँसकर|झुककर|भौचक्का\s+होकर)\s*[,:!।—-]+\s*/g, ' ');
+      s = s.replace(/मुझे\s+लगती\s+है(?=\s*(?:कि|,|।|—|$))/g, 'मुझे लगता है');
+      s = s.replace(/^(?:बिल्कुल|एकदम|वाह)?[,\s]*(?:सही\s*पकड़े\s*हो|सही\s*बात\s*पकड़ी|सही\s*पकड़ी|सटीक\s*पकड़ी)(?:\s*(?:इस\s+तस्वीर\s+को))?[,!।—\s-]*/i, '');
       return s.replace(/(?<!\d):(?!\d)/g, ' — ').replace(/\s+/g, ' ').trim();
     };
     const verbalizeMathLatex = (line) => {
@@ -43415,7 +43418,11 @@ ${closingNote}
       return s;
     };
     for (let i = 0; i < turns.length; i++) {
-      const spk = turns[i].s === 'f' ? 'Sona' : 'Guru';
+      const rawS = String(turns[i].s || '').trim().toLowerCase();
+      let spk = ['f', 'female', 'sona', 'सोना', 'woman', 'girl'].includes(rawS) ? 'Sona' : 'Guru';
+      const femRx = /(?:सोच\s*रही|समझ\s*रही|कह\s*रही|पूछ\s*रही|कर\s*रही|देख\s*रही|कहती\s*हूँ|पूछती\s*हूँ|सोचती\s*हूँ|समझती\s*हूँ|लगती\s*है|समझी)/i;
+      if (spk === 'Guru' && femRx.test(String(turns[i].t || ''))) spk = 'Sona';
+      if (out.length > 0 && out[out.length - 1].speaker === spk) spk = spk === 'Guru' ? 'Sona' : 'Guru';
       const t = applyTtsPhonetics(fixVocativeSelfAddress(spk, stripStageDirections(cleanSpokenScriptLine(turns[i].t))));
       if (!t) continue;
       if (spk === 'Guru') hasGuru = true;
@@ -44623,7 +44630,7 @@ ${closingNote}
 
     if (!masterScript.length && activeCtx && activeCtx.items && activeCtx.items.length) {
       try {
-        const sk = MEM_PREFIX + 'script_v23::' + activeCtx.memKey;
+        const sk = MEM_PREFIX + 'script_v25::' + activeCtx.memKey;
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(sk) : localStorage.getItem(sk);
         if (cached) {
           const parsed = JSON.parse(cached);
