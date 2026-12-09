@@ -38264,18 +38264,18 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
   ];
   const TTS_VOICE_GURU = 'Fenrir';
   const TTS_VOICE_SONA = 'Kore';
-  const TTS_STYLE_GURU = 'Warm, velvety, deeply soothing adult male North-Indian Hindi podcast host (strictly masculine baritone chest voice, zero female pitch drift), affectionate smiling elder-brother storyteller, unhurried late-night radio warmth with natural soft chuckles, gentle pauses, and crisp Indian-English pronunciation for technical terms — never flat news-anchor reading, never tense or harsh.';
-  const TTS_STYLE_SONA = 'Soft, bright, smiling young adult female North-Indian Hindi podcast co-host (strictly feminine voice, zero masculine pitch drift), warm expressive best-friend curiosity, playful gentle reactions, natural Indian conversational music, and crisp Indian-English pronunciation for technical terms — never flat news-anchor reading, never shrill.';
+  const TTS_STYLE_GURU = 'Charismatic, lively, expressive adult male North-Indian Hinglish podcast host (strictly masculine baritone chest voice, zero female pitch drift), talking like a sharp, witty best friend at a buzzing chai tapri — dynamic vocal pitch variation, genuine light chuckles, vivid cinematic storytelling energy, crisp natural Indian-English pronunciation for English words — NEVER flat news-anchor reading, NEVER sleepy documentary narration.';
+  const TTS_STYLE_SONA = 'Vibrant, expressive, quick-witted young adult female North-Indian Hinglish podcast co-host (strictly feminine voice, zero masculine pitch drift), reacting like a genuinely fascinated best friend — sparkling conversational energy, authentic surprise, playful teasing laughs, lively natural rhythm, crisp Indian-English pronunciation for English words — NEVER flat news-anchor reading, NEVER robotic textbook recitation, NEVER shrill.';
   const TTS_EMOTION_DIRECTIVES = {
-    warm_story: 'Speak with a gentle, unhurried smile in your voice, soothing late-night chai-table warmth, and effortless everyday Indian storytelling cadence.',
-    curious: 'Speak with genuine, sparkling curiosity and a warm rising inquisitive tone, like a close friend leaning in to ask a real question.',
-    aha_excited: 'Speak with bright, joyful realization and crisp smiling energy, like a lightbulb just turned on effortlessly.',
-    soft_secret: 'Speak gently and warmly with intimate, playful emphasis right before the key insight, keeping full open-throat velvety clarity.',
-    playful_tease: 'Speak with affectionate close-friend banter, a light natural smile or soft chuckle, and relaxed Indian chemistry.',
-    deep_awe: 'Speak with calm, unhurried, heartfelt warmth and peaceful resonance that makes the listener feel deeply at ease.',
-    gentle_reassure: 'Speak with soft, comforting elder-sibling reassurance and slow, soothing clarity so even a nervous beginner relaxes immediately.',
-    thoughtful_sigh: 'Speak with gentle, reflective calm, a brief natural breath pause, and soft conversational rhythm.',
-    genuine_surprise: 'Speak with authentic, lively surprise and warm human expressiveness, zero forced theatrics.'
+    warm_story: 'Speak with vivid, cinematic storytelling energy, lively natural smile, and dynamic conversational flow like painting a movie scene for your best friend.',
+    curious: 'Speak with sparkling, lean-in curiosity and an animated rising inquisitive tone, like a friend interrupting with a killer question.',
+    aha_excited: 'Speak with bright, electric realization and joyful smiling energy, like a huge lightbulb just exploded in your head.',
+    soft_secret: 'Drop your voice slightly with conspiratorial, intriguing best-friend emphasis right before dropping a mind-blowing twist.',
+    playful_tease: 'Speak with witty, affectionate best-friend banter, a genuine light chuckle in your voice, and lively Indian chemistry.',
+    deep_awe: 'Speak with gripping, wide-eyed wonder and vivid human weight that pulls the listener right inside the moment.',
+    gentle_reassure: 'Speak with warm, upbeat friend-like clarity and encouraging energy that makes even a total beginner smile and nod.',
+    thoughtful_sigh: 'Speak with authentic, expressive reflection and a natural conversational pause before landing a sharp insight.',
+    genuine_surprise: 'Speak with real, spontaneous, lively surprise and animated vocal lift, like hearing an unbelievable twist for the first time.'
   };
   function inferTurnEmotion(text, speaker) {
     const t = String(text || '');
@@ -40149,9 +40149,9 @@ Return STRICT JSON only.`;
     savePodcastHistory(hist);
     [
       id,
-      MEM_PREFIX + 'script_v26_1::' + id,
+      MEM_PREFIX + 'script_v27::' + id,
       MEM_PREFIX + 'script_partial_v26::' + id,
-      MEM_PREFIX + 'script_v26_1::' + id,
+      MEM_PREFIX + 'script_v27::' + id,
       MEM_PREFIX + 'script_partial_v26::' + id,
       MEM_PREFIX + 'script_v13::' + id,
       MEM_PREFIX + 'script_partial_v13::' + id,
@@ -42364,7 +42364,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
   async function synthesizeMasterScript(ctx, forceFresh, launchGen) {
     const isAcadDeep = !!ctx.isAcademicDeep;
-    const scriptKey = MEM_PREFIX + 'script_v26_1::' + ctx.memKey;
+    const scriptKey = MEM_PREFIX + 'script_v27::' + ctx.memKey;
     if (!forceFresh) {
       try {
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(scriptKey) : localStorage.getItem(scriptKey);
@@ -42447,7 +42447,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 You are given ALL raw study notes and facts of a complete Unit (${qCountSafe} overlapping blocks).
 Your #1 mandate is TRUE ZERO-REPEAT A -> B -> C STORYTELLING.
 
-NON-NEGOTIABLE v26.1 FINAL COMMERCIAL LOCK RULES:
+NON-NEGOTIABLE v27.0 CINEMATIC HINGLISH POSTMORTEM LOCK RULES:
 1. 100% VALUE-NEUTRAL PUBLIC BROADCAST: Strip ALL classroom/exam clutter (marks, columns, tables, professors, universities, "previous lecture", "unit 1").
 2. SEMANTIC MERGE & STRICT DISJOINT PARTITION (ZERO TOPIC LOOPING): Many Long Questions and MCQs overlap on the SAME core thinker, event, law, formula, code, or drug. Merge ALL overlapping items about the same concept into ONE single Deep-Dive Scene via "src": [idx1, idx2, ...]. Every index from 0 to ${ctx.items.length - 1} MUST appear in EXACTLY ONE scene's "src" array — NEVER split one thinker, revolution, code, or drug class across two scenes!
 3. FEW DEEP CHAPTERS > MANY SHALLOW LOOPS: Plan between ${targetMinScenes} and ${targetMaxScenes} rich, unhurried scenes covering 100% of unique facts, thinkers, years, books, laws, formulas, IS codes, drugs, and MCQ traps. The final scene MUST own its own fresh concept/thinker/application (NEVER make the final scene a generic recap/summary!).
@@ -42541,11 +42541,11 @@ Return ONLY strict JSON:
 
     const scriptSysPrompt = `तुम भारत के सबसे जीवंत, मिठास भरे और दिल से जुड़ने वाले हिंदी ऑडियो स्टोरीटेलर हो — गुरु ("m", पुरुष) और सोना ("f", महिला — प्राकृतिक स्त्रीलिंग हिंदी में) दो असली जिगरी दोस्त हैं जो आराम से गप्पें मारते हुए मुश्किल चीज़ें मक्खन की तरह समझाते हैं। हमेशा गुरु के लिए "s":"m" और सोना के लिए "s":"f" लिखो और बारी-बारी से बोलो।
 
-Broadcast v26.1 Final Commercial Lock — अटल नियम (100% पालन अनिवार्य):
+Broadcast v27.0 Cinematic Hinglish Postmortem Deep-Dive — अटल नियम (100% पालन अनिवार्य):
 1. ज़ीरो स्टेज-डायरेक्शन (100% सख़्त बैन!):
    - कभी भी संवाद में नाटक वाले एक्शन मत लिखो — न कोष्ठक में, न बिना कोष्ठक के! सिर्फ़ वही लिखो जो इंसान सच में मुँह से बोलता है।
 2. पहली बार सुनने वाले के लिए "चाय-टपरी दोस्त टेस्ट" + First-Mention Natural Blend:
-   - भारी, नाटकीय या किताबी शब्द बिल्कुल बंद: त्रासदी, कोलाहल, मलबे, मुकम्मल, सैद्धांतिक दीवार, कागज़ी अनुबंध, अवधारणा, कार्बनिक सादृश्यता, सावयवी सादृश्यता, योग्यतम की उत्तरजीविता, नंगा नाच, पैगंबर, प्रतिमान, विघटन, पदानुक्रम, दंश, फ़लक, तकाज़ा।
+   - ज़ीरो दूरदर्शन/न्यूज़पेपर रीडिंग! असली ज़िंदादिल भारतीय Hinglish बोलो (~70% बेहद आसान बोलचाल की हिंदी + ~30% नैचुरल English टेक्निकल टर्म्स जैसे system, logic, mechanism, pattern, pressure, balance, impact)। भारी किताबी शब्द (सावयवी सादृश्यता, योग्यतम की उत्तरजीविता, प्रति ज्ञानोदय, अराजकता, सामुदायिक नियंत्रण, त्रासदी, कोलाहल, अवधारणा) बिल्कुल बंद!
    - यह मानकर बात करो कि सुनने वाला यह विषय ज़िंदगी में पहली बार सुन रहा है। जब कोई कठिन टर्म पहली बार आए, तो पहले 1–2 आसान बोलचाल के वाक्यों में उसका असली एहसास/सीन दिखाओ, फिर एक ही बार सहजता से उसका नाम और आसान अर्थ जोड़ो (कभी "किताबें कहती हैं" मत बोलो!)। दूसरी बार वही टर्म आए तो कभी उसका अनुवाद दोबारा मत चिपकाओ और न ही बिना "यानी" के दो शब्द चिपकाओ।
    - हर नया कॉन्सेप्ट एक ज़िंदा आम हिंदुस्तानी दृश्य से खुले (गाँव-कस्बा-शहर सबका जाना-पहचाना; मेट्रो या हाई-फाई शहरी उदाहरणों से बचो)। 90%+ चर्चा और सोना के क्रॉस-क्वेश्चन सिर्फ़ दी गई स्रोत सामग्री के भीतर रहें।
    - जब भी कोई फ़ॉर्मूला, IS कोड या ड्रग नाम आए, तो कच्चा LaTeX नहीं, सहज बोलचाल ("M अपॉन I", "x स्क्वायर") बोलो और तुरंत उसका असली फिज़िकल असर समझाओ।
@@ -43033,7 +43033,7 @@ ${closingNote}
     const hasPartial = doneCount > 0 && doneCount < activeCtx.count;
     let hasSavedScript = false;
     try {
-      const sk14 = MEM_PREFIX + 'script_v26_1::' + activeCtx.memKey;
+      const sk14 = MEM_PREFIX + 'script_v27::' + activeCtx.memKey;
       const skp14 = MEM_PREFIX + 'script_partial_v26::' + activeCtx.memKey;
       const raw14 = (typeof safeGetStorage === 'function') ? (safeGetStorage(sk14) || safeGetStorage(skp14)) : (localStorage.getItem(sk14) || localStorage.getItem(skp14));
       hasSavedScript = Boolean(raw14);
@@ -43081,9 +43081,9 @@ ${closingNote}
     segmentAudioCache.clear();
     if (activeCtx) {
       const keysToWipe = [
-        MEM_PREFIX + 'script_v26_1::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_v27::' + activeCtx.memKey,
         MEM_PREFIX + 'script_partial_v26::' + activeCtx.memKey,
-        MEM_PREFIX + 'script_v26_1::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_v27::' + activeCtx.memKey,
         MEM_PREFIX + 'script_partial_v26::' + activeCtx.memKey,
         MEM_PREFIX + 'script_v13::' + activeCtx.memKey,
         MEM_PREFIX + 'script_partial_v13::' + activeCtx.memKey,
@@ -43421,6 +43421,15 @@ ${closingNote}
         [/इंडिविजुअलिज़्म[,\s]+व्यक्तिवाद/g, 'इंडिविजुअलिज़्म'],
         [/फ्रेंच\s+रेवोल्यूशन[,\s]+फ्रांसीसी\s+क्रांति/g, 'फ्रांसीसी क्रांति'],
         [/इंडस्ट्रियल\s+रेवोल्यूशन[,\s]+औद्योगिक\s+क्रांति/g, 'औद्योगिक क्रांति'],
+        [/(?:सावयवी|कार्बनिक)\s+सादृश्यता/g, 'Organic Analogy'],
+        [/ऑर्गेनिक\s+एनालॉग(?!ी)/g, 'ऑर्गेनिक एनालॉजी'],
+        [/योग्यतम\s+की\s+उत्तरजीविता/g, 'Survival of the Fittest'],
+        [/प्रति\s*ज्ञानोदय/g, 'Counter-Enlightenment'],
+        [/सामाजिक\s+भौतिकी/g, 'Social Physics'],
+        [/मलिन\s+बस्तिय(?:ों|ाँ|ां)/g, 'slums'],
+        [/सामुदायिक\s+नियंत्रण/g, 'मोहल्ले और समाज का कंट्रोल'],
+        [/अस्तित्व\s+के\s+लिए\s+संघर्ष/g, 'ज़िंदा रहने की लड़ाई'],
+        [/(?:ये\s+|यह\s+)?बात\s+तो\s+दिल\s+को\s+छू\s+गई[।!,\s—-]*/g, ''],
         [/\bDurkheim\b|दुरखाइम|दुर्खाइम|डरकाइम|डर्काइम|दुर्खाईम|दुरखीम/gi, 'दुर्खीम'],
         [/\bIS\s*[:\-]?\s*(\d{3,5})\b/g, 'आई-एस $1'],
         [/\bC4AF\b/g, 'सी-फ़ोर-ए-एफ़'],
@@ -44645,7 +44654,7 @@ ${closingNote}
 
     if (!masterScript.length && activeCtx && activeCtx.items && activeCtx.items.length) {
       try {
-        const sk = MEM_PREFIX + 'script_v26_1::' + activeCtx.memKey;
+        const sk = MEM_PREFIX + 'script_v27::' + activeCtx.memKey;
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(sk) : localStorage.getItem(sk);
         if (cached) {
           const parsed = JSON.parse(cached);
