@@ -1114,12 +1114,17 @@ def build_tts_payload(turns, schema, glossary_lock=None):
         }
 
     lines = [f"{spk}: {txt}" for spk, txt, _ in norm]
+    # Pick the batch's dominant emotion cue so legacy Gemini 2.5 TTS ALSO gets lively dynamic vocal contrast!
+    emos = [e for _, _, e in norm if e]
+    dom_emo = max(set(emos), key=emos.count) if emos else "warm_story"
+    emo_cue = TTS_EMOTION_DIRECTIVES.get(dom_emo, TTS_EMOTION_DIRECTIVES["warm_story"])
     tts_prompt = (
-        "Read this natural, warm, relaxed everyday North-Indian Hindi podcast conversation between "
-        "Guru (strictly adult MALE warm baritone voice) and Sona (strictly young adult FEMALE bright warm voice). "
+        "Perform this lively, charismatic, expressive North-Indian Hinglish podcast conversation between "
+        "Guru (strictly adult MALE warm expressive baritone voice) and Sona (strictly young adult FEMALE bright sparkling voice). "
         "CRITICAL: Keep Guru strictly MALE and Sona strictly FEMALE on every single line — NEVER flip or blend speaker genders! "
-        "Speak like two relaxed lifelong friends talking comfortably over late-night chai with natural smiles, curiosity, and unhurried warmth — "
-        "zero theatrical drama, zero flat news-anchor tone:\n\n"
+        "Talk like two sharp, witty, super-engaged Indian best friends at a buzzing chai tapri — dynamic vocal pitch variation, "
+        "genuine light chuckles, animated curiosity, vivid cinematic storytelling energy, crisp Indian-English pronunciation for English words — "
+        f"NEVER flat news-anchor reading, NEVER sleepy documentary tone. {emo_cue}\n\n"
         + "\n".join(lines)
     )
     return {
@@ -1523,7 +1528,7 @@ Return ONLY strict JSON:
 अटल नियम (Broadcast v27.0 Cinematic Hinglish Postmortem Lock):
 1. ज़ीरो न्यूज़पेपर रीडिंग — 100% ज़िंदा भारतीय Hinglish और असली दोस्ताना केमिस्ट्री:
    - भारी, सूखी, दूरदर्शन-स्टाइल किताबी हिंदी बिल्कुल बंद! (अराजकता, सामुदायिक नियंत्रण, प्रति ज्ञानोदय, सावयवी सादृश्यता, योग्यतम की उत्तरजीविता, सामाजिक भौतिकी, मलिन बस्तियाँ, नैतिकता का पहरा, पूर्वग्रह, व्यावहारिक हल, त्रासदी, कोलाहल, मलबे, मुकम्मल, अवधारणा — इन सबको मत लिखो!)
-   - असली बोलचाल की Hinglish में बात करो: जैसे *"सोचो यार, अचानक राजा की कुर्सी गई, चर्च का डर ख़त्म — और सड़क पर पूरा शहर chaos में डूब गया! अब rule कौन बनाएगा?"* या *"अरे एक सेकंड रुक, सच में ऐसा हुआ था?!"*
+   - असली बोलचाल की Hinglish में बात करो: जैसे *"सोचो यार, अचानक पूरा system उलट जाए तो क्या होगा? सुनने में बड़ा फ़िल्मी लगता है, पर असली logic यहीं से खुलता है!"* या *"अरे एक सेकंड रुक, सच में ऐसा होता है?!"*
    - हल्की सच्ची हँसी, दोस्ताना चुटकी, छोटे इंटरप्शन और हैरानी के असली भाव रखो ताकि हर मिनट में जान रहे — कभी भी दो न्यूज़-एंकर की तरह सपाट मत पढ़ना!
    - ज़ीरो स्टेज-डायरेक्शन: कोष्ठक `(...)`, `[...]`, `*...*` या `"मुस्कुराते हुए"` जैसे एक्शन कभी मत लिखो। सिर्फ़ वही शब्द लिखो जो इंसान सच में मुँह से बोलता है।
 2. पहली बार सुनने वाले के लिए "आँखों देखा दृश्य" + First-Mention Natural Blend:
@@ -1647,7 +1652,7 @@ Return ONLY strict JSON:
             # ACT 2 (Guaranteed Long-Form Depth — 10–14 MORE turns): Deeper Layer + Comparisons + Trap-Buster + Effortless Recall!
             act2_tail = "\n".join(f"{'गुरु' if x['s']=='m' else 'सोना'}: {x['t']}" for x in scene_turns[-4:])
             act2_close_note = (
-                "यह पूरे एपिसोड का आख़िरी हिस्सा है — सिर्फ़ इसी चैप्टर का नया कॉन्सेप्ट पूरा करो और आख़िरी 3–4 संवादों (30–40 सेकंड) में मुस्कुराते हुए, दिल से सुकून भरा समापन करो। सख़्त मनाही: पिछले चैप्टर्स के किसी भी थिंकर (कॉम्ट, डार्विन, स्पेंसर, मार्क्स, फ्रांसीसी क्रांति आदि) का लंबा रीकैप बिल्कुल मत दोहराना!"
+                "यह पूरे एपिसोड का आख़िरी हिस्सा है — सिर्फ़ इसी चैप्टर का नया कॉन्सेप्ट पूरा करो और आख़िरी 3–4 संवादों (30–40 सेकंड) में मुस्कुराते हुए, दिल से सुकून भरा समापन करो। सख़्त मनाही: पिछले चैप्टर्स के किसी भी थिंकर, नियम, कोड, ड्रग या तथ्य का लंबा रीकैप बिल्कुल मत दोहराना!"
                 if is_final else
                 f"अंत में अगले हिस्से ({sc.get('bridgeHook','')}) के लिए सिर्फ़ 1 प्यारा जिज्ञासा वाला पुल छोड़ो — कोई 'अगली चाय पर' या अलविदा बिल्कुल नहीं!"
             )

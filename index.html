@@ -43498,7 +43498,7 @@ ${closingNote}
 
     // Legacy 3.1 / 2.5 schema: strip v38 <laugh>/<short pause> tags and use single-block Speaker: text format
     const lines = norm.map(item => `${item.speaker}: ${stripV38VocalTags(item.text)}`).filter(Boolean);
-    const styleLead = 'Read this natural, warm, relaxed everyday North-Indian Hindi podcast conversation between Guru (strictly adult MALE warm baritone voice) and Sona (strictly young adult FEMALE bright warm voice). CRITICAL: Keep Guru strictly MALE and Sona strictly FEMALE on every single line — NEVER flip or blend speaker genders! Speak like two relaxed lifelong friends talking comfortably over late-night chai — zero theatrical drama, zero flat news-anchor tone:';
+    const styleLead = 'Perform this lively, charismatic, expressive North-Indian Hinglish podcast conversation between Guru (strictly adult MALE warm expressive baritone voice) and Sona (strictly young adult FEMALE bright sparkling voice). CRITICAL: Keep Guru strictly MALE and Sona strictly FEMALE on every single line — NEVER flip or blend speaker genders! Talk like two sharp, witty, super-engaged Indian best friends at a buzzing chai tapri — dynamic vocal pitch variation, genuine light chuckles, animated curiosity, vivid cinematic storytelling energy, crisp Indian-English pronunciation for English words — NEVER flat news-anchor reading, NEVER sleepy documentary tone:';
     return {
       contents: [{ parts: [{ text: `${styleLead}\n\n${lines.join('\n')}` }] }],
       generationConfig: {
