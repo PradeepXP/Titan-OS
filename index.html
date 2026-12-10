@@ -9100,6 +9100,8 @@ body.theme-night .tsl-vault-polish-btn.is-polishing {
 /* Ready / Lobby State Card */
 .pm-lobby-card {
   width: 100%;
+  margin: auto 0;
+  flex-shrink: 0;
   max-width: 440px;
   padding: 22px 20px;
   border-radius: 22px;
@@ -9190,6 +9192,11 @@ body.theme-night .tsl-vault-polish-btn.is-polishing {
 /* State Views */
 .pm-state-box {
   flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -11540,15 +11547,15 @@ body.theme-night .pm-chat-pod-btn {
   white-space: nowrap;
 }
 .pm-lobby-card.is-topic-studio {
-  padding: 14px 14px 15px;
-  gap: 9px;
+  padding: 13px 13px 15px !important;
+  gap: 8px !important;
 }
 .pm-lobby-card.is-topic-studio .pm-lobby-avatars {
-  gap: 10px;
+  gap: 8px;
 }
 .pm-lobby-card.is-topic-studio .pm-lobby-avatars svg {
-  width: 42px;
-  height: 42px;
+  width: 36px;
+  height: 36px;
 }
 .pm-lobby-card.is-topic-studio .pm-lobby-title {
   font-size: 0.95rem;
@@ -11689,6 +11696,16 @@ body.theme-night .pm-chat-pod-btn {
   color: #CBD5E1;
   font-size: 0.65rem;
   font-weight: 800;
+  white-space: nowrap;
+}
+.pm-topic-cloud-tag {
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.42);
+  color: #6EE7B7;
   white-space: nowrap;
 }
 .pm-topic-done-tag {
@@ -17247,7 +17264,8 @@ body[data-universe="chat"] .shastrya-creator-footer {
 /* === SILICON-VALLEY BOTTOM CONTINUE LISTENING MINI-DOCK (PODCAST LOBBY ONLY) === */
 #pm-state-ready {
   position: relative;
-  padding-bottom: 92px !important;
+  justify-content: flex-start !important;
+  padding: 10px 10px max(124px, calc(env(safe-area-inset-bottom, 20px) + 98px)) !important;
 }
 #pm-lobby-continue-card.pm-lobby-continue-card {
   position: fixed !important;
@@ -17599,9 +17617,10 @@ body[data-universe="chat"] .shastrya-creator-footer {
   gap: 8px;
 }
 .pm-cloud-btn {
-  border: 1px solid rgba(148, 163, 184, 0.24);
-  background: rgba(15, 23, 42, 0.56);
-  color: rgba(226, 232, 240, 0.92);
+  border: 1px solid rgba(167, 139, 250, 0.48);
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.34), rgba(124, 58, 237, 0.32));
+  color: #F5F3FF;
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.22);
   font-size: 0.74rem;
   font-weight: 700;
   padding: 7px 14px;
@@ -17628,6 +17647,7 @@ body[data-universe="chat"] .shastrya-creator-footer {
   border-color: rgba(148, 163, 184, 0.22);
   background: rgba(15, 23, 42, 0.48);
   color: #CBD5E1;
+  box-shadow: none;
 }
 .pm-cloud-gear {
   width: 31px;
@@ -41141,7 +41161,17 @@ Return STRICT JSON only.`;
       ? topicSearchEl.value.trim().toLowerCase()
       : '';
 
+    let cloudMan = {};
+    try { cloudMan = JSON.parse(localStorage.getItem('shastrya_cloud_manifest_cache_v1') || '{}') || {}; } catch (_) { cloudMan = {}; }
+    const _topicCloudKey = (ctx) => {
+      const raw = String((ctx && (ctx.memKey || ctx.chapterTitle)) || 'episode').trim();
+      const ascii = raw.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 44);
+      let h = 2166136261;
+      for (let i = 0; i < raw.length; i++) { h ^= raw.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return (ascii ? ascii + '_' : 'ep_') + (h >>> 0).toString(16).padStart(8, '0');
+    };
     let completedTopicsCount = 0;
+    let cloudTopicsCount = 0;
     let selectedCtx = null;
     topicListEl.innerHTML = '';
 
@@ -41151,7 +41181,10 @@ Return STRICT JSON only.`;
       const doneN = tMem.coveredIndices.length;
       const isDone = tCtx.count > 0 && doneN >= tCtx.count;
       const isPart = doneN > 0 && doneN < tCtx.count;
+      const uKey = _topicCloudKey(tCtx);
+      const isCloudReady = !!(cloudMan && cloudMan[uKey] && cloudMan[uKey].mp3Url);
       if (isDone) completedTopicsCount++;
+      if (isCloudReady) cloudTopicsCount++;
       if (g.key === selectedVaultTopicKey) selectedCtx = tCtx;
 
       if (filterQ && !g.label.toLowerCase().includes(filterQ)) return;
@@ -41179,6 +41212,12 @@ Return STRICT JSON only.`;
 
       const badges = document.createElement('div');
       badges.className = 'pm-topic-badges';
+      if (isCloudReady) {
+        const ct = document.createElement('span');
+        ct.className = 'pm-topic-cloud-tag';
+        ct.textContent = '☁️ Cloud';
+        badges.appendChild(ct);
+      }
       if (isDone) {
         const dt = document.createElement('span');
         dt.className = 'pm-topic-done-tag';
@@ -41206,7 +41245,9 @@ Return STRICT JSON only.`;
     });
 
     if (vtsDoneStatEl) {
-      vtsDoneStatEl.textContent = `${completedTopicsCount}/${groups.length} Done`;
+      vtsDoneStatEl.textContent = cloudTopicsCount > 0
+        ? `${completedTopicsCount}/${groups.length} Done · ${cloudTopicsCount} Cloud`
+        : `${completedTopicsCount}/${groups.length} Done`;
     }
     return selectedCtx || buildTopicContextFromBucket(activePackObj, groups[0]);
   }
@@ -51928,17 +51969,17 @@ ${docStyles}
       rebuildBtn = document.createElement('button');
       rebuildBtn.id = 'pm-cloud-rebuild';
       rebuildBtn.type = 'button';
-      rebuildBtn.className = 'pm-cloud-gear hidden';
-      rebuildBtn.title = 'Rebuild this episode fresh';
-      rebuildBtn.setAttribute('aria-label', 'Rebuild episode');
-      rebuildBtn.textContent = '↻';
+      rebuildBtn.className = 'pm-cloud-btn ghost hidden';
+      rebuildBtn.title = 'Recreate fresh Cloud MP3 with latest v36.1 engine';
+      rebuildBtn.setAttribute('aria-label', 'Recreate fresh Cloud MP3');
+      rebuildBtn.textContent = '↻ Recreate';
       gearBtn.parentElement.insertBefore(rebuildBtn, gearBtn);
 
       rebuildConfirm = document.createElement('div');
       rebuildConfirm.id = 'pm-cloud-rebuild-confirm';
       rebuildConfirm.className = 'hidden';
       rebuildConfirm.style.cssText = 'display:none;align-items:center;justify-content:center;gap:8px;margin-top:8px;padding:7px 10px;border-radius:10px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);font-size:0.74rem;color:#FDE68A;flex-wrap:wrap;';
-      rebuildConfirm.innerHTML = '<span>Rebuild fresh episode?</span><button type="button" id="pm-cloud-rebuild-yes" style="padding:4px 10px;border-radius:999px;border:none;background:#F59E0B;color:#0F172A;font-weight:800;font-size:0.72rem;cursor:pointer;">Yes, Rebuild</button><button type="button" id="pm-cloud-rebuild-no" style="padding:4px 9px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);background:transparent;color:#CBD5E1;font-weight:700;font-size:0.72rem;cursor:pointer;">Cancel</button>';
+      rebuildConfirm.innerHTML = '<span>Recreate fresh Cloud MP3 with v36.1?</span><button type="button" id="pm-cloud-rebuild-yes" style="padding:4px 10px;border-radius:999px;border:none;background:#F59E0B;color:#0F172A;font-weight:800;font-size:0.72rem;cursor:pointer;">Yes, Recreate</button><button type="button" id="pm-cloud-rebuild-no" style="padding:4px 9px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);background:transparent;color:#CBD5E1;font-weight:700;font-size:0.72rem;cursor:pointer;">Cancel</button>';
       dock.appendChild(rebuildConfirm);
 
       rebuildBtn.addEventListener('click', () => {
@@ -52009,7 +52050,7 @@ ${docStyles}
     } else if (creator) {
       dock.classList.remove('hidden', 'is-ready', 'is-building');
       if (btnLbl) btnLbl.textContent = 'Prepare Offline Audio';
-      if (subEl) { subEl.classList.add('hidden'); subEl.textContent = ''; }
+      if (subEl) { subEl.textContent = 'Cloud Studio v36.1 · Generates offline MP3 in background'; subEl.classList.remove('hidden'); }
       actBtn.className = 'pm-cloud-btn';
       actBtn.dataset.mode = 'build';
       if (dlLink) dlLink.classList.add('hidden');
@@ -52132,6 +52173,7 @@ ${docStyles}
       stopPoll();
       dock.classList.remove('hidden');
       if (btnLbl) btnLbl.textContent = 'Prepare Offline Audio';
+      if (subEl) { subEl.textContent = 'Cloud Studio v36.1 · Generates offline MP3 in background'; subEl.classList.remove('hidden'); }
       actBtn.dataset.mode = 'build';
       syncLobbyApiGuard('idle', uKey);
     } else {
