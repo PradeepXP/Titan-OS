@@ -563,7 +563,7 @@ def call_gemini_text(
     global _LAST_TEXT_CALL_TS
     last_err = None
     call_start = time.time()
-    max_wall_s = 210.0  # Hard 3.5-min Fast-Fail guard so exhausted daily quotas NEVER hang for 1h+
+    max_wall_s = 240.0  # Hard 4-min Fast-Fail guard so exhausted daily quotas NEVER hang for 1h+
     default_rounds = min(max(12, len(pool.keys) * 4), len(pool.keys) * len(TEXT_MODELS) * 2)
     max_rounds = int(max_rounds_override) if max_rounds_override is not None else default_rounds
     attempts = 0
@@ -606,7 +606,8 @@ def call_gemini_text(
             "generationConfig": gen_cfg,
         }
         try:
-            res = http_post_json(url, payload, timeout=150)
+            req_timeout = min(95, max(25, int(max_wall_s - (time.time() - call_start))))
+            res = http_post_json(url, payload, timeout=req_timeout)
             cands = res.get("candidates") or []
             if cands:
                 parts = (cands[0].get("content") or {}).get("parts") or []
@@ -631,8 +632,14 @@ def call_gemini_text(
                 print(f"[Cloud Studio v36.0] Text {model} hit {kind.upper()} limit — rotating key...", flush=True)
                 time.sleep(1.5)
                 continue
+            if "timed out" in msg.lower() or "timeout" in msg.lower():
+                pool.cooldown_until[tag] = max(pool.cooldown_until.get(tag, 0.0), time.time() + 18.0)
+                print(f"[Cloud Studio v36.0] Text {model} timed out — rotating to fresh key...", flush=True)
+                time.sleep(1.0)
+                continue
             if "503" in msg or "500" in msg or "UNAVAILABLE" in msg:
-                time.sleep(4)
+                pool.cooldown_until[tag] = max(pool.cooldown_until.get(tag, 0.0), time.time() + 12.0)
+                time.sleep(3)
                 continue
             time.sleep(2)
     raise RuntimeError(f"Text generation failed after retries: {last_err}")
@@ -1496,7 +1503,8 @@ def _synthesize_tts_single(pool, turns, glossary_lock=None):
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
         payload = build_tts_payload(turns, schema, glossary_lock=glossary_lock)
         try:
-            res = http_post_json(url, payload, timeout=180)
+            req_timeout = min(85, max(25, int(max_wall_s - (time.time() - call_start))))
+            res = http_post_json(url, payload, timeout=req_timeout)
             cands = res.get("candidates") or []
             for c in cands:
                 for p in (c.get("content") or {}).get("parts") or []:
@@ -1522,8 +1530,14 @@ def _synthesize_tts_single(pool, turns, glossary_lock=None):
                 print(f"[Cloud Studio v36.0] TTS {model} hit {kind.upper()} limit — rotating key...", flush=True)
                 time.sleep(1.5)
                 continue
+            if "timed out" in msg.lower() or "timeout" in msg.lower():
+                pool.cooldown_until[tag] = max(pool.cooldown_until.get(tag, 0.0), time.time() + 18.0)
+                print(f"[Cloud Studio v36.0] TTS {model} timed out — rotating to fresh key...", flush=True)
+                time.sleep(1.0)
+                continue
             if "503" in msg or "500" in msg or "UNAVAILABLE" in msg:
-                time.sleep(4)
+                pool.cooldown_until[tag] = max(pool.cooldown_until.get(tag, 0.0), time.time() + 12.0)
+                time.sleep(3)
                 continue
             time.sleep(2)
     raise RuntimeError(f"TTS batch failed after retries: {last_err}")
@@ -1634,7 +1648,7 @@ def _synthesize_tts_single_speaker_turn(pool, row, glossary_lock=None):
     legacy_models = [m for m in TTS_MODELS if m["schema"] == "legacy"]
     last_err = None
     call_start = time.time()
-    max_wall_s = 120.0
+    max_wall_s = 180.0
     max_rounds = min(max(8, len(pool.keys) * 2), len(pool.keys) * max(1, len(legacy_models)) * 2)
     for _ in range(max_rounds):
         if (time.time() - call_start) >= max_wall_s:
@@ -1653,7 +1667,8 @@ def _synthesize_tts_single_speaker_turn(pool, row, glossary_lock=None):
         tag = f"{key}::{model}"
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
         try:
-            res = http_post_json(url, payload, timeout=150)
+            req_timeout = min(55, max(20, int(max_wall_s - (time.time() - call_start))))
+            res = http_post_json(url, payload, timeout=req_timeout)
             for c in (res.get("candidates") or []):
                 for p in (c.get("content") or {}).get("parts") or []:
                     b64 = (p.get("inlineData") or {}).get("data")
@@ -1669,6 +1684,10 @@ def _synthesize_tts_single_speaker_turn(pool, row, glossary_lock=None):
             if "429" in msg or "RESOURCE_EXHAUSTED" in msg or "quota" in msg.lower():
                 pool.mark_429(tag, msg)
                 time.sleep(1.5)
+                continue
+            if "timed out" in msg.lower() or "timeout" in msg.lower():
+                pool.cooldown_until[tag] = max(pool.cooldown_until.get(tag, 0.0), time.time() + 18.0)
+                time.sleep(1.0)
                 continue
             time.sleep(2)
     raise RuntimeError(f"Single-speaker heal failed: {last_err}")
