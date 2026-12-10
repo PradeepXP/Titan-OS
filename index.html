@@ -17694,6 +17694,312 @@ body[data-universe="chat"] .shastrya-creator-footer {
   color: #E2E8F0;
   cursor: pointer;
 }
+
+/* === SHASTRYA v36.0 — UNIFIED RAINY-WINDOW CLOUD CINEMA + CLOUD ARCADE + 360° ZEN BREATHING-ROOM POLISH === */
+/* 1. Airy, Uncluttered Breathing Room across Competitive & Academic Workspaces */
+.controls-bar {
+  gap: 10px !important;
+  padding: 12px 14px !important;
+  border-radius: 18px !important;
+}
+.ctrl-row-primary,
+.studio-quick-bar,
+.ctrl-row-secondary {
+  gap: 8px !important;
+}
+.ctrl-btn,
+.ts-launch-btn,
+.pm-top-launch-btn,
+.studio-drawer-toggle {
+  border-radius: 12px !important;
+  min-height: 36px;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease !important;
+}
+.ctrl-btn:active,
+.ts-launch-btn:active,
+.pm-top-launch-btn:active,
+.acad-zen-pod-hero:active,
+.acad-btn:active {
+  transform: scale(0.965);
+}
+.acad-home-card-shell {
+  padding: 14px 15px !important;
+  border-radius: 20px !important;
+  gap: 11px !important;
+}
+.acad-zen-bar {
+  gap: 8px !important;
+}
+.acad-zen-pod-hero {
+  border-radius: 13px !important;
+  padding: 9px 15px !important;
+  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.24) !important;
+}
+.acad-zen-icon-btn {
+  border-radius: 12px !important;
+}
+.acad-unit-tabs {
+  gap: 8px !important;
+  padding: 4px 2px 6px !important;
+}
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+}
+
+/* 2. Podcast Mehfil Lobby — Spacious, Calm, Zero-Clutter Glass Card */
+.pm-lobby-card {
+  gap: 10px !important;
+  padding: 20px 18px 18px !important;
+}
+.pm-lobby-actions {
+  gap: 10px !important;
+  margin-top: 4px;
+}
+.pm-lobby-sub-actions {
+  gap: 8px !important;
+}
+.pm-action-btn.secondary.compact {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px !important;
+  border-radius: 999px !important;
+}
+
+/* 3. Upgraded Cloud Studio Card (Preparing Shimmer + Arcade Launch + Ready Cinema Entry) */
+.pm-cloud-dock {
+  margin-top: 12px !important;
+  padding: 13px 14px !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(148, 163, 184, 0.16) !important;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.62), rgba(7, 11, 24, 0.78)) !important;
+  box-shadow: 0 10px 28px rgba(2, 6, 23, 0.36);
+  gap: 10px !important;
+}
+.pm-cloud-dock.is-ready {
+  border-color: rgba(52, 211, 153, 0.34) !important;
+  background: linear-gradient(180deg, rgba(6, 78, 59, 0.24), rgba(7, 11, 24, 0.82)) !important;
+}
+.pm-cloud-dock.is-building {
+  border-color: rgba(56, 189, 248, 0.34) !important;
+  background: linear-gradient(180deg, rgba(14, 116, 144, 0.22), rgba(7, 11, 24, 0.84)) !important;
+}
+.pm-cloud-btn {
+  padding: 9px 16px !important;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.01em;
+}
+.pm-cloud-btn.emerald {
+  padding: 11px 20px !important;
+  font-size: 0.84rem !important;
+  font-weight: 800 !important;
+  background: linear-gradient(135deg, #10B981, #059669) !important;
+  border-color: rgba(167, 243, 208, 0.55) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.34);
+}
+.pm-cloud-btn.emerald:hover {
+  box-shadow: 0 10px 28px rgba(16, 185, 129, 0.48);
+  transform: translateY(-1px);
+}
+.pm-cloud-prog-wrap {
+  width: 100%;
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+}
+.pm-cloud-dock.is-building .pm-cloud-prog-wrap {
+  display: flex;
+}
+.pm-cloud-prog-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  overflow: hidden;
+  position: relative;
+}
+.pm-cloud-prog-fill {
+  height: 100%;
+  width: 28%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38BDF8, #818CF8, #F59E0B);
+  background-size: 200% 100%;
+  animation: pmCloudShimmer 2.4s linear infinite;
+  transition: width 0.6s ease;
+}
+@keyframes pmCloudShimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.pm-cloud-arcade-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  padding: 9px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(168, 85, 247, 0.22));
+  color: #FEF3C7;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.pm-cloud-arcade-btn:hover {
+  border-color: rgba(251, 191, 36, 0.72);
+  box-shadow: 0 8px 22px rgba(245, 158, 11, 0.24);
+}
+.pm-cloud-arcade-btn:active { transform: scale(0.97); }
+.pm-cloud-dock.is-building .pm-cloud-arcade-mini { display: none !important; }
+.pm-cloud-dock.is-building .pm-cloud-arcade-btn {
+  display: inline-flex;
+}
+
+/* 4. Unified Rainy-Window Cloud Cinema Mode (Inside #pm-cozy-studio!) */
+#pm-cozy-studio[data-cloud-cinema="1"] .pm-cozy-mic-wrap {
+  display: none !important;
+}
+#pm-cozy-studio[data-cloud-cinema="1"] #pm-btn-direct-dl-live {
+  display: none !important;
+}
+.pm-cc-deck-right {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+#pm-cozy-studio[data-cloud-cinema="1"] .pm-cc-deck-right {
+  display: inline-flex;
+}
+.pm-cc-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 42, 0.68);
+  color: #E2E8F0;
+  font-size: 0.70rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.15s ease, border-color 0.18s ease, background 0.18s ease;
+  text-decoration: none;
+}
+.pm-cc-pill:hover {
+  border-color: rgba(52, 211, 153, 0.55);
+  background: rgba(16, 185, 129, 0.16);
+}
+.pm-cc-pill:active { transform: scale(0.94); }
+.pm-cc-pill.spd {
+  border-color: rgba(251, 191, 36, 0.36);
+  color: #FDE68A;
+}
+.pm-cc-top-chips {
+  display: none;
+  align-items: center;
+  gap: 6px;
+}
+#pm-cozy-studio[data-cloud-cinema="1"] .pm-cc-top-chips {
+  display: inline-flex;
+}
+#pm-cozy-studio[data-cloud-cinema="1"] .pm-journey-rail {
+  cursor: pointer;
+  height: 7px !important;
+  transition: height 0.15s ease;
+}
+#pm-cozy-studio[data-cloud-cinema="1"] .pm-journey-rail:hover {
+  height: 9px !important;
+}
+#pm-cozy-studio[data-cloud-cinema="1"] .pm-journey-fill {
+  background: linear-gradient(90deg, #10B981, #38BDF8, #FBBF24) !important;
+}
+
+/* 5. Floating Cloud Cinema Mini-Player Pill (When Minimized!) */
+.pm-cloud-mini-pill {
+  position: fixed;
+  right: 16px;
+  bottom: max(18px, calc(env(safe-area-inset-bottom, 12px) + 12px));
+  z-index: 2147483590;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(10, 15, 32, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(52, 211, 153, 0.42);
+  box-shadow: 0 12px 34px rgba(2, 6, 23, 0.56);
+  color: #F8FAFC;
+  max-width: min(320px, calc(100vw - 32px));
+}
+.pm-cloud-mini-pill.open { display: inline-flex; }
+.pm-cmp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34D399;
+  box-shadow: 0 0 10px #34D399;
+  flex-shrink: 0;
+  animation: pmCmpPulse 1.6s ease-in-out infinite;
+}
+@keyframes pmCmpPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+.pm-cmp-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  cursor: pointer;
+}
+.pm-cmp-title {
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #F8FAFC;
+}
+.pm-cmp-sub {
+  font-size: 0.65rem;
+  color: #94A3B8;
+  font-variant-numeric: tabular-nums;
+}
+.pm-cmp-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(30, 41, 59, 0.8);
+  color: #F8FAFC;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 0.74rem;
+}
+.pm-cmp-btn.play {
+  background: #10B981;
+  border-color: #34D399;
+  color: #022C22;
+}
+@media (max-width: 480px) {
+  .pm-cc-pill { padding: 5px 7px; font-size: 0.66rem; }
+  .pm-lobby-card { padding: 16px 14px !important; }
+}
+
 .pm-cloud-setup-backdrop {
   position: fixed;
   inset: 0;
@@ -17884,7 +18190,7 @@ body[data-universe="chat"] .shastrya-creator-footer {
       </div>
       <div class="header-badges">
         <span class="badge-pill" id="round-badge">Round 1</span>
-        <span class="badge-pill badge-saved" id="save-badge">💾 Auto-Saved</span>
+        <span class="badge-pill badge-saved" id="save-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Auto-Saved</span></span>
       </div>
     </div>
 
@@ -17928,10 +18234,10 @@ body[data-universe="chat"] .shastrya-creator-footer {
       </div>
       <div class="studio-drawer-body is-collapsed" id="studio-drawer-body">
         <div class="ctrl-row-secondary">
-          <button type="button" class="ctrl-btn" id="btn-open-voice" title="Titan Guru — Live Interactive Voice Tutor Settings">🎙️ Titan Guru</button>
-          <button type="button" class="ctrl-btn" id="btn-start-voice-quiz" title="Hands-Free Voice Quiz Mode — Reads Q &amp; Options, Confirms &amp; Locks by Voice, Auto-Advances Batch">🎯 Voice Quiz</button>
-          <button type="button" class="ctrl-btn btn-success" id="btn-export-html" title="Download standalone HTML file with current chapter baked in for sharing">📦 Share HTML</button>
-          <button type="button" class="ctrl-btn" id="btn-open-backup-vault" title="1-Tap Full Backup & Restore of all Progress, Mistake DNA, Podcast History & Notes (.json)">🛡️ Backup</button>
+          <button type="button" class="ctrl-btn" id="btn-open-voice" title="Titan Guru — Live Interactive Voice Tutor Settings"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg><span>Titan Guru</span></button>
+          <button type="button" class="ctrl-btn" id="btn-start-voice-quiz" title="Hands-Free Voice Quiz Mode — Reads Q &amp; Options, Confirms &amp; Locks by Voice, Auto-Advances Batch"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span>Voice Quiz</span></button>
+          <button type="button" class="ctrl-btn btn-success" id="btn-export-html" title="Download standalone HTML file with current chapter baked in for sharing"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg><span>Share HTML</span></button>
+          <button type="button" class="ctrl-btn" id="btn-open-backup-vault" title="1-Tap Full Backup & Restore of all Progress, Mistake DNA, Podcast History & Notes (.json)"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Backup</span></button>
         </div>
         <div class="ctrl-row-utility">
           <div class="ctrl-toggles-row">
@@ -37366,7 +37672,7 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
       </div>
       <div class="pm-head-right">
         <button type="button" class="pm-close-btn" id="pm-btn-history" aria-label="Saved Podcast History" title="Saved Podcast History">
-          <span style="font-size:0.92rem;line-height:1;">📚</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         </button>
         <button type="button" class="pm-close-btn" id="pm-btn-minimize" aria-label="Minimize to Background" title="Minimize (Keep Playing in Background)">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -37569,13 +37875,13 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
           </button>
           <div class="pm-lobby-sub-actions">
             <button type="button" class="pm-action-btn secondary compact hidden" id="pm-btn-replay-same" title="Replay this same podcast from the beginning">
-              <span>↺ Replay</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg><span>Replay</span>
             </button>
             <button type="button" class="pm-action-btn secondary compact notes-glow hidden" id="pm-btn-lobby-notes" title="Generate Colorful Keyword Notes after completion">
-              <span>✨ Notes</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg><span>Notes</span>
             </button>
             <button type="button" class="pm-action-btn secondary compact hidden" id="pm-btn-restart-fresh" title="Wipe &amp; rebuild fresh podcast from scratch">
-              <span>🔄 Hard Reset</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg><span>Hard Reset</span>
             </button>
           </div>
         </div>
@@ -37586,11 +37892,17 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
               <span id="pm-cloud-btn-lbl">Prepare Offline Audio</span>
             </button>
             <a class="pm-cloud-btn ghost hidden" id="pm-cloud-dl-mp3" download style="text-decoration:none;">↓ MP3</a>
+            <button type="button" class="pm-cloud-btn ghost pm-cloud-arcade-mini" id="pm-cloud-arcade-mini" title="Play Offline Cosmic Arcade" aria-label="Play Offline Arcade"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15" cy="11" r="1" fill="currentColor"/><circle cx="18" cy="13" r="1" fill="currentColor"/></svg><span>Arcade</span></button>
             <button type="button" class="pm-cloud-gear hidden" id="pm-cloud-gear-btn" title="Background Studio Settings" aria-label="Background Studio Settings">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
             </button>
           </div>
+          <div class="pm-cloud-prog-wrap" id="pm-cloud-prog-wrap"><div class="pm-cloud-prog-track"><div class="pm-cloud-prog-fill" id="pm-cloud-prog-fill"></div></div></div>
           <div class="pm-cloud-sub hidden" id="pm-cloud-sub"></div>
+          <button type="button" class="pm-cloud-arcade-btn" id="pm-cloud-arcade-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15" cy="11" r="1" fill="currentColor"/><circle cx="18" cy="13" r="1" fill="currentColor"/></svg>
+            <span>Play Arcade While Crafting</span>
+          </button>
           <div class="pm-cloud-player hidden" id="pm-cloud-player">
             <audio id="pm-cloud-audio" preload="metadata" style="display:none;"></audio>
             <div class="pm-cloud-seek-row">
@@ -37999,6 +38311,10 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
               </span>
               <span class="pm-tl-right-wrap">
                 <span class="pm-live-total" id="pm-live-total">0 / 0 Covered</span>
+                <span class="pm-cc-top-chips">
+                  <a class="pm-cc-pill" id="pm-cc-dl" download title="Download MP3">↓ MP3</a>
+                  <button type="button" class="pm-cc-pill" id="pm-cc-back" title="Back to Lobby">← Lobby</button>
+                </span>
                 <button type="button" class="pm-direct-dl-chip" id="pm-btn-direct-dl-live" title="Render remaining parts &amp; download full episode WAV">
                   <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                   <span id="pm-direct-dl-live-lbl">Full WAV</span>
@@ -38027,6 +38343,11 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
               <div class="pm-mic-label" id="pm-pause-label">Pause</div>
             </div>
             <div class="pm-deck-right">
+              <div class="pm-cc-deck-right" aria-label="Offline Playback Controls">
+                <button type="button" class="pm-cc-pill" id="pm-cc-rw" title="Back 15 seconds">-15s</button>
+                <button type="button" class="pm-cc-pill" id="pm-cc-ff" title="Forward 15 seconds">+15s</button>
+                <button type="button" class="pm-cc-pill spd" id="pm-cc-spd" title="Playback Speed">1.0x</button>
+              </div>
               <div class="pm-cozy-mic-wrap">
                 <button type="button" class="pm-mic-btn" id="pm-btn-mic" title="Tap to interrupt anytime">
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -45957,6 +46278,18 @@ ${closingNote}
 </div>
 
 
+
+<!-- Floating Cloud Cinema Mini-Player Pill (v36.0) -->
+<div class="pm-cloud-mini-pill no-print" id="pm-cloud-mini-pill" role="region" aria-label="Offline Podcast Playing">
+  <span class="pm-cmp-dot" aria-hidden="true"></span>
+  <div class="pm-cmp-body" id="pm-cmp-expand" title="Return to Rainy-Window Studio">
+    <span class="pm-cmp-title" id="pm-cmp-title">Shastrya Episode</span>
+    <span class="pm-cmp-sub" id="pm-cmp-sub">0:00 · Tap for Rainy Studio</span>
+  </div>
+  <button type="button" class="pm-cmp-btn play" id="pm-cmp-toggle" aria-label="Play or Pause">❚❚</button>
+  <button type="button" class="pm-cmp-btn" id="pm-cmp-close" aria-label="Close Player">✕</button>
+</div>
+
 </body>
 </html>`;
   }
@@ -51250,6 +51583,8 @@ ${docStyles}
     const readyNow = progPill.classList.contains('is-ready');
     closeArcade();
     if (readyNow) {
+      const cloudAct = document.getElementById('pm-cloud-action-btn');
+      if (cloudAct && cloudAct.dataset.mode === 'play') { cloudAct.click(); return; }
       const playNow = document.getElementById('pm-btn-play-now');
       if (playNow) playNow.click();
     }
@@ -51267,6 +51602,8 @@ ${docStyles}
   if (listenBtn) {
     listenBtn.addEventListener('click', () => {
       closeArcade();
+      const cloudAct = document.getElementById('pm-cloud-action-btn');
+      if (cloudAct && cloudAct.dataset.mode === 'play') { cloudAct.click(); return; }
       const playNow = document.getElementById('pm-btn-play-now');
       if (playNow) playNow.click();
     });
@@ -51640,7 +51977,7 @@ ${docStyles}
       const mins = Math.max(1, Math.round((Number(instantReady.durationSec) || 0) / 60));
       const mb = ((Number(instantReady.sizeBytes) || 0) / (1024 * 1024)).toFixed(1);
       const bustUrl = instantReady.mp3Url + (instantReady.completedAt ? ('?v=' + encodeURIComponent(instantReady.completedAt)) : '');
-      if (btnLbl) btnLbl.textContent = '▶ Play Episode';
+      if (btnLbl) btnLbl.textContent = '▶ Enter Rainy Studio';
       if (subEl) { subEl.textContent = `${mins} min · ${mb} MB · Ready to listen offline`; subEl.classList.remove('hidden'); }
       actBtn.className = 'pm-cloud-btn emerald';
       actBtn.dataset.mode = 'play';
@@ -51653,6 +51990,7 @@ ${docStyles}
       dock.classList.add('is-building');
       const elapsed0 = Math.max(0, Math.floor((Date.now() - (Number(pending.startedAt) || Date.now())) / 60000));
       if (btnLbl) btnLbl.textContent = elapsed0 > 0 ? `Preparing Audio · ${elapsed0}m` : 'Preparing Audio...';
+      const _pf0 = document.getElementById('pm-cloud-prog-fill'); if (_pf0) _pf0.style.width = Math.min(94, Math.max(18, 18 + elapsed0 * 5)) + '%';
       if (subEl) { subEl.textContent = 'Safe to switch apps or export · Updates automatically'; subEl.classList.remove('hidden'); }
       actBtn.className = 'pm-cloud-btn building';
       actBtn.dataset.mode = 'refresh';
@@ -51708,13 +52046,14 @@ ${docStyles}
         delete jobs[uKey];
         saveJobs(jobs);
         if (typeof showToast === 'function') showToast('Your offline audio is ready!');
+        if (window.__shastryaArcade && typeof window.__shastryaArcade.syncProgress === 'function') window.__shastryaArcade.syncProgress(100, true);
       }
       dock.classList.remove('hidden');
       dock.classList.add('is-ready');
       const mins = Math.max(1, Math.round((Number(readyEntry.durationSec) || 0) / 60));
       const mb = ((Number(readyEntry.sizeBytes) || 0) / (1024 * 1024)).toFixed(1);
       const bustUrl = readyEntry.mp3Url + (readyEntry.completedAt ? ('?v=' + encodeURIComponent(readyEntry.completedAt)) : '');
-      if (btnLbl) btnLbl.textContent = '▶ Play Episode';
+      if (btnLbl) btnLbl.textContent = '▶ Enter Rainy Studio';
       if (subEl) { subEl.textContent = `${mins} min · ${mb} MB · Ready to listen offline`; subEl.classList.remove('hidden'); }
       actBtn.classList.add('emerald');
       actBtn.dataset.mode = 'play';
@@ -51766,6 +52105,9 @@ ${docStyles}
         if (subEl) { subEl.textContent = 'Almost ready · Updates automatically'; subEl.classList.remove('hidden'); }
       } else if (liveActive || (isCurrentRun && liveRun.status === 'in_progress')) {
         if (btnLbl) btnLbl.textContent = elapsedMin > 0 ? `Preparing Audio · ${elapsedMin}m` : 'Preparing Audio...';
+        const estPct = Math.min(94, Math.max(18, 18 + elapsedMin * 5));
+        const _pf = document.getElementById('pm-cloud-prog-fill'); if (_pf) _pf.style.width = estPct + '%';
+        if (window.__shastryaArcade && typeof window.__shastryaArcade.syncProgress === 'function') window.__shastryaArcade.syncProgress(estPct, false);
         if (subEl) { subEl.textContent = 'Safe to switch apps or export · Updates automatically'; subEl.classList.remove('hidden'); }
       } else {
         if (btnLbl) btnLbl.textContent = elapsedMin > 0 ? `Starting · ${elapsedMin}m` : 'Starting...';
@@ -51874,11 +52216,248 @@ ${docStyles}
     }
   }
 
+
+  // === SHASTRYA v36.0 UNIFIED RAINY-WINDOW CLOUD CINEMA + ARCADE BRIDGE ===
+  const stateReadyEl = document.getElementById('pm-state-ready');
+  const stateConnEl = document.getElementById('pm-state-connected');
+  const cozyStudioEl = document.getElementById('pm-cozy-studio');
+  const scopeBarEl = document.getElementById('pm-scope-bar');
+  const liveTextEl = document.getElementById('pm-live-text');
+  const visorStatusEl = document.getElementById('pm-visor-status');
+  const liveTimerEl = document.getElementById('pm-live-timer');
+  const liveTotalEl = document.getElementById('pm-live-total');
+  const journeyFillEl = document.getElementById('pm-live-journey-fill');
+  const journeyRailEl = document.querySelector('#pm-live-journey .pm-journey-rail');
+  const pauseBtnEl = document.getElementById('pm-btn-pause');
+  const pauseIconEl = document.getElementById('pm-pause-icon');
+  const pauseLabelEl = document.getElementById('pm-pause-label');
+  const replayMiniBtn = document.getElementById('pm-btn-live-replay');
+  const closeStudioBtn = document.getElementById('pm-btn-close');
+  const minStudioBtn = document.getElementById('pm-btn-minimize');
+  const mehfilModalEl = document.getElementById('podcast-mehfil-modal');
+  const cloudArcadeBtn = document.getElementById('pm-cloud-arcade-btn');
+  const cloudProgFill = document.getElementById('pm-cloud-prog-fill');
+  const ccRwBtn = document.getElementById('pm-cc-rw');
+  const ccFfBtn = document.getElementById('pm-cc-ff');
+  const ccSpdBtn = document.getElementById('pm-cc-spd');
+  const ccDlLink = document.getElementById('pm-cc-dl');
+  const ccBackBtn = document.getElementById('pm-cc-back');
+  const miniPill = document.getElementById('pm-cloud-mini-pill');
+  const miniTitle = document.getElementById('pm-cmp-title');
+  const miniSub = document.getElementById('pm-cmp-sub');
+  const miniToggle = document.getElementById('pm-cmp-toggle');
+  const miniClose = document.getElementById('pm-cmp-close');
+  const miniExpand = document.getElementById('pm-cmp-expand');
+
+  let cloudCinemaActive = false;
+  let cloudEqRaf = null;
+
+  function stopCloudEqLoop() {
+    if (cloudEqRaf) { cancelAnimationFrame(cloudEqRaf); cloudEqRaf = null; }
+    const bars = document.querySelectorAll('#pm-cozy-eq .pm-cozy-eq-bar');
+    bars.forEach(b => { b.style.height = '6px'; });
+  }
+
+  function startCloudEqLoop() {
+    stopCloudEqLoop();
+    const bars = Array.from(document.querySelectorAll('#pm-cozy-eq .pm-cozy-eq-bar'));
+    if (!bars.length) return;
+    let phase = 0;
+    const tick = () => {
+      if (!cloudCinemaActive || !audioEl || audioEl.paused || audioEl.ended) {
+        stopCloudEqLoop();
+        return;
+      }
+      phase += 0.14;
+      for (let i = 0; i < bars.length; i++) {
+        const wave = Math.abs(Math.sin(phase + i * 0.55) * 0.65 + Math.cos(phase * 1.35 - i * 0.35) * 0.35);
+        const h = Math.round(6 + wave * 20);
+        bars[i].style.height = h + 'px';
+      }
+      cloudEqRaf = requestAnimationFrame(tick);
+    };
+    cloudEqRaf = requestAnimationFrame(tick);
+  }
+
+  function syncCloudCinemaUi() {
+    if (!cloudCinemaActive || !audioEl) return;
+    const playing = !audioEl.paused && !audioEl.ended;
+    if (cozyStudioEl) cozyStudioEl.classList.toggle('is-live-audio', playing);
+    if (pauseBtnEl) pauseBtnEl.classList.toggle('is-paused', !playing);
+    if (pauseIconEl) pauseIconEl.textContent = playing ? '⏸' : '▶';
+    if (pauseLabelEl) pauseLabelEl.textContent = playing ? 'Pause' : 'Play';
+    if (visorStatusEl) visorStatusEl.textContent = playing ? 'Offline Rainy Studio · Mastered' : 'Paused · Tap Play';
+    if (liveTextEl) liveTextEl.textContent = playing ? 'OFFLINE' : 'Paused';
+    if (miniToggle) miniToggle.textContent = playing ? '❚❚' : '▶';
+    if (playing) startCloudEqLoop();
+    else stopCloudEqLoop();
+  }
+
+  function enterCloudCinema(url, epTitle, dlName) {
+    if (!audioEl || !url) return;
+    cloudCinemaActive = true;
+    if (miniPill) miniPill.classList.remove('open');
+    if (mehfilModalEl) mehfilModalEl.classList.add('open');
+    if (cozyStudioEl) cozyStudioEl.setAttribute('data-cloud-cinema', '1');
+    if (stateReadyEl) stateReadyEl.classList.add('hidden');
+    if (stateConnEl) stateConnEl.classList.remove('hidden');
+    if (scopeBarEl) scopeBarEl.classList.add('hidden');
+    if (playerBox) playerBox.classList.add('hidden');
+    if (ccDlLink) {
+      ccDlLink.href = url;
+      ccDlLink.setAttribute('download', dlName || 'episode.mp3');
+    }
+    if (miniTitle) miniTitle.textContent = epTitle || 'Shastrya Episode';
+    if (audioEl.getAttribute('src') !== url) audioEl.src = url;
+    audioEl.play().catch(() => {});
+    syncCloudCinemaUi();
+  }
+
+  function exitCloudCinema(closeWholeModal) {
+    if (!cloudCinemaActive) return;
+    cloudCinemaActive = false;
+    stopCloudEqLoop();
+    if (audioEl && !audioEl.paused) { try { audioEl.pause(); } catch (_) {} }
+    if (cozyStudioEl) {
+      cozyStudioEl.removeAttribute('data-cloud-cinema');
+      cozyStudioEl.classList.remove('is-live-audio');
+    }
+    if (stateConnEl) stateConnEl.classList.add('hidden');
+    if (stateReadyEl) stateReadyEl.classList.remove('hidden');
+    if (liveTextEl) liveTextEl.textContent = 'Ready';
+    if (miniPill) miniPill.classList.remove('open');
+    if (closeWholeModal && mehfilModalEl) mehfilModalEl.classList.remove('open');
+  }
+
+  // Capture-phase hooks: 100% inert when Live Mehfil runs; takes over cleanly in Cloud Cinema mode!
+  if (pauseBtnEl) {
+    pauseBtnEl.addEventListener('click', (e) => {
+      if (!cloudCinemaActive || !audioEl) return;
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      if (audioEl.paused) audioEl.play().catch(() => {});
+      else audioEl.pause();
+      syncCloudCinemaUi();
+    }, true);
+  }
+  if (replayMiniBtn) {
+    replayMiniBtn.addEventListener('click', (e) => {
+      if (!cloudCinemaActive || !audioEl) return;
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      audioEl.currentTime = 0;
+      audioEl.play().catch(() => {});
+      syncCloudCinemaUi();
+    }, true);
+  }
+  if (closeStudioBtn) {
+    closeStudioBtn.addEventListener('click', (e) => {
+      if (!cloudCinemaActive) return;
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      exitCloudCinema(true);
+    }, true);
+  }
+  if (minStudioBtn) {
+    minStudioBtn.addEventListener('click', (e) => {
+      if (!cloudCinemaActive) return;
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      if (mehfilModalEl) mehfilModalEl.classList.remove('open');
+      if (miniPill) miniPill.classList.add('open');
+      syncCloudCinemaUi();
+    }, true);
+  }
+  if (ccBackBtn) ccBackBtn.addEventListener('click', () => exitCloudCinema(false));
+  if (ccRwBtn && audioEl) ccRwBtn.addEventListener('click', () => { audioEl.currentTime = Math.max(0, (audioEl.currentTime || 0) - 15); });
+  if (ccFfBtn && audioEl) ccFfBtn.addEventListener('click', () => { audioEl.currentTime = Math.min(audioEl.duration || 99999, (audioEl.currentTime || 0) + 15); });
+  if (ccSpdBtn && audioEl) ccSpdBtn.addEventListener('click', () => {
+    speedIdx = (speedIdx + 1) % speeds.length;
+    audioEl.playbackRate = speeds[speedIdx];
+    const lbl = speeds[speedIdx].toFixed(2).replace(/\.00$/, '.0') + 'x';
+    ccSpdBtn.textContent = lbl;
+    if (spdBtn) spdBtn.textContent = lbl;
+  });
+  if (journeyRailEl && audioEl) {
+    journeyRailEl.addEventListener('click', (e) => {
+      if (!cloudCinemaActive || !audioEl.duration) return;
+      const rect = journeyRailEl.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
+      audioEl.currentTime = ratio * audioEl.duration;
+    });
+  }
+  if (miniToggle && audioEl) {
+    miniToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (audioEl.paused) audioEl.play().catch(() => {});
+      else audioEl.pause();
+      syncCloudCinemaUi();
+    });
+  }
+  if (miniClose) {
+    miniClose.addEventListener('click', (e) => {
+      e.stopPropagation();
+      exitCloudCinema(true);
+    });
+  }
+  if (miniExpand) {
+    miniExpand.addEventListener('click', () => {
+      if (miniPill) miniPill.classList.remove('open');
+      if (mehfilModalEl) mehfilModalEl.classList.add('open');
+      syncCloudCinemaUi();
+    });
+  }
+  const liveStartBtnEl = document.getElementById('pm-btn-start');
+  if (liveStartBtnEl) {
+    liveStartBtnEl.addEventListener('click', () => {
+      if (cloudCinemaActive) exitCloudCinema(false);
+    }, true);
+  }
+  const cloudArcadeMiniBtn = document.getElementById('pm-cloud-arcade-mini');
+  if (cloudArcadeMiniBtn) {
+    cloudArcadeMiniBtn.addEventListener('click', () => {
+      if (window.__shastryaArcade && typeof window.__shastryaArcade.open === 'function') {
+        window.__shastryaArcade.open('sky');
+      }
+    });
+  }
+  if (cloudArcadeBtn) {
+    cloudArcadeBtn.addEventListener('click', () => {
+      if (window.__shastryaArcade && typeof window.__shastryaArcade.open === 'function') {
+        window.__shastryaArcade.open('sky');
+      } else {
+        const fallbackBtn = document.getElementById('pm-btn-open-arcade');
+        if (fallbackBtn) fallbackBtn.click();
+      }
+    });
+  }
+  if (audioEl) {
+    audioEl.addEventListener('play', syncCloudCinemaUi);
+    audioEl.addEventListener('pause', syncCloudCinemaUi);
+    audioEl.addEventListener('ended', syncCloudCinemaUi);
+    audioEl.addEventListener('timeupdate', () => {
+      if (!cloudCinemaActive) return;
+      const cur = fmtSec(audioEl.currentTime);
+      const dur = audioEl.duration ? fmtSec(audioEl.duration) : '--:--';
+      if (liveTimerEl) liveTimerEl.textContent = cur;
+      if (liveTotalEl) liveTotalEl.textContent = dur;
+      if (miniSub) miniSub.textContent = `${cur} / ${dur} · Tap for Rainy Studio`;
+      if (journeyFillEl && audioEl.duration) {
+        journeyFillEl.style.width = Math.min(100, Math.max(0, (audioEl.currentTime / audioEl.duration) * 100)).toFixed(2) + '%';
+      }
+    });
+  }
+
   actBtn.addEventListener('click', () => {
     const mode = actBtn.dataset.mode || 'build';
     if (mode === 'play') {
       const url = actBtn.dataset.mp3;
-      if (playerBox && audioEl && url) {
+      const ctxNow = (typeof window.__pmGetCloudContext === 'function') ? window.__pmGetCloudContext() : null;
+      const epTitle = (ctxNow && ctxNow.chapterTitle) || (document.getElementById('pm-lobby-title')?.textContent) || 'Shastrya Episode';
+      const dlName = (dlLink && dlLink.getAttribute('download')) || 'episode.mp3';
+      if (url && cozyStudioEl && stateConnEl) {
+        enterCloudCinema(url, epTitle, dlName);
+      } else if (playerBox && audioEl && url) {
         playerBox.classList.remove('hidden');
         if (audioEl.getAttribute('src') !== url) audioEl.src = url;
         audioEl.play().catch(() => {});
