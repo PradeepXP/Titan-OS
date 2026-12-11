@@ -11698,6 +11698,58 @@ body.theme-night .pm-chat-pod-btn {
   font-weight: 800;
   white-space: nowrap;
 }
+.pm-dms-rescan-btn {
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(30, 41, 59, 0.72);
+  color: #E2E8F0;
+  font-size: 0.64rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+.pm-dms-rescan-btn:hover { border-color: rgba(251, 191, 36, 0.6); color: #FEF3C7; }
+.pm-dms-scan-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(79, 70, 229, 0.14);
+  border: 1px solid rgba(129, 140, 248, 0.34);
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: #C7D2FE;
+}
+.pm-dms-scan-bar.hidden { display: none !important; }
+.pm-dms-prog-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.22);
+  overflow: hidden;
+}
+.pm-dms-prog-fill {
+  height: 100%;
+  width: 12%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #818CF8, #34D399);
+  transition: width 0.22s ease;
+}
+.pm-topic-text-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+.pm-topic-sub-line {
+  font-size: 0.64rem;
+  color: rgba(148, 163, 184, 0.85);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .pm-topic-cloud-tag {
   font-size: 0.62rem;
   font-weight: 800;
@@ -28914,6 +28966,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   let pdfVoiceAutoPlay = true, pdfBusy = false, pdfTutorHistory = [];
   let pdfCurrentDocNotes = [], docAudioState = 'idle', docLastReplyText = '';
   let __pdfMemVault = [];
+  window.__shastryaGetActivePdf = () => ({ pdfDoc, pdfLoadedImg, pdfCurrentId, pdfTotalPages, pdfCurrentPage });
 
   window.__titanBatchApi = { callText: callTitanMultimodal, callStream: callTitanMultimodalStream, renderRich: renderColorfulGuruCard, hasKey: () => { try { return window.__titanBatchApi.getApiKeys().length > 0; } catch (e) { return false; } }, getApiKey: () => { try { return sanitizeTitanApiKey((getVoiceConfig() || {}).apiKey) || ''; } catch (e) { return ''; } }, getApiKeys: () => { try { const c = getVoiceConfig() || {}; const primary = sanitizeTitanApiKey(c.apiKey); const list = []; if (primary) list.push(primary); (c.backupApiKeys || []).forEach(k => { const ck = sanitizeTitanApiKey(k); if (ck && !list.includes(ck)) list.push(ck); }); return list; } catch (e) { return []; } }, openKeyModal: () => { try { if (typeof openVoiceModal === 'function') openVoiceModal(); } catch (e) {} } };
 
@@ -37881,6 +37934,21 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
           <input type="text" class="pm-topic-search hidden" id="pm-topic-search" placeholder="Filter topics in this pack..." autocomplete="off" />
           <div class="pm-topic-list" id="pm-topic-list" role="listbox" aria-label="Topics in Selected Pack"></div>
         </div>
+        <div class="pm-vault-topic-studio hidden" id="pm-doc-macro-studio">
+          <div class="pm-vts-top">
+            <span class="pm-vts-vault-pill" id="pm-dms-doc-pill">📄 Study Document</span>
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+              <span class="pm-vts-done-stat" id="pm-dms-stat">0/0 Cloud</span>
+              <button type="button" class="pm-dms-rescan-btn" id="pm-dms-rescan" title="Re-scan document macro topics">↻ Rescan</button>
+            </div>
+          </div>
+          <div class="pm-dms-scan-bar hidden" id="pm-dms-scan-bar">
+            <span id="pm-dms-scan-msg">Smart Scanning Document...</span>
+            <div class="pm-dms-prog-track"><div class="pm-dms-prog-fill" id="pm-dms-prog-fill"></div></div>
+          </div>
+          <input type="text" class="pm-topic-search hidden" id="pm-dms-search" placeholder="Filter macro topics in this document..." autocomplete="off" />
+          <div class="pm-topic-list" id="pm-dms-list" role="listbox" aria-label="Document Macro Topics"></div>
+        </div>
         <div class="pm-topic-box hidden" id="pm-topic-box">
           <input type="text" class="pm-topic-input" id="pm-topic-input" placeholder="Enter any topic (e.g., Chandragupta Maurya, Shear &amp; Bond)..." />
           <div class="pm-topic-opt-row">
@@ -38832,7 +38900,7 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
         if (typeof MediaMetadata !== 'undefined') {
           navigator.mediaSession.metadata = new MediaMetadata({
             title: titleText || (activeCtx && activeCtx.chapterTitle) || 'Podcast Mehfil',
-            artist: 'Guru & Sona · Live Audio Studio'
+            artist: 'Pradeep Prajapati'
           });
         }
         navigator.mediaSession.playbackState = 'playing';
@@ -41252,6 +41320,478 @@ Return STRICT JSON only.`;
     return selectedCtx || buildTopicContextFromBucket(activePackObj, groups[0]);
   }
 
+
+  // =========================================================================
+  // SMART DOC READER MACRO-TOPIC SCANNER (ZERO-TOKEN-WASTE + PERMANENT CACHE)
+  // =========================================================================
+  const docMacroStudioEl = document.getElementById('pm-doc-macro-studio');
+  const dmsDocPillEl = document.getElementById('pm-dms-doc-pill');
+  const dmsStatEl = document.getElementById('pm-dms-stat');
+  const dmsRescanBtn = document.getElementById('pm-dms-rescan');
+  const dmsScanBarEl = document.getElementById('pm-dms-scan-bar');
+  const dmsScanMsgEl = document.getElementById('pm-dms-scan-msg');
+  const dmsProgFillEl = document.getElementById('pm-dms-prog-fill');
+  const dmsSearchEl = document.getElementById('pm-dms-search');
+  const dmsListEl = document.getElementById('pm-dms-list');
+  const DOC_MACRO_CACHE_PREFIX = 'shastrya_doc_macro_v1::';
+  let docMacroTopics = [];
+  let selectedDocMacroId = '';
+  let docMacroScanToken = 0;
+
+  function makeDocCacheKey(docId, docName, totalPages) {
+    const base = String(docId || docName || 'doc').toLowerCase().replace(/[^a-z0-9ऀ-ॿ]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 48);
+    return DOC_MACRO_CACHE_PREFIX + (base || 'doc') + '_p' + (totalPages || 1);
+  }
+
+  function _cleanHeadingLine(s) {
+    return String(s || '').replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ').replace(/^[•▪●\-–—*]+\s*/, '').trim();
+  }
+
+  function _isBoilerplateHeading(s) {
+    return /^(table of contents|contents|index|preface|acknowledg(e)?ments?|bibliography|references|cover|title page|copyright|about the author|list of (figures|tables))$/i.test(String(s || '').trim());
+  }
+
+  function _clusterMicroIntoMacroTopics(rawEntries, totalPages, docName) {
+    const safeTotal = Math.max(1, Number(totalPages) || 1);
+    const cleaned = (rawEntries || [])
+      .filter(e => e && e.title && e.startPage >= 1 && e.startPage <= safeTotal)
+      .sort((a, b) => a.startPage - b.startPage);
+
+    // Deduplicate same-page or duplicate-title headings
+    const dedup = [];
+    for (const e of cleaned) {
+      const prev = dedup[dedup.length - 1];
+      if (prev && prev.startPage === e.startPage) {
+        if (!prev.subTopics.includes(e.title) && e.title !== prev.title) prev.subTopics.push(e.title);
+        continue;
+      }
+      if (prev && prev.title.toLowerCase() === e.title.toLowerCase()) continue;
+      dedup.push({ title: e.title.slice(0, 96), startPage: e.startPage, endPage: safeTotal, subTopics: [] });
+    }
+
+    if (!dedup.length) {
+      const targetParts = safeTotal <= 4 ? 1 : (safeTotal <= 12 ? Math.ceil(safeTotal / 4) : (safeTotal <= 48 ? Math.min(8, Math.ceil(safeTotal / 6)) : Math.min(14, Math.ceil(safeTotal / 12))));
+      const step = Math.max(1, Math.ceil(safeTotal / targetParts));
+      const fallback = [];
+      let p = 1, idx = 1;
+      while (p <= safeTotal) {
+        const end = Math.min(safeTotal, p + step - 1);
+        fallback.push({
+          id: 'macro_' + idx,
+          title: targetParts === 1 ? (docName || 'Full Document Mastery') : `${docName || 'Document'} — Part ${idx}`,
+          startPage: p,
+          endPage: end,
+          subTopics: []
+        });
+        p = end + 1;
+        idx++;
+      }
+      return fallback;
+    }
+
+    // Assign endPage for each raw section
+    for (let i = 0; i < dedup.length; i++) {
+      dedup[i].endPage = (i + 1 < dedup.length) ? Math.max(dedup[i].startPage, dedup[i + 1].startPage - 1) : safeTotal;
+    }
+
+    // Group tiny micro-headings into rich Macro-Topic Families (30-40 min podcast coverage!)
+    const minPagesPerMacro = safeTotal <= 8 ? 2 : (safeTotal <= 25 ? 4 : (safeTotal <= 80 ? 6 : (safeTotal <= 180 ? 10 : Math.max(12, Math.round(safeTotal / 15)))));
+    const maxMacros = 16;
+    const merged = [];
+    for (const item of dedup) {
+      const span = Math.max(1, item.endPage - item.startPage + 1);
+      const isExplicitMajor = /^(unit|chapter|module|part|अध्याय|इकाई|भाग|खंड)\s*[-:.]?\s*[0-9ivx]+/i.test(item.title);
+      const prev = merged[merged.length - 1];
+      const prevSpan = prev ? (prev.endPage - prev.startPage + 1) : 999;
+      if (prev && !isExplicitMajor && prevSpan < minPagesPerMacro) {
+        prev.endPage = Math.max(prev.endPage, item.endPage);
+        if (prev.subTopics.length < 8) prev.subTopics.push(item.title);
+        item.subTopics.forEach(st => { if (prev.subTopics.length < 8 && !prev.subTopics.includes(st)) prev.subTopics.push(st); });
+      } else {
+        merged.push({ title: item.title, startPage: item.startPage, endPage: item.endPage, subTopics: item.subTopics.slice(0, 8) });
+      }
+    }
+
+    // Final cap if still > maxMacros
+    while (merged.length > maxMacros) {
+      let bestIdx = 0, bestSpan = 1e9;
+      for (let i = 0; i < merged.length - 1; i++) {
+        const comb = (merged[i + 1].endPage - merged[i].startPage + 1);
+        if (comb < bestSpan) { bestSpan = comb; bestIdx = i; }
+      }
+      const a = merged[bestIdx], b = merged[bestIdx + 1];
+      a.endPage = b.endPage;
+      if (a.subTopics.length < 8) a.subTopics.push(b.title);
+      b.subTopics.forEach(st => { if (a.subTopics.length < 8 && !a.subTopics.includes(st)) a.subTopics.push(st); });
+      merged.splice(bestIdx + 1, 1);
+    }
+
+    return merged.map((m, idx) => ({
+      id: 'macro_' + (idx + 1),
+      title: m.title,
+      startPage: m.startPage,
+      endPage: m.endPage,
+      subTopics: m.subTopics
+    }));
+  }
+
+  async function scanDocMacroTopicsSmart(pdfDocInst, docId, docName, totalPages, forceRescan, onProgress) {
+    const cacheKey = makeDocCacheKey(docId, docName, totalPages);
+    if (!forceRescan) {
+      try {
+        const raw = (typeof safeGetStorage === 'function') ? safeGetStorage(cacheKey) : localStorage.getItem(cacheKey);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.macroTopics) && parsed.macroTopics.length) return parsed.macroTopics;
+        }
+      } catch (_) {}
+    }
+
+    if (!pdfDocInst) {
+      const single = [{ id: 'macro_1', title: docName || 'Study Sheet Mastery', startPage: 1, endPage: 1, subTopics: [] }];
+      return single;
+    }
+
+    const safeTotal = Math.max(1, Number(totalPages || pdfDocInst.numPages) || 1);
+    let rawEntries = [];
+
+    // Tier 1: Native PDF Outline / Bookmarks (0ms + ultra accurate)
+    try {
+      const outline = await pdfDocInst.getOutline();
+      if (Array.isArray(outline) && outline.length) {
+        const flatOutline = [];
+        const walk = (arr, depth) => {
+          for (const node of (arr || [])) {
+            if (!node) continue;
+            flatOutline.push({ title: _cleanHeadingLine(node.title), dest: node.dest, depth });
+            if (depth === 0 && outline.length < 4 && Array.isArray(node.items) && node.items.length) {
+              walk(node.items, depth + 1);
+            }
+          }
+        };
+        walk(outline, 0);
+        for (const item of flatOutline) {
+          if (!item.title || item.title.length < 2) continue;
+          try {
+            let dest = item.dest;
+            if (typeof dest === 'string') dest = await pdfDocInst.getDestination(dest);
+            if (Array.isArray(dest) && dest[0]) {
+              const pIdx = await pdfDocInst.getPageIndex(dest[0]);
+              if (Number.isFinite(pIdx) && pIdx >= 0 && pIdx < safeTotal) {
+                rawEntries.push({ title: item.title, startPage: pIdx + 1 });
+              }
+            }
+          } catch (_) {}
+        }
+        const nonBoiler = rawEntries.filter(e => !_isBoilerplateHeading(e.title));
+        if (nonBoiler.length >= 2) rawEntries = nonBoiler;
+      }
+    } catch (_) {}
+
+    // Tier 2: Deterministic Multi-Page Typography & Heading Scanner (Zero API cost)
+    if (rawEntries.length < 2) {
+      rawEntries = [];
+      const pageLines = [];
+      const fontHeights = [];
+      const repeatLineFreq = new Map();
+      const maxScanPages = Math.min(safeTotal, 220);
+      const stride = safeTotal > 220 ? Math.ceil(safeTotal / 180) : 1;
+      const pagesToScan = [];
+      for (let p = 1; p <= safeTotal; p += stride) pagesToScan.push(p);
+
+      for (let i = 0; i < pagesToScan.length; i++) {
+        const pNum = pagesToScan[i];
+        if (typeof onProgress === 'function' && (i % 3 === 0 || i === pagesToScan.length - 1)) {
+          onProgress(i + 1, pagesToScan.length);
+        }
+        try {
+          const page = await pdfDocInst.getPage(pNum);
+          const tc = await page.getTextContent();
+          const lineMap = new Map();
+          for (const it of (tc.items || [])) {
+            const txt = String(it.str || '').trim();
+            if (!txt) continue;
+            const h = Math.abs((it.transform && it.transform[3]) || it.height || 10);
+            const y = Math.round(((it.transform && it.transform[5]) || 0) / 4) * 4;
+            if (h > 4 && h < 72) { const w = Math.max(1, Math.min(8, Math.ceil(txt.length / 22))); for (let wi = 0; wi < w; wi++) fontHeights.push(h); }
+            if (!lineMap.has(y)) lineMap.set(y, { y, hSum: 0, hCnt: 0, parts: [] });
+            const row = lineMap.get(y);
+            row.hSum += h;
+            row.hCnt += 1;
+            row.parts.push(txt);
+          }
+          const linesOnPage = Array.from(lineMap.values())
+            .sort((a, b) => b.y - a.y)
+            .map(r => ({ text: _cleanHeadingLine(r.parts.join(' ')), h: r.hCnt ? (r.hSum / r.hCnt) : 10 }));
+          pageLines.push({ page: pNum, lines: linesOnPage });
+          const seenOnPage = new Set();
+          linesOnPage.forEach(l => {
+            const norm = l.text.toLowerCase();
+            if (norm.length >= 3 && norm.length <= 80 && !seenOnPage.has(norm)) {
+              seenOnPage.add(norm);
+              repeatLineFreq.set(norm, (repeatLineFreq.get(norm) || 0) + 1);
+            }
+          });
+        } catch (_) {}
+        if (i % 10 === 9) await new Promise(r => setTimeout(r, 0));
+      }
+
+      fontHeights.sort((a, b) => a - b);
+      const bodyFont = fontHeights.length ? fontHeights[Math.floor(fontHeights.length * 0.4)] : 11;
+      const repeatThreshold = Math.max(3, Math.floor(pagesToScan.length * 0.25));
+      const explicitHeadingRe = /^(?:unit|chapter|module|part|section|topic|lesson|अध्याय|इकाई|भाग|खंड)\s*[-:.]?\s*[0-9ivx]+/i;
+      const numberedHeadingRe = /^(?:\d{1,2}|[IVX]{1,4})[.)]\s+[A-Za-zऀ-ॿ]/;
+
+      for (const pl of pageLines) {
+        for (let li = 0; li < Math.min(pl.lines.length, 14); li++) {
+          const line = pl.lines[li];
+          const t = line.text;
+          if (t.length < 4 || t.length > 92) continue;
+          if (/^\d+$/.test(t) || /^page\s*\d+/i.test(t)) continue;
+          if ((repeatLineFreq.get(t.toLowerCase()) || 0) >= repeatThreshold) continue;
+          if (_isBoilerplateHeading(t)) continue;
+          const isBig = line.h >= bodyFont * 1.24;
+          const isExplicit = explicitHeadingRe.test(t);
+          const isNumHead = numberedHeadingRe.test(t) && line.h >= bodyFont * 1.10;
+          if (isExplicit || isBig || isNumHead) {
+            rawEntries.push({ title: t, startPage: pl.page });
+            break;
+          }
+        }
+      }
+    }
+
+    const macroTopics = _clusterMicroIntoMacroTopics(rawEntries, safeTotal, docName);
+    try {
+      const saveStr = JSON.stringify({ docId, docName, totalPages: safeTotal, scannedAt: Date.now(), macroTopics });
+      if (typeof safeSetStorage === 'function') safeSetStorage(cacheKey, saveStr);
+      else localStorage.setItem(cacheKey, saveStr);
+    } catch (_) {}
+    return macroTopics;
+  }
+
+  function buildDocMacroContext(macro, docName, docId, totalPages) {
+    const safeDocSlug = String(docId || docName || 'doc').toLowerCase().replace(/[^a-z0-9ऀ-ॿ]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 32);
+    const safeMacroSlug = String(macro.title || macro.id).toLowerCase().replace(/[^a-z0-9ऀ-ॿ]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 36);
+    const pgSpan = Math.max(1, (macro.endPage - macro.startPage + 1));
+    const subHint = (macro.subTopics && macro.subTopics.length) ? ` · Includes: ${macro.subTopics.slice(0, 3).join(', ')}` : '';
+    return {
+      chapterTitle: macro.title,
+      packTitle: docName || 'Study Document',
+      targetExam: docName || 'Document Mastery',
+      universe: 'doc',
+      isDocMacro: true,
+      docId: docId || '',
+      docName: docName || 'Study Document',
+      docMacro: macro,
+      scopeLabel: `Pages ${macro.startPage}–${macro.endPage} (${pgSpan} ${pgSpan === 1 ? 'pg' : 'pgs'})${subHint}`,
+      memKey: MEM_PREFIX + 'docmacro::' + safeDocSlug + '::' + safeMacroSlug + '_p' + macro.startPage + '_' + macro.endPage,
+      fingerprint: `${safeDocSlug}_${macro.startPage}_${macro.endPage}`,
+      count: pgSpan,
+      topics: [macro.title].concat(macro.subTopics || []).slice(0, 8),
+      items: [{ sectionTitle: macro.title, topic: macro.title, enHint: (macro.subTopics || []).join(', '), ans: '', exp: `Pages ${macro.startPage}-${macro.endPage} of ${docName}` }]
+    };
+  }
+
+  window.__pmExtractDocMacroItems = async function(ctx) {
+    if (!ctx || !ctx.isDocMacro || !ctx.docMacro) return ctx ? ctx.items : [];
+    const activePdf = (typeof window.__shastryaGetActivePdf === 'function') ? window.__shastryaGetActivePdf() : null;
+    const pdfDocInst = activePdf && activePdf.pdfDoc;
+    const m = ctx.docMacro;
+    const docName = ctx.docName || 'Study Document';
+    if (!pdfDocInst) {
+      return [{
+        sectionTitle: m.title,
+        topic: m.title,
+        enHint: (m.subTopics || []).join(', '),
+        ans: '',
+        exp: `Document: ${docName} (Pages ${m.startPage}–${m.endPage}). Sub-topics: ${(m.subTopics || []).join('; ') || m.title}. Explain deeply with vivid everyday Indian analogies and exam-hall traps.`
+      }];
+    }
+    const pageTexts = [];
+    const maxPagesToRead = Math.min(m.endPage, m.startPage + 39);
+    for (let p = m.startPage; p <= maxPagesToRead; p++) {
+      try {
+        const page = await pdfDocInst.getPage(p);
+        const tc = await page.getTextContent();
+        const txt = (tc.items || []).map(it => String(it.str || '')).join(' ').replace(/\s+/g, ' ').trim();
+        if (txt.length >= 20) pageTexts.push({ page: p, text: txt });
+      } catch (_) {}
+    }
+    const fullText = pageTexts.map(pt => `[Page ${pt.page}] ${pt.text}`).join('\n\n');
+    if (fullText.trim().length < 60) {
+      return [{
+        sectionTitle: m.title,
+        topic: m.title,
+        enHint: (m.subTopics || []).join(', '),
+        ans: '',
+        exp: `Scanned/Image Document: ${docName} (Pages ${m.startPage}–${m.endPage}). Cover '${m.title}' thoroughly with core concepts, sub-topics (${(m.subTopics || []).join(', ') || m.title}), everyday analogies, and exam traps.`
+      }];
+    }
+    const MAX_TOTAL_CHARS = 32000;
+    const trimmedText = fullText.length > MAX_TOTAL_CHARS ? fullText.slice(0, MAX_TOTAL_CHARS) : fullText;
+    const targetChunks = Math.max(4, Math.min(14, Math.ceil(trimmedText.length / 2200)));
+    const chunkLen = Math.ceil(trimmedText.length / targetChunks);
+    const items = [];
+    for (let c = 0; c < targetChunks; c++) {
+      const slice = trimmedText.slice(c * chunkLen, (c + 1) * chunkLen).trim();
+      if (!slice) continue;
+      const subLabel = (m.subTopics && m.subTopics[c]) ? m.subTopics[c] : `${m.title} (Part ${c + 1})`;
+      items.push({
+        sectionTitle: subLabel.slice(0, 80),
+        topic: m.title,
+        enHint: (m.subTopics || []).slice(0, 6).join(', '),
+        ans: '',
+        exp: slice
+      });
+    }
+    return items.length ? items : ctx.items;
+  };
+
+  function renderDocMacroStudioList(docName, docId, totalPages) {
+    if (!dmsListEl) return null;
+    if (dmsDocPillEl) dmsDocPillEl.textContent = `📄 ${docName || 'Study Document'} · ${totalPages || 1} ${(totalPages || 1) === 1 ? 'Page' : 'Pages'}`;
+    if (dmsSearchEl) dmsSearchEl.classList.toggle('hidden', docMacroTopics.length <= 5);
+    const filterQ = (dmsSearchEl && !dmsSearchEl.classList.contains('hidden')) ? dmsSearchEl.value.trim().toLowerCase() : '';
+    let cloudMan = {};
+    try { cloudMan = JSON.parse(localStorage.getItem('shastrya_cloud_manifest_cache_v1') || '{}') || {}; } catch (_) { cloudMan = {}; }
+    const _docCloudKey = (ctx) => {
+      const raw = String((ctx && (ctx.memKey || ctx.chapterTitle)) || 'episode').trim();
+      const ascii = raw.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 44);
+      let h = 2166136261;
+      for (let i = 0; i < raw.length; i++) { h ^= raw.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return (ascii ? ascii + '_' : 'ep_') + (h >>> 0).toString(16).padStart(8, '0');
+    };
+
+    if (!docMacroTopics.some(m => m.id === selectedDocMacroId) && docMacroTopics.length) {
+      selectedDocMacroId = docMacroTopics[0].id;
+    }
+
+    let cloudCnt = 0;
+    let selectedCtx = null;
+    dmsListEl.innerHTML = '';
+
+    docMacroTopics.forEach((m) => {
+      const mCtx = buildDocMacroContext(m, docName, docId, totalPages);
+      const uKey = _docCloudKey(mCtx);
+      const isCloudReady = !!(cloudMan && cloudMan[uKey] && cloudMan[uKey].mp3Url);
+      if (isCloudReady) cloudCnt++;
+      if (m.id === selectedDocMacroId) selectedCtx = mCtx;
+
+      if (filterQ && !m.title.toLowerCase().includes(filterQ) && !(m.subTopics || []).some(s => s.toLowerCase().includes(filterQ))) return;
+
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'pm-topic-row' + (m.id === selectedDocMacroId ? ' active' : '') + (isCloudReady ? ' is-done' : '');
+      row.setAttribute('role', 'option');
+      row.setAttribute('aria-selected', m.id === selectedDocMacroId ? 'true' : 'false');
+
+      const left = document.createElement('div');
+      left.className = 'pm-topic-row-left';
+      const ic = document.createElement('span');
+      ic.className = 'pm-topic-status-ic';
+      ic.innerHTML = isCloudReady
+        ? '✓'
+        : '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/></svg>';
+
+      const txtCol = document.createElement('div');
+      txtCol.className = 'pm-topic-text-col';
+      const nm = document.createElement('span');
+      nm.className = 'pm-topic-name';
+      nm.textContent = m.title;
+      const sub = document.createElement('span');
+      sub.className = 'pm-topic-sub-line';
+      const pgLbl = m.startPage === m.endPage ? `Page ${m.startPage}` : `Pages ${m.startPage}–${m.endPage}`;
+      sub.textContent = (m.subTopics && m.subTopics.length) ? `${pgLbl} · +${m.subTopics.length} sub-topics` : pgLbl;
+      txtCol.appendChild(nm);
+      txtCol.appendChild(sub);
+      left.appendChild(ic);
+      left.appendChild(txtCol);
+
+      const badges = document.createElement('div');
+      badges.className = 'pm-topic-badges';
+      if (isCloudReady) {
+        const ct = document.createElement('span');
+        ct.className = 'pm-topic-cloud-tag';
+        ct.textContent = '☁️ Cloud';
+        badges.appendChild(ct);
+      }
+      const pc = document.createElement('span');
+      pc.className = 'pm-topic-qcount';
+      const span = Math.max(1, m.endPage - m.startPage + 1);
+      pc.textContent = `${span} ${span === 1 ? 'pg' : 'pgs'}`;
+      badges.appendChild(pc);
+
+      row.appendChild(left);
+      row.appendChild(badges);
+      row.addEventListener('click', () => {
+        selectedDocMacroId = m.id;
+        renderLobby();
+      });
+      dmsListEl.appendChild(row);
+    });
+
+    if (dmsStatEl) {
+      dmsStatEl.textContent = `${cloudCnt}/${docMacroTopics.length} Cloud`;
+    }
+    return selectedCtx;
+  }
+
+  async function initDocMacroScanIfNeeded(forceRescan) {
+    if (!customDocData) return;
+    const myToken = ++docMacroScanToken;
+    const activePdf = (typeof window.__shastryaGetActivePdf === 'function') ? window.__shastryaGetActivePdf() : null;
+    const pdfDocInst = activePdf && activePdf.pdfDoc;
+    const docId = customDocData.docId || (activePdf && activePdf.pdfCurrentId) || customDocData.docName || 'doc';
+    const docName = customDocData.docName || 'Study Document';
+    const totalPages = (pdfDocInst && pdfDocInst.numPages) || customDocData.totalPages || (activePdf && activePdf.pdfTotalPages) || 1;
+
+    if (dmsScanBarEl) dmsScanBarEl.classList.remove('hidden');
+    if (dmsScanMsgEl) dmsScanMsgEl.textContent = forceRescan ? 'Re-scanning Document Macro Topics...' : 'Smart Scanning Document Structure...';
+    if (dmsProgFillEl) dmsProgFillEl.style.width = '18%';
+    if (dmsListEl && (!docMacroTopics.length || forceRescan)) {
+      dmsListEl.innerHTML = '<div style="font-size:0.75rem;color:rgba(226,232,240,0.68);padding:12px;text-align:center;">Organizing document into Macro-Topic families...</div>';
+    }
+
+    const scanned = await scanDocMacroTopicsSmart(pdfDocInst, docId, docName, totalPages, !!forceRescan, (done, tot) => {
+      if (myToken !== docMacroScanToken) return;
+      const pct = Math.min(96, Math.max(18, Math.round((done / Math.max(1, tot)) * 100)));
+      if (dmsScanMsgEl) dmsScanMsgEl.textContent = `Smart Scanning... ${done}/${tot} pages`;
+      if (dmsProgFillEl) dmsProgFillEl.style.width = pct + '%';
+    });
+    if (myToken !== docMacroScanToken) return;
+    docMacroTopics = scanned;
+    if (!docMacroTopics.some(m => m.id === selectedDocMacroId) && docMacroTopics.length) {
+      selectedDocMacroId = docMacroTopics[0].id;
+    }
+    if (dmsScanBarEl) dmsScanBarEl.classList.add('hidden');
+    if (currentUniverseMode === 'doc') renderLobby();
+  }
+
+  if (dmsSearchEl) {
+    dmsSearchEl.addEventListener('input', () => {
+      if (currentUniverseMode === 'doc' && customDocData) {
+        renderDocMacroStudioList(customDocData.docName, customDocData.docId, customDocData.totalPages);
+      }
+    });
+  }
+  if (dmsRescanBtn) {
+    dmsRescanBtn.addEventListener('click', () => {
+      if (currentUniverseMode === 'doc' && customDocData) {
+        initDocMacroScanIfNeeded(true);
+      }
+    });
+  }
+  window.addEventListener('shastrya:manifest-updated', () => {
+    if (modal && modal.classList.contains('open')) {
+      if (currentUniverseMode === 'doc' && customDocData && customDocData.mode === 'macro') {
+        renderDocMacroStudioList(customDocData.docName, customDocData.docId, customDocData.totalPages);
+      } else if (currentUniverseMode === 'pyq' && currentScope === 'bytopic') {
+        renderVaultTopicStudioPicker();
+      }
+    }
+  });
+
   // =========================================================================
   // PERMANENT INDEXEDDB AUDIO VAULT (MULTI-DAY OFFLINE LIBRARY & 0-API REPLAY)
   // =========================================================================
@@ -41465,11 +42005,11 @@ Return STRICT JSON only.`;
       const chunks = rows.map(r => new Int16Array(r.pcm16));
       const wavBlob = stitchPcm16ChunksToWavBlob(chunks, 0.22, 24000);
       if (!wavBlob) return;
-      const safeName = String(titleStr || 'Podcast_Mehfil').replace(/[^a-zA-Z0-9\u0900-\u097F]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 48) || 'Podcast_Mehfil';
+      const safeName = String(titleStr || 'Shastrya Podcast').replace(/[\\/:*?"<>|\r\n\t]+/g, ' - ').replace(/\s+/g, ' ').replace(/^[.\s-]+|[.\s-]+$/g, '').slice(0, 88) || 'Shastrya Podcast';
       const url = URL.createObjectURL(wavBlob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${safeName}_Podcast_Mehfil.wav`;
+      a.download = `${safeName}.wav`;
       document.body.appendChild(a);
       a.click();
       setTimeout(() => { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (_) {} }, 1800);
@@ -41601,11 +42141,11 @@ Return STRICT JSON only.`;
       const wavBlob = stitchPcm16ChunksToWavBlob(orderedPcm16, 0.22, 24000);
       if (!wavBlob) return;
       const rawTitle = (activeCtx && activeCtx.chapterTitle) ? activeCtx.chapterTitle : 'Podcast_Mehfil';
-      const safeName = rawTitle.replace(/[^a-zA-Z0-9ऀ-ॿ]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 48) || 'Podcast_Mehfil';
+      const safeName = rawTitle.replace(/[\\/:*?"<>|\r\n\t]+/g, ' - ').replace(/\s+/g, ' ').replace(/^[.\s-]+|[.\s-]+$/g, '').slice(0, 88) || 'Shastrya Podcast';
       const url = URL.createObjectURL(wavBlob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${safeName}_Podcast_Mehfil.wav`;
+      a.download = `${safeName}.wav`;
       document.body.appendChild(a);
       a.click();
       setTimeout(() => {
@@ -41912,11 +42452,11 @@ Return STRICT JSON only.`;
       syncDirectDlUi(job, 'Finalizing your complete offline audio...');
       const wavBlob = stitchPcm16ChunksToWavBlob(orderedPcm16, 0.22, 24000);
       if (!wavBlob) return;
-      const safeName = job.title.replace(/[^a-zA-Z0-9\u0900-\u097F]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 48) || 'Podcast_Mehfil';
+      const safeName = String(job.title || 'Shastrya Podcast').replace(/[\\/:*?"<>|\r\n\t]+/g, ' - ').replace(/\s+/g, ' ').replace(/^[.\s-]+|[.\s-]+$/g, '').slice(0, 88) || 'Shastrya Podcast';
       const url = URL.createObjectURL(wavBlob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${safeName}_Full_Podcast.wav`;
+      a.download = `${safeName}.wav`;
       document.body.appendChild(a);
       a.click();
       setTimeout(() => {
@@ -43261,9 +43801,11 @@ ${closingNote}
     if (scopeBarEl) scopeBarEl.classList.toggle('hidden', currentUniverseMode !== 'pyq');
     if (topicBox) topicBox.classList.toggle('hidden', currentUniverseMode !== 'topic');
     const isByTopicMode = (currentUniverseMode === 'pyq' && currentScope === 'bytopic');
+    const isDocMacroMode = (currentUniverseMode === 'doc');
     if (vaultTopicStudioEl) vaultTopicStudioEl.classList.toggle('hidden', !isByTopicMode);
+    if (docMacroStudioEl) docMacroStudioEl.classList.toggle('hidden', !isDocMacroMode);
     const lobbyCardEl = stateReady ? stateReady.querySelector('.pm-lobby-card') : null;
-    if (lobbyCardEl) lobbyCardEl.classList.toggle('is-topic-studio', isByTopicMode);
+    if (lobbyCardEl) lobbyCardEl.classList.toggle('is-topic-studio', isByTopicMode || isDocMacroMode);
     if (lobbyNotesDrawerEl) { lobbyNotesDrawerEl.classList.remove('open'); lobbyNotesDrawerEl.innerHTML = ''; }
     if (btnLobbyNotes) { btnLobbyNotes.classList.add('hidden'); btnLobbyNotes.innerHTML = '<span>✨ Notes</span>'; }
     if (btnReplaySame) { btnReplaySame.classList.add('hidden'); }
@@ -43323,11 +43865,34 @@ ${closingNote}
       if (topicInput && !topicInput.dataset.cacheSyncBound) {
         topicInput.dataset.cacheSyncBound = '1';
         topicInput.addEventListener('input', () => {
-          if (currentUniverseMode === 'topic') syncTopicCacheControls();
+          if (currentUniverseMode === 'topic') {
+            syncTopicCacheControls();
+            if (window.__shastryaCloudStudio) window.__shastryaCloudStudio.refresh();
+          }
         });
       }
       setUiState('ready');
+      if (window.__shastryaCloudStudio) window.__shastryaCloudStudio.refresh();
       setTimeout(() => { if (topicInput) topicInput.focus(); }, 120);
+      return;
+    }
+
+    if (currentUniverseMode === 'doc' && customDocData && customDocData.mode === 'macro') {
+      const mCtx = renderDocMacroStudioList(customDocData.docName, customDocData.docId, customDocData.totalPages);
+      if (mCtx) {
+        activeCtx = mCtx;
+        customEpisodeCtx = mCtx;
+        if (contextSub) contextSub.textContent = `${customDocData.docName} · ${mCtx.scopeLabel.split('·')[0].trim()}`;
+        if (lobbyTitle) lobbyTitle.textContent = mCtx.chapterTitle;
+        if (lobbyMeta) lobbyMeta.textContent = mCtx.scopeLabel;
+      } else {
+        if (contextSub) contextSub.textContent = `${customDocData.docName} · Smart Macro Scanner`;
+        if (lobbyTitle) lobbyTitle.textContent = customDocData.docName || 'Study Document';
+        if (lobbyMeta) lobbyMeta.textContent = 'Scanning Macro-Topics...';
+      }
+      if (resumeBanner) resumeBanner.classList.add('hidden');
+      setUiState('ready');
+      if (window.__shastryaCloudStudio) window.__shastryaCloudStudio.refresh();
       return;
     }
 
@@ -45181,6 +45746,7 @@ ${closingNote}
     currentUniverseMode = o.universe || 'pyq';
     customDocData = o.docData || null;
     customEpisodeCtx = o.acadCtx || null;
+    activeCtx = o.acadCtx || null;
     selectedStudioVaultId = (typeof currentVaultId !== 'undefined' && currentVaultId) ? currentVaultId : 'default';
     closeAllStudioDropdowns();
     if (scopeOverride) currentScope = scopeOverride;
@@ -45253,7 +45819,21 @@ ${closingNote}
   if (btnPdfPod) {
     btnPdfPod.addEventListener('click', (e) => {
       e.stopPropagation();
-      openDocPodcastPopover(btnPdfPod);
+      const activePdf = (typeof window.__shastryaGetActivePdf === 'function') ? window.__shastryaGetActivePdf() : null;
+      if (!activePdf || (!activePdf.pdfDoc && !activePdf.pdfLoadedImg)) {
+        if (typeof showToast === 'function') showToast('📂 पहले Doc Reader में कोई PDF या Document खोलो!');
+        return;
+      }
+      const meta = getDocReaderMeta();
+      const totalPages = (activePdf.pdfDoc && activePdf.pdfDoc.numPages) || activePdf.pdfTotalPages || 1;
+      docMacroTopics = [];
+      selectedDocMacroId = '';
+      if (dmsSearchEl) dmsSearchEl.value = '';
+      openPodcastMehfil('batch', {
+        universe: 'doc',
+        docData: { mode: 'macro', docName: meta.docName, docId: activePdf.pdfCurrentId || meta.docName, totalPages }
+      });
+      initDocMacroScanIfNeeded(false);
     });
   }
   const btnChatPod = document.getElementById('btn-chat-podcast');
@@ -45423,6 +46003,25 @@ ${closingNote}
   }
   if (btnStart) btnStart.addEventListener('click', () => { ensurePlayCtx(); launchCurrentUniverseMehfil(false); });
   window.__pmGetCloudContext = function() {
+    if (currentUniverseMode === 'topic') {
+      const tVal = (topicInput && topicInput.value.trim()) || '';
+      if (!tVal) return null;
+      const tExam = (topicExamInput && topicExamInput.value.trim()) || 'Competitive Exam Mastery';
+      const tKey = 'topic_' + (tVal + '_' + tExam).toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 56);
+      return {
+        chapterTitle: tVal,
+        targetExam: tExam,
+        universe: 'topic',
+        scopeLabel: tExam,
+        memKey: MEM_PREFIX + 'ep::' + tKey,
+        count: 1,
+        topics: [tVal],
+        items: [{ sectionTitle: tVal, topic: tVal, enHint: tExam, ans: '', exp: `Deep-dive masterclass on '${tVal}' for ${tExam}. Explain every core principle, mechanism, real-life Indian analogy, and exam-hall trap thoroughly.` }]
+      };
+    }
+    if (currentUniverseMode === 'doc' && customDocData && customDocData.mode === 'macro' && (!activeCtx || !activeCtx.isDocMacro)) {
+      return null;
+    }
     if (activeCtx && Array.isArray(activeCtx.items) && activeCtx.items.length) return activeCtx;
     if (customEpisodeCtx && Array.isArray(customEpisodeCtx.items) && customEpisodeCtx.items.length) return customEpisodeCtx;
     if (currentUniverseMode === 'pyq' && typeof collectDynamicBatchContext === 'function') {
@@ -51790,6 +52389,29 @@ ${docStyles}
     }
   } catch (_) {}
 
+  function resolveCleanEpisodeTitle(ctx, entry) {
+    let base = String((ctx && ctx.chapterTitle) || (entry && entry.title) || (document.getElementById('pm-lobby-title')?.textContent) || 'Shastrya Episode').replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (ctx && ctx.isAcademicDeep && ctx.scopeLabel) {
+      const unitPart = String(ctx.scopeLabel).split('·')[0].trim();
+      const colonIdx = unitPart.indexOf(':');
+      if (colonIdx > 0) {
+        const unitTopic = unitPart.slice(colonIdx + 1).trim();
+        if (unitTopic && !base.toLowerCase().includes(unitTopic.toLowerCase().slice(0, 14))) {
+          base = `${base}: ${unitTopic}`;
+        }
+      }
+    }
+    return base.slice(0, 110) || 'Shastrya Episode';
+  }
+  function resolveCleanEpisodeAlbum(ctx, entry) {
+    const raw = String((ctx && (ctx.packTitle || ctx.targetExam)) || (entry && entry.album) || 'Shastrya Podcast Studio').replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim();
+    return raw.slice(0, 90) || 'Shastrya Podcast Studio';
+  }
+  function makeCleanMediaFilename(title, fallbackKey, ext) {
+    const clean = String(title || '').replace(/[\\/:*?"<>|\r\n\t]+/g, ' - ').replace(/\s+/g, ' ').replace(/^[.\s-]+|[.\s-]+$/g, '').slice(0, 90).trim();
+    return (clean || fallbackKey || 'Shastrya Episode') + (ext || '.mp3');
+  }
+
   function makeUnitKey(ctx) {
     const raw = String((ctx && (ctx.memKey || ctx.chapterTitle)) || 'episode').trim();
     const ascii = raw.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 44);
@@ -51809,8 +52431,12 @@ ${docStyles}
     return {};
   }
   function saveCachedManifest(obj) {
+    const prevLen = manifestCache ? Object.keys(manifestCache).length : -1;
     manifestCache = obj || {};
     try { localStorage.setItem(MANIFEST_CACHE_KEY, JSON.stringify(manifestCache)); } catch (_) {}
+    if (Object.keys(manifestCache).length !== prevLen) {
+      try { window.dispatchEvent(new CustomEvent('shastrya:manifest-updated')); } catch (_) {}
+    }
   }
 
   async function fetchManifest(force) {
@@ -51901,21 +52527,13 @@ ${docStyles}
       dock.appendChild(liveToggle);
     }
 
-    const overridden = !!(liveOverrideForUnit && liveOverrideForUnit === uKey);
+    const cloudFirstClean = isCreatorMode() || state === 'ready' || state === 'building';
 
-    if (state === 'ready' && !overridden) {
-      // Zero Duplicate API Burn: Offline MP3 is ready, so hide Start Mehfil & Preparing button 100%!
+    if (cloudFirstClean) {
+      // Pure Cloud-First Studio across ALL Universes: hide noisy Live Studio button 100%!
       if (lobbyWrap) { lobbyWrap.classList.add('hidden'); lobbyWrap.style.display = 'none'; }
       if (subWrap) { subWrap.classList.add('hidden'); subWrap.style.display = 'none'; }
-      if (startBtn) {
-        startBtn.disabled = false;
-        startBtn.style.opacity = '';
-        startBtn.style.pointerEvents = '';
-        if (startBtn.dataset.origLbl && startLbl && startLbl.textContent === 'Offline Audio Preparing...') {
-          startLbl.textContent = startBtn.dataset.origLbl;
-        }
-      }
-      if (liveToggle) liveToggle.style.display = 'inline-block';
+      if (liveToggle) liveToggle.style.display = 'none';
       return;
     }
 
@@ -52023,7 +52641,7 @@ ${docStyles}
       actBtn.className = 'pm-cloud-btn emerald';
       actBtn.dataset.mode = 'play';
       actBtn.dataset.mp3 = bustUrl;
-      if (dlLink) { dlLink.href = bustUrl; dlLink.setAttribute('download', uKey + '.mp3'); dlLink.classList.remove('hidden'); }
+      if (dlLink) { dlLink.href = bustUrl; dlLink.setAttribute('download', makeCleanMediaFilename(resolveCleanEpisodeTitle(ctx, instantReady), uKey, '.mp3')); dlLink.classList.remove('hidden'); }
       if (rebuildBtn) rebuildBtn.classList.toggle('hidden', !creator);
       syncLobbyApiGuard('ready', uKey);
     } else if (creator && pending) {
@@ -52101,7 +52719,7 @@ ${docStyles}
       actBtn.dataset.mp3 = bustUrl;
       if (dlLink) {
         dlLink.href = bustUrl;
-        dlLink.setAttribute('download', uKey + '.mp3');
+        dlLink.setAttribute('download', makeCleanMediaFilename(resolveCleanEpisodeTitle(ctx, readyEntry), uKey, '.mp3'));
         dlLink.classList.remove('hidden');
       }
       if (rebuildBtn) rebuildBtn.classList.toggle('hidden', !creator);
@@ -52191,16 +52809,27 @@ ${docStyles}
     }
     const ctx = (typeof window.__pmGetCloudContext === 'function') ? window.__pmGetCloudContext() : null;
     if (!ctx || !Array.isArray(ctx.items) || !ctx.items.length) {
-      if (typeof showToast === 'function') showToast('Open a unit or topic first to build in Cloud Studio.');
+      if (typeof showToast === 'function') showToast('पहले कोई टॉपिक चुनें या नाम लिखें (या स्कैन पूरा होने दें)।');
       return;
     }
     const uKey = makeUnitKey(ctx);
     const jobId = uKey + '_' + Date.now();
     const payloadPath = 'cloud_jobs/' + jobId + '.json';
+    let dispatchItems = ctx.items;
+    if (ctx.isDocMacro && typeof window.__pmExtractDocMacroItems === 'function') {
+      actBtn.disabled = true;
+      if (btnLbl) btnLbl.textContent = 'Reading Pages...';
+      try { dispatchItems = await window.__pmExtractDocMacroItems(ctx); } catch (_) { dispatchItems = ctx.items; }
+    }
+    const cleanEpTitle = resolveCleanEpisodeTitle(ctx, null);
+    const cleanEpAlbum = resolveCleanEpisodeAlbum(ctx, null);
     const payloadObj = {
       jobId,
       unitKey: uKey,
-      title: ctx.chapterTitle || 'Shastrya Episode',
+      title: cleanEpTitle,
+      displayTitle: cleanEpTitle,
+      artist: 'Pradeep Prajapati',
+      album: cleanEpAlbum,
       targetExam: ctx.targetExam || '',
       domain: (() => {
         const sig = `${uKey} ${ctx.chapterTitle || ''} ${ctx.targetExam || ''}`.toLowerCase();
@@ -52209,7 +52838,7 @@ ${docStyles}
         if (/(?:mathematics|maths|physics|chemistry|calculus|algebra|quantum|algorithm|गणित|भौतिकी|रसायन|b\.sc|bsc)/.test(sig)) return 'stem_math';
         return DOMAIN_TAG;
       })(),
-      items: ctx.items.map(it => ({
+      items: dispatchItems.map(it => ({
         sectionTitle: it.sectionTitle || it.topic || '',
         topic: it.topic || '',
         enHint: it.enHint || '',
@@ -52335,7 +52964,7 @@ ${docStyles}
     else stopCloudEqLoop();
   }
 
-  function enterCloudCinema(url, epTitle, dlName) {
+  function enterCloudCinema(url, epTitle, dlName, epAlbum) {
     if (!audioEl || !url) return;
     cloudCinemaActive = true;
     if (miniPill) miniPill.classList.remove('open');
@@ -52350,6 +52979,15 @@ ${docStyles}
       ccDlLink.setAttribute('download', dlName || 'episode.mp3');
     }
     if (miniTitle) miniTitle.textContent = epTitle || 'Shastrya Episode';
+    try {
+      if ('mediaSession' in navigator && typeof MediaMetadata !== 'undefined') {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: epTitle || 'Shastrya Episode',
+          artist: 'Pradeep Prajapati',
+          album: epAlbum || 'Shastrya Podcast Studio'
+        });
+      }
+    } catch (_) {}
     if (audioEl.getAttribute('src') !== url) audioEl.src = url;
     audioEl.play().catch(() => {});
     syncCloudCinemaUi();
@@ -52495,10 +53133,11 @@ ${docStyles}
     if (mode === 'play') {
       const url = actBtn.dataset.mp3;
       const ctxNow = (typeof window.__pmGetCloudContext === 'function') ? window.__pmGetCloudContext() : null;
-      const epTitle = (ctxNow && ctxNow.chapterTitle) || (document.getElementById('pm-lobby-title')?.textContent) || 'Shastrya Episode';
-      const dlName = (dlLink && dlLink.getAttribute('download')) || 'episode.mp3';
+      const epTitle = resolveCleanEpisodeTitle(ctxNow, null);
+      const epAlbum = resolveCleanEpisodeAlbum(ctxNow, null);
+      const dlName = (dlLink && dlLink.getAttribute('download')) || makeCleanMediaFilename(epTitle, 'episode', '.mp3');
       if (url && cozyStudioEl && stateConnEl) {
-        enterCloudCinema(url, epTitle, dlName);
+        enterCloudCinema(url, epTitle, dlName, epAlbum);
       } else if (playerBox && audioEl && url) {
         playerBox.classList.remove('hidden');
         if (audioEl.getAttribute('src') !== url) audioEl.src = url;

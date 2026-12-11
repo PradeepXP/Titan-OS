@@ -2139,7 +2139,11 @@ def repair_speaker_alternation(turns):
 def build_podcast(job_path):
     job = json.loads(Path(job_path).read_text(encoding="utf-8"))
     unit_key = re.sub(r"[^a-zA-Z0-9_-]+", "_", str(job.get("unitKey") or "episode")).strip("_")[:64] or "episode"
-    title = sanitize_spoken_context(job.get("title") or "Shastrya Podcast")
+    raw_title_val = str(job.get("displayTitle") or job.get("title") or "Shastrya Podcast")
+    display_title = re.sub(r"[\r\n\t]+", " ", raw_title_val).strip()[:140] or "Shastrya Podcast"
+    meta_artist = re.sub(r"[\r\n\t]+", " ", str(job.get("artist") or "Pradeep Prajapati")).strip()[:80] or "Pradeep Prajapati"
+    meta_album = re.sub(r"[\r\n\t]+", " ", str(job.get("album") or job.get("targetExam") or "Shastrya Podcast Studio")).strip()[:100] or "Shastrya Podcast Studio"
+    title = sanitize_spoken_context(display_title)
     raw_domain = str(job.get("domain") or "")
     domain_key, domain_cfg = resolve_domain_profile(raw_domain, title, unit_key)
     raw_items = job.get("items") or []
@@ -3088,6 +3092,11 @@ Return ONLY strict JSON:
         "-filter_complex", fc,
         "-map", "[out]",
         "-codec:a", "libmp3lame", "-b:a", "96k", "-ar", "24000", "-ac", "1",
+        "-id3v2_version", "3", "-write_id3v1", "1",
+        "-metadata", f"title={display_title}",
+        "-metadata", f"artist={meta_artist}",
+        "-metadata", f"album={meta_album}",
+        "-metadata", "genre=Podcast",
         str(mp3_path),
     ]
     try:
@@ -3099,6 +3108,11 @@ Return ONLY strict JSON:
             "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list),
             "-af", "highpass=f=65,equalizer=f=220:t=q:w=1.2:g=1.2,equalizer=f=7200:t=q:w=2.0:g=-1.8,loudnorm=I=-16:TP=-2.0:LRA=11,alimiter=limit=-1.0dB:level=false",
             "-codec:a", "libmp3lame", "-b:a", "96k", "-ar", "24000", "-ac", "1",
+            "-id3v2_version", "3", "-write_id3v1", "1",
+            "-metadata", f"title={display_title}",
+            "-metadata", f"artist={meta_artist}",
+            "-metadata", f"album={meta_album}",
+            "-metadata", "genre=Podcast",
             str(mp3_path),
         ]
         subprocess.run(cmd_pure, check=True)
@@ -3113,7 +3127,7 @@ Return ONLY strict JSON:
     except Exception:
         pass
     script_path.write_text(
-        json.dumps({"unitKey": unit_key, "title": title, "domain": domain_key, "glossaryLock": glossary_lock, "termBridge": term_bridge, "turns": all_turns}, ensure_ascii=False, indent=2),
+        json.dumps({"unitKey": unit_key, "title": display_title, "artist": meta_artist, "album": meta_album, "domain": domain_key, "glossaryLock": glossary_lock, "termBridge": term_bridge, "turns": all_turns}, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
 
@@ -3126,7 +3140,9 @@ Return ONLY strict JSON:
             manifest = {}
     manifest[unit_key] = {
         "unitKey": unit_key,
-        "title": title,
+        "title": display_title,
+        "artist": meta_artist,
+        "album": meta_album,
         "domain": domain_key,
         "mp3Url": f"cloud_podcasts/{unit_key}.mp3",
         "scriptUrl": f"cloud_podcasts/{unit_key}.json",
