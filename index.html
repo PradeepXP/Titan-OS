@@ -18462,11 +18462,71 @@ body[data-universe="chat"] .shastrya-creator-footer {
     </div>
   </div>
 
+  <!-- SHASTRYA JOURNEY-FIRST MASTERY MAP (Flagship Edition · Default Home Stage in MCQ Mode) -->
+  <section class="mcq-only-el smj-home-stage no-print" id="smj-home-stage" aria-label="Shastrya Mastery Journey">
+    <div class="smj-ambient-bg" aria-hidden="true">
+      <div class="smj-ambient-orb smj-orb-1"></div>
+      <div class="smj-ambient-orb smj-orb-2"></div>
+      <div class="smj-ambient-grid"></div>
+    </div>
+
+    <div class="smj-hero-bar">
+      <div class="smj-hero-top">
+        <div class="smj-hero-brand">
+          <div class="smj-hero-kicker">
+            <svg class="smj-kicker-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>MASTERY JOURNEY</span>
+          </div>
+          <h2 class="smj-hero-title" id="smj-pack-title">Loading Journey...</h2>
+        </div>
+        <div class="smj-hero-tools">
+          <button type="button" class="smj-tool-chip" id="smj-btn-dna" title="Mistake DNA Radar">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/></svg>
+            <span>DNA</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="smj-progress-wrap">
+        <div class="smj-progress-track">
+          <div class="smj-progress-fill" id="smj-mastery-bar-fill" style="width:0%">
+            <span class="smj-progress-sheen" aria-hidden="true"></span>
+          </div>
+          <div class="smj-progress-ticks" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="smj-progress-meta">
+          <span class="smj-meta-pill" id="smj-mastery-summary">0 / 0 Levels Mastered</span>
+          <span class="smj-meta-pct" id="smj-mastery-pct">0%</span>
+          <span class="smj-meta-pill" id="smj-pack-qcount">0 Questions</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="smj-map-viewport" id="smj-map-viewport">
+      <svg class="smj-path-svg" id="smj-path-svg" aria-hidden="true"></svg>
+      <div class="smj-map-nodes" id="smj-map-nodes"></div>
+    </div>
+
+    <!-- Floating Magnetic Resume Dock -->
+    <div class="smj-resume-dock" id="smj-resume-dock" aria-hidden="true">
+      <button type="button" class="smj-resume-btn" id="smj-resume-btn">
+        <span class="smj-resume-dot"></span>
+        <span class="smj-resume-text" id="smj-resume-text">Jump to Active Level</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+  </section>
+
   <!-- Studio-Grade Living Creature Journey Dashboard -->
   <section class="mcq-only-el safari-dash no-print" id="safari-dashboard">
     <div class="safari-top">
       <div class="companion-pill">
-        <span id="safari-batch-label">📦 Batch 1/2 (Q1–Q10)</span>
+        <span id="safari-batch-label">🎯 Level 1/2 (Q1–Q10)</span>
         <span class="companion-tag" id="companion-name-tag">🐌 Golden Snail</span>
       </div>
       <span class="safari-telemetry" id="safari-round-label">Round: 0/12 | 🔥 0 | 💯 0%</span>
@@ -18536,7 +18596,7 @@ body[data-universe="chat"] .shastrya-creator-footer {
         <div class="journey-rail">
           <div class="journey-fill" id="safari-fill"></div>
         </div>
-        <div class="goal-trophy" id="goal-trophy" title="Batch Goal">
+        <div class="goal-trophy" id="goal-trophy" title="Level Goal">
           <svg viewBox="0 0 36 36" width="30" height="30" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="cupGold" x1="0" y1="0" x2="1" y2="1">
@@ -18558,6 +18618,10 @@ body[data-universe="chat"] .shastrya-creator-footer {
     <div class="batch-stepper" id="batch-stepper"></div>
     <div class="batch-smart-bar no-print" id="batch-smart-bar">
       <div class="bsn-bar-group">
+        <button type="button" class="bsn-pill-btn bsn-compact-btn smj-back-to-map-btn" id="btn-open-mastery-journey" title="Return to Mastery Journey Map">
+          <svg class="ui-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          <span>Journey</span>
+        </button>
         <button type="button" class="bsn-pill-btn bsn-warmup-btn bsn-compact-btn" id="btn-bsn-warmup" title="Quiz से पहले इस Batch का Zero-Spoiler Story Warmup पढ़ें">
           <svg class="ui-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
           <span id="bsn-warmup-label">Warmup (Q1–Q10)</span>
@@ -18632,7 +18696,7 @@ body[data-universe="chat"] .shastrya-creator-footer {
       <span class="biome-particle" style="left:74%; top:30%; animation-delay:0.8s;"></span>
       <span class="biome-particle" style="left:88%; top:44%; animation-delay:2.6s;"></span>
     </div>
-    <span class="sticky-biome-badge" id="sticky-batch-badge">B1</span>
+    <span class="sticky-biome-badge" id="sticky-batch-badge">L1</span>
     <div class="sticky-track-wrap">
       <div class="sticky-rail"><div class="sticky-fill" id="sticky-safari-fill"></div></div>
       <div class="sticky-living-creature" id="sticky-living-creature"></div>
@@ -18657,10 +18721,10 @@ body[data-universe="chat"] .shastrya-creator-footer {
   <section class="mcq-only-el prev-batch-banner no-print" id="prev-batch-banner">
     <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
       <div>
-        <div style="font-weight:800; font-size:0.94rem;" id="prev-banner-title">📜 Previous Batch Review</div>
+        <div style="font-weight:800; font-size:0.94rem;" id="prev-banner-title">📜 Previous Level Review</div>
         <div style="font-size:0.78rem; color:var(--muted);" id="prev-banner-sub">Viewing your past attempt history without disturbing your active batch.</div>
       </div>
-      <button type="button" class="ctrl-btn btn-primary" id="btn-return-active-batch">↩️ Back to Active Batch</button>
+      <button type="button" class="ctrl-btn btn-primary" id="btn-return-active-batch">↩️ Back to Active Level</button>
     </div>
     <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
       <button type="button" class="ctrl-btn active" id="btn-prev-mode-review">👁️ Review History Mode</button>
@@ -18676,7 +18740,7 @@ body[data-universe="chat"] .shastrya-creator-footer {
     <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
       <button type="button" class="ctrl-btn btn-success" id="btn-srs-next-due-subj" style="display:none; font-weight:800;">⚡ Next Due ➔</button>
       <button type="button" class="ctrl-btn" id="btn-srs-banner-stats">📊 SRS Stats</button>
-      <button type="button" class="ctrl-btn btn-primary" id="btn-exit-srs-mode">← Return to Main Batch</button>
+      <button type="button" class="ctrl-btn btn-primary" id="btn-exit-srs-mode">← Return to Active Level</button>
     </div>
   </section>
 
@@ -18686,7 +18750,7 @@ body[data-universe="chat"] .shastrya-creator-footer {
   <!-- 10-Question Batch Complete Celebration Card -->
   <section class="mcq-only-el batch-complete-card no-print" id="batch-complete-card">
     <div class="confetti-layer" id="confetti-layer"></div>
-    <h2 style="margin:0 0 6px; font-size:1.15rem;" id="batch-done-title">🎉 Batch 1 Complete!</h2>
+    <h2 style="margin:0 0 6px; font-size:1.15rem;" id="batch-done-title">🎉 Level 1 Complete!</h2>
     <p style="margin:0 0 12px; font-size:0.9rem; font-weight:600;" id="batch-done-stats"></p>
     <button type="button" class="big-cta" id="btn-unlock-next-batch">🚀 Unlock Next 10 Questions ➔</button>
     <button type="button" class="skip-gate-btn" id="btn-jump-unatt-helper" style="display:none;">⏳ पहले छूटे हुए (Unattempted) सवाल पर जाएँ ↑</button>
@@ -18697,7 +18761,7 @@ body[data-universe="chat"] .shastrya-creator-footer {
     <div id="special-retry-sub" style="font-size:0.86rem; color:var(--muted); margin-bottom:14px;"></div>
     <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
       <button type="button" class="big-cta" id="btn-special-retry-primary">🔁 Retry Wrong Qs</button>
-      <button type="button" class="ctrl-btn btn-primary" id="btn-special-retry-continue" style="padding:11px 18px; font-weight:800; font-size:0.9rem;">🚀 Continue to Current Batch</button>
+      <button type="button" class="ctrl-btn btn-primary" id="btn-special-retry-continue" style="padding:11px 18px; font-weight:800; font-size:0.9rem;">🚀 Continue to Active Level</button>
     </div>
   </section>
 
@@ -18995,7 +19059,7 @@ body[data-universe="chat"] .shastrya-creator-footer {
   <div class="transition-card">
     <div style="font-size:0.76rem; font-weight:800; color:var(--accent); text-transform:uppercase; letter-spacing:0.08em;" id="trans-eyebrow">NEW COMPANION UNLOCKED</div>
     <h2 style="margin:5px 0 4px; font-size:1.22rem;" id="trans-title">🐛 Emerald Inchworm is Ready!</h2>
-    <p style="margin:0; font-size:0.86rem; color:var(--muted);" id="trans-subtitle">एक गहरी साँस लो... Batch 2 (Q11–Q20) तैयार हो रहा है</p>
+    <p style="margin:0; font-size:0.86rem; color:var(--muted);" id="trans-subtitle">एक गहरी साँस लो... Level 2 (Q11–Q20) तैयार हो रहा है</p>
     <div class="trans-stage-track" id="trans-stage-track" data-biome="forest">
       <div id="trans-biome-pill">🌲 Forest Meadow</div>
       <div id="trans-biome-veil"></div>
@@ -19961,7 +20025,12 @@ const DEFAULT_CHAPTER_PAYLOAD = /*BRAHMASTRA_PAYLOAD_START*/{
       "exam": "SSC JE PYQ",
       "en": "As per IS 456:2000, what is the minimum grade of concrete specified for Reinforced Cement Concrete (RCC) work?",
       "hi": "IS 456:2000 के अनुसार, Reinforced Cement Concrete (RCC) कार्य के लिए कंक्रीट का न्यूनतम ग्रेड (Minimum Grade) क्या निर्धारित है?",
-      "opts": ["M15 Grade Concrete", "M20 Grade Concrete", "M25 Grade Concrete", "M30 Grade Concrete"],
+      "opts": [
+        "M15 Grade Concrete",
+        "M20 Grade Concrete",
+        "M25 Grade Concrete",
+        "M30 Grade Concrete"
+      ],
       "ans": 1,
       "flowHtml": "<span class=\"fc-node\">IS 456:2000 Table 5</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-node\">RCC Mild Exposure</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-ans\">🎯 M20 Minimum</span> <span class=\"fc-sub\">⚡ Trap Diff: M15 ➔ PCC (Plain Concrete) | M25 ➔ Moderate RCC | M30 ➔ Severe RCC</span>",
       "svg": "<svg viewBox=\"0 0 360 66\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"8\" y=\"14\" width=\"76\" height=\"38\" rx=\"8\" fill=\"#FEF3C7\" stroke=\"#D97706\"/><text x=\"46\" y=\"31\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#92400E\">PCC</text><text x=\"46\" y=\"45\" text-anchor=\"middle\" font-size=\"10\" fill=\"#92400E\">M15 Min</text><path d=\"M86 33 L106 33\" stroke=\"#64748B\" stroke-width=\"2\"/><rect x=\"108\" y=\"10\" width=\"94\" height=\"46\" rx=\"8\" fill=\"#DCFCE7\" stroke=\"#16A34A\" stroke-width=\"2\"/><text x=\"155\" y=\"29\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#166534\">RCC (Mild)</text><text x=\"155\" y=\"45\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#166534\">M20 Min 🎯</text><path d=\"M204 33 L224 33\" stroke=\"#64748B\" stroke-width=\"2\"/><rect x=\"226\" y=\"14\" width=\"124\" height=\"38\" rx=\"8\" fill=\"#EFF6FF\" stroke=\"#2563EB\"/><text x=\"288\" y=\"31\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#1E40AF\">Mod: M25 | Sev: M30</text><text x=\"288\" y=\"45\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1E40AF\">Sea Water: M30</text></svg>",
@@ -19975,7 +20044,12 @@ const DEFAULT_CHAPTER_PAYLOAD = /*BRAHMASTRA_PAYLOAD_START*/{
       "exam": "SSC JE / RRB JE PYQ",
       "en": "What is the minimum initial setting time of Ordinary Portland Cement (OPC) as per IS 269?",
       "hi": "IS 269 के अनुसार, Ordinary Portland Cement (OPC) का न्यूनतम Initial Setting Time कितना होता है?",
-      "opts": ["5 minutes (5 मिनट)", "15 minutes (15 मिनट)", "30 minutes (30 मिनट)", "60 minutes (60 मिनट)"],
+      "opts": [
+        "5 minutes (5 मिनट)",
+        "15 minutes (15 मिनट)",
+        "30 minutes (30 मिनट)",
+        "60 minutes (60 मिनट)"
+      ],
       "ans": 2,
       "flowHtml": "<span class=\"fc-node\">OPC (IS 269)</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-node\">Vicat 1mm Square Needle</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-ans\">🎯 30 Minutes Min</span> <span class=\"fc-sub\">⚡ Trap Diff: 5 min ➔ Quick Setting Cement | 60 min ➔ Low Heat Cement</span>",
       "svg": "",
@@ -19989,7 +20063,12 @@ const DEFAULT_CHAPTER_PAYLOAD = /*BRAHMASTRA_PAYLOAD_START*/{
       "exam": "UPPCS / SSC CGL PYQ",
       "en": "Under which Article of the Indian Constitution can the President promulgate an Ordinance during the recess of Parliament?",
       "hi": "भारतीय संविधान के किस अनुच्छेद के तहत राष्ट्रपति संसद के विश्रांति काल में अध्यादेश (Ordinance) जारी कर सकते हैं?",
-      "opts": ["Article 123 (अनुच्छेद 123)", "Article 143 (अनुच्छेद 143)", "Article 213 (अनुच्छेद 213)", "Article 239 (अनुच्छेद 239)"],
+      "opts": [
+        "Article 123 (अनुच्छेद 123)",
+        "Article 143 (अनुच्छेद 143)",
+        "Article 213 (अनुच्छेद 213)",
+        "Article 239 (अनुच्छेद 239)"
+      ],
       "ans": 0,
       "flowHtml": "<span class=\"fc-node\">Parliament Recess</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-node\">President Ordinance Power</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-ans\">🎯 Article 123</span> <span class=\"fc-sub\">⚡ Trap Diff: Art 213 ➔ Governor Ordinance | Art 143 ➔ SC Advisory Jurisdiction</span>",
       "svg": "",
@@ -20003,7 +20082,12 @@ const DEFAULT_CHAPTER_PAYLOAD = /*BRAHMASTRA_PAYLOAD_START*/{
       "exam": "SSC JE PYQ",
       "en": "Which dimensionless number represents the ratio of inertia force to viscous force in fluid flow?",
       "hi": "द्रव प्रवाह (Fluid Flow) में कौन-सी विमाहीन संख्या Inertia Force और Viscous Force का अनुपात दर्शाती है?",
-      "opts": ["Froude Number (फ्राउड संख्या)", "Reynolds Number (रेनॉल्ड्स संख्या)", "Weber Number (वेबर संख्या)", "Euler Number (यूलर संख्या)"],
+      "opts": [
+        "Froude Number (फ्राउड संख्या)",
+        "Reynolds Number (रेनॉल्ड्स संख्या)",
+        "Weber Number (वेबर संख्या)",
+        "Euler Number (यूलर संख्या)"
+      ],
       "ans": 1,
       "flowHtml": "<span class=\"fc-node\">Inertia Force / Viscous Force</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-node\">Pipe Flow Regime</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-ans\">🎯 Reynolds Number (Re)</span> <span class=\"fc-sub\">⚡ Trap Diff: Froude ➔ Gravity | Weber ➔ Surface Tension | Euler ➔ Pressure</span>",
       "svg": "",
@@ -20017,7 +20101,12 @@ const DEFAULT_CHAPTER_PAYLOAD = /*BRAHMASTRA_PAYLOAD_START*/{
       "exam": "RRB JE PYQ",
       "en": "What is the exact length of one link in a standard 20-metre Metric Chain?",
       "hi": "मानक 20-मीटर Metric Chain में एक कड़ी (Link) की सटीक लंबाई कितनी होती है?",
-      "opts": ["10 cm (10 सेमी)", "15 cm (15 सेमी)", "20 cm (20 सेमी)", "30 cm (30 सेमी)"],
+      "opts": [
+        "10 cm (10 सेमी)",
+        "15 cm (15 सेमी)",
+        "20 cm (20 सेमी)",
+        "30 cm (30 सेमी)"
+      ],
       "ans": 2,
       "flowHtml": "<span class=\"fc-node\">20m Metric Chain</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-node\">100 Links Total</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-ans\">🎯 20 cm per Link</span> <span class=\"fc-sub\">⚡ Trap Diff: 30m Chain ➔ 150 Links (still 20 cm each!) | Gunter's ➔ 66 ft (100 links)</span>",
       "svg": "",
@@ -20031,7 +20120,12 @@ const DEFAULT_CHAPTER_PAYLOAD = /*BRAHMASTRA_PAYLOAD_START*/{
       "exam": "SSC CGL / RRB NTPC PYQ",
       "en": "Which vitamin is essential for normal blood clotting in the human body?",
       "hi": "मानव शरीर में सामान्य रक्त का थक्का (Blood Clotting) जमाने के लिए कौन-सा विटामिन आवश्यक है?",
-      "opts": ["Vitamin A (विटामिन A)", "Vitamin C (विटामिन C)", "Vitamin D (विटामिन D)", "Vitamin K (विटामिन K)"],
+      "opts": [
+        "Vitamin A (विटामिन A)",
+        "Vitamin C (विटामिन C)",
+        "Vitamin D (विटामिन D)",
+        "Vitamin K (विटामिन K)"
+      ],
       "ans": 3,
       "flowHtml": "<span class=\"fc-node\">Prothrombin Synthesis (Liver)</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-node\">Blood Coagulation</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-ans\">🎯 Vitamin K (Phylloquinone)</span> <span class=\"fc-sub\">⚡ Trap Diff: Vit A ➔ Vision | Vit C ➔ Scurvy | Vit D ➔ Calcium/Rickets</span>",
       "svg": "",
@@ -20045,7 +20139,12 @@ const DEFAULT_CHAPTER_PAYLOAD = /*BRAHMASTRA_PAYLOAD_START*/{
       "exam": "SSC JE / State AE PYQ",
       "en": "According to IS 456:2000, what is the standard nominal concrete cover for a footing?",
       "hi": "IS 456:2000 के अनुसार, Footing (नींव) के लिए मानक Nominal Concrete Cover कितना होता है?",
-      "opts": ["20 mm (20 मिमी)", "25 mm (25 मिमी)", "40 mm (40 मिमी)", "50 mm (50 मिमी)"],
+      "opts": [
+        "20 mm (20 मिमी)",
+        "25 mm (25 मिमी)",
+        "40 mm (40 मिमी)",
+        "50 mm (50 मिमी)"
+      ],
       "ans": 3,
       "flowHtml": "<span class=\"fc-node\">IS 456 Nominal Cover</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-node\">Footing (Direct Soil Contact)</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-ans\">🎯 50 mm</span> <span class=\"fc-sub\">⚡ Trap Diff: Slab ➔ 20 mm | Beam ➔ 25 mm | Column ➔ 40 mm</span>",
       "svg": "",
@@ -20059,7 +20158,12 @@ const DEFAULT_CHAPTER_PAYLOAD = /*BRAHMASTRA_PAYLOAD_START*/{
       "exam": "UPPCS PYQ",
       "en": "Which Constitutional Amendment lowered the voting age in India from 21 years to 18 years?",
       "hi": "किस संविधान संशोधन ने भारत में मतदान की आयु 21 वर्ष से घटाकर 18 वर्ष कर दी?",
-      "opts": ["42nd Amendment (42वाँ संशोधन)", "44th Amendment (44वाँ संशोधन)", "61st Amendment (61वाँ संशोधन)", "73rd Amendment (73वाँ संशोधन)"],
+      "opts": [
+        "42nd Amendment (42वाँ संशोधन)",
+        "44th Amendment (44वाँ संशोधन)",
+        "61st Amendment (61वाँ संशोधन)",
+        "73rd Amendment (73वाँ संशोधन)"
+      ],
       "ans": 2,
       "flowHtml": "<span class=\"fc-node\">Article 326 Amended</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-node\">Voting Age 21 ➔ 18 (1988/89)</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-ans\">🎯 61st Amendment</span> <span class=\"fc-sub\">⚡ Trap Diff: 42nd ➔ Mini Constitution | 44th ➔ Property Right | 73rd ➔ Panchayati Raj</span>",
       "svg": "",
@@ -20073,7 +20177,12 @@ const DEFAULT_CHAPTER_PAYLOAD = /*BRAHMASTRA_PAYLOAD_START*/{
       "exam": "SSC JE / RRB JE PYQ",
       "en": "What is the SI unit of kinematic viscosity of a fluid?",
       "hi": "किसी द्रव की Kinematic Viscosity (गतिक श्यानता) की SI इकाई क्या होती है?",
-      "opts": ["$\\frac{N \\cdot s}{m^2}$ (न्यूटन·से/मी²)", "$\\frac{m^2}{s}$ (मी²/से)", "$\\frac{N}{m^2}$ (न्यूटन/मी²)", "$\\frac{kg}{m^3}$ (किग्रा/मी³)"],
+      "opts": [
+        "$\\frac{N \\cdot s}{m^2}$ (न्यूटन·से/मी²)",
+        "$\\frac{m^2}{s}$ (मी²/से)",
+        "$\\frac{N}{m^2}$ (न्यूटन/मी²)",
+        "$\\frac{kg}{m^3}$ (किग्रा/मी³)"
+      ],
       "ans": 1,
       "flowHtml": "<span class=\"fc-node\">$\\nu = \\frac{\\mu}{\\rho}$</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-node\">(kg/m·s) ÷ (kg/m³)</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-ans\">🎯 m²/s (CGS: Stokes)</span> <span class=\"fc-sub\">⚡ Trap Diff: N·s/m² ➔ Dynamic Viscosity (μ) | N/m² ➔ Pressure/Stress</span>",
       "svg": "",
@@ -20087,7 +20196,12 @@ const DEFAULT_CHAPTER_PAYLOAD = /*BRAHMASTRA_PAYLOAD_START*/{
       "exam": "Expected",
       "en": "Which compound in Portland cement is primarily responsible for the flash set (instant stiffening) on adding water?",
       "hi": "पोर्टलैंड सीमेंट में कौन-सा यौगिक पानी मिलाते ही Flash Set (तुरंत जमने) के लिए मुख्य रूप से जिम्मेदार होता है?",
-      "opts": ["Tricalcium Silicate ($C_3S$)", "Dicalcium Silicate ($C_2S$)", "Tricalcium Aluminate ($C_3A$)", "Tetracalcium Aluminoferrite ($C_4AF$)"],
+      "opts": [
+        "Tricalcium Silicate ($C_3S$)",
+        "Dicalcium Silicate ($C_2S$)",
+        "Tricalcium Aluminate ($C_3A$)",
+        "Tetracalcium Aluminoferrite ($C_4AF$)"
+      ],
       "ans": 2,
       "flowHtml": "<span class=\"fc-node\">Water + Cement</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-node\">Fastest Reaction + Max Heat</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-ans\">🎯 C3A (Celite)</span> <span class=\"fc-sub\">⚡ Trap Diff: C3S ➔ Early 7-day Strength | C2S ➔ Ultimate Strength | Gypsum retards C3A</span>",
       "svg": "",
@@ -20101,7 +20215,12 @@ const DEFAULT_CHAPTER_PAYLOAD = /*BRAHMASTRA_PAYLOAD_START*/{
       "exam": "SSC JE PYQ",
       "en": "In levelling, what is the combined correction for Earth's curvature and atmospheric refraction for distance D (in km)?",
       "hi": "लेवलिंग (Levelling) में D किमी दूरी के लिए पृथ्वी की वक्रता (Curvature) और अपवर्तन (Refraction) का संयुक्त सुधार (Combined Correction) क्या है?",
-      "opts": ["$-0.0785\\,D^2$ metres", "$+0.0112\\,D^2$ metres", "$-0.0673\\,D^2$ metres", "$+0.0673\\,D^2$ metres"],
+      "opts": [
+        "$-0.0785\\,D^2$ metres",
+        "$+0.0112\\,D^2$ metres",
+        "$-0.0673\\,D^2$ metres",
+        "$+0.0673\\,D^2$ metres"
+      ],
       "ans": 2,
       "flowHtml": "<span class=\"fc-node\">Curvature (-0.0785 D²)</span> <span class=\"fc-arrow\">+</span> <span class=\"fc-node\">Refraction (+0.0112 D²)</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-ans\">🎯 -0.0673 D² metres</span> <span class=\"fc-sub\">⚡ Trap Diff: Curvature is always Negative | Refraction is Positive (1/7 of Curvature)</span>",
       "svg": "",
@@ -20115,7 +20234,12 @@ const DEFAULT_CHAPTER_PAYLOAD = /*BRAHMASTRA_PAYLOAD_START*/{
       "exam": "RRB NTPC PYQ",
       "en": "Which metal remains in the liquid state at standard room temperature?",
       "hi": "कौन-सी धातु सामान्य कमरे के तापमान (Room Temperature) पर द्रव अवस्था (Liquid State) में रहती है?",
-      "opts": ["Bromine (ब्रोमीन)", "Mercury (पारा)", "Gallium (गैलियम)", "Sodium (सोडियम)"],
+      "opts": [
+        "Bromine (ब्रोमीन)",
+        "Mercury (पारा)",
+        "Gallium (गैलियम)",
+        "Sodium (सोडियम)"
+      ],
       "ans": 1,
       "flowHtml": "<span class=\"fc-node\">Room Temp (~25°C)</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-node\">Liquid Metal</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-ans\">🎯 Mercury (Hg)</span> <span class=\"fc-sub\">⚡ Trap Diff: Bromine ➔ Liquid NON-Metal | Gallium ➔ Melts in palm (~29.8°C)</span>",
       "svg": "",
@@ -20123,7 +20247,342 @@ const DEFAULT_CHAPTER_PAYLOAD = /*BRAHMASTRA_PAYLOAD_START*/{
       "cloze": "The metal that is liquid at room temperature is {{c1::Mercury (Hg)}}, whereas the liquid non-metal is Bromine.",
       "hook": "एग्जामिनर यहाँ Metal और Non-Metal का जाल बिछाता है — थर्मामीटर वाला पारा (Mercury) अकेला ऐसा 'Metal' है जो कमरे में बहता रहता है, जबकि Bromine 'Non-Metal' (अधातु) है और Gallium तो हथेली की गर्मी (29.8°C) मिलने पर ही पिघलता है!"
     }
-  ]
+  ],
+  "learnCards": [
+  {
+    "level": 1,
+    "chapter": "Civil Engineering Core",
+    "type": "blank",
+    "title": "Minimum RCC Concrete Grade",
+    "title_hi": "RCC के लिए Minimum Concrete Grade",
+    "formula": "IS 456:2000 • Min RCC = M20",
+    "body": "Under mild exposure, Reinforced Cement Concrete (RCC) requires a minimum grade of M20, whereas Plain Cement Concrete (PCC) starts at M15.",
+    "body_hi": "Mild exposure condition में Reinforced Cement Concrete (RCC) के लिए IS 456:2000 के अनुसार minimum grade M20 अनिवार्य है, जबकि Plain Cement Concrete (PCC) की शुरुआत M15 से होती है।",
+    "insight": "PCC = M15, RCC Mild = M20, Moderate = M25, Severe = M30.",
+    "insight_hi": "याद रखने का क्रम: PCC = M15, RCC Mild = M20, Moderate = M25, Severe = M30।",
+    "prompt": "As per IS 456:2000, minimum concrete grade for RCC (mild exposure) is ___.",
+    "prompt_hi": "IS 456:2000 के अनुसार Mild exposure में RCC के लिए minimum concrete grade ___ है।",
+    "answer": "M20",
+    "options": [
+      "M15",
+      "M20",
+      "M25",
+      "M30"
+    ]
+  },
+  {
+    "level": 1,
+    "chapter": "Civil Engineering Core",
+    "type": "blank",
+    "title": "OPC Initial Setting Time",
+    "title_hi": "OPC का Initial Setting Time",
+    "formula": "IS 269 • Initial Set ≥ 30 min",
+    "body": "Ordinary Portland Cement must not begin setting before 30 minutes (Vicat 1 mm square needle test) so mixing, transport, and placing finish cleanly.",
+    "body_hi": "Ordinary Portland Cement (OPC) को 30 minutes से पहले set होना शुरू नहीं होना चाहिए (Vicat 1 mm square needle test), ताकि mixing, transport और placing बिना रुकावट पूरी हो सके।",
+    "insight": "Quick Setting = 5 min | OPC = 30 min | Low Heat = 60 min | Final Set ≤ 10 hr.",
+    "insight_hi": "सीधा अंतर: Quick Setting = 5 min | OPC = 30 min | Low Heat = 60 min | Final Set ≤ 10 hr।",
+    "prompt": "Minimum initial setting time of Ordinary Portland Cement (OPC) is ___.",
+    "prompt_hi": "Ordinary Portland Cement (OPC) का minimum initial setting time ___ होता है।",
+    "answer": "30 minutes",
+    "options": [
+      "5 minutes",
+      "15 minutes",
+      "30 minutes",
+      "60 minutes"
+    ]
+  },
+  {
+    "level": 1,
+    "chapter": "Civil Engineering Core",
+    "type": "blank",
+    "title": "Nominal Cover for RCC Column",
+    "title_hi": "RCC Column के लिए Nominal Cover",
+    "formula": "Slab 20 | Beam 25 | Column 40 | Footing 50 mm",
+    "body": "Columns carry critical axial load, so IS 456 mandates a minimum nominal concrete cover of 40 mm for longitudinal bars (>12 mm) to prevent corrosion.",
+    "body_hi": "RCC Column पर मुख्य axial load आता है, इसलिए corrosion से सुरक्षा के लिए IS 456 में longitudinal bars (>12 mm) हेतु minimum nominal cover 40 mm अनिवार्य किया गया है।",
+    "insight": "Bottom-to-top cover progression: Footing 50 → Column 40 → Beam 25 → Slab 20 mm.",
+    "insight_hi": "नीचे से ऊपर का क्रम: Footing 50 → Column 40 → Beam 25 → Slab 20 mm।",
+    "prompt": "Standard minimum nominal concrete cover for an RCC column is ___.",
+    "prompt_hi": "एक RCC column के लिए standard minimum nominal concrete cover ___ होता है।",
+    "answer": "40 mm",
+    "options": [
+      "20 mm",
+      "25 mm",
+      "40 mm",
+      "50 mm"
+    ]
+  },
+  {
+    "level": 1,
+    "chapter": "Civil Engineering Core",
+    "type": "blank",
+    "title": "Bogue's Compound for Flash Set",
+    "title_hi": "Flash Set के लिए ज़िम्मेदार Bogue's Compound",
+    "formula": "C3A (Tricalcium Aluminate) → Flash Set",
+    "body": "Tricalcium Aluminate (C3A) hydrates within minutes of adding water, liberating intense heat and causing instant stiffening (flash set) unless Gypsum retards it.",
+    "body_hi": "पानी मिलते ही Tricalcium Aluminate (C3A) कुछ ही मिनटों में तेजी से hydrate होता है और अत्यधिक heat निकालकर तुरंत जमाव (flash set) कर देता है, जिसे Gypsum मिलाकर नियंत्रित किया जाता है।",
+    "insight": "C3A = Flash set | C3S = Early 7-day strength | C2S = Ultimate 1-year strength.",
+    "insight_hi": "तीनों का मुख्य काम: C3A = Flash set | C3S = Early 7-day strength | C2S = Ultimate 1-year strength।",
+    "prompt": "Flash setting of Portland cement upon contact with water is caused by ___.",
+    "prompt_hi": "पानी के संपर्क में आते ही Portland cement में flash setting किसके कारण होती है: ___।",
+    "answer": "C3A",
+    "options": [
+      "C2S",
+      "C3S",
+      "C3A",
+      "C4AF"
+    ]
+  },
+  {
+    "level": 1,
+    "chapter": "Civil Engineering Core",
+    "type": "match",
+    "title": "Family Synthesis: Cement & IS 456 Values",
+    "title_hi": "Family Synthesis: Cement और IS 456 मान",
+    "prompt": "Match each Civil Engineering parameter on the left with its exact code value on the right:",
+    "prompt_hi": "बाईं ओर दिए गए Civil Engineering parameter को दाईं ओर उसके सटीक IS code मान से मिलाएँ:",
+    "insight": "All sibling IS 456 & Cement values separated cleanly!",
+    "insight_hi": "IS 456 और Cement के सभी समान दिखने वाले मान साफ़-साफ़ अलग हो गए!",
+    "pairs": [
+      {
+        "left": "Min RCC Grade (Mild)",
+        "right": "M20"
+      },
+      {
+        "left": "Column Nominal Cover",
+        "right": "40 mm"
+      },
+      {
+        "left": "OPC Initial Set Time",
+        "right": "30 min"
+      },
+      {
+        "left": "Flash Set Compound",
+        "right": "C3A"
+      },
+      {
+        "left": "20 m Metric Chain (1 Link)",
+        "right": "20 cm"
+      }
+    ],
+    "pairs_hi": [
+      {
+        "left": "Min RCC Grade (Mild)",
+        "right": "M20"
+      },
+      {
+        "left": "Column का Nominal Cover",
+        "right": "40 mm"
+      },
+      {
+        "left": "OPC Initial Setting Time",
+        "right": "30 min"
+      },
+      {
+        "left": "Flash Set वाला Compound",
+        "right": "C3A"
+      },
+      {
+        "left": "20 m Metric Chain (1 Link)",
+        "right": "20 cm"
+      }
+    ]
+  },
+  {
+    "level": 1,
+    "chapter": "Civil Engineering Core",
+    "type": "tf",
+    "title": "Levelling Correction Sign Trap",
+    "title_hi": "Levelling Correction का Sign Trap",
+    "formula": "Cc = -0.0785 d² | Cr = +0.0112 d² | C = -0.0673 d²",
+    "body": "Earth's curvature makes the staff reading too large (correction is NEGATIVE), while atmospheric refraction bends light downward (correction is POSITIVE). The net combined correction remains NEGATIVE.",
+    "body_hi": "पृथ्वी के curvature से staff reading वास्तविक से बड़ी आती है (इसलिए correction NEGATIVE है), जबकि atmospheric refraction प्रकाश को नीचे मोड़ता है (correction POSITIVE है)। कुल combined correction हमेशा NEGATIVE ही रहता है।",
+    "insight": "Curvature dominates Refraction by 7×, so Combined Correction is always negative (-0.0673 d²).",
+    "insight_hi": "Curvature का प्रभाव Refraction से लगभग 7 गुना बड़ा है, इसलिए Combined Correction सदैव negative (-0.0673 d²) होता है।",
+    "statement": "In levelling, the combined correction for Earth's curvature and atmospheric refraction is always POSITIVE (+0.0673 d²).",
+    "statement_hi": "Levelling में Earth's curvature और atmospheric refraction का combined correction हमेशा POSITIVE (+0.0673 d²) होता है।",
+    "answer": false
+  },
+  {
+    "level": 1,
+    "chapter": "Civil Engineering Core",
+    "type": "order",
+    "title": "Hydration & Strength Timeline",
+    "title_hi": "Cement Hydration और Strength का सही क्रम",
+    "body": "Arrange Portland cement hydration milestones in exact chronological order from water addition (Step 1) to long-term hardening (Step 4):",
+    "body_hi": "पानी मिलाने (Step 1) से लेकर दीर्घकालिक मजबूती (Step 4) तक Portland cement hydration के चरणों को सही क्रम में लगाएँ:",
+    "insight": "Flash reaction (C3A) → Initial set (30 min) → Early 7-day gain (C3S) → Ultimate 1-year gain (C2S).",
+    "insight_hi": "सही क्रम: Flash reaction (C3A) → Initial set (30 min) → Early 7-day gain (C3S) → Ultimate 1-year gain (C2S)।",
+    "steps": [
+      "C3A Flash Reaction (Retarded by Gypsum)",
+      "OPC Initial Setting Time (30 min)",
+      "C3S Early Strength Gain (7–28 days)",
+      "C2S Ultimate Strength Gain (Up to 1 year)"
+    ],
+    "steps_hi": [
+      "C3A की Flash Reaction (Gypsum द्वारा नियंत्रित)",
+      "OPC का Initial Setting Time (30 min)",
+      "C3S से Early Strength Gain (7–28 days)",
+      "C2S से Ultimate Strength Gain (लगभग 1 वर्ष तक)"
+    ]
+  },
+  {
+    "level": 2,
+    "chapter": "Polity & General Science",
+    "type": "blank",
+    "title": "Presidential Ordinance Power",
+    "title_hi": "राष्ट्रपति की Ordinance जारी करने की शक्ति",
+    "formula": "President = Art. 123  |  Governor = Art. 213",
+    "body": "When either House of Parliament is not in session, the President can promulgate an Ordinance under Article 123 with the same force as an Act of Parliament.",
+    "body_hi": "जब Parliament का कोई भी सदन सत्र में न हो, तब राष्ट्रपति Article 123 के तहत Ordinance जारी कर सकते हैं, जिसका प्रभाव Parliament के कानून के समान होता है।",
+    "insight": "Flip the first two digits: President 1-2-3 → Governor 2-1-3.",
+    "insight_hi": "पहले दो अंक पलट दें: President = Article 123 → Governor = Article 213।",
+    "prompt": "The President of India promulgates an Ordinance under Article ___.",
+    "prompt_hi": "भारत के राष्ट्रपति संविधान के Article ___ के अंतर्गत Ordinance जारी करते हैं।",
+    "answer": "123",
+    "options": [
+      "110",
+      "123",
+      "213",
+      "356"
+    ]
+  },
+  {
+    "level": 2,
+    "chapter": "Polity & General Science",
+    "type": "blank",
+    "title": "Voting Age Constitutional Amendment",
+    "title_hi": "मतदान आयु घटाने वाला Constitutional Amendment",
+    "formula": "61st Amendment Act, 1988 (21 → 18 yrs)",
+    "body": "The 61st Constitutional Amendment Act (1988, enforced March 1989) amended Article 326 to lower the Lok Sabha and Assembly voting age from 21 to 18 years.",
+    "body_hi": "61st Constitutional Amendment Act (1988, लागू मार्च 1989) ने Article 326 में संशोधन करके लोकसभा और विधानसभा चुनावों में मतदान की आयु 21 वर्ष से घटाकर 18 वर्ष कर दी।",
+    "insight": "Article 326 = Universal Adult Suffrage; 61st Amendment lowered age to 18.",
+    "insight_hi": "Article 326 = वयस्क मताधिकार (Universal Adult Suffrage); 61st Amendment ने आयु 18 वर्ष की।",
+    "prompt": "Voting age in India was lowered from 21 to 18 years by the ___ Amendment.",
+    "prompt_hi": "भारत में मतदान की आयु 21 वर्ष से घटाकर 18 वर्ष ___ Constitutional Amendment द्वारा की गई।",
+    "answer": "61st",
+    "options": [
+      "42nd",
+      "44th",
+      "61st",
+      "73rd"
+    ]
+  },
+  {
+    "level": 2,
+    "chapter": "Polity & General Science",
+    "type": "blank",
+    "title": "Blood Clotting Vitamin",
+    "title_hi": "रक्त का थक्का (Blood Clotting) जमाने वाला Vitamin",
+    "formula": "Vitamin K (Phylloquinone) → Prothrombin",
+    "body": "Vitamin K is essential in the liver for synthesizing clotting factors (especially prothrombin), stopping bleeding after injury.",
+    "body_hi": "चोट लगने पर रक्तस्राव रोकने के लिए यकृत (liver) में prothrombin जैसे clotting factors बनाने हेतु Vitamin K अत्यंत आवश्यक है।",
+    "insight": "K for Koagulation (German spelling of Coagulation = Clotting).",
+    "insight_hi": "सीधा संकेत: K = Koagulation (Coagulation यानी रक्त का थक्का जमना)।",
+    "prompt": "The fat-soluble vitamin essential for normal blood clotting is ___.",
+    "prompt_hi": "सामान्य blood clotting के लिए आवश्यक fat-soluble vitamin ___ है।",
+    "answer": "Vitamin K",
+    "options": [
+      "Vitamin A",
+      "Vitamin C",
+      "Vitamin D",
+      "Vitamin K"
+    ]
+  },
+  {
+    "level": 2,
+    "chapter": "Polity & General Science",
+    "type": "tf",
+    "title": "Liquid Metal vs Non-Metal Trap",
+    "title_hi": "Liquid Metal बनाम Non-Metal का Exam Trap",
+    "formula": "Liquid Metal = Mercury (Hg) | Liquid Non-Metal = Bromine (Br)",
+    "body": "At standard room temperature, Mercury (Hg) is the only metal in liquid state, whereas Bromine (Br) is the only non-metal in liquid state.",
+    "body_hi": "सामान्य कमरे के तापमान (room temperature) पर Mercury (Hg) एकमात्र द्रव धातु (liquid metal) है, जबकि Bromine (Br) एकमात्र द्रव अधातु (liquid non-metal) है।",
+    "insight": "Watch the exam wording carefully: 'Metal' → Mercury, 'Non-Metal' → Bromine.",
+    "insight_hi": "प्रश्न का शब्द ध्यान से पढ़ें: 'Metal' पूछे तो Mercury (Hg), और 'Non-Metal' पूछे तो Bromine (Br)।",
+    "statement": "Bromine (Br) is the only METAL that remains liquid at standard room temperature.",
+    "statement_hi": "Bromine (Br) एकमात्र METAL (धातु) है जो सामान्य कमरे के तापमान पर द्रव अवस्था में रहती है।",
+    "answer": false
+  },
+  {
+    "level": 2,
+    "chapter": "Polity & General Science",
+    "type": "match",
+    "title": "Family Synthesis: Polity, Fluid & Science",
+    "title_hi": "Family Synthesis: Polity, Fluid और Science",
+    "prompt": "Match each high-yield concept on the left with its exact answer on the right:",
+    "prompt_hi": "बाईं ओर दिए गए महत्वपूर्ण concept को दाईं ओर उसके सटीक उत्तर से मिलाएँ:",
+    "insight": "All high-yield Polity & Science facts locked in!",
+    "insight_hi": "Polity और General Science के सभी प्रमुख तथ्य पक्के हो गए!",
+    "pairs": [
+      {
+        "left": "President Ordinance",
+        "right": "Article 123"
+      },
+      {
+        "left": "Voting Age 21 → 18",
+        "right": "61st Amendment"
+      },
+      {
+        "left": "Blood Clotting Vitamin",
+        "right": "Vitamin K"
+      },
+      {
+        "left": "Liquid Metal (Room Temp)",
+        "right": "Mercury (Hg)"
+      },
+      {
+        "left": "Kinematic Viscosity (SI)",
+        "right": "m²/s"
+      }
+    ],
+    "pairs_hi": [
+      {
+        "left": "राष्ट्रपति का Ordinance",
+        "right": "Article 123"
+      },
+      {
+        "left": "मतदान आयु 21 → 18 वर्ष",
+        "right": "61st Amendment"
+      },
+      {
+        "left": "Blood Clotting Vitamin",
+        "right": "Vitamin K"
+      },
+      {
+        "left": "Liquid Metal (Room Temp)",
+        "right": "Mercury (Hg)"
+      },
+      {
+        "left": "Kinematic Viscosity (SI)",
+        "right": "m²/s"
+      }
+    ]
+  },
+  {
+    "level": 2,
+    "chapter": "Polity & General Science",
+    "type": "order",
+    "title": "How an Ordinance Becomes Law",
+    "title_hi": "Ordinance के कानून बनने की संवैधानिक प्रक्रिया",
+    "body": "Arrange the constitutional lifecycle of a Presidential Ordinance (Article 123) in exact sequence:",
+    "body_hi": "राष्ट्रपति के Ordinance (Article 123) के संवैधानिक जीवनचक्र को सही क्रम में व्यवस्थित करें:",
+    "insight": "Max life = 6 months (gap between sessions) + 6 weeks (approval window after reassembly).",
+    "insight_hi": "अधिकतम अवधि = 6 महीने (दो सत्रों का अंतराल) + 6 सप्ताह (संसद के पुनः एकत्र होने के बाद स्वीकृति अवधि)।",
+    "steps": [
+      "Parliament is in Recess (Not in Session)",
+      "President Promulgates Ordinance (Art. 123)",
+      "Parliament Reassembles for Next Session",
+      "Both Houses Must Approve Within 6 Weeks"
+    ],
+    "steps_hi": [
+      "Parliament का सत्र स्थगित (Recess) होना",
+      "राष्ट्रपति द्वारा Article 123 के तहत Ordinance जारी करना",
+      "अगले सत्र के लिए Parliament का पुनः एकत्र होना",
+      "दोनों सदनों द्वारा 6 सप्ताह के भीतर स्वीकृति आवश्यक"
+    ]
+  }
+]
 }/*BRAHMASTRA_PAYLOAD_END*/;
 const DEFAULT_VAULT_PACKS = /*BRAHMASTRA_VAULT_START*/[]/*BRAHMASTRA_VAULT_END*/;
 const DEFAULT_VAULT_PROFILE = /*BRAHMASTRA_VAULT_ID_START*/{"id":"default","name":"Main Vault (Default)"}/*BRAHMASTRA_VAULT_ID_END*/;
@@ -25202,14 +25661,14 @@ function updateBatchCompleteCard() {
       ctaBtn.className = 'big-cta';
       ctaBtn.dataset.action = 'next_batch';
       document.getElementById('batch-done-title').textContent = inRetryLoop
-        ? `🏆 Batch ${batchIdx + 1} 100% MASTERED!`
-        : `🏆 PERFECT ${slice.length}/${slice.length}! Batch ${batchIdx + 1} Mastered!`;
+        ? `🏆 Level ${batchIdx + 1} 100% MASTERED!`
+        : `🏆 PERFECT ${slice.length}/${slice.length}! Level ${batchIdx + 1} Mastered!`;
       document.getElementById('batch-done-stats').textContent = `🔥 सभी सवाल 100% पक्के हो गए! Next Companion: ${nextComp.label}`;
-      ctaBtn.textContent = `🚀 Unlock Batch ${batchIdx + 2} (${nextComp.label} • Q${nextStart}–Q${nextEnd}) ➔`;
+      ctaBtn.textContent = `🚀 Unlock Level ${batchIdx + 2} (${nextComp.label} • Q${nextStart}–Q${nextEnd}) ➔`;
     } else {
       ctaBtn.className = 'big-cta';
       ctaBtn.dataset.action = 'claim_victory';
-      document.getElementById('batch-done-title').textContent = `🏆 FINAL BATCH ${totalBatches}/${totalBatches} 100% MASTERED!`;
+      document.getElementById('batch-done-title').textContent = `🏆 FINAL LEVEL ${totalBatches}/${totalBatches} 100% MASTERED!`;
       document.getElementById('batch-done-stats').textContent = `🔥 एक भी सवाल बाकी नहीं! Grand Victory Ceremony और Special Revision Hub देखने के लिए नीचे क्लिक करें!`;
       ctaBtn.textContent = `🏆 Claim Grand Victory & Open Special Revision Hub ➔`;
     }
@@ -25222,8 +25681,8 @@ function updateBatchCompleteCard() {
     ctaBtn.className = 'big-cta cta-blue';
     ctaBtn.dataset.action = 'jump_unatt';
     jumpBtn.style.display = 'none';
-    document.getElementById('batch-done-title').textContent = `📋 Batch ${batchIdx + 1}${passTag} — ${unattIds.length} सवाल अभी बाकी हैं`;
-    document.getElementById('batch-done-stats').textContent = `✅ ${rightIds.length} सही | ❌ 0 गलत | ⭐ 0 Star | ⏳ ${unattIds.length} Unattempted — सभी सवाल सही होते ही अगला Batch अनलॉक होगा!`;
+    document.getElementById('batch-done-title').textContent = `📋 Level ${batchIdx + 1}${passTag} — ${unattIds.length} सवाल अभी बाकी हैं`;
+    document.getElementById('batch-done-stats').textContent = `✅ ${rightIds.length} सही | ❌ 0 गलत | ⭐ 0 Star | ⏳ ${unattIds.length} Unattempted — सभी सवाल सही होते ही अगला Level अनलॉक होगा!`;
     ctaBtn.textContent = `⏳ अगले बचे हुए सवाल (Unattempted) पर जाएँ ↑`;
     return { done: false, mastered: false };
   }
@@ -25233,7 +25692,7 @@ function updateBatchCompleteCard() {
   batchCard.classList.add('gate-mode');
   ctaBtn.className = 'big-cta cta-amber';
   ctaBtn.dataset.action = 'retry_batch';
-  document.getElementById('batch-done-title').textContent = `🛡️ Batch ${batchIdx + 1} Mastery Gate${passTag} — ${pendingIds.length} सवाल बाकी हैं!`;
+  document.getElementById('batch-done-title').textContent = `🛡️ Level ${batchIdx + 1} Mastery Gate${passTag} — ${pendingIds.length} सवाल बाकी हैं!`;
   document.getElementById('batch-done-stats').textContent = `✅ ${rightIds.length} सही | ❌ ${wrongIds.length} गलत | ⭐ ${starIds.length} Star/50-50 | ⏳ ${unattIds.length} Unattempted — जब तक सभी 100% सही नहीं हो जाते, आगे नहीं बढ़ेंगे!`;
   ctaBtn.textContent = unattIds.length > 0
     ? `🔁 बचे हुए सभी ${pendingIds.length} सवाल (${wrongIds.length} ❌ + ${starIds.length} ⭐ + ${unattIds.length} ⏳) अभी Practice करें (Options Shuffled) ➔`
@@ -25480,9 +25939,9 @@ function updateSafariAndStats(animateCreature, wasCorrect) {
 
   const companion = getCurrentCompanion(batchIdx);
   document.getElementById('safari-batch-label').textContent = inRetryLoop
-    ? `🔁 Batch ${batchIdx + 1} Mastery Loop • Pass ${appState.batchRetryAttempt} (${slice.length - batchAnswered} Left)`
+    ? `🔁 Level ${batchIdx + 1} Mastery Loop • Pass ${appState.batchRetryAttempt} (${slice.length - batchAnswered} Left)`
     : (appState.viewMode === 'batch' && !appState.cbtMode
-      ? `📦 Batch ${batchIdx + 1}/${totalBatches} (Q${startNum}–Q${endNum})`
+      ? `🎯 Level ${batchIdx + 1}/${totalBatches} (Q${startNum}–Q${endNum})`
       : `📜 Showing ${slice.length} Questions`);
   document.getElementById('companion-name-tag').textContent = companion.label;
   document.getElementById('safari-round-label').textContent = `Round: ${answered}/${totalInRound} | 🔥 ${appState.currentStreak} | 💯 ${acc}%`;
@@ -25919,7 +26378,7 @@ function unlockNextBatchWithAnimation() {
   if (typeof window.playCreatureMoveSound === 'function') window.playCreatureMoveSound(currComp.id);
   document.getElementById('trans-eyebrow').textContent = `🏆 BATCH ${currIdx + 1} COMPLETED!`;
   document.getElementById('trans-title').textContent = `${currComp.label} Claimed the Trophy! 🎉`;
-  document.getElementById('trans-subtitle').textContent = `Up Next • Batch ${nextIdx + 1} (Q${nextStart}–Q${nextEnd}): ${nextComp.label}`;
+  document.getElementById('trans-subtitle').textContent = `Up Next • Level ${nextIdx + 1} (Q${nextStart}–Q${nextEnd}): ${nextComp.label}`;
 
   const sparks = document.getElementById('trans-sparkles');
   if (sparks) sparks.classList.remove('burst');
@@ -26100,8 +26559,10 @@ function handleAnswerClick(qid, origIdx) {
   if (gateStatus.mastered) {
     playFeedbackSound('fanfare');
     triggerConfetti();
-    if (typeof window.summonGenieSpirit === 'function') {
-      setTimeout(() => window.summonGenieSpirit('👑 100% Batch!', true), 220);
+    if (window.__shastryaMasteryJourney && typeof window.__shastryaMasteryJourney.onProLevelMastered === 'function') {
+      setTimeout(() => window.__shastryaMasteryJourney.onProLevelMastered(), 280);
+    } else if (typeof window.summonGenieSpirit === 'function') {
+      setTimeout(() => window.summonGenieSpirit('👑 Level Mastered!', true), 220);
     }
   } else {
     playFeedbackSound(isCorrect ? 'correct' : 'wrong');
@@ -26729,7 +27190,7 @@ function deleteChapterFromLibrary(id) {
   showToast('🗑️ Pack permanently deleted (Cloud Sync में भी साफ हो जाएगा)');
 }
 
-let packGridCollapsed = false;
+let packGridCollapsed = true;
 
 function renderPackSwitcherBar() {
   const bar = document.getElementById('pack-switcher-bar');
@@ -27168,7 +27629,7 @@ function bindEvents() {
       return;
     }
     const p = e.target.closest('[data-switch-pack]');
-    if (p) switchActivePackById(p.dataset.switchPack);
+    if (p) { packGridCollapsed = true; switchActivePackById(p.dataset.switchPack); }
   });
 
   const vModal = document.getElementById('vault-modal');
@@ -27625,7 +28086,7 @@ function renderBatchNavAndBanner() {
 
   document.getElementById('prev-banner-title').textContent = isAll
     ? `🔁 All Completed Batches (Q1–Q${endQ})`
-    : `📜 Previous Batch B${viewingPrevBatchIdx + 1} (Q${startQ}–Q${endQ})`;
+    : `📜 Previous Level L${viewingPrevBatchIdx + 1} (Q${startQ}–Q${endQ})`;
   document.getElementById('prev-banner-sub').textContent = prevBatchMode === 'retest'
     ? 'Fresh Shuffled Retest Active — कोई भी सवाल गलत या Star होने पर सीधे Main Universe (All-Time Vault & Special Revision) में जुड़ जाएगा!'
     : 'Review History Mode — आपका पुराना attempt, सही/गलत जवाब और Memory Hook सुरक्षित दिख रहा है।';
@@ -33737,6 +34198,14 @@ ${chosenLens}
           </div>
         </div>
 
+        <div class="ts-field" id="ts-learn-lang-field">
+          <label><span>Learn Cards Language (Bite Concepts &amp; Drills)</span></label>
+          <div class="ts-seg-row" data-ts-seg="learnLang">
+            <button type="button" class="ts-seg-btn active" data-val="Hindi+Eng">हिन्दी + Eng</button>
+            <button type="button" class="ts-seg-btn" data-val="English">English</button>
+          </div>
+        </div>
+
         <div class="ts-field" id="ts-vault-field">
           <label for="ts-target-vault"><span>Save to Vault</span><span class="ts-vault-mem-tag">Remembers choice</span></label>
           <select class="ts-select" id="ts-target-vault" aria-label="Select destination vault"></select>
@@ -35681,6 +36150,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
       stage: old.stage || 'Auto',
       qLang: old.qLang || 'Bilingual',
       optLang: old.optLang || 'English',
+      learnLang: old.learnLang || 'Hindi+Eng',
       depth: old.topic ? 'chapter' : 'subject',
       generatedCount: Number(old.generatedCount || 0),
       coveredStems: Array.isArray(old.coveredStems) ? old.coveredStems : [],
@@ -36368,7 +36838,51 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
     throw new Error('Invalid JSON');
   }
 
-  async function saveSprintQuestionsToVault(session, newQs, topicLabel) {
+    async function generateLearnCardsForSprint(api, session, qsArr, chapterTitle, topicTitle, targetLevel) {
+    try {
+      if (!api || typeof api.callText !== 'function' || !Array.isArray(qsArr) || !qsArr.length) return [];
+      const isHiEng = (session.learnLang || 'Hindi+Eng') !== 'English';
+      const langDirective = isHiEng
+        ? 'Write ALL explanations, titles, prompts, statements, steps, and memory hooks in BOTH clean English ("title", "body", "prompt", "insight") AND pure Devanagari Hindi + English technical terms in Latin script ("title_hi", "body_hi", "prompt_hi", "insight_hi", "statement_hi", "steps_hi", "pairs_hi"). HARD BAN on Roman Hinglish and HARD BAN on Devanagari transliteration of English technical terms (write "RCC", "M20", "IS 456", "Flash Set" in English script!).'
+        : 'Write ALL fields in crisp, scholarly exam-hall English ("title", "body", "prompt", "insight", "statement", "steps", "pairs").';
+      const compactQs = qsArr.slice(0, 10).map((q, i) => ({
+        n: i + 1,
+        en: q.en || '',
+        ans: Array.isArray(q.opts) ? (q.opts[Number(q.ans) || 0] || '') : '',
+        opts: Array.isArray(q.opts) ? q.opts.slice(0, 4) : []
+      }));
+      const lcPrompt = `You are the Shastrya Mastery Journey Learn-Mode Architect.
+From the ${compactQs.length} exam MCQs below for Chapter "${chapterTitle || session.subject}" (Topic: "${topicTitle}", Level ${targetLevel}), generate 6 high-yield interactive Learn Cards:
+- 3 "blank" cards (Bite Concept + 3-4 option Fill-in-the-Blank with "___" in prompt)
+- 1 "tf" card (Exam Sign/Fact Trap with boolean "answer": true or false)
+- 1 "match" card (Family Synthesis with 4-5 concise {left, right} pairs)
+- 1 "order" card (4-step logical/chronological sequence in exact order)
+
+LANGUAGE RULE: ${langDirective}
+
+SOURCE MCQS:
+${JSON.stringify(compactQs)}
+
+Return STRICT JSON array ONLY (zero markdown fences, zero prose). Every card MUST have "level": ${targetLevel} and "chapter": "${(chapterTitle || session.subject || 'Core Mastery').replace(/"/g, '\"')}".`;
+      const rawLc = await api.callText(
+        [{ text: lcPrompt }],
+        'Return ONLY a valid RFC 8259 JSON array of 6 learnCards objects (blank, tf, match, order) matching the schema. Zero markdown fences, zero prose.',
+        null,
+        { maxOutputTokens: 4096, temperature: 0.3, thinkingLevel: 'low' }
+      );
+      const parsed = parseJsonRobust(rawLc, true);
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter(c => c && typeof c === 'object' && ['blank', 'tf', 'match', 'order'].includes(c.type)).map(c => ({
+        ...c,
+        level: targetLevel,
+        chapter: String(c.chapter || chapterTitle || session.subject || 'Core Mastery').trim()
+      }));
+    } catch (_) {
+      return [];
+    }
+  }
+
+  async function saveSprintQuestionsToVault(session, newQs, topicLabel, newLearnCards) {
     const vaultId = session.vaultId || 'default';
     const packId = session.packId;
     let existingPacks = [];
@@ -36377,6 +36891,10 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
     }
     const prevEntry = (existingPacks || []).find(p => p && p.id === packId);
     const prevQs = (prevEntry && prevEntry.payload && Array.isArray(prevEntry.payload.questions)) ? prevEntry.payload.questions.slice() : [];
+    const prevLearnCards = (prevEntry && prevEntry.payload && Array.isArray(prevEntry.payload.learnCards)) ? prevEntry.payload.learnCards.slice() : [];
+    const mergedLearnCards = Array.isArray(newLearnCards) && newLearnCards.length
+      ? prevLearnCards.concat(newLearnCards)
+      : prevLearnCards;
     const oldLen = prevQs.length;
     const oldFirstEn = prevQs[0] ? prevQs[0].en : 'empty';
     const oldStateKey = (oldLen && typeof hashCode === 'function')
@@ -36425,7 +36943,8 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
       payload: {
         chapterTitle: session.packTitle,
         targetExam: session.exam || session.category || 'Exam PYQ',
-        questions: mergedQs
+        questions: mergedQs,
+        learnCards: mergedLearnCards
       }
     };
     if (typeof clearDeletedPackTombstone === 'function') clearDeletedPackTombstone(vaultId, packId, freshTs);
@@ -36522,6 +37041,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
     const stage = document.getElementById('ts-stage')?.value || 'Auto';
     const qLang = getSegVal('qLang');
     const optLang = getSegVal('optLang');
+    const learnLang = getSegVal('learnLang') || 'Hindi+Eng';
     const curYear = new Date().getFullYear();
 
     const packTitle = topic ? `${subject} — ${topic}` : `${subject} Master PYQ Pack`;
@@ -36621,7 +37141,7 @@ Return STRICT JSON ONLY (no markdown fences, no prose):
 
       const session = {
         version: 14,
-        packId, packTitle, vaultId, subject, topic, category, exam, stage, qLang, optLang,
+        packId, packTitle, vaultId, subject, topic, category, exam, stage, qLang, optLang, learnLang,
         depth,
         chapters,
         generatedCount: 0,
@@ -37145,7 +37665,10 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
       }
       if (!Array.isArray(arr) || !arr.length) throw (mineErr || new Error('Empty topic result'));
 
-      const saved = await saveSprintQuestionsToVault(session, arr, `${chapter.title} · ${tp.title}`);
+      const bSizeTs = (typeof BATCH_SIZE !== 'undefined' && Number(BATCH_SIZE) > 0) ? Number(BATCH_SIZE) : 10;
+      const nextLevelNum = Math.floor(Number(session.generatedCount || 0) / bSizeTs) + 1;
+      const minedLearnCards = await generateLearnCardsForSprint(api, session, arr, chapter.title, tp.title, nextLevelNum);
+      const saved = await saveSprintQuestionsToVault(session, arr, `${chapter.title} · ${tp.title}`, minedLearnCards);
       tp.status = 'done';
       tp.qCount = prevQCount + saved.added;
       tp.qIds = Array.from(new Set([...(Array.isArray(tp.qIds) ? tp.qIds : []), ...(saved.addedIds || [])]));
@@ -46930,6 +47453,7 @@ ${closingNote}
   <button type="button" class="pm-cmp-btn" id="pm-cmp-close" aria-label="Close Player">✕</button>
 </div>
 
+
 </body>
 </html>`;
   }
@@ -53197,6 +53721,3439 @@ ${docStyles}
   });
 
   window.__shastryaCloudStudio = { refresh: () => refreshDock(false), openSetup };
+})();
+</script>
+
+
+
+<!-- =====================================================================
+     SHASTRYA JOURNEY-FIRST MASTERY ENGINE v2.0
+     • Default Journey-First Home Stage inside MCQ View
+     • Full 4-Theme Support (:root Parchment, .theme-sage, .theme-stage, .theme-night)
+     • True SVG Bezier Connected Golden Energy Cord + Faded Locked Path
+     • Tactile 3D Level Nodes (L1..LN) + Chapter Divider Banners + Learn | Pro Popover
+     • 4-Drill Adaptive Learn Arena (Zero SRS Pollution)
+     • Super Cyclone Vortex Genie Celebration on Level Mastery
+     ===================================================================== -->
+<style id="smj-v2-styles">
+  /* ============================================================================
+     SHASTRYA MASTERY JOURNEY · FLAGSHIP VISUAL & MOTION SYSTEM
+     4-Theme Harmonized (Parchment · Sage · Stage · Night) · Zero XP · Zero Hearts
+     ============================================================================ */
+
+  /* ---- Visibility & Mode Scoping (Fixed: covers Academic, CBT, PDF & Chat) ---- */
+  body:not(.smj-journey-active) #smj-home-stage,
+  body.academic-mode #smj-home-stage,
+  body.titan-univ-academic #smj-home-stage,
+  body.cbt-active #smj-home-stage,
+  body[data-universe="pdf"] #smj-home-stage,
+  body[data-universe="chat"] #smj-home-stage {
+    display: none !important;
+  }
+  body.smj-journey-active:not(.academic-mode):not(.titan-univ-academic):not(.cbt-active):not([data-universe="pdf"]):not([data-universe="chat"]) #safari-dashboard,
+  body.smj-journey-active:not(.academic-mode):not(.titan-univ-academic):not(.cbt-active):not([data-universe="pdf"]):not([data-universe="chat"]) #sticky-creature-bar,
+  body.smj-journey-active:not(.academic-mode):not(.titan-univ-academic):not(.cbt-active):not([data-universe="pdf"]):not([data-universe="chat"]) #questions-container,
+  body.smj-journey-active:not(.academic-mode):not(.titan-univ-academic):not(.cbt-active):not([data-universe="pdf"]):not([data-universe="chat"]) #batch-complete-card,
+  body.smj-journey-active:not(.academic-mode):not(.titan-univ-academic):not(.cbt-active):not([data-universe="pdf"]):not([data-universe="chat"]) #prev-batch-banner,
+  body.smj-journey-active:not(.academic-mode):not(.titan-univ-academic):not(.cbt-active):not([data-universe="pdf"]):not([data-universe="chat"]) #special-retry-card,
+  body.smj-journey-active:not(.academic-mode):not(.titan-univ-academic):not(.cbt-active):not([data-universe="pdf"]):not([data-universe="chat"]) #mastery-hub {
+    display: none !important;
+  }
+
+  /* ---- 4-Theme Architectural Surface & Luminous Depth Tokens ---- */
+  :root {
+    --smj-stage-bg: linear-gradient(180deg, #FBF9F4 0%, #F4EFE4 52%, #EFE9DB 100%);
+    --smj-stage-border: rgba(146, 118, 72, 0.22);
+    --smj-stage-shadow: 0 24px 60px -18px rgba(68, 52, 24, 0.14), 0 4px 14px rgba(68, 52, 24, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    --smj-hero-bg: linear-gradient(180deg, rgba(255, 253, 248, 0.92) 0%, rgba(250, 246, 237, 0.78) 100%);
+    --smj-grid-dot: rgba(133, 108, 68, 0.11);
+    --smj-orb-a: rgba(245, 158, 11, 0.14);
+    --smj-orb-b: rgba(37, 99, 235, 0.10);
+
+    --smj-rope-done-1: #F59E0B;
+    --smj-rope-done-2: #FDE047;
+    --smj-rope-done-3: #D97706;
+    --smj-rope-glow: rgba(245, 158, 11, 0.44);
+    --smj-rope-locked: rgba(120, 106, 86, 0.24);
+    --smj-rope-locked-inner: rgba(255, 255, 255, 0.55);
+
+    --smj-node-active-1: #3B82F6;
+    --smj-node-active-2: #1D4ED8;
+    --smj-node-active-lip: #1E3A8A;
+    --smj-node-active-glow: rgba(37, 99, 235, 0.36);
+
+    --smj-node-done-1: #FBBF24;
+    --smj-node-done-2: #D97706;
+    --smj-node-done-lip: #92400E;
+    --smj-node-done-glow: rgba(245, 158, 11, 0.40);
+
+    --smj-node-locked-1: #EFECE4;
+    --smj-node-locked-2: #E2DDD2;
+    --smj-node-locked-lip: #C7C0B2;
+    --smj-node-locked-ink: #8A8172;
+
+    --smj-glass-bg: rgba(255, 253, 248, 0.86);
+    --smj-glass-card: rgba(255, 254, 250, 0.94);
+    --smj-glass-border: rgba(146, 118, 72, 0.20);
+    --smj-glass-shadow: 0 28px 64px -16px rgba(34, 28, 18, 0.18), 0 6px 18px rgba(34, 28, 18, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --smj-chip-bg: rgba(255, 255, 255, 0.92);
+    --smj-chip-lip: #D6CFC2;
+    --smj-emerald-1: #10B981;
+    --smj-emerald-2: #059669;
+    --smj-emerald-lip: #047857;
+    --smj-landmark-ink: rgba(133, 108, 68, 0.16);
+  }
+
+  body.theme-sage {
+    --smj-stage-bg: linear-gradient(180deg, #F5FAF6 0%, #EAF3EC 52%, #E2EEE5 100%);
+    --smj-stage-border: rgba(21, 128, 61, 0.18);
+    --smj-stage-shadow: 0 24px 60px -18px rgba(16, 66, 36, 0.14), 0 4px 14px rgba(16, 66, 36, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+    --smj-hero-bg: linear-gradient(180deg, rgba(248, 253, 249, 0.92) 0%, rgba(238, 247, 240, 0.80) 100%);
+    --smj-grid-dot: rgba(21, 128, 61, 0.11);
+    --smj-orb-a: rgba(16, 185, 129, 0.14);
+    --smj-orb-b: rgba(245, 158, 11, 0.10);
+
+    --smj-node-active-1: #16A34A;
+    --smj-node-active-2: #15803D;
+    --smj-node-active-lip: #14532D;
+    --smj-node-active-glow: rgba(21, 128, 61, 0.34);
+
+    --smj-node-locked-1: #E5EFE8;
+    --smj-node-locked-2: #D6E6DB;
+    --smj-node-locked-lip: #B6CEBE;
+    --smj-node-locked-ink: #647F6D;
+
+    --smj-glass-bg: rgba(244, 251, 246, 0.88);
+    --smj-glass-card: rgba(250, 254, 251, 0.95);
+    --smj-glass-border: rgba(21, 128, 61, 0.18);
+    --smj-chip-lip: #BFD4C5;
+    --smj-landmark-ink: rgba(21, 128, 61, 0.14);
+  }
+
+  body.theme-stage {
+    --smj-stage-bg: linear-gradient(180deg, #F9FBEF 0%, #F1F4E2 52%, #EAEED8 100%);
+    --smj-stage-border: rgba(107, 130, 38, 0.22);
+    --smj-stage-shadow: 0 24px 60px -18px rgba(72, 86, 24, 0.14), 0 4px 14px rgba(72, 86, 24, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+    --smj-hero-bg: linear-gradient(180deg, rgba(252, 253, 245, 0.94) 0%, rgba(243, 246, 229, 0.82) 100%);
+    --smj-grid-dot: rgba(107, 130, 38, 0.12);
+    --smj-orb-a: rgba(132, 204, 22, 0.14);
+    --smj-orb-b: rgba(234, 179, 8, 0.12);
+
+    --smj-node-active-1: #7C9A24;
+    --smj-node-active-2: #5E751A;
+    --smj-node-active-lip: #3F5010;
+    --smj-node-active-glow: rgba(107, 130, 38, 0.36);
+
+    --smj-node-locked-1: #ECEFD9;
+    --smj-node-locked-2: #DFE4C8;
+    --smj-node-locked-lip: #C1C8A3;
+    --smj-node-locked-ink: #727A55;
+
+    --smj-glass-bg: rgba(249, 251, 239, 0.88);
+    --smj-glass-card: rgba(253, 254, 248, 0.95);
+    --smj-glass-border: rgba(107, 130, 38, 0.20);
+    --smj-chip-lip: #CBD2B0;
+    --smj-landmark-ink: rgba(107, 130, 38, 0.15);
+  }
+
+  body.theme-night {
+    --smj-stage-bg: linear-gradient(180deg, #0E1626 0%, #0A111E 54%, #080E1A 100%);
+    --smj-stage-border: rgba(148, 163, 184, 0.16);
+    --smj-stage-shadow: 0 28px 72px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --smj-hero-bg: linear-gradient(180deg, rgba(20, 31, 52, 0.88) 0%, rgba(13, 21, 36, 0.72) 100%);
+    --smj-grid-dot: rgba(148, 163, 184, 0.12);
+    --smj-orb-a: rgba(56, 189, 248, 0.14);
+    --smj-orb-b: rgba(251, 191, 36, 0.11);
+
+    --smj-rope-done-1: #FBBF24;
+    --smj-rope-done-2: #FEF08A;
+    --smj-rope-done-3: #F59E0B;
+    --smj-rope-glow: rgba(251, 191, 36, 0.56);
+    --smj-rope-locked: rgba(148, 163, 184, 0.22);
+    --smj-rope-locked-inner: rgba(15, 23, 42, 0.65);
+
+    --smj-node-active-1: #60A5FA;
+    --smj-node-active-2: #2563EB;
+    --smj-node-active-lip: #1D4ED8;
+    --smj-node-active-glow: rgba(96, 165, 250, 0.45);
+
+    --smj-node-done-1: #FCD34D;
+    --smj-node-done-2: #F59E0B;
+    --smj-node-done-lip: #B45309;
+    --smj-node-done-glow: rgba(251, 191, 36, 0.48);
+
+    --smj-node-locked-1: #1E293B;
+    --smj-node-locked-2: #151E2E;
+    --smj-node-locked-lip: #0B111E;
+    --smj-node-locked-ink: #64748B;
+
+    --smj-glass-bg: rgba(11, 18, 32, 0.88);
+    --smj-glass-card: rgba(20, 30, 49, 0.94);
+    --smj-glass-border: rgba(148, 163, 184, 0.20);
+    --smj-glass-shadow: 0 30px 80px -12px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    --smj-chip-bg: rgba(27, 39, 62, 0.92);
+    --smj-chip-lip: #0A101D;
+    --smj-landmark-ink: rgba(148, 163, 184, 0.13);
+  }
+
+  /* ---- Journey Home Stage Container ---- */
+  #smj-home-stage {
+    position: relative;
+    margin: 14px auto 32px;
+    border-radius: 28px;
+    background: var(--smj-stage-bg);
+    border: 1px solid var(--smj-stage-border);
+    box-shadow: var(--smj-stage-shadow);
+    overflow: hidden;
+    isolation: isolate;
+    transition: background 0.35s ease, border-color 0.35s ease;
+  }
+
+  .smj-ambient-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .smj-ambient-grid {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--smj-grid-dot) 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
+    mask-image: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.85) 30%, rgba(0,0,0,0.85) 85%, rgba(0,0,0,0.2) 100%);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.85) 30%, rgba(0,0,0,0.85) 85%, rgba(0,0,0,0.2) 100%);
+  }
+  .smj-ambient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(56px);
+    opacity: 0.9;
+    will-change: transform;
+  }
+  .smj-orb-1 {
+    width: 300px;
+    height: 300px;
+    top: -90px;
+    right: -70px;
+    background: var(--smj-orb-a);
+    animation: smjOrbDrift 14s ease-in-out infinite alternate;
+  }
+  .smj-orb-2 {
+    width: 260px;
+    height: 260px;
+    bottom: 8%;
+    left: -80px;
+    background: var(--smj-orb-b);
+    animation: smjOrbDrift 18s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes smjOrbDrift {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(24px, 28px, 0) scale(1.12); }
+  }
+
+  /* ---- Hero Header Bar ---- */
+  .smj-hero-bar {
+    position: relative;
+    z-index: 2;
+    padding: 20px 22px 18px;
+    background: var(--smj-hero-bg);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border-bottom: 1px solid var(--smj-stage-border);
+  }
+  .smj-hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .smj-hero-brand { min-width: 0; flex: 1; }
+  .smj-hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .smj-kicker-icon {
+    animation: smjCompassSpin 18s linear infinite;
+    opacity: 0.9;
+  }
+  @keyframes smjCompassSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  .smj-hero-title {
+    margin: 0;
+    font-size: clamp(1.18rem, 2.6vw, 1.48rem);
+    font-weight: 850;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .smj-hero-tools {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .smj-tool-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--smj-glass-border);
+    background: var(--smj-chip-bg);
+    color: var(--ink);
+    font-size: 0.77rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 0 var(--smj-chip-lip), 0 4px 10px rgba(0, 0, 0, 0.04);
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, border-color 0.2s ease;
+  }
+  .smj-tool-chip:hover {
+    transform: translateY(-1.5px);
+    border-color: var(--accent);
+    box-shadow: 0 3.5px 0 var(--smj-chip-lip), 0 8px 18px rgba(0, 0, 0, 0.08);
+  }
+  .smj-tool-chip:active {
+    transform: translateY(1.5px);
+    box-shadow: 0 0.5px 0 var(--smj-chip-lip);
+  }
+  .smj-tool-chip.smj-tool-accent {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(251, 191, 36, 0.08));
+    border-color: rgba(245, 158, 11, 0.38);
+    color: #B45309;
+  }
+  body.theme-night .smj-tool-chip.smj-tool-accent { color: #FCD34D; }
+
+  /* ---- Liquid-Gold Progress Bar ---- */
+  .smj-progress-wrap { margin-top: 16px; }
+  .smj-progress-track {
+    position: relative;
+    height: 11px;
+    border-radius: 999px;
+    background: rgba(128, 128, 128, 0.14);
+    box-shadow: inset 0 1.5px 3px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+  }
+  .smj-progress-fill {
+    position: relative;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #F59E0B 0%, #FBBF24 45%, #10B981 100%);
+    box-shadow: 0 0 14px rgba(245, 158, 11, 0.45);
+    transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow: hidden;
+  }
+  .smj-progress-sheen {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.55) 50%, transparent 80%);
+    transform: translateX(-100%);
+    animation: smjBarSheen 3.2s ease-in-out infinite;
+  }
+  @keyframes smjBarSheen {
+    0%, 25% { transform: translateX(-110%); }
+    65%, 100% { transform: translateX(140%); }
+  }
+  .smj-progress-ticks {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: space-evenly;
+    pointer-events: none;
+  }
+  .smj-progress-ticks span {
+    width: 1px;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.32);
+  }
+  body.theme-night .smj-progress-ticks span { background: rgba(255, 255, 255, 0.14); }
+  .smj-progress-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 9px;
+    font-size: 0.77rem;
+    font-weight: 650;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .smj-meta-pct {
+    font-weight: 850;
+    color: var(--ink);
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.24);
+    font-size: 0.73rem;
+  }
+  body.theme-night .smj-meta-pct { color: #FDE68A; }
+
+  /* ---- Winding Map Viewport ---- */
+  .smj-map-viewport {
+    position: relative;
+    z-index: 1;
+    padding: 22px 18px 86px;
+    min-height: 360px;
+  }
+  .smj-path-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: visible;
+  }
+  .smj-map-nodes {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  /* ---- Editorial Chapter Banners ---- */
+  .smj-chapter-banner {
+    position: relative;
+    width: min(100%, 540px);
+    padding: 15px 18px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 14px 0 6px;
+    border: 1px solid var(--smj-glass-border);
+    background: var(--smj-glass-card);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    overflow: hidden;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  body.theme-night .smj-chapter-banner {
+    box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+  .smj-chapter-banner::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: var(--smj-ch-accent, var(--accent));
+  }
+  .smj-ch-band-0 { --smj-ch-accent: #2563EB; }
+  .smj-ch-band-1 { --smj-ch-accent: #10B981; }
+  .smj-ch-band-2 { --smj-ch-accent: #D97706; }
+  .smj-ch-band-3 { --smj-ch-accent: #8B5CF6; }
+  body.theme-night .smj-ch-band-0 { --smj-ch-accent: #60A5FA; }
+  body.theme-night .smj-ch-band-1 { --smj-ch-accent: #34D399; }
+  body.theme-night .smj-ch-band-2 { --smj-ch-accent: #FBBF24; }
+  body.theme-night .smj-ch-band-3 { --smj-ch-accent: #A78BFA; }
+
+  .smj-ch-left {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    flex: 1;
+  }
+  .smj-ch-emblem {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    color: var(--smj-ch-accent);
+    background: color-mix(in srgb, var(--smj-ch-accent) 13%, transparent);
+    border: 1px solid color-mix(in srgb, var(--smj-ch-accent) 26%, transparent);
+  }
+  .smj-ch-copy { min-width: 0; }
+  .smj-ch-kicker {
+    font-size: 0.67rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--smj-ch-accent);
+    margin-bottom: 2px;
+  }
+  .smj-ch-name {
+    font-size: 0.98rem;
+    font-weight: 820;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+  .smj-ch-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .smj-ch-badge {
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--smj-ch-accent) 12%, transparent);
+    color: var(--smj-ch-accent);
+    border: 1px solid color-mix(in srgb, var(--smj-ch-accent) 24%, transparent);
+    font-variant-numeric: tabular-nums;
+  }
+  .smj-ch-done-pill {
+    font-size: 0.67rem;
+    font-weight: 700;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .smj-ch-done-pill.all-done { color: #10B981; font-weight: 800; }
+
+  /* ---- Winding Node Rows & Ambient Landmarks ---- */
+  .smj-node-row {
+    position: relative;
+    width: min(100%, 540px);
+    display: flex;
+    justify-content: center;
+    padding: 4px 0;
+  }
+  .smj-landmark {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--smj-landmark-ink);
+    pointer-events: none;
+    user-select: none;
+    opacity: 0.85;
+    animation: smjLandmarkFloat 7s ease-in-out infinite alternate;
+  }
+  .smj-landmark.is-left { left: 16px; }
+  .smj-landmark.is-right { right: 16px; }
+  @keyframes smjLandmarkFloat {
+    0% { transform: translateY(-54%); }
+    100% { transform: translateY(-46%); }
+  }
+
+  .smj-node-slot {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translateX(var(--smj-shift, 0px));
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .smj-node-ring-wrap {
+    position: relative;
+    width: 102px;
+    height: 102px;
+    display: grid;
+    place-items: center;
+  }
+  .smj-ring-svg {
+    position: absolute;
+    inset: 0;
+    width: 102px;
+    height: 102px;
+    transform: rotate(-90deg);
+    pointer-events: none;
+  }
+  .smj-ring-progress {
+    transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Active radar halo */
+  .smj-node-halo {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .smj-node-slot.is-active .smj-node-halo {
+    opacity: 1;
+    border: 2.5px solid var(--smj-node-active-1);
+    box-shadow: 0 0 28px var(--smj-node-active-glow);
+    animation: smjActivePulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  @keyframes smjActivePulse {
+    0% { transform: scale(0.86); opacity: 0.72; }
+    70% { transform: scale(1.22); opacity: 0; }
+    100% { transform: scale(1.22); opacity: 0; }
+  }
+
+  /* Sculptural 3D Tactile Medallion Button */
+  .smj-node-btn {
+    position: relative;
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: #fff;
+    z-index: 2;
+    outline: none;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .smj-node-btn::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.04) 48%, transparent 52%);
+    pointer-events: none;
+  }
+  .smj-node-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.55), inset 0 -2px 3px rgba(0, 0, 0, 0.18);
+    pointer-events: none;
+  }
+
+  /* Active State */
+  .smj-node-slot.is-active .smj-node-btn {
+    background: linear-gradient(160deg, var(--smj-node-active-1) 0%, var(--smj-node-active-2) 100%);
+    box-shadow: 0 7px 0 var(--smj-node-active-lip), 0 14px 28px var(--smj-node-active-glow);
+  }
+  .smj-node-slot.is-active .smj-node-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 10px 0 var(--smj-node-active-lip), 0 20px 36px var(--smj-node-active-glow);
+  }
+  .smj-node-slot.is-active .smj-node-btn:active {
+    transform: translateY(5px) scale(0.98);
+    box-shadow: 0 2px 0 var(--smj-node-active-lip), 0 5px 12px var(--smj-node-active-glow);
+  }
+
+  /* Mastered (Done) State */
+  .smj-node-slot.is-done .smj-node-btn {
+    background: linear-gradient(155deg, var(--smj-node-done-1) 0%, var(--smj-node-done-2) 100%);
+    color: #451A03;
+    box-shadow: 0 7px 0 var(--smj-node-done-lip), 0 14px 26px var(--smj-node-done-glow);
+  }
+  .smj-node-slot.is-done .smj-node-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 10px 0 var(--smj-node-done-lip), 0 20px 34px var(--smj-node-done-glow);
+  }
+  .smj-node-slot.is-done .smj-node-btn:active {
+    transform: translateY(5px) scale(0.98);
+    box-shadow: 0 2px 0 var(--smj-node-done-lip);
+  }
+
+  /* Locked State */
+  .smj-node-slot.is-locked .smj-node-btn {
+    background: linear-gradient(160deg, var(--smj-node-locked-1) 0%, var(--smj-node-locked-2) 100%);
+    color: var(--smj-node-locked-ink);
+    box-shadow: 0 6px 0 var(--smj-node-locked-lip), 0 8px 16px rgba(0, 0, 0, 0.08);
+  }
+  .smj-node-slot.is-locked .smj-node-btn:hover {
+    transform: translateY(-1.5px);
+  }
+  .smj-node-slot.is-locked .smj-node-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 var(--smj-node-locked-lip);
+  }
+
+  .smj-node-num {
+    font-size: 1.06rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .smj-node-sub-ic {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.92;
+  }
+
+  /* Floating START / PRO NEXT Beacon Tag */
+  .smj-start-tag {
+    position: relative;
+    margin-bottom: 10px;
+    padding: 5px 13px;
+    border-radius: 999px;
+    font-size: 0.69rem;
+    font-weight: 900;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: #fff;
+    background: linear-gradient(135deg, var(--smj-node-active-1), var(--smj-node-active-2));
+    box-shadow: 0 6px 16px var(--smj-node-active-glow), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    animation: smjBeaconBob 2.2s ease-in-out infinite;
+    z-index: 4;
+  }
+  .smj-start-tag.is-pro-next {
+    background: linear-gradient(135deg, #10B981, #059669);
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+  .smj-start-tag::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -5px;
+    width: 10px;
+    height: 10px;
+    background: inherit;
+    transform: translateX(-50%) rotate(45deg);
+    border-radius: 2px;
+    z-index: -1;
+  }
+  @keyframes smjBeaconBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  /* Mastered Crown Medallion */
+  .smj-node-crown {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FEF08A, #F59E0B);
+    color: #78350F;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 3px 10px rgba(245, 158, 11, 0.55), 0 0 0 2.5px var(--card);
+    z-index: 4;
+  }
+
+  /* Learn-Done Emerald Check Pip */
+  .smj-node-learn-pip {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #34D399, #059669);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 3px 8px rgba(16, 185, 129, 0.45), 0 0 0 2px var(--card);
+    z-index: 4;
+  }
+
+  .smj-node-caption {
+    margin-top: 8px;
+    max-width: 184px;
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--smj-glass-card) 82%, transparent);
+    border: 1px solid var(--smj-glass-border);
+    backdrop-filter: blur(6px);
+  }
+  .smj-node-slot.is-locked .smj-node-caption {
+    color: var(--muted);
+    opacity: 0.8;
+  }
+
+  /* Shake & Unlock Choreography */
+  .smj-node-slot.smj-shake .smj-node-btn {
+    animation: smjLockedShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  }
+  @keyframes smjLockedShake {
+    15%, 85% { transform: translateX(-4px); }
+    30%, 70% { transform: translateX(5px); }
+    45%, 60% { transform: translateX(-5px); }
+  }
+  .smj-node-slot.smj-node-just-unlocked .smj-node-btn {
+    animation: smjNodeUnlockPop 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes smjNodeUnlockPop {
+    0% { transform: scale(0.75); filter: brightness(1.5); }
+    45% { transform: scale(1.16); filter: brightness(1.25); }
+    72% { transform: scale(0.95); }
+    100% { transform: scale(1); filter: brightness(1); }
+  }
+
+  /* ---- Braided Golden Energy Cord SVG Styles ---- */
+  .smj-cord-done-glow {
+    fill: none;
+    stroke: var(--smj-rope-glow);
+    stroke-width: 18;
+    stroke-linecap: round;
+    filter: url(#smjGoldGlow);
+    opacity: 0.78;
+  }
+  .smj-cord-done {
+    fill: none;
+    stroke: url(#smjCordGrad);
+    stroke-width: 7.5;
+    stroke-linecap: round;
+  }
+  .smj-cord-done.smj-cord-unlocking {
+    stroke-dashoffset: var(--cord-len, 240);
+    animation: smjCordWeave 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes smjCordWeave {
+    to { stroke-dashoffset: 0; }
+  }
+  .smj-cord-pulse {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.85);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-dasharray: 12 42;
+    animation: smjEnergyFlow 1.8s linear infinite;
+  }
+  @keyframes smjEnergyFlow {
+    from { stroke-dashoffset: 54; }
+    to { stroke-dashoffset: 0; }
+  }
+  .smj-cord-locked-base {
+    fill: none;
+    stroke: var(--smj-rope-locked);
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-dasharray: 10 10;
+  }
+  .smj-cord-locked-core {
+    fill: none;
+    stroke: var(--smj-rope-locked-inner);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 10 10;
+  }
+
+  /* ---- Floating Resume Dock ---- */
+  .smj-resume-dock {
+    position: sticky;
+    bottom: 16px;
+    z-index: 6;
+    display: flex;
+    justify-content: center;
+    padding: 0 16px;
+    margin-top: -54px;
+    pointer-events: none;
+  }
+  .smj-resume-btn {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--smj-glass-border);
+    background: var(--smj-glass-card);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    color: var(--ink);
+    font-size: 0.83rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 14px 32px -8px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.25) inset;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+  }
+  .smj-resume-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px -8px rgba(0, 0, 0, 0.28);
+  }
+  .smj-resume-btn:active { transform: translateY(1px) scale(0.98); }
+  .smj-resume-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--smj-node-active-1);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--smj-node-active-1) 25%, transparent);
+    animation: smjDotBlink 2s ease-in-out infinite;
+  }
+  @keyframes smjDotBlink {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.25); opacity: 0.7; }
+  }
+
+  /* ============================================================================
+     NODE ACTION POPOVER (Tactile Spring Sheet + 2-Step Mastery Bridge)
+     ============================================================================ */
+  #smj-popover-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9400;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(8, 13, 24, 0.56);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+  #smj-popover-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .smj-popover-card {
+    position: relative;
+    width: min(100%, 400px);
+    padding: 24px 22px 22px;
+    border-radius: 26px;
+    background: var(--smj-glass-card);
+    border: 1px solid var(--smj-glass-border);
+    box-shadow: var(--smj-glass-shadow);
+    color: var(--ink);
+    transform: translateY(22px) scale(0.94);
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #smj-popover-backdrop.open .smj-popover-card {
+    transform: translateY(0) scale(1);
+  }
+  .smj-pop-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--smj-glass-border);
+    background: transparent;
+    color: var(--muted);
+    font-size: 1.05rem;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background 0.16s ease, color 0.16s ease;
+  }
+  .smj-pop-close:hover { background: rgba(128, 128, 128, 0.14); color: var(--ink); }
+  .smj-pop-kicker {
+    font-size: 0.69rem;
+    font-weight: 850;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .smj-pop-title {
+    margin: 0 28px 6px 0;
+    font-size: 1.24rem;
+    font-weight: 850;
+    letter-spacing: -0.02em;
+    line-height: 1.22;
+    color: var(--ink);
+  }
+  .smj-pop-meta {
+    font-size: 0.81rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  /* 2-Step Mastery Bridge inside Popover */
+  .smj-pop-bridge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    background: rgba(128, 128, 128, 0.07);
+    border: 1px solid var(--smj-glass-border);
+    margin-bottom: 16px;
+  }
+  .smj-bridge-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.74rem;
+    font-weight: 750;
+    color: var(--muted);
+  }
+  .smj-bridge-step.is-done { color: #10B981; }
+  .smj-bridge-step.is-gold { color: #D97706; }
+  body.theme-night .smj-bridge-step.is-gold { color: #FBBF24; }
+  .smj-bridge-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.66rem;
+    font-weight: 900;
+    background: rgba(128, 128, 128, 0.18);
+    color: var(--muted);
+  }
+  .smj-bridge-step.is-done .smj-bridge-dot { background: #10B981; color: #fff; }
+  .smj-bridge-step.is-gold .smj-bridge-dot { background: #F59E0B; color: #fff; }
+  .smj-bridge-line {
+    flex: 1;
+    height: 2.5px;
+    border-radius: 999px;
+    background: rgba(128, 128, 128, 0.22);
+    overflow: hidden;
+  }
+  .smj-bridge-line > span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #10B981, #F59E0B);
+    transition: width 0.45s ease;
+  }
+
+  .smj-pop-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .smj-pop-btn {
+    position: relative;
+    padding: 15px 14px;
+    border-radius: 18px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    color: #fff;
+    text-align: left;
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+  }
+  .smj-pop-btn-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.98rem;
+    font-weight: 850;
+  }
+  .smj-pop-btn small {
+    font-size: 0.72rem;
+    font-weight: 650;
+    opacity: 0.9;
+  }
+  .smj-pop-btn-learn {
+    background: linear-gradient(145deg, #10B981, #059669);
+    box-shadow: 0 5px 0 #047857, 0 12px 24px rgba(16, 185, 129, 0.28);
+  }
+  .smj-pop-btn-learn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 #047857, 0 16px 28px rgba(16, 185, 129, 0.34); }
+  .smj-pop-btn-learn:active { transform: translateY(3px); box-shadow: 0 2px 0 #047857; }
+
+  .smj-pop-btn-pro {
+    background: linear-gradient(145deg, var(--smj-node-active-1), var(--smj-node-active-2));
+    box-shadow: 0 5px 0 var(--smj-node-active-lip), 0 12px 24px var(--smj-node-active-glow);
+  }
+  .smj-pop-btn-pro:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--smj-node-active-lip), 0 16px 28px var(--smj-node-active-glow); }
+  .smj-pop-btn-pro:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--smj-node-active-lip); }
+
+  .smj-pop-lock-note {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(245, 158, 11, 0.11);
+    border: 1px solid rgba(245, 158, 11, 0.28);
+    font-size: 0.83rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .smj-pop-jump-link {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--smj-glass-border);
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.16s ease, color 0.16s ease;
+  }
+  .smj-pop-jump-link:hover { background: rgba(128, 128, 128, 0.10); color: var(--ink); }
+
+  /* ============================================================================
+     2-PHASE GLASSY LEARN ARENA (Zero SRS Pollution)
+     ============================================================================ */
+  #smj-learn-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9500;
+    display: flex;
+    flex-direction: column;
+    background: var(--smj-glass-bg);
+    backdrop-filter: blur(26px) saturate(160%);
+    -webkit-backdrop-filter: blur(26px) saturate(160%);
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.02);
+    transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow-y: auto;
+  }
+  #smj-learn-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+  }
+  .smj-learn-ambient {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .smj-learn-ambient::before,
+  .smj-learn-ambient::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(72px);
+  }
+  .smj-learn-ambient::before {
+    width: 340px; height: 340px; top: -80px; left: -60px;
+    background: rgba(16, 185, 129, 0.16);
+  }
+  .smj-learn-ambient::after {
+    width: 360px; height: 360px; bottom: -100px; right: -70px;
+    background: rgba(59, 130, 246, 0.14);
+  }
+
+  .smj-learn-top {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    width: min(100%, 660px);
+    margin: 0 auto;
+    padding: 16px 18px 12px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .smj-learn-close {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--smj-glass-border);
+    background: var(--smj-glass-card);
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 750;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.16s ease, border-color 0.16s ease;
+  }
+  .smj-learn-close:hover { transform: translateX(-2px); border-color: var(--accent); }
+
+  .smj-learn-prog-track {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    height: 10px;
+  }
+  .smj-seg-pill {
+    flex: 1;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(128, 128, 128, 0.20);
+    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .smj-seg-pill.is-done {
+    background: linear-gradient(90deg, #10B981, #34D399);
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.42);
+  }
+  .smj-seg-pill.is-now {
+    flex: 1.65;
+    height: 9px;
+    background: linear-gradient(90deg, #F59E0B, #FBBF24);
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.55);
+  }
+  .smj-learn-step-txt {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+    min-width: 44px;
+    text-align: right;
+  }
+
+  .smj-learn-body {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    width: min(100%, 640px);
+    margin: 0 auto;
+    padding: 8px 18px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .smj-drill-card {
+    position: relative;
+    padding: 26px 24px 24px;
+    border-radius: 26px;
+    background: var(--smj-glass-card);
+    border: 1px solid var(--smj-glass-border);
+    box-shadow: var(--smj-glass-shadow);
+    color: var(--ink);
+    animation: smjCardSpringIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow: hidden;
+  }
+  .smj-drill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 24px; right: 24px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+    pointer-events: none;
+  }
+  @keyframes smjCardSpringIn {
+    0% { opacity: 0; transform: translateY(22px) scale(0.965); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .smj-drill-card.is-flash-ok {
+    animation: smjCardOkPulse 0.48s ease;
+  }
+  @keyframes smjCardOkPulse {
+    0% { box-shadow: var(--smj-glass-shadow); }
+    45% { box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.45), 0 24px 60px rgba(16, 185, 129, 0.22); }
+    100% { box-shadow: var(--smj-glass-shadow); }
+  }
+  .smj-drill-card.is-flash-bad {
+    animation: smjLockedShake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  }
+
+  .smj-card-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .smj-drill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.69rem;
+    font-weight: 850;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    background: rgba(37, 99, 235, 0.12);
+    color: var(--accent);
+    border: 1px solid rgba(37, 99, 235, 0.22);
+  }
+  .smj-drill-badge.is-teach {
+    background: rgba(16, 185, 129, 0.13);
+    color: #059669;
+    border-color: rgba(16, 185, 129, 0.28);
+  }
+  body.theme-night .smj-drill-badge.is-teach { color: #34D399; }
+  .smj-drill-badge.is-trap {
+    background: rgba(245, 158, 11, 0.14);
+    color: #B45309;
+    border-color: rgba(245, 158, 11, 0.30);
+  }
+  body.theme-night .smj-drill-badge.is-trap { color: #FCD34D; }
+
+  .smj-phase-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 750;
+    color: var(--muted);
+  }
+  .smj-phase-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(128, 128, 128, 0.26);
+    transition: all 0.25s ease;
+  }
+  .smj-phase-dot.active {
+    width: 22px;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+  .smj-phase-dot.done { background: #10B981; }
+
+  .smj-drill-title {
+    margin: 0 0 12px;
+    font-size: clamp(1.14rem, 2.5vw, 1.38rem);
+    font-weight: 850;
+    letter-spacing: -0.02em;
+    line-height: 1.28;
+    color: var(--ink);
+  }
+  .smj-formula-pill {
+    margin: 0 0 14px;
+    padding: 13px 16px;
+    border-radius: 16px;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+    font-size: 0.96rem;
+    font-weight: 750;
+    color: var(--ink);
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.09), rgba(16, 185, 129, 0.07));
+    border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+  .smj-teach-body {
+    margin: 0 0 16px;
+    font-size: 0.99rem;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+  .smj-insight-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 13px 15px;
+    border-radius: 16px;
+    background: rgba(245, 158, 11, 0.10);
+    border: 1px solid rgba(245, 158, 11, 0.28);
+    font-size: 0.87rem;
+    line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 18px;
+  }
+
+  /* Prompt & Magnetic Blank Slot */
+  .smj-drill-prompt {
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: rgba(128, 128, 128, 0.06);
+    border: 1px solid var(--smj-glass-border);
+    font-size: 1.03rem;
+    font-weight: 650;
+    line-height: 1.62;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .smj-blank-slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 84px;
+    padding: 2px 12px;
+    margin: 0 3px;
+    border-radius: 10px;
+    border: 2px dashed var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    color: var(--accent);
+    font-weight: 850;
+    transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .smj-blank-slot.filled-ok {
+    border-style: solid;
+    border-color: #10B981;
+    background: rgba(16, 185, 129, 0.16);
+    color: #059669;
+    transform: scale(1.04);
+  }
+  body.theme-night .smj-blank-slot.filled-ok { color: #34D399; }
+  .smj-blank-slot.filled-bad {
+    border-style: solid;
+    border-color: #EF4444;
+    background: rgba(239, 68, 68, 0.14);
+    color: #DC2626;
+  }
+  body.theme-night .smj-blank-slot.filled-bad { color: #F87171; }
+
+  .smj-chip-tray-label {
+    font-size: 0.74rem;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .smj-chip-tray {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .smj-chip-btn {
+    flex: 1 1 130px;
+    padding: 13px 16px;
+    border-radius: 16px;
+    border: 1.5px solid var(--smj-glass-border);
+    background: var(--smj-chip-bg);
+    color: var(--ink);
+    font-size: 0.92rem;
+    font-weight: 750;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--smj-chip-lip), 0 6px 14px rgba(0, 0, 0, 0.05);
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, border-color 0.18s ease, background 0.18s ease;
+  }
+  .smj-chip-btn:hover:not(:disabled) {
+    transform: translateY(-2.5px);
+    border-color: var(--accent);
+    box-shadow: 0 6.5px 0 var(--smj-chip-lip), 0 12px 22px rgba(0, 0, 0, 0.08);
+  }
+  .smj-chip-btn:active:not(:disabled) {
+    transform: translateY(2.5px);
+    box-shadow: 0 1.5px 0 var(--smj-chip-lip);
+  }
+  .smj-chip-btn.is-correct {
+    background: linear-gradient(145deg, #10B981, #059669);
+    border-color: #059669;
+    color: #fff;
+    box-shadow: 0 4px 0 #047857, 0 10px 22px rgba(16, 185, 129, 0.34);
+  }
+  .smj-chip-btn.is-wrong {
+    background: linear-gradient(145deg, #EF4444, #DC2626);
+    border-color: #DC2626;
+    color: #fff;
+    box-shadow: 0 4px 0 #991B1B;
+  }
+
+  /* Flying Magnetic Ghost Chip */
+  .smj-flying-chip {
+    position: fixed;
+    z-index: 9999;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #10B981, #059669);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.88rem;
+    pointer-events: none;
+    box-shadow: 0 10px 24px rgba(16, 185, 129, 0.45);
+  }
+
+  /* True / False Sculptural Tiles */
+  .smj-tf-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .smj-tf-btn {
+    padding: 18px 14px;
+    border-radius: 18px;
+    border: 1.5px solid var(--smj-glass-border);
+    background: var(--smj-chip-bg);
+    color: var(--ink);
+    font-size: 0.98rem;
+    font-weight: 850;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 var(--smj-chip-lip), 0 8px 18px rgba(0, 0, 0, 0.05);
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, border-color 0.18s ease;
+  }
+  .smj-tf-btn:hover:not(:disabled) { transform: translateY(-2.5px); border-color: var(--accent); }
+  .smj-tf-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 var(--smj-chip-lip); }
+  .smj-tf-btn.is-correct {
+    background: linear-gradient(145deg, #10B981, #059669);
+    border-color: #059669;
+    color: #fff;
+    box-shadow: 0 5px 0 #047857, 0 12px 24px rgba(16, 185, 129, 0.35);
+  }
+  .smj-tf-btn.is-wrong {
+    background: linear-gradient(145deg, #EF4444, #DC2626);
+    border-color: #DC2626;
+    color: #fff;
+    box-shadow: 0 5px 0 #991B1B;
+  }
+
+  /* Family Match-the-Pairs with Live SVG Bezier Tethers */
+  .smj-match-stage {
+    position: relative;
+    margin-bottom: 16px;
+  }
+  .smj-match-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: visible;
+  }
+  .smj-match-tether {
+    fill: none;
+    stroke: #10B981;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    opacity: 0.72;
+    stroke-dasharray: 280;
+    stroke-dashoffset: 280;
+    animation: smjTetherDraw 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes smjTetherDraw { to { stroke-dashoffset: 0; } }
+  .smj-match-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .smj-match-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .smj-match-tile {
+    position: relative;
+    padding: 12px 13px;
+    border-radius: 15px;
+    border: 1.5px solid var(--smj-glass-border);
+    background: var(--smj-chip-bg);
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: left;
+    line-height: 1.35;
+    cursor: pointer;
+    box-shadow: 0 3.5px 0 var(--smj-chip-lip);
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease, background 0.16s ease, opacity 0.25s ease;
+  }
+  .smj-match-tile:hover:not(.matched) { transform: translateY(-2px); border-color: var(--accent); }
+  .smj-match-tile.selected {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 14%, var(--smj-chip-bg));
+    box-shadow: 0 3.5px 0 var(--accent), 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+    transform: translateY(-2px);
+  }
+  .smj-match-tile.matched {
+    border-color: rgba(16, 185, 129, 0.55);
+    background: rgba(16, 185, 129, 0.13);
+    color: #059669;
+    box-shadow: 0 2px 0 rgba(16, 185, 129, 0.3);
+    pointer-events: none;
+  }
+  body.theme-night .smj-match-tile.matched { color: #34D399; }
+  .smj-match-tile.wrong-flash {
+    border-color: #EF4444;
+    background: rgba(239, 68, 68, 0.14);
+    animation: smjLockedShake 0.38s ease;
+  }
+
+  /* 3D Lift-and-Order Sequence Drill */
+  .smj-order-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .smj-order-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 13px;
+    border-radius: 16px;
+    border: 1.5px solid var(--smj-glass-border);
+    background: var(--smj-chip-bg);
+    box-shadow: 0 4px 0 var(--smj-chip-lip);
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  .smj-order-item:active { cursor: grabbing; }
+  .smj-order-item.is-lifted {
+    transform: translateY(-4px) scale(1.02);
+    border-color: var(--accent);
+    box-shadow: 0 14px 30px rgba(37, 99, 235, 0.22), 0 0 0 2px color-mix(in srgb, var(--accent) 26%, transparent);
+    z-index: 4;
+  }
+  .smj-order-item.is-slot-ok {
+    border-color: #10B981;
+    background: rgba(16, 185, 129, 0.11);
+    box-shadow: 0 4px 0 rgba(16, 185, 129, 0.35);
+  }
+  .smj-order-item.is-slot-bad {
+    border-color: #F59E0B;
+    background: rgba(245, 158, 11, 0.09);
+  }
+  .smj-order-grip {
+    color: var(--muted);
+    opacity: 0.65;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .smj-order-idx {
+    width: 27px;
+    height: 27px;
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 850;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .smj-order-text {
+    flex: 1;
+    font-size: 0.89rem;
+    font-weight: 680;
+    line-height: 1.38;
+    color: var(--ink);
+  }
+  .smj-order-arrows {
+    display: flex;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .smj-order-mv {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    border: 1px solid var(--smj-glass-border);
+    background: var(--smj-glass-card);
+    color: var(--ink);
+    font-weight: 800;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: transform 0.14s ease, border-color 0.14s ease;
+  }
+  .smj-order-mv:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+  .smj-order-mv:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  /* Feedback Bar & Primary 3D CTA */
+  .smj-feedback-bar {
+    display: none;
+    padding: 13px 15px;
+    border-radius: 15px;
+    font-size: 0.86rem;
+    font-weight: 650;
+    line-height: 1.48;
+    margin-bottom: 14px;
+    animation: smjCardSpringIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .smj-feedback-bar.show { display: block; }
+  .smj-feedback-bar.ok {
+    background: rgba(16, 185, 129, 0.13);
+    border: 1px solid rgba(16, 185, 129, 0.34);
+    color: #065F46;
+  }
+  body.theme-night .smj-feedback-bar.ok { color: #6EE7B7; }
+  .smj-feedback-bar.bad {
+    background: rgba(239, 68, 68, 0.11);
+    border: 1px solid rgba(239, 68, 68, 0.30);
+    color: #991B1B;
+  }
+  body.theme-night .smj-feedback-bar.bad { color: #FCA5A5; }
+
+  .smj-primary-cta {
+    width: 100%;
+    padding: 15px 18px;
+    border-radius: 17px;
+    border: none;
+    font-size: 0.96rem;
+    font-weight: 850;
+    letter-spacing: 0.01em;
+    color: #fff;
+    cursor: pointer;
+    background: linear-gradient(145deg, var(--smj-node-active-1), var(--smj-node-active-2));
+    box-shadow: 0 5px 0 var(--smj-node-active-lip), 0 12px 24px var(--smj-node-active-glow);
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+  }
+  .smj-primary-cta:hover { transform: translateY(-2px); }
+  .smj-primary-cta:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--smj-node-active-lip); }
+  .smj-primary-cta.green {
+    background: linear-gradient(145deg, #10B981, #059669);
+    box-shadow: 0 5px 0 #047857, 0 12px 24px rgba(16, 185, 129, 0.32);
+  }
+  .smj-primary-cta.green:active { box-shadow: 0 2px 0 #047857; }
+
+  /* Learn Complete Laurel Icon */
+  .smj-done-laurel {
+    width: 74px;
+    height: 74px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, rgba(16, 185, 129, 0.18), rgba(245, 158, 11, 0.16));
+    border: 2px solid rgba(16, 185, 129, 0.42);
+    color: #10B981;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 12px 30px rgba(16, 185, 129, 0.22);
+    animation: smjNodeUnlockPop 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ============================================================================
+     3D CYCLONE VORTEX GENIE CELEBRATION (60fps Canvas + 3D Perspective Rings)
+     ============================================================================ */
+  #smj-cyclone-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: radial-gradient(circle at 50% 42%, rgba(28, 39, 76, 0.88) 0%, rgba(7, 11, 22, 0.94) 100%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.32s ease;
+    overflow: hidden;
+  }
+  #smj-cyclone-modal.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  #smj-vortex-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .smj-cyclone-card {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 420px);
+    padding: 28px 24px 26px;
+    border-radius: 30px;
+    text-align: center;
+    background: linear-gradient(165deg, rgba(22, 32, 58, 0.90) 0%, rgba(11, 17, 34, 0.95) 100%);
+    border: 1px solid rgba(251, 191, 36, 0.34);
+    box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72), 0 0 60px rgba(245, 158, 11, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    color: #F8FAFC;
+    transform: translateY(28px) scale(0.90);
+    transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #smj-cyclone-modal.open .smj-cyclone-card {
+    transform: translateY(0) scale(1);
+  }
+
+  .smj-vortex-stage {
+    position: relative;
+    width: 230px;
+    height: 218px;
+    margin: 0 auto 10px;
+    display: grid;
+    place-items: center;
+    perspective: 720px;
+  }
+  .smj-vortex-rays {
+    position: absolute;
+    inset: -24px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 0deg, rgba(251, 191, 36, 0.26) 24deg, transparent 54deg, rgba(56, 189, 248, 0.22) 110deg, transparent 150deg, rgba(251, 191, 36, 0.24) 210deg, transparent 255deg, rgba(16, 185, 129, 0.18) 310deg, transparent 360deg);
+    filter: blur(8px);
+    animation: smjVortexSpin 9s linear infinite;
+  }
+  @keyframes smjVortexSpin { to { transform: rotate(360deg); } }
+
+  .smj-vortex-ring {
+    position: absolute;
+    border-radius: 50%;
+    border-style: solid;
+    pointer-events: none;
+  }
+  .smj-vortex-ring.r1 {
+    width: 196px; height: 196px;
+    border-width: 2.5px;
+    border-color: rgba(251, 191, 36, 0.78) transparent rgba(56, 189, 248, 0.55) transparent;
+    animation: smjRingOrbit1 3.2s linear infinite;
+  }
+  .smj-vortex-ring.r2 {
+    width: 158px; height: 158px;
+    border-width: 2.2px;
+    border-color: transparent rgba(253, 224, 71, 0.85) transparent rgba(16, 185, 129, 0.65);
+    animation: smjRingOrbit2 2.4s linear infinite reverse;
+  }
+  .smj-vortex-ring.r3 {
+    width: 120px; height: 120px;
+    border-width: 2px;
+    border-color: rgba(56, 189, 248, 0.80) transparent rgba(251, 191, 36, 0.72) transparent;
+    animation: smjRingOrbit3 1.8s linear infinite;
+  }
+  .smj-vortex-ring.r4 {
+    width: 176px; height: 54px;
+    bottom: 8px;
+    border-width: 2px;
+    border-color: rgba(251, 191, 36, 0.55);
+    box-shadow: 0 0 22px rgba(251, 191, 36, 0.45);
+    animation: smjBaseRipple 2.2s ease-in-out infinite;
+  }
+  @keyframes smjRingOrbit1 {
+    0% { transform: rotateX(68deg) rotateY(14deg) rotateZ(0deg); }
+    100% { transform: rotateX(68deg) rotateY(14deg) rotateZ(360deg); }
+  }
+  @keyframes smjRingOrbit2 {
+    0% { transform: rotateX(62deg) rotateY(-18deg) rotateZ(0deg); }
+    100% { transform: rotateX(62deg) rotateY(-18deg) rotateZ(360deg); }
+  }
+  @keyframes smjRingOrbit3 {
+    0% { transform: rotateX(56deg) rotateY(8deg) rotateZ(0deg); }
+    100% { transform: rotateX(56deg) rotateY(8deg) rotateZ(360deg); }
+  }
+  @keyframes smjBaseRipple {
+    0%, 100% { transform: scale(0.94); opacity: 0.55; }
+    50% { transform: scale(1.06); opacity: 0.95; }
+  }
+
+  .smj-cyclone-genie-host {
+    position: relative;
+    z-index: 3;
+    width: 136px;
+    height: 136px;
+    display: grid;
+    place-items: center;
+    filter: drop-shadow(0 14px 26px rgba(251, 191, 36, 0.42));
+    animation: smjGenieLevitate 2.4s ease-in-out infinite;
+  }
+  .smj-cyclone-genie-host svg {
+    width: 132px;
+    height: 132px;
+    overflow: visible;
+  }
+  /* Fixed: uses main app's real genieHeadCheer keyframe + fallback */
+  .smj-cyclone-genie-host.is-clapping .gn-head-bob {
+    animation: genieHeadCheer 0.52s ease-in-out infinite alternate;
+  }
+  @keyframes smjGenieLevitate {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-10px) scale(1.03); }
+  }
+
+  .smj-lamp-pedestal {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    opacity: 0.92;
+    filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.65));
+  }
+
+  .smj-cyclone-kicker {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.70rem;
+    font-weight: 900;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #FDE68A;
+    background: rgba(251, 191, 36, 0.16);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    margin-bottom: 10px;
+  }
+  .smj-cyclone-title {
+    margin: 0 0 8px;
+    font-size: 1.62rem;
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    background: linear-gradient(135deg, #FFFFFF 15%, #FEF08A 62%, #FBBF24 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .smj-cyclone-sub {
+    margin: 0 0 22px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: #CBD5E1;
+  }
+  .smj-cyclone-cta {
+    width: 100%;
+    padding: 15px 20px;
+    border-radius: 18px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.98rem;
+    font-weight: 900;
+    color: #451A03;
+    background: linear-gradient(135deg, #FEF08A 0%, #FBBF24 55%, #F59E0B 100%);
+    box-shadow: 0 6px 0 #92400E, 0 14px 32px rgba(251, 191, 36, 0.42);
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+  }
+  .smj-cyclone-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 0 #92400E, 0 18px 38px rgba(251, 191, 36, 0.50); }
+  .smj-cyclone-cta:active { transform: translateY(4px); box-shadow: 0 2px 0 #92400E; }
+
+  @media (max-width: 480px) {
+    #smj-home-stage { border-radius: 22px; }
+    .smj-hero-bar { padding: 16px 15px 14px; }
+    .smj-map-viewport { padding: 16px 10px 76px; }
+    .smj-node-btn { width: 70px; height: 70px; }
+    .smj-node-ring-wrap { width: 92px; height: 92px; }
+    .smj-ring-svg { width: 92px; height: 92px; }
+    .smj-match-grid { gap: 12px; }
+    .smj-drill-card { padding: 20px 16px 18px; border-radius: 22px; }
+    .smj-landmark { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .smj-kicker-icon, .smj-ambient-orb, .smj-progress-sheen, .smj-node-halo,
+    .smj-start-tag, .smj-cord-pulse, .smj-vortex-rays, .smj-vortex-ring,
+    .smj-cyclone-genie-host { animation: none !important; }
+  }
+
+  /* ---- Restored Back-to-Journey Button inside Pro Mode Batch Bar ---- */
+  .smj-back-to-map-btn {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(37, 99, 235, 0.12)) !important;
+    border: 1.5px solid rgba(217, 119, 6, 0.34) !important;
+    color: var(--ink) !important;
+    font-weight: 800 !important;
+    box-shadow: 0 3px 10px rgba(217, 119, 6, 0.10);
+    transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .smj-back-to-map-btn:hover {
+    transform: translateY(-1px);
+    border-color: rgba(217, 119, 6, 0.58) !important;
+    box-shadow: 0 6px 14px rgba(217, 119, 6, 0.16);
+  }
+  body.theme-night .smj-back-to-map-btn {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(59, 130, 246, 0.18)) !important;
+    border-color: rgba(251, 191, 36, 0.38) !important;
+    color: #FDE68A !important;
+  }
+
+  /* ---- Learn Mode Language Switcher (हिन्दी + Eng | English) ---- */
+  .smj-lang-switch {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--smj-chip-bg);
+    border: 1px solid var(--smj-glass-border);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  body.theme-night .smj-lang-switch {
+    background: rgba(15, 23, 42, 0.78);
+    border-color: rgba(148, 163, 184, 0.24);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.30);
+  }
+  .smj-lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    line-height: 1.15;
+    transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.14s ease;
+  }
+  .smj-lang-btn:hover {
+    color: var(--ink);
+  }
+  .smj-lang-btn.is-active {
+    background: linear-gradient(135deg, var(--smj-node-active-1), var(--smj-node-active-2));
+    color: #FFFFFF;
+    box-shadow: 0 2px 8px var(--smj-node-active-glow);
+  }
+  .smj-learn-top .smj-lang-switch {
+    margin-left: 2px;
+  }
+  @media (max-width: 520px) {
+    .smj-lang-btn {
+      font-size: 0.68rem;
+      padding: 4px 8px;
+    }
+    .smj-learn-top {
+      gap: 8px;
+    }
+  }
+</style>
+
+<!-- Node Action Popover -->
+<div id="smj-popover-backdrop" role="dialog" aria-modal="true" aria-label="Level Options">
+  <div class="smj-popover-card" id="smj-popover-card"></div>
+</div>
+
+<!-- 4-Drill 2-Phase Glassy Learn Arena Overlay -->
+<div id="smj-learn-overlay" role="dialog" aria-modal="true" aria-label="Learn Mode">
+  <div class="smj-learn-ambient" aria-hidden="true"></div>
+  <div class="smj-learn-top">
+    <button type="button" class="smj-learn-close" id="smj-learn-back">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      <span>Journey</span>
+    </button>
+    <div class="smj-learn-prog-track" id="smj-learn-prog-track"></div>
+    <span class="smj-learn-step-txt" id="smj-learn-step-txt">1 / 1</span>
+    <div class="smj-lang-switch" role="group" aria-label="Learn Mode Language">
+      <button type="button" class="smj-lang-btn is-active" data-smj-lang="hi" title="Devanagari Hindi + English technical terms">हिन्दी + Eng</button>
+      <button type="button" class="smj-lang-btn" data-smj-lang="en" title="Pure English">English</button>
+    </div>
+  </div>
+  <div class="smj-learn-body" id="smj-learn-body"></div>
+</div>
+
+<!-- 3D Cyclone Vortex Genie Celebration Modal -->
+<div id="smj-cyclone-modal" role="dialog" aria-modal="true" aria-label="Level Complete Celebration">
+  <canvas id="smj-vortex-canvas" aria-hidden="true"></canvas>
+  <div class="smj-cyclone-card">
+    <div class="smj-vortex-stage">
+      <div class="smj-vortex-rays"></div>
+      <div class="smj-vortex-ring r1"></div>
+      <div class="smj-vortex-ring r2"></div>
+      <div class="smj-vortex-ring r3"></div>
+      <div class="smj-vortex-ring r4"></div>
+      <div class="smj-cyclone-genie-host is-clapping" id="smj-cyclone-genie-host"></div>
+      <svg class="smj-lamp-pedestal" width="76" height="30" viewBox="0 0 76 30" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="smjLampGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FEF08A"/>
+            <stop offset="55%" stop-color="#F59E0B"/>
+            <stop offset="100%" stop-color="#92400E"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="38" cy="24" rx="22" ry="4" fill="rgba(251,191,36,0.28)"/>
+        <path d="M18 16 C22 10, 54 10, 58 16 C55 21, 21 21, 18 16 Z" fill="url(#smjLampGold)"/>
+        <path d="M56 15 C64 12, 68 8, 72 9 C69 13, 63 17, 56 17 Z" fill="url(#smjLampGold)"/>
+        <path d="M20 15 C12 13, 10 19, 17 20" stroke="#FBBF24" stroke-width="2.4" stroke-linecap="round"/>
+        <ellipse cx="38" cy="22" rx="12" ry="3.2" fill="#B45309"/>
+      </svg>
+    </div>
+    <div class="smj-cyclone-kicker" id="smj-cyclone-kicker">LEVEL MASTERED</div>
+    <h2 class="smj-cyclone-title" id="smj-cyclone-title">Level 1 Complete!</h2>
+    <p class="smj-cyclone-sub" id="smj-cyclone-sub">Awesome focus! Next level is now connected on your Journey.</p>
+    <button type="button" class="smj-cyclone-cta" id="smj-cyclone-cta">Continue Journey ➔</button>
+  </div>
+</div>
+
+<script id="smj-v2-script">
+(function() {
+  'use strict';
+
+  const STORAGE_KEY = 'shastrya_mastery_journey_v2';
+  const LANG_STORAGE_KEY = 'shastrya_smj_learn_lang_v1';
+
+  function getLearnLang() {
+    try {
+      const saved = localStorage.getItem(LANG_STORAGE_KEY);
+      return (saved === 'en' || saved === 'hi') ? saved : 'hi';
+    } catch (_) {
+      return 'hi';
+    }
+  }
+
+  function syncLangToggleUI() {
+    const lang = getLearnLang();
+    document.querySelectorAll('.smj-lang-btn[data-smj-lang]').forEach(btn => {
+      btn.classList.toggle('is-active', btn.dataset.smjLang === lang);
+      btn.setAttribute('aria-pressed', btn.dataset.smjLang === lang ? 'true' : 'false');
+    });
+  }
+
+  function setLearnLang(lang) {
+    const next = lang === 'en' ? 'en' : 'hi';
+    try { localStorage.setItem(LANG_STORAGE_KEY, next); } catch (_) {}
+    syncLangToggleUI();
+    const learnOverlay = document.getElementById('smj-learn-overlay');
+    if (learnOverlay && learnOverlay.classList.contains('open') && activeLearnSession) {
+      renderLearnStep();
+    }
+  }
+
+  function getCardField(card, field) {
+    if (!card) return '';
+    if (getLearnLang() === 'hi') {
+      const hiVal = card[field + '_hi'];
+      if (hiVal !== undefined && hiVal !== null && hiVal !== '') return hiVal;
+    }
+    return card[field];
+  }
+  const LEVEL_MAX_Q = 10;
+  const WAVE_SHIFTS = [0, 62, 84, 34, -52, -80, -30, 22];
+
+  let smjState = loadJourneyState();
+  let cachedPlan = null;
+  let activeLearnSession = null;
+  let pendingUnlockAnimLevel = null;
+  let currentProLevelNum = null;
+  let sharedAudioCtx = null;
+  let vortexRafId = null;
+
+  /* ---- Shared Tactile Web Audio Choreography (Zero Context Leaks) ---- */
+  function isSoundAllowed() {
+    try {
+      if (typeof appState !== 'undefined') {
+        if (appState.soundOn === false || appState.soundEnabled === false) return false;
+      }
+    } catch (_) {}
+    return true;
+  }
+
+  function getAudioCtx() {
+    if (!isSoundAllowed()) return null;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!sharedAudioCtx) sharedAudioCtx = new AC();
+      if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
+      return sharedAudioCtx;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function playTone(freq, startOffset, dur, type, peakGain) {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    try {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || 'sine';
+      const t = ctx.currentTime + (startOffset || 0);
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.0008, t);
+      gain.gain.exponentialRampToValueAtTime(peakGain || 0.09, t + 0.016);
+      gain.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + dur + 0.02);
+    } catch (_) {}
+  }
+
+  function playUiTap() {
+    playTone(520, 0, 0.06, 'sine', 0.045);
+  }
+
+  function playLockedThud() {
+    playTone(150, 0, 0.09, 'triangle', 0.07);
+    playTone(118, 0.05, 0.11, 'triangle', 0.055);
+  }
+
+  function playLearnChime(isOk, streakBoost) {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const lift = Math.min(streakBoost || 0, 5) * 18;
+    if (isOk) {
+      playTone(587.33 + lift, 0, 0.16, 'sine', 0.09);
+      playTone(880.0 + lift * 1.4, 0.07, 0.24, 'triangle', 0.08);
+    } else {
+      playTone(235, 0, 0.14, 'triangle', 0.08);
+      playTone(185, 0.08, 0.18, 'triangle', 0.07);
+    }
+  }
+
+  function playCycloneFanfare() {
+    const notes = [523.25, 659.25, 783.99, 987.77, 1046.5, 1318.5];
+    notes.forEach((freq, idx) => {
+      playTone(freq, idx * 0.075, 0.42, idx % 2 === 0 ? 'triangle' : 'sine', 0.10);
+    });
+  }
+
+  /* ---- State & Pack Sync (Fixed: roundHistory + history + currentBatchIndex) ---- */
+  function loadJourneyState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    return { packs: {} };
+  }
+  function saveJourneyState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(smjState)); } catch (_) {}
+  }
+  function getPackKey() {
+    try {
+      if (typeof currentPayload !== 'undefined' && currentPayload) {
+        if (currentPayload.chapterId) return String(currentPayload.chapterId);
+        if (currentPayload.id) return String(currentPayload.id);
+        if (currentPayload.chapterTitle) return String(currentPayload.chapterTitle);
+      }
+      if (typeof getCurrentPackTitle === 'function') return String(getCurrentPackTitle() || 'default_pack');
+    } catch (_) {}
+    return 'default_pack';
+  }
+  function getPackProgress() {
+    const key = getPackKey();
+    if (!smjState.packs[key]) {
+      smjState.packs[key] = { learnDone: {}, proDone: {}, synthCards: [] };
+    }
+    return smjState.packs[key];
+  }
+
+  function getActiveQuestions() {
+    try {
+      if (typeof QUIZ_DATA !== 'undefined' && Array.isArray(QUIZ_DATA) && QUIZ_DATA.length) return QUIZ_DATA;
+      if (typeof DEFAULT_CHAPTER_PAYLOAD !== 'undefined' && Array.isArray(DEFAULT_CHAPTER_PAYLOAD.questions)) return DEFAULT_CHAPTER_PAYLOAD.questions;
+    } catch (_) {}
+    return [];
+  }
+
+  function getPackLearnCards() {
+    const prog = getPackProgress();
+    try {
+      if (typeof currentPayload !== 'undefined' && currentPayload && Array.isArray(currentPayload.learnCards) && currentPayload.learnCards.length) {
+        return currentPayload.learnCards;
+      }
+      if (typeof DEFAULT_CHAPTER_PAYLOAD !== 'undefined' && Array.isArray(DEFAULT_CHAPTER_PAYLOAD.learnCards) && DEFAULT_CHAPTER_PAYLOAD.learnCards.length) {
+        const qs = getActiveQuestions();
+        const isDefault = qs.length === DEFAULT_CHAPTER_PAYLOAD.questions.length && qs[0] && DEFAULT_CHAPTER_PAYLOAD.questions[0] && String(qs[0].id) === String(DEFAULT_CHAPTER_PAYLOAD.questions[0].id);
+        if (isDefault) return DEFAULT_CHAPTER_PAYLOAD.learnCards;
+      }
+    } catch (_) {}
+    return Array.isArray(prog.synthCards) ? prog.synthCards : [];
+  }
+
+  function buildJourneyPlan() {
+    const qs = getActiveQuestions();
+    const learnCards = getPackLearnCards();
+    const bSize = (typeof BATCH_SIZE !== 'undefined' && Number(BATCH_SIZE) > 0) ? Number(BATCH_SIZE) : LEVEL_MAX_Q;
+
+    const levels = [];
+    const chaptersList = [];
+    let levelNum = 1;
+
+    for (let i = 0; i < qs.length; i += bSize) {
+      const chunk = qs.slice(i, i + bSize);
+      const qIds = chunk.map(q => String(q.id));
+      const lvlCards = learnCards.filter(c => Number(c.level) === levelNum);
+
+      // Determine clean chapter/unit name: prefer explicit learnCard chapter, else dominant question chapter/topic
+      let chapterName = '';
+      if (lvlCards.length && lvlCards[0].chapter) {
+        chapterName = String(lvlCards[0].chapter).trim();
+      } else {
+        const freq = new Map();
+        chunk.forEach(q => {
+          const t = String(q.chapter || q.subject || q.topic || 'Core Mastery').trim();
+          freq.set(t, (freq.get(t) || 0) + 1);
+        });
+        let bestT = 'Core Mastery', bestC = -1;
+        freq.forEach((cnt, t) => { if (cnt > bestC) { bestC = cnt; bestT = t; } });
+        chapterName = bestT;
+      }
+
+      // Group consecutive levels with the same chapterName under a single smooth Chapter Breaker
+      let curChapter = chaptersList.length ? chaptersList[chaptersList.length - 1] : null;
+      if (!curChapter || curChapter.chapterName !== chapterName) {
+        curChapter = {
+          chapterIdx: chaptersList.length,
+          chapterName,
+          title: chapterName,
+          levels: []
+        };
+        chaptersList.push(curChapter);
+      }
+
+      const partIdx = curChapter.levels.length + 1;
+      const lv = {
+        level: levelNum,
+        batchIdx: levelNum - 1,
+        chapterIdx: curChapter.chapterIdx,
+        chapterName,
+        title: `${chapterName} · Level ${levelNum}`,
+        qIds,
+        startGlobal: i,
+        endGlobal: i + chunk.length - 1,
+        learnCards: lvlCards
+      };
+      levels.push(lv);
+      curChapter.levels.push(lv);
+      levelNum++;
+    }
+
+    cachedPlan = { chapters: chaptersList, levels, totalQuestions: qs.length };
+    return cachedPlan;
+  }
+
+  function isQuestionCorrectInMainApp(id) {
+    try {
+      if (typeof appState === 'undefined') return false;
+      if (appState.roundHistory && typeof appState.currentRound !== 'undefined') {
+        const rh = appState.roundHistory[appState.currentRound];
+        if (rh && rh[id] && (rh[id].status === 'correct' || rh[id].status === 'right')) return true;
+      }
+      if (appState.history && appState.history[id] && (appState.history[id].status === 'right' || appState.history[id].status === 'correct')) {
+        return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  function isLevelProDone(lv, prog) {
+    if (prog.proDone[lv.level]) return true;
+    try {
+      if (lv.qIds.length > 0 && lv.qIds.every(isQuestionCorrectInMainApp)) {
+        prog.proDone[lv.level] = true;
+        saveJourneyState();
+        return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  function isLevelCompleted(lv, prog) {
+    return isLevelProDone(lv, prog);
+  }
+
+  function getHighestUnlockedLevel(plan, prog) {
+    let unlocked = 1;
+    for (const lv of plan.levels) {
+      if (isLevelCompleted(lv, prog)) {
+        unlocked = Math.max(unlocked, lv.level + 1);
+      } else {
+        break;
+      }
+    }
+    return Math.min(unlocked, Math.max(1, plan.levels.length));
+  }
+
+  function escHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function synthesizeOfflineLearnCards(plan) {
+    const qs = getActiveQuestions();
+    const qById = new Map(qs.map(q => [String(q.id), q]));
+    const cards = [];
+    plan.levels.forEach(lv => {
+      const sample = lv.qIds.slice(0, 4).map(id => qById.get(id)).filter(Boolean);
+      sample.forEach((q, idx) => {
+        const opts = Array.isArray(q.opts) ? q.opts : (Array.isArray(q.options) ? q.options : []);
+        const ansIdx = typeof q.ans === 'number' ? q.ans : 0;
+        const ansTxt = opts[ansIdx] || 'Key Concept';
+        const qTextEn = (q.en || q.q || q.hi || 'Concept check').replace(/\s+/g, ' ').trim();
+        const qTextHi = (q.hi || q.en || q.q || 'Concept check').replace(/\s+/g, ' ').trim();
+        const insightRaw = (q.hook || q.exp || 'Lock this exact fact before entering Pro mode.').replace(/<[^>]+>/g, '').slice(0, 180);
+        cards.push({
+          level: lv.level,
+          type: 'blank',
+          title: `${lv.chapterName} · Concept ${idx + 1}`,
+          title_hi: `${lv.chapterName} · मुख्य Concept ${idx + 1}`,
+          concept: qTextEn,
+          concept_hi: qTextHi,
+          prompt: `${qTextEn.slice(0, 140)} → ___`,
+          prompt_hi: `${qTextHi.slice(0, 140)} → ___`,
+          answer: ansTxt,
+          options: opts.length >= 2 ? opts.slice(0, 4) : [ansTxt, 'None of the above'],
+          insight: insightRaw,
+          insight_hi: insightRaw
+        });
+      });
+    });
+    const prog = getPackProgress();
+    prog.synthCards = cards;
+    saveJourneyState();
+  }
+
+  /* ---- Bespoke Scholarly Chapter Emblem SVGs ---- */
+  const CHAPTER_EMBLEMS = [
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="3" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="21"/><line x1="3" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="21" y2="12"/></svg>',
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 20 7 20 17 12 22 4 17 4 7 12 2"/><polyline points="12 22 12 12 20 7"/><polyline points="12 12 4 7"/></svg>',
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L14.8 8.6L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.6L12 2Z"/></svg>',
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>'
+  ];
+
+  const LANDMARK_SVGS = [
+    '<svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="24" cy="24" r="18" stroke-dasharray="3 5"/><circle cx="24" cy="24" r="8"/><path d="M24 2v8M24 38v8M2 24h8M38 24h8"/></svg>',
+    '<svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3"><polygon points="24 6 40 36 8 36"/><circle cx="24" cy="25" r="5"/></svg>',
+    '<svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M24 4l3.5 14.5L42 22l-14.5 3.5L24 40l-3.5-14.5L6 22l14.5-3.5L24 4z"/></svg>'
+  ];
+
+  /* ---- Render Winding Journey Map ---- */
+  function renderJourneyMap() {
+    const plan = buildJourneyPlan();
+    const prog = getPackProgress();
+    const titleEl = document.getElementById('smj-pack-title');
+    const summaryEl = document.getElementById('smj-mastery-summary');
+    const pctEl = document.getElementById('smj-mastery-pct');
+    const qcountEl = document.getElementById('smj-pack-qcount');
+    const barFill = document.getElementById('smj-mastery-bar-fill');
+    const nodesHost = document.getElementById('smj-map-nodes');
+    const resumeDock = document.getElementById('smj-resume-dock');
+    const resumeTxt = document.getElementById('smj-resume-text');
+    if (!nodesHost) return;
+
+    let packName = 'Shastrya Mastery Pack';
+    try {
+      if (typeof getCurrentPackTitle === 'function') packName = getCurrentPackTitle() || packName;
+    } catch (_) {}
+    if (titleEl) titleEl.textContent = packName;
+
+    const doneCount = plan.levels.filter(lv => isLevelCompleted(lv, prog)).length;
+    const totalLevels = plan.levels.length;
+    const pct = totalLevels ? Math.round((doneCount / totalLevels) * 100) : 0;
+    if (summaryEl) summaryEl.textContent = `${doneCount} / ${totalLevels} Levels Mastered`;
+    if (pctEl) pctEl.textContent = `${pct}%`;
+    if (qcountEl) qcountEl.textContent = `${plan.totalQuestions} Questions`;
+    if (barFill) barFill.style.width = `${pct}%`;
+
+    const unlockedMax = getHighestUnlockedLevel(plan, prog);
+    const activeLv = plan.levels.find(x => x.level === unlockedMax) || plan.levels[0];
+    if (resumeDock && resumeTxt && activeLv) {
+      resumeDock.setAttribute('aria-hidden', 'false');
+      resumeTxt.textContent = `Continue L${activeLv.level} · ${activeLv.title.slice(0, 22)}${activeLv.title.length > 22 ? '…' : ''}`;
+      resumeDock.dataset.targetLevel = String(activeLv.level);
+    }
+
+    const isNarrow = window.innerWidth < 460;
+    const shiftScale = isNarrow ? 0.58 : 1;
+
+    let htmlOut = '';
+    plan.chapters.forEach((ch, cIdx) => {
+      const firstL = ch.levels[0].level;
+      const lastL = ch.levels[ch.levels.length - 1].level;
+      const rangeLbl = firstL === lastL ? `L${firstL}` : `L${firstL}–L${lastL}`;
+      const chDone = ch.levels.filter(lv => isLevelCompleted(lv, prog)).length;
+      const allChDone = chDone === ch.levels.length && ch.levels.length > 0;
+
+      htmlOut += `
+        <div class="smj-chapter-banner smj-ch-band-${cIdx % 4}">
+          <div class="smj-ch-left">
+            <div class="smj-ch-emblem" aria-hidden="true">${CHAPTER_EMBLEMS[cIdx % CHAPTER_EMBLEMS.length]}</div>
+            <div class="smj-ch-copy">
+              <div class="smj-ch-kicker">Chapter ${cIdx + 1}</div>
+              <div class="smj-ch-name">${escHtml(ch.chapterName)}</div>
+            </div>
+          </div>
+          <div class="smj-ch-right">
+            <span class="smj-ch-badge">${rangeLbl}</span>
+            <span class="smj-ch-done-pill ${allChDone ? 'all-done' : ''}">${allChDone ? 'Mastered ✓' : `${chDone}/${ch.levels.length} done`}</span>
+          </div>
+        </div>`;
+
+      ch.levels.forEach(lv => {
+        const proDone = isLevelProDone(lv, prog);
+        const learnDone = !!prog.learnDone[lv.level];
+        const isLocked = lv.level > unlockedMax && !proDone;
+        const isActive = !proDone && lv.level === unlockedMax;
+        const stateCls = proDone ? 'is-done' : (isActive ? 'is-active' : 'is-locked');
+        const unlockAnimCls = (pendingUnlockAnimLevel === lv.level) ? ' smj-node-just-unlocked' : '';
+        const shift = Math.round(WAVE_SHIFTS[(lv.level - 1) % WAVE_SHIFTS.length] * shiftScale);
+
+        const ringCirc = 2 * Math.PI * 45;
+        const ringPct = proDone ? 1 : (learnDone ? 0.52 : 0);
+        const ringOffset = (ringCirc * (1 - ringPct)).toFixed(1);
+        const ringColor = proDone ? '#FBBF24' : (learnDone ? '#10B981' : 'transparent');
+
+        const subIcon = proDone
+          ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+          : (isLocked
+            ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
+            : '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>');
+
+        const showLandmark = Math.abs(shift) >= 34;
+        const landmarkSide = shift > 0 ? 'is-left' : 'is-right';
+        const landmarkHtml = showLandmark
+          ? `<div class="smj-landmark ${landmarkSide}" aria-hidden="true">${LANDMARK_SVGS[lv.level % LANDMARK_SVGS.length]}</div>`
+          : '';
+
+        htmlOut += `
+          <div class="smj-node-row">
+            ${landmarkHtml}
+            <div class="smj-node-slot ${stateCls}${unlockAnimCls}" data-level="${lv.level}" style="--smj-shift:${shift}px;">
+              ${isActive ? `<div class="smj-start-tag ${learnDone ? 'is-pro-next' : ''}">${learnDone ? 'PRO NEXT' : 'START'}</div>` : ''}
+              <div class="smj-node-ring-wrap">
+                <div class="smj-node-halo"></div>
+                <svg class="smj-ring-svg" viewBox="0 0 102 102">
+                  <circle cx="51" cy="51" r="45" fill="none" stroke="var(--smj-glass-border)" stroke-width="4.5" opacity="0.7"/>
+                  <circle class="smj-ring-progress" cx="51" cy="51" r="45" fill="none" stroke="${ringColor}" stroke-width="5.2" stroke-linecap="round" stroke-dasharray="${ringCirc.toFixed(1)}" stroke-dashoffset="${ringOffset}"/>
+                </svg>
+                <button type="button" class="smj-node-btn" data-level="${lv.level}" aria-label="Level ${lv.level}: ${escHtml(lv.title)}">
+                  <span class="smj-node-num">L${lv.level}</span>
+                  <span class="smj-node-sub-ic">${subIcon}</span>
+                </button>
+                ${proDone ? '<div class="smj-node-crown" title="Mastered"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.2L22 9.2l-5 4.9 1.2 7L12 17.8 5.8 21.1 7 14.1l-5-4.9 7.1-1z"/></svg></div>' : ''}
+                ${(!proDone && learnDone) ? '<div class="smj-node-learn-pip" title="Learn Complete"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>' : ''}
+              </div>
+              <div class="smj-node-caption">${escHtml(lv.title)} · ${lv.qIds.length}Q</div>
+            </div>
+          </div>`;
+      });
+    });
+
+    nodesHost.innerHTML = htmlOut;
+
+    nodesHost.querySelectorAll('.smj-node-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lvNum = Number(btn.dataset.level);
+        openNodePopover(lvNum);
+      });
+    });
+
+    const unlockTarget = pendingUnlockAnimLevel;
+    requestAnimationFrame(() => {
+      drawConnectingCords(plan, prog, unlockedMax);
+      if (unlockTarget) {
+        const el = nodesHost.querySelector(`.smj-node-slot[data-level="${unlockTarget}"]`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  }
+
+  /* ---- Braided Golden Energy Cord + Animated Orb Packets ---- */
+  function drawConnectingCords(plan, prog, unlockedMax) {
+    const viewport = document.getElementById('smj-map-viewport');
+    const svg = document.getElementById('smj-path-svg');
+    if (!viewport || !svg) return;
+
+    const vpRect = viewport.getBoundingClientRect();
+    if (vpRect.width < 10) return;
+
+    const btns = Array.from(viewport.querySelectorAll('.smj-node-btn'));
+    const pts = btns.map(b => {
+      const r = b.getBoundingClientRect();
+      return {
+        level: Number(b.dataset.level),
+        x: r.left - vpRect.left + r.width / 2,
+        y: r.top - vpRect.top + r.height / 2
+      };
+    });
+
+    let pathsHtml = `
+      <defs>
+        <linearGradient id="smjCordGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="var(--smj-rope-done-1)"/>
+          <stop offset="50%" stop-color="var(--smj-rope-done-2)"/>
+          <stop offset="100%" stop-color="var(--smj-rope-done-3)"/>
+        </linearGradient>
+        <filter id="smjGoldGlow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="5.5" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>`;
+
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i];
+      const b = pts[i + 1];
+      const dy = (b.y - a.y) * 0.54;
+      const d = `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} C ${a.x.toFixed(1)} ${(a.y + dy).toFixed(1)}, ${b.x.toFixed(1)} ${(b.y - dy).toFixed(1)}, ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+      const isConnected = b.level <= unlockedMax;
+      if (isConnected) {
+        const isWeaving = pendingUnlockAnimLevel === b.level;
+        const approxLen = Math.round(Math.hypot(b.x - a.x, b.y - a.y) * 1.4);
+        const segId = `smjSeg_${i}`;
+        pathsHtml += `<path class="smj-cord-done-glow" d="${d}"/>`;
+        pathsHtml += `<path id="${segId}" class="smj-cord-done ${isWeaving ? 'smj-cord-unlocking' : ''}" d="${d}" style="--cord-len:${approxLen};${isWeaving ? `stroke-dasharray:${approxLen};` : ''}"/>`;
+        pathsHtml += `<path class="smj-cord-pulse" d="${d}"/>`;
+        pathsHtml += `<circle r="3.4" fill="#FEF9C3" opacity="0.92"><animateMotion dur="${(2.3 + (i % 3) * 0.45).toFixed(2)}s" repeatCount="indefinite" path="${d}"/></circle>`;
+      } else {
+        pathsHtml += `<path class="smj-cord-locked-base" d="${d}"/>`;
+        pathsHtml += `<path class="smj-cord-locked-core" d="${d}"/>`;
+      }
+    }
+
+    svg.setAttribute('viewBox', `0 0 ${Math.round(vpRect.width)} ${Math.round(vpRect.height)}`);
+    svg.innerHTML = pathsHtml;
+    pendingUnlockAnimLevel = null;
+  }
+
+  /* ---- Tactile Node Action Popover ---- */
+  function openNodePopover(levelNum) {
+    const plan = cachedPlan || buildJourneyPlan();
+    const prog = getPackProgress();
+    const lv = plan.levels.find(x => x.level === levelNum);
+    if (!lv) return;
+
+    const unlockedMax = getHighestUnlockedLevel(plan, prog);
+    const proDone = isLevelProDone(lv, prog);
+    const learnDone = !!prog.learnDone[lv.level];
+    const isLocked = lv.level > unlockedMax && !proDone;
+
+    if (isLocked) {
+      playLockedThud();
+      const slot = document.querySelector(`.smj-node-slot[data-level="${lv.level}"]`);
+      if (slot) {
+        slot.classList.remove('smj-shake');
+        void slot.offsetWidth;
+        slot.classList.add('smj-shake');
+      }
+    } else {
+      playUiTap();
+    }
+
+    const backdrop = document.getElementById('smj-popover-backdrop');
+    const card = document.getElementById('smj-popover-card');
+    const hasDrills = lv.learnCards.length > 0;
+    const bridgePct = proDone ? 100 : (learnDone ? 55 : 0);
+
+    const learnSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
+    const proSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>';
+
+    const renderActionsHtml = (suffix) => `
+      <div class="smj-pop-actions">
+        <button type="button" class="smj-pop-btn smj-pop-btn-learn" id="smj-pop-learn${suffix}">
+          <span class="smj-pop-btn-head">${learnSvg}<span>Learn</span></span>
+          <small>${learnDone ? 'Completed ✓' : 'Zero SRS · Guided'}</small>
+        </button>
+        <button type="button" class="smj-pop-btn smj-pop-btn-pro" id="smj-pop-pro${suffix}">
+          <span class="smj-pop-btn-head">${proSvg}<span>Pro</span></span>
+          <small>${proDone ? 'Mastered ✓' : '4-Option Exam'}</small>
+        </button>
+      </div>`;
+
+    card.innerHTML = `
+      <button type="button" class="smj-pop-close" id="smj-pop-x" aria-label="Close">✕</button>
+      <div class="smj-pop-kicker">LEVEL ${lv.level} · CHAPTER ${lv.chapterIdx + 1}</div>
+      <h3 class="smj-pop-title">${escHtml(lv.title)}</h3>
+      <div class="smj-pop-meta">${lv.qIds.length} Exam Questions · ${hasDrills ? lv.learnCards.length + ' Interactive Drills' : 'Auto-Learn Ready'}</div>
+      <div class="smj-pop-bridge">
+        <span class="smj-bridge-step ${learnDone ? 'is-done' : ''}">
+          <span class="smj-bridge-dot">${learnDone ? '✓' : '1'}</span>
+          <span>Learn</span>
+        </span>
+        <span class="smj-bridge-line"><span style="width:${bridgePct}%"></span></span>
+        <span class="smj-bridge-step ${proDone ? 'is-gold' : ''}">
+          <span class="smj-bridge-dot">${proDone ? '★' : '2'}</span>
+          <span>Pro Mastery</span>
+        </span>
+      </div>
+      ${isLocked ? `
+        <div class="smj-pop-lock-note">Master Level ${unlockedMax} to weave the golden energy cord and unlock Level ${lv.level}.</div>
+        <button type="button" class="smj-pop-jump-link" id="smj-pop-unlock-preview">Open Level ${lv.level} anyway</button>
+      ` : renderActionsHtml('')}
+    `;
+
+    backdrop.classList.add('open');
+
+    const closePop = () => backdrop.classList.remove('open');
+    const xBtn = document.getElementById('smj-pop-x');
+    if (xBtn) xBtn.addEventListener('click', closePop);
+
+    const bindActionBtns = (suffix) => {
+      const lBtn = document.getElementById(`smj-pop-learn${suffix}`);
+      const pBtn = document.getElementById(`smj-pop-pro${suffix}`);
+      if (lBtn) lBtn.addEventListener('click', () => { playUiTap(); closePop(); startLearnLevel(lv.level); });
+      if (pBtn) pBtn.addEventListener('click', () => { playUiTap(); closePop(); enterProLevel(lv.level); });
+    };
+    bindActionBtns('');
+
+    const jumpBtn = document.getElementById('smj-pop-unlock-preview');
+    if (jumpBtn) {
+      jumpBtn.addEventListener('click', () => {
+        playUiTap();
+        jumpBtn.outerHTML = renderActionsHtml('-j');
+        bindActionBtns('-j');
+      });
+    }
+  }
+
+  /* ---- Enter Pro Mode (Fixed: syncs currentBatchIndex + renderAll + updateSafariAndStats) ---- */
+  function enterProLevel(levelNum) {
+    const plan = cachedPlan || buildJourneyPlan();
+    const lv = plan.levels.find(x => x.level === levelNum);
+    if (!lv) return;
+
+    currentProLevelNum = levelNum;
+    document.body.classList.remove('smj-journey-active');
+
+    try {
+      const targetBatchIdx = typeof lv.batchIdx === 'number' ? lv.batchIdx : Math.max(0, lv.level - 1);
+      if (typeof appState !== 'undefined') {
+        if (typeof viewingPrevBatchIdx !== 'undefined' && viewingPrevBatchIdx !== null && typeof exitPrevBatchView === 'function') {
+          exitPrevBatchView();
+        }
+        const curIdx = typeof appState.currentBatchIndex === 'number' ? appState.currentBatchIndex : (appState.currentBatchIdx || 0);
+        if (targetBatchIdx < curIdx && typeof enterPrevBatchView === 'function') {
+          enterPrevBatchView(targetBatchIdx, 'retest');
+        } else {
+          appState.currentBatchIndex = targetBatchIdx;
+          appState.currentBatchIdx = targetBatchIdx;
+          if (typeof saveState === 'function') saveState();
+          if (typeof renderAll === 'function') renderAll(true);
+          else if (typeof renderQuestions === 'function') renderQuestions();
+          if (typeof updateSafariAndStats === 'function') updateSafariAndStats(false);
+          else if (typeof updateSafariDashboard === 'function') updateSafariDashboard(false);
+        }
+      }
+    } catch (_) {}
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showJourneyHome(unlockAnimLevel) {
+    if (unlockAnimLevel) pendingUnlockAnimLevel = unlockAnimLevel;
+    document.body.classList.add('smj-journey-active');
+    renderJourneyMap();
+    if (!unlockAnimLevel) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ============================================================================
+     2-PHASE GLASSY LEARN ARENA (Magnetic Snap · SVG Tethers · Pointer Drag)
+     ============================================================================ */
+  function pickThreeSmartOptions(card) {
+    const ans = String(card.answer || '').trim();
+    const raw = Array.isArray(card.options) ? card.options.map(x => String(x).trim()).filter(Boolean) : [];
+    const distractors = raw.filter(o => o.toLowerCase() !== ans.toLowerCase());
+    for (let i = distractors.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [distractors[i], distractors[j]] = [distractors[j], distractors[i]];
+    }
+    const chosen = [ans, ...distractors.slice(0, 2)].filter(Boolean);
+    for (let i = chosen.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [chosen[i], chosen[j]] = [chosen[j], chosen[i]];
+    }
+    return chosen;
+  }
+
+  function renderSegmentedProgress(total, currentIdx) {
+    const track = document.getElementById('smj-learn-prog-track');
+    if (!track) return;
+    const count = Math.max(1, total);
+    let html = '';
+    for (let i = 0; i < count; i++) {
+      const cls = i < currentIdx ? 'is-done' : (i === currentIdx ? 'is-now' : '');
+      html += `<span class="smj-seg-pill ${cls}"></span>`;
+    }
+    track.innerHTML = html;
+  }
+
+  function animateChipSnap(srcBtn, targetSlot, label) {
+    if (!srcBtn || !targetSlot || typeof srcBtn.animate !== 'function') return;
+    try {
+      const r1 = srcBtn.getBoundingClientRect();
+      const r2 = targetSlot.getBoundingClientRect();
+      const ghost = document.createElement('div');
+      ghost.className = 'smj-flying-chip';
+      ghost.textContent = label;
+      ghost.style.left = `${r1.left}px`;
+      ghost.style.top = `${r1.top}px`;
+      document.body.appendChild(ghost);
+      const dx = (r2.left + r2.width / 2) - (r1.left + r1.width / 2);
+      const dy = (r2.top + r2.height / 2) - (r1.top + r1.height / 2);
+      const anim = ghost.animate([
+        { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 },
+        { transform: `translate3d(${dx * 0.5}px, ${dy * 0.5 - 26}px, 0) scale(1.06)`, opacity: 0.96, offset: 0.5 },
+        { transform: `translate3d(${dx}px, ${dy}px, 0) scale(0.88)`, opacity: 0 }
+      ], { duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+      anim.onfinish = () => ghost.remove();
+    } catch (_) {}
+  }
+
+  function startLearnLevel(levelNum) {
+    let plan = cachedPlan || buildJourneyPlan();
+    let lv = plan.levels.find(x => x.level === levelNum);
+    if (!lv) return;
+    if (!lv.learnCards.length) {
+      synthesizeOfflineLearnCards(plan);
+      plan = buildJourneyPlan();
+      lv = plan.levels.find(x => x.level === levelNum);
+    }
+
+    const expandedQueue = [];
+    lv.learnCards.forEach((c, idx) => {
+      const hasTeachContent = !!(c.body || c.concept || c.formula);
+      if ((c.type === 'blank' || c.type === 'tf') && hasTeachContent) {
+        expandedQueue.push({ ...c, _id: idx, _phase: 'teach' });
+        expandedQueue.push({ ...c, _id: idx, _phase: 'test' });
+      } else {
+        expandedQueue.push({ ...c, _id: idx, _phase: 'test' });
+      }
+    });
+
+    activeLearnSession = {
+      level: lv.level,
+      title: lv.title,
+      queue: expandedQueue,
+      index: 0,
+      mistakes: 0,
+      streak: 0
+    };
+    document.getElementById('smj-learn-overlay').classList.add('open');
+    renderLearnStep();
+  }
+
+  function renderLearnStep() {
+    const sess = activeLearnSession;
+    if (!sess) return;
+    const body = document.getElementById('smj-learn-body');
+    const stepTxt = document.getElementById('smj-learn-step-txt');
+
+    if (sess.index >= sess.queue.length) {
+      const prog = getPackProgress();
+      prog.learnDone[sess.level] = true;
+      saveJourneyState();
+      renderSegmentedProgress(sess.queue.length, sess.queue.length);
+      stepTxt.textContent = 'Done';
+      playCycloneFanfare();
+      const doneHi = getLearnLang() === 'hi';
+      body.innerHTML = `
+        <div class="smj-drill-card" style="text-align:center;">
+          <div class="smj-done-laurel" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="smj-drill-badge is-teach" style="margin-bottom:12px;">LEARN COMPLETE · ZERO SRS</div>
+          <h2 class="smj-drill-title">${doneHi ? `Level ${sess.level} के सभी Concepts Lock हो गए!` : `Level ${sess.level} Concepts Locked!`}</h2>
+          <p class="smj-teach-body" style="color:var(--muted);">${doneHi ? 'हर Bite Concept, Fill-in-the-Blank, Family Match और Sequence बिना किसी SRS clutter के पक्का हो गया है। अब 4-option Pro Mode के लिए तैयार हैं?' : 'Every bite-sized concept, fill-in-the-blank, family match & sequence is locked cleanly—with zero SRS clutter. Ready for 4-option Pro mode?'}</p>
+          <button type="button" class="smj-primary-cta green" id="smj-learn-go-pro">${doneHi ? `Pro Level ${sess.level} शुरू करें ➔` : `Enter Pro Level ${sess.level} ➔`}</button>
+          <button type="button" class="smj-pop-jump-link" id="smj-learn-go-map" style="margin-top:12px;">${doneHi ? 'Journey Map पर वापस जाएँ' : 'Back to Journey Map'}</button>
+        </div>`;
+      document.getElementById('smj-learn-go-pro').addEventListener('click', () => {
+        playUiTap();
+        document.getElementById('smj-learn-overlay').classList.remove('open');
+        enterProLevel(sess.level);
+      });
+      document.getElementById('smj-learn-go-map').addEventListener('click', () => {
+        playUiTap();
+        document.getElementById('smj-learn-overlay').classList.remove('open');
+        showJourneyHome();
+      });
+      return;
+    }
+
+    const card = sess.queue[sess.index];
+    renderSegmentedProgress(sess.queue.length, sess.index);
+    stepTxt.textContent = `${sess.index + 1} / ${sess.queue.length}`;
+
+    const bulbSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>';
+
+    const isHi = getLearnLang() === 'hi';
+    const cardTitle = getCardField(card, 'title') || 'Core Concept';
+    const cardInsight = getCardField(card, 'insight') || '';
+
+    /* ---- PHASE 1: BITE-SIZED MICRO-CONCEPT TEACHING CARD ---- */
+    if (card._phase === 'teach') {
+      const teachText = getCardField(card, 'body') || getCardField(card, 'concept') || '';
+      body.innerHTML = `
+        <div class="smj-drill-card">
+          <div class="smj-card-top-row">
+            <span class="smj-drill-badge is-teach">${isHi ? 'BITE CONCEPT · हिन्दी + Eng' : 'BITE CONCEPT'}</span>
+            <span class="smj-phase-dots" aria-label="Step 1 of 2: Learn then Recall">
+              <span class="smj-phase-dot active"></span>
+              <span class="smj-phase-dot"></span>
+            </span>
+          </div>
+          <h3 class="smj-drill-title">${escHtml(cardTitle)}</h3>
+          ${card.formula ? `<div class="smj-formula-pill">${escHtml(card.formula)}</div>` : ''}
+          <p class="smj-teach-body">${escHtml(teachText)}</p>
+          ${cardInsight ? `<div class="smj-insight-box">${bulbSvg}<div><strong>${isHi ? 'Memory Hook:' : 'Memory Hook:'}</strong> ${escHtml(cardInsight)}</div></div>` : ''}
+          <button type="button" class="smj-primary-cta green" id="smj-teach-next">${isHi ? 'समझ आ गया · Quick Recall ➔' : 'Got it · Quick Recall ➔'}</button>
+        </div>`;
+      document.getElementById('smj-teach-next').addEventListener('click', () => {
+        playUiTap();
+        sess.index++;
+        renderLearnStep();
+      });
+      return;
+    }
+
+    /* ---- FAMILY CONSOLIDATION: MATCH THE PAIRS + LIVE SVG TETHERS ---- */
+    if (card.type === 'match' && Array.isArray(card.pairs)) {
+      const activePairs = (isHi && Array.isArray(card.pairs_hi) && card.pairs_hi.length === card.pairs.length) ? card.pairs_hi : card.pairs;
+      const matchPrompt = getCardField(card, 'prompt') || (isHi ? 'बाईं ओर के concept को दाईं ओर उसके सटीक उत्तर से मिलाएँ:' : 'Connect each concept on the left with its exact match on the right.');
+      const leftItems = activePairs.map((p, i) => ({ i, text: p.left || p[0] }));
+      const rightItems = activePairs.map((p, i) => ({ i, text: p.right || p[1] })).sort(() => Math.random() - 0.5);
+      body.innerHTML = `
+        <div class="smj-drill-card" id="smj-active-card">
+          <div class="smj-card-top-row">
+            <span class="smj-drill-badge">FAMILY MATCH</span>
+            <span class="smj-phase-dots">${activePairs.length} Pairs</span>
+          </div>
+          <h3 class="smj-drill-title">${escHtml(cardTitle)}</h3>
+          <p class="smj-teach-body" style="margin-bottom:12px;font-size:0.9rem;color:var(--muted);">${escHtml(matchPrompt)}</p>
+          <div class="smj-match-stage" id="smj-match-stage">
+            <svg class="smj-match-svg" id="smj-match-svg" aria-hidden="true"></svg>
+            <div class="smj-match-grid">
+              <div class="smj-match-col" id="smj-m-left">
+                ${leftItems.map(it => `<button type="button" class="smj-match-tile" data-side="L" data-pair="${it.i}">${escHtml(it.text)}</button>`).join('')}
+              </div>
+              <div class="smj-match-col" id="smj-m-right">
+                ${rightItems.map(it => `<button type="button" class="smj-match-tile" data-side="R" data-pair="${it.i}">${escHtml(it.text)}</button>`).join('')}
+              </div>
+            </div>
+          </div>
+          <div class="smj-feedback-bar" id="smj-fb"></div>
+          <button type="button" class="smj-primary-cta green" id="smj-next-btn" style="display:none;">${isHi ? 'आगे बढ़ें ➔' : 'Continue ➔'}</button>
+        </div>`;
+
+      let selL = null, selR = null, matchedCount = 0;
+      const drawMatchTether = (elA, elB) => {
+        const stage = document.getElementById('smj-match-stage');
+        const svg = document.getElementById('smj-match-svg');
+        if (!stage || !svg) return;
+        const sr = stage.getBoundingClientRect();
+        const rA = elA.getBoundingClientRect();
+        const rB = elB.getBoundingClientRect();
+        svg.setAttribute('viewBox', `0 0 ${Math.round(sr.width)} ${Math.round(sr.height)}`);
+        const x1 = rA.right - sr.left;
+        const y1 = rA.top - sr.top + rA.height / 2;
+        const x2 = rB.left - sr.left;
+        const y2 = rB.top - sr.top + rB.height / 2;
+        const mx = (x1 + x2) / 2;
+        const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        p.setAttribute('class', 'smj-match-tether');
+        p.setAttribute('d', `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${mx.toFixed(1)} ${y1.toFixed(1)}, ${mx.toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`);
+        svg.appendChild(p);
+      };
+
+      const tryPair = () => {
+        if (!selL || !selR) return;
+        if (selL.dataset.pair === selR.dataset.pair) {
+          sess.streak++;
+          playLearnChime(true, sess.streak);
+          selL.classList.remove('selected'); selR.classList.remove('selected');
+          selL.classList.add('matched'); selR.classList.add('matched');
+          drawMatchTether(selL, selR);
+          matchedCount++;
+          selL = null; selR = null;
+          if (matchedCount === card.pairs.length) {
+            const cardEl = document.getElementById('smj-active-card');
+            if (cardEl) cardEl.classList.add('is-flash-ok');
+            const fb = document.getElementById('smj-fb');
+            fb.className = 'smj-feedback-bar show ok';
+            fb.textContent = cardInsight || (isHi ? 'सभी समान concepts साफ़-साफ़ अलग होकर lock हो गए!' : 'All sibling concepts separated & locked cleanly!');
+            document.getElementById('smj-next-btn').style.display = 'block';
+          }
+        } else {
+          sess.streak = 0;
+          playLearnChime(false);
+          const a = selL, b = selR;
+          a.classList.add('wrong-flash'); b.classList.add('wrong-flash');
+          selL = null; selR = null;
+          setTimeout(() => { a.classList.remove('selected', 'wrong-flash'); b.classList.remove('selected', 'wrong-flash'); }, 420);
+        }
+      };
+      body.querySelectorAll('.smj-match-tile').forEach(tile => {
+        tile.addEventListener('click', () => {
+          playUiTap();
+          if (tile.dataset.side === 'L') {
+            body.querySelectorAll('#smj-m-left .smj-match-tile').forEach(x => x.classList.remove('selected'));
+            selL = tile; tile.classList.add('selected');
+          } else {
+            body.querySelectorAll('#smj-m-right .smj-match-tile').forEach(x => x.classList.remove('selected'));
+            selR = tile; tile.classList.add('selected');
+          }
+          tryPair();
+        });
+      });
+      document.getElementById('smj-next-btn').addEventListener('click', () => { playUiTap(); sess.index++; renderLearnStep(); });
+      return;
+    }
+
+    /* ---- 3D LIFT-AND-ORDER SEQUENCE DRILL (Touch Pointer Drag + Arrows) ---- */
+    if (card.type === 'order' && Array.isArray(card.steps)) {
+      const activeSteps = (isHi && Array.isArray(card.steps_hi) && card.steps_hi.length === card.steps.length) ? card.steps_hi : card.steps;
+      const orderBody = getCardField(card, 'body') || (isHi ? 'सही क्रम (पहले से आखिरी) में लगाने के लिए drag करें या arrows दबाएँ:' : 'Drag or tap arrows to place steps from first to last.');
+      let currentOrder = activeSteps.map((s, idx) => ({ idx, text: s })).sort(() => Math.random() - 0.5);
+      const gripSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="18" r="1.8"/><circle cx="15" cy="18" r="1.8"/></svg>';
+
+      const renderOrderDom = (liftedIdx, verifiedState) => {
+        body.innerHTML = `
+          <div class="smj-drill-card" id="smj-active-card">
+            <div class="smj-card-top-row">
+              <span class="smj-drill-badge">3D SEQUENCE ORDER</span>
+              <span class="smj-phase-dots">${currentOrder.length} Steps</span>
+            </div>
+            <h3 class="smj-drill-title">${escHtml(cardTitle)}</h3>
+            <p class="smj-teach-body" style="font-size:0.9rem;color:var(--muted);margin-bottom:10px;">${escHtml(orderBody)}</p>
+            <div class="smj-order-list" id="smj-order-list">
+              ${currentOrder.map((it, pos) => {
+                const slotCls = verifiedState ? (it.idx === pos ? 'is-slot-ok' : 'is-slot-bad') : '';
+                return `
+                  <div class="smj-order-item ${liftedIdx === pos ? 'is-lifted' : ''} ${slotCls}" draggable="true" data-pos="${pos}">
+                    <span class="smj-order-grip" aria-hidden="true">${gripSvg}</span>
+                    <span class="smj-order-idx">${pos + 1}</span>
+                    <span class="smj-order-text">${escHtml(it.text)}</span>
+                    <div class="smj-order-arrows">
+                      <button type="button" class="smj-order-mv" data-pos="${pos}" data-dir="-1" ${pos === 0 ? 'disabled' : ''} aria-label="Move up">↑</button>
+                      <button type="button" class="smj-order-mv" data-pos="${pos}" data-dir="1" ${pos === currentOrder.length - 1 ? 'disabled' : ''} aria-label="Move down">↓</button>
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>
+            <div class="smj-feedback-bar" id="smj-fb"></div>
+            <button type="button" class="smj-primary-cta" id="smj-check-order">${isHi ? 'क्रम जाँचें · Verify Sequence' : 'Verify Sequence'}</button>
+            <button type="button" class="smj-primary-cta green" id="smj-next-btn" style="display:none;">${isHi ? 'आगे बढ़ें ➔' : 'Continue ➔'}</button>
+          </div>`;
+
+        let dragFrom = null;
+        body.querySelectorAll('.smj-order-item').forEach(el => {
+          el.addEventListener('dragstart', () => { dragFrom = Number(el.dataset.pos); el.classList.add('is-lifted'); });
+          el.addEventListener('dragend', () => el.classList.remove('is-lifted'));
+          el.addEventListener('dragover', (e) => e.preventDefault());
+          el.addEventListener('drop', (e) => {
+            e.preventDefault();
+            const to = Number(el.dataset.pos);
+            if (dragFrom === null || dragFrom === to) return;
+            playUiTap();
+            const [moved] = currentOrder.splice(dragFrom, 1);
+            currentOrder.splice(to, 0, moved);
+            renderOrderDom(to, false);
+          });
+
+          /* Touch-friendly pointer drag reorder */
+          el.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('.smj-order-mv') || e.pointerType === 'mouse') return;
+            const fromPos = Number(el.dataset.pos);
+            el.classList.add('is-lifted');
+            const onMove = (ev) => {
+              const target = document.elementFromPoint(ev.clientX, ev.clientY);
+              const item = target && target.closest('.smj-order-item');
+              if (item && Number(item.dataset.pos) !== fromPos) {
+                const toPos = Number(item.dataset.pos);
+                cleanup();
+                playUiTap();
+                const [moved] = currentOrder.splice(fromPos, 1);
+                currentOrder.splice(toPos, 0, moved);
+                renderOrderDom(toPos, false);
+              }
+            };
+            const cleanup = () => {
+              el.classList.remove('is-lifted');
+              window.removeEventListener('pointermove', onMove);
+              window.removeEventListener('pointerup', cleanup);
+              window.removeEventListener('pointercancel', cleanup);
+            };
+            window.addEventListener('pointermove', onMove);
+            window.addEventListener('pointerup', cleanup);
+            window.addEventListener('pointercancel', cleanup);
+          });
+        });
+
+        body.querySelectorAll('.smj-order-mv').forEach(btn => {
+          btn.addEventListener('click', () => {
+            playUiTap();
+            const p = Number(btn.dataset.pos);
+            const d = Number(btn.dataset.dir);
+            const target = p + d;
+            if (target < 0 || target >= currentOrder.length) return;
+            [currentOrder[p], currentOrder[target]] = [currentOrder[target], currentOrder[p]];
+            renderOrderDom(target, false);
+          });
+        });
+
+        document.getElementById('smj-check-order').addEventListener('click', () => {
+          const ok = currentOrder.every((it, pos) => it.idx === pos);
+          if (ok) {
+            sess.streak++;
+            playLearnChime(true, sess.streak);
+            renderOrderDom(-1, true);
+            const cardEl = document.getElementById('smj-active-card');
+            if (cardEl) cardEl.classList.add('is-flash-ok');
+            const fb = document.getElementById('smj-fb');
+            fb.className = 'smj-feedback-bar show ok';
+            fb.textContent = cardInsight || (isHi ? 'बिल्कुल सटीक क्रम!' : 'Exact sequence nailed!');
+            document.getElementById('smj-check-order').style.display = 'none';
+            document.getElementById('smj-next-btn').style.display = 'block';
+          } else {
+            sess.streak = 0;
+            playLearnChime(false);
+            renderOrderDom(-1, true);
+            const cardEl = document.getElementById('smj-active-card');
+            if (cardEl) cardEl.classList.add('is-flash-bad');
+            const fb = document.getElementById('smj-fb');
+            fb.className = 'smj-feedback-bar show bad';
+            fb.textContent = isHi ? 'हरे slots सही जगह पर हैं — amber वाले steps को ठीक करके फिर जाँचें।' : 'Green slots are locked — adjust the amber steps and verify again.';
+          }
+        });
+        document.getElementById('smj-next-btn').addEventListener('click', () => { playUiTap(); sess.index++; renderLearnStep(); });
+      };
+      renderOrderDom(-1, false);
+      return;
+    }
+
+    /* ---- PHASE 2: TRUE / FALSE EXAM TRAP ---- */
+    if (card.type === 'tf') {
+      const correctAns = (card.answer === true || String(card.answer).toLowerCase() === 'true') ? 'True' : 'False';
+      const stmtText = getCardField(card, 'statement') || getCardField(card, 'prompt') || getCardField(card, 'body') || '';
+      body.innerHTML = `
+        <div class="smj-drill-card" id="smj-active-card">
+          <div class="smj-card-top-row">
+            <span class="smj-drill-badge is-trap">TRUE / FALSE TRAP</span>
+            <span class="smj-phase-dots">
+              <span class="smj-phase-dot done"></span>
+              <span class="smj-phase-dot active"></span>
+            </span>
+          </div>
+          <h3 class="smj-drill-title">${escHtml(cardTitle)}</h3>
+          <div class="smj-drill-prompt">${escHtml(stmtText)}</div>
+          <div class="smj-tf-grid">
+            <button type="button" class="smj-tf-btn" data-val="True">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>TRUE</span>
+            </button>
+            <button type="button" class="smj-tf-btn" data-val="False">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              <span>FALSE</span>
+            </button>
+          </div>
+          <div class="smj-feedback-bar" id="smj-fb"></div>
+          <button type="button" class="smj-primary-cta green" id="smj-next-btn" style="display:none;">${isHi ? 'आगे बढ़ें ➔' : 'Continue ➔'}</button>
+        </div>`;
+
+      body.querySelectorAll('.smj-tf-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ok = btn.dataset.val === correctAns;
+          const cardEl = document.getElementById('smj-active-card');
+          if (ok) {
+            sess.streak++;
+            playLearnChime(true, sess.streak);
+            if (cardEl) cardEl.classList.add('is-flash-ok');
+          } else {
+            sess.streak = 0;
+            playLearnChime(false);
+            if (cardEl) cardEl.classList.add('is-flash-bad');
+          }
+          body.querySelectorAll('.smj-tf-btn').forEach(b => {
+            b.disabled = true;
+            if (b.dataset.val === correctAns) b.classList.add('is-correct');
+          });
+          const fb = document.getElementById('smj-fb');
+          if (ok) {
+            fb.className = 'smj-feedback-bar show ok';
+            fb.innerHTML = `${isHi ? 'Exam trap से बच गए!' : 'Trap dodged!'} ${cardInsight ? escHtml(cardInsight) : ''}`;
+          } else {
+            btn.classList.add('is-wrong');
+            sess.mistakes++;
+            sess.queue.push({ ...card, _phase: 'test', _retry: true });
+            fb.className = 'smj-feedback-bar show bad';
+            fb.innerHTML = `${isHi ? 'सही उत्तर:' : 'Answer:'} <strong>${correctAns}</strong>${cardInsight ? ' — ' + escHtml(cardInsight) : ''} ${isHi ? '(यहीं एक बार फिर दोहराया जाएगा)' : '(Will revisit once locally)'}`;
+          }
+          document.getElementById('smj-next-btn').style.display = 'block';
+        });
+      });
+      document.getElementById('smj-next-btn').addEventListener('click', () => { playUiTap(); sess.index++; renderLearnStep(); });
+      return;
+    }
+
+    /* ---- PHASE 2: FILL-IN-THE-BLANK WITH 3 GLASSY SMART CHIPS + MAGNETIC SNAP ---- */
+    const opts = pickThreeSmartOptions(card);
+    const correctAns = String(card.answer || opts[0] || '');
+    const blankPromptRaw = getCardField(card, 'prompt') || getCardField(card, 'body') || '';
+    const promptHtml = escHtml(blankPromptRaw).replace(/___+/g, '<span class="smj-blank-slot" id="smj-blank-slot">_____</span>');
+
+    body.innerHTML = `
+      <div class="smj-drill-card" id="smj-active-card">
+        <div class="smj-card-top-row">
+          <span class="smj-drill-badge">${card._retry ? 'QUICK RETRY' : 'FILL IN THE BLANK'}</span>
+          <span class="smj-phase-dots">
+            <span class="smj-phase-dot done"></span>
+            <span class="smj-phase-dot active"></span>
+          </span>
+        </div>
+        <h3 class="smj-drill-title">${escHtml(cardTitle)}</h3>
+        <div class="smj-drill-prompt">${promptHtml}</div>
+        <div class="smj-chip-tray-label">${isHi ? 'सटीक विकल्प पर tap करें और blank में lock करें' : 'Tap the exact answer to snap into the blank'}</div>
+        <div class="smj-chip-tray">
+          ${opts.map(o => `<button type="button" class="smj-chip-btn" data-val="${escHtml(o)}">${escHtml(o)}</button>`).join('')}
+        </div>
+        <div class="smj-feedback-bar" id="smj-fb"></div>
+        <button type="button" class="smj-primary-cta green" id="smj-next-btn" style="display:none;">${isHi ? 'आगे बढ़ें ➔' : 'Continue ➔'}</button>
+      </div>`;
+
+    body.querySelectorAll('.smj-chip-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const picked = btn.dataset.val;
+        const ok = picked.trim().toLowerCase() === correctAns.trim().toLowerCase();
+        const blankSlot = document.getElementById('smj-blank-slot');
+        const cardEl = document.getElementById('smj-active-card');
+
+        if (ok) {
+          sess.streak++;
+          playLearnChime(true, sess.streak);
+          animateChipSnap(btn, blankSlot, picked);
+          if (cardEl) cardEl.classList.add('is-flash-ok');
+        } else {
+          sess.streak = 0;
+          playLearnChime(false);
+          if (cardEl) cardEl.classList.add('is-flash-bad');
+        }
+
+        if (blankSlot) {
+          blankSlot.textContent = picked;
+          blankSlot.classList.add(ok ? 'filled-ok' : 'filled-bad');
+        }
+
+        body.querySelectorAll('.smj-chip-btn').forEach(b => {
+          b.disabled = true;
+          if (b.dataset.val.trim().toLowerCase() === correctAns.trim().toLowerCase()) b.classList.add('is-correct');
+        });
+        const fb = document.getElementById('smj-fb');
+        if (ok) {
+          fb.className = 'smj-feedback-bar show ok';
+          fb.innerHTML = `${cardInsight ? escHtml(cardInsight) : (isHi ? 'सटीक उत्तर lock हो गया!' : 'Locked in cleanly!')}`;
+        } else {
+          btn.classList.add('is-wrong');
+          if (blankSlot) {
+            setTimeout(() => {
+              blankSlot.textContent = correctAns;
+              blankSlot.classList.remove('filled-bad');
+              blankSlot.classList.add('filled-ok');
+            }, 520);
+          }
+          sess.mistakes++;
+          sess.queue.push({ ...card, _phase: 'test', _retry: true });
+          fb.className = 'smj-feedback-bar show bad';
+          fb.innerHTML = `${isHi ? 'सही उत्तर:' : 'Correct:'} <strong>${escHtml(correctAns)}</strong>${cardInsight ? ' — ' + escHtml(cardInsight) : ''} ${isHi ? '(यहीं एक बार फिर दोहराया जाएगा)' : '(Will revisit once locally)'}`;
+        }
+        document.getElementById('smj-next-btn').style.display = 'block';
+      });
+    });
+
+    document.getElementById('smj-next-btn').addEventListener('click', () => {
+      playUiTap();
+      sess.index++;
+      renderLearnStep();
+    });
+  }
+
+  /* ============================================================================
+     60FPS 3D CYCLONE VORTEX PARTICLE ENGINE + GENIE CELEBRATION
+     ============================================================================ */
+  function startVortexCanvas() {
+    stopVortexCanvas();
+    const canvas = document.getElementById('smj-vortex-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const resize = () => {
+      canvas.width = Math.round(window.innerWidth * dpr);
+      canvas.height = Math.round(window.innerHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+
+    const palette = ['#FEF08A', '#FBBF24', '#F59E0B', '#38BDF8', '#34D399'];
+    const particles = Array.from({ length: 92 }, (_, idx) => ({
+      angle: Math.random() * Math.PI * 2,
+      radius: 40 + Math.random() * 240,
+      yOffset: (Math.random() - 0.5) * 340,
+      speed: 0.014 + Math.random() * 0.024,
+      rise: 0.7 + Math.random() * 1.4,
+      size: 1.6 + Math.random() * 3.1,
+      color: palette[idx % palette.length],
+      alpha: 0.35 + Math.random() * 0.65
+    }));
+
+    const tick = () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const cx = w / 2;
+      const cy = h * 0.44;
+      ctx.clearRect(0, 0, w, h);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.angle += p.speed;
+        p.yOffset -= p.rise;
+        if (p.yOffset < -220) {
+          p.yOffset = 200;
+          p.radius = 42 + Math.random() * 220;
+        }
+        const funnel = 0.55 + ((220 - p.yOffset) / 420) * 0.75;
+        const r = p.radius * funnel;
+        const x = cx + Math.cos(p.angle) * r;
+        const z = Math.sin(p.angle);
+        const y = cy + p.yOffset + z * (r * 0.24);
+        const depthScale = 0.65 + (z + 1) * 0.38;
+
+        ctx.beginPath();
+        ctx.arc(x, y, p.size * depthScale, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.alpha * (0.4 + (z + 1) * 0.3);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      vortexRafId = requestAnimationFrame(tick);
+    };
+    vortexRafId = requestAnimationFrame(tick);
+  }
+
+  function stopVortexCanvas() {
+    if (vortexRafId) {
+      cancelAnimationFrame(vortexRafId);
+      vortexRafId = null;
+    }
+  }
+
+  function triggerCycloneGenie(completedLevelNum, nextLevelNum) {
+    const modal = document.getElementById('smj-cyclone-modal');
+    const host = document.getElementById('smj-cyclone-genie-host');
+    const kicker = document.getElementById('smj-cyclone-kicker');
+    const title = document.getElementById('smj-cyclone-title');
+    const sub = document.getElementById('smj-cyclone-sub');
+    const cta = document.getElementById('smj-cyclone-cta');
+    if (!modal || !host) return;
+
+    const origSvg = document.querySelector('#genie-spirit-toast .genie-char-svg');
+    if (origSvg) {
+      host.innerHTML = '';
+      host.appendChild(origSvg.cloneNode(true));
+    } else {
+      host.innerHTML = '<div style="font-size:4.2rem;">🧞‍♂️</div>';
+    }
+
+    const hasNext = !!nextLevelNum;
+    kicker.textContent = hasNext ? `LEVEL ${completedLevelNum} MASTERED` : 'ALL LEVELS MASTERED';
+    title.textContent = hasNext ? `Level ${completedLevelNum} Complete!` : 'Journey Conquered!';
+    sub.textContent = hasNext
+      ? `Shabaash! Golden energy cord is weaving to Level ${nextLevelNum}.`
+      : 'Every single level in this pack is 100% mastered!';
+    cta.textContent = hasNext ? `Unlock Level ${nextLevelNum} on Journey ➔` : 'View Completed Journey ➔';
+
+    modal.classList.add('open');
+    startVortexCanvas();
+    playCycloneFanfare();
+    try { if (typeof triggerConfetti === 'function') triggerConfetti(); } catch (_) {}
+
+    cta.onclick = () => {
+      playUiTap();
+      modal.classList.remove('open');
+      stopVortexCanvas();
+      showJourneyHome(nextLevelNum || null);
+    };
+  }
+
+  function onProLevelMastered() {
+    const plan = cachedPlan || buildJourneyPlan();
+    const prog = getPackProgress();
+    const curBatch = typeof appState !== 'undefined'
+      ? (typeof appState.currentBatchIndex === 'number' ? appState.currentBatchIndex : (appState.currentBatchIdx || 0))
+      : 0;
+    const lvNum = currentProLevelNum || (curBatch + 1);
+    prog.proDone[lvNum] = true;
+    saveJourneyState();
+
+    const nextLv = plan.levels.find(x => x.level === lvNum + 1);
+    triggerCycloneGenie(lvNum, nextLv ? nextLv.level : null);
+  }
+
+  /* ---- Wire All Events & Boot Journey-First ---- */
+  function initJourneyEngine() {
+    syncLangToggleUI();
+    document.querySelectorAll('.smj-lang-btn[data-smj-lang]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playUiTap();
+        setLearnLang(btn.dataset.smjLang);
+      });
+    });
+
+    const backBtn = document.getElementById('btn-open-mastery-journey');
+    if (backBtn) {
+      backBtn.addEventListener('click', () => { playUiTap(); showJourneyHome(); });
+    }
+
+    const popBg = document.getElementById('smj-popover-backdrop');
+    if (popBg) {
+      popBg.addEventListener('click', (e) => { if (e.target === popBg) popBg.classList.remove('open'); });
+    }
+
+    const learnBack = document.getElementById('smj-learn-back');
+    if (learnBack) {
+      learnBack.addEventListener('click', () => {
+        playUiTap();
+        document.getElementById('smj-learn-overlay').classList.remove('open');
+        showJourneyHome();
+      });
+    }
+
+    const resumeBtn = document.getElementById('smj-resume-btn');
+    if (resumeBtn) {
+      resumeBtn.addEventListener('click', () => {
+        playUiTap();
+        const dock = document.getElementById('smj-resume-dock');
+        const lvNum = Number(dock && dock.dataset.targetLevel);
+        if (!lvNum) return;
+        const slot = document.querySelector(`.smj-node-slot[data-level="${lvNum}"]`);
+        if (slot) slot.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => openNodePopover(lvNum), 260);
+      });
+    }
+
+    const dnaBtn = document.getElementById('smj-btn-dna');
+    if (dnaBtn) {
+      dnaBtn.addEventListener('click', () => {
+        playUiTap();
+        const realDna = document.getElementById('btn-open-dna');
+        if (realDna) realDna.click();
+      });
+    }
+
+
+    /* Keyboard Esc cleanly dismisses popover / learn / cyclone modals */
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const pop = document.getElementById('smj-popover-backdrop');
+      if (pop && pop.classList.contains('open')) { pop.classList.remove('open'); return; }
+      const learn = document.getElementById('smj-learn-overlay');
+      if (learn && learn.classList.contains('open')) { learn.classList.remove('open'); showJourneyHome(); return; }
+      const cyc = document.getElementById('smj-cyclone-modal');
+      if (cyc && cyc.classList.contains('open')) { cyc.classList.remove('open'); stopVortexCanvas(); }
+    });
+
+    /* Redraw SVG cords cleanly on resize */
+    let resizeT = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeT);
+      resizeT = setTimeout(() => {
+        if (document.body.classList.contains('smj-journey-active')) renderJourneyMap();
+      }, 120);
+    });
+
+    /* Observe pack/chapter switches so Journey refreshes automatically */
+    const titleObsTarget = document.getElementById('app-chapter-title');
+    if (titleObsTarget && typeof MutationObserver !== 'undefined') {
+      new MutationObserver(() => {
+        if (document.body.classList.contains('smj-journey-active')) renderJourneyMap();
+      }).observe(titleObsTarget, { childList: true, characterData: true, subtree: true });
+    }
+
+    /* Boot directly into Journey-First mode (respecting Academic, CBT, PDF, Chat) */
+    const b = document.body;
+    const isBlockedMode = b.classList.contains('academic-mode') ||
+      b.classList.contains('titan-univ-academic') ||
+      b.classList.contains('cbt-active') ||
+      b.dataset.universe === 'pdf' ||
+      b.dataset.universe === 'chat';
+    if (!isBlockedMode) {
+      showJourneyHome();
+    }
+  }
+
+  window.__shastryaMasteryJourney = {
+    open: showJourneyHome,
+    refresh: renderJourneyMap,
+    enterProLevel,
+    startLearnLevel,
+    onProLevelMastered,
+    triggerCycloneGenie,
+    getLearnLang,
+    setLearnLang
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(initJourneyEngine, 80));
+  } else {
+    setTimeout(initJourneyEngine, 80);
+  }
 })();
 </script>
 
