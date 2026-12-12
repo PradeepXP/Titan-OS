@@ -55779,10 +55779,10 @@ ${docStyles}
     border: none;
     background: transparent;
     color: var(--muted);
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 800;
     letter-spacing: 0.01em;
-    padding: 5px 10px;
+    padding: 5px 8px;
     border-radius: 999px;
     cursor: pointer;
     white-space: nowrap;
@@ -56709,7 +56709,7 @@ ${docStyles}
           </div>
           <div class="smj-drill-badge is-teach" style="margin-bottom:12px;">LEARN COMPLETE</div>
           <h2 class="smj-drill-title">${doneHi ? `Level ${sess.level} के सभी Concepts Lock हो गए!` : `Level ${sess.level} Concepts Locked!`}</h2>
-          <p class="smj-teach-body" style="color:var(--muted);">${doneHi ? 'हर Bite Concept, Fill-in-the-Blank, Family Match और Sequence बिना किसी SRS clutter के पक्का हो गया है। अब 4-option Pro Mode के लिए तैयार हैं?' : 'Every bite-sized concept, fill-in-the-blank, family match & sequence is locked cleanly—with zero SRS clutter. Ready for 4-option Pro mode?'}</p>
+          <p class="smj-teach-body" style="color:var(--muted);">${doneHi ? 'हर Concept, Fill-in-the-Blank, Family Match और Sequence बिना किसी SRS clutter के पक्का हो गया है। अब 4-option Pro Mode के लिए तैयार हैं?' : 'Every core concept, fill-in-the-blank, family match & sequence is locked cleanly—with zero SRS clutter. Ready for 4-option Pro mode?'}</p>
           <button type="button" class="smj-primary-cta green" id="smj-learn-go-pro">${doneHi ? `Pro Level ${sess.level} शुरू करें ➔` : `Enter Pro Level ${sess.level} ➔`}</button>
           <button type="button" class="smj-pop-jump-link" id="smj-learn-go-map" style="margin-top:12px;">${doneHi ? 'Journey Map पर वापस जाएँ' : 'Back to Journey Map'}</button>
         </div>`;
@@ -56764,10 +56764,10 @@ ${docStyles}
         const cls = d < bIdx ? 'done' : (d === bIdx ? 'active' : '');
         return `<span class="smj-phase-dot ${cls}"></span>`;
       }).join('');
-      const badgeLabel = bTot > 1 ? `BITE ${bIdx + 1} / ${bTot}` : 'BITE CONCEPT';
+      const badgeLabel = bTot > 1 ? `CONCEPT ${bIdx + 1} / ${bTot}` : 'CONCEPT';
       const ctaLabel = isLastBite
         ? (isHi ? 'समझ आ गया · Quick Recall ➔' : 'Got it · Quick Recall ➔')
-        : (isHi ? `अगला Bite (${bIdx + 2}/${bTot}) ➔` : `Next Bite (${bIdx + 2}/${bTot}) ➔`);
+        : (isHi ? `आगे पढ़ें (${bIdx + 2}/${bTot}) ➔` : `Continue (${bIdx + 2}/${bTot}) ➔`);
       body.innerHTML = `
         <div class="smj-drill-card">
           <div class="smj-card-top-row">
@@ -57013,7 +57013,7 @@ ${docStyles}
         <div class="smj-drill-card" id="smj-active-card">
           <div class="smj-card-top-row">
             <span class="smj-drill-badge is-trap">TRUE / FALSE TRAP</span>
-            <span class="smj-phase-dots">${Array.from({ length: Number(card._biteTotal || 1) + 1 }, (_, d, arr) => `<span class="smj-phase-dot ${d < arr.length - 1 ? 'done' : 'active'}"></span>`).join('')}</span>
+            <span class="smj-phase-dots">${(() => { const n = Number(card._biteTotal || 1) + 1; return Array.from({ length: n }, (_, d) => `<span class="smj-phase-dot ${d < n - 1 ? 'done' : 'active'}"></span>`).join(''); })()}</span>
           </div>
           ${card._retry ? `<div class="smj-retry-badge">${isHi ? '🔁 फिर से पक्का करें · Reinforce' : '🔁 Reinforce Memory'}</div>` : ''}
           <h3 class="smj-drill-title">${renderSmjMath(cardTitle)}</h3>
@@ -57077,7 +57077,7 @@ ${docStyles}
       <div class="smj-drill-card" id="smj-active-card">
         <div class="smj-card-top-row">
           <span class="smj-drill-badge">${card._retry ? 'QUICK RETRY' : 'FILL IN THE BLANK'}</span>
-          <span class="smj-phase-dots">${Array.from({ length: Number(card._biteTotal || 1) + 1 }, (_, d, arr) => `<span class="smj-phase-dot ${d < arr.length - 1 ? 'done' : 'active'}"></span>`).join('')}</span>
+          <span class="smj-phase-dots">${(() => { const n = Number(card._biteTotal || 1) + 1; return Array.from({ length: n }, (_, d) => `<span class="smj-phase-dot ${d < n - 1 ? 'done' : 'active'}"></span>`).join(''); })()}</span>
         </div>
         ${card._retry ? `<div class="smj-retry-badge">${isHi ? '🔁 फिर से पक्का करें · Reinforce' : '🔁 Reinforce Memory'}</div>` : ''}
         <h3 class="smj-drill-title">${renderSmjMath(cardTitle)}</h3>
