@@ -55668,6 +55668,302 @@ ${docStyles}
   .smj-cyclone-genie-host.is-clapping .gn-head-bob {
     animation: genieHeadCheer 0.52s ease-in-out infinite alternate;
   }
+
+  /* ============================================================================
+     SUPER-CINEMATIC 4-ACT GENIE LAMP EMERGENCE + CLAPPING + SAFARI SPRINT LAUNCH
+     ============================================================================ */
+  .smj-vortex-stage {
+    perspective: 760px;
+    -webkit-perspective: 760px;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+  }
+  .smj-vortex-ring {
+    will-change: transform;
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+  }
+  .smj-cyclone-genie-host {
+    will-change: transform, opacity;
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+  }
+  .smj-lamp-pedestal {
+    transform-origin: 50% 82%;
+    transition: filter 0.35s ease;
+  }
+  .smj-vortex-stage.is-lamp-shaking .smj-lamp-pedestal {
+    animation: smjLampRumble 0.68s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    filter: drop-shadow(0 0 22px rgba(251, 191, 36, 0.95));
+  }
+  @keyframes smjLampRumble {
+    0%   { transform: translateX(-50%) rotate(0deg) scale(1); }
+    15%  { transform: translateX(-50%) rotate(-10deg) scale(1.06); }
+    30%  { transform: translateX(-50%) rotate(11deg) scale(1.1); }
+    45%  { transform: translateX(-50%) rotate(-12deg) scale(1.13); }
+    60%  { transform: translateX(-50%) rotate(9deg) scale(1.14); }
+    78%  { transform: translateX(-50%) rotate(-5deg) scale(1.08); }
+    100% { transform: translateX(-50%) rotate(0deg) scale(1); }
+  }
+  .smj-lamp-smoke {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    transform: translateX(18px) scale(0.2);
+    background: radial-gradient(circle, rgba(254, 240, 138, 0.95) 0%, rgba(56, 189, 248, 0.72) 55%, transparent 75%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .smj-vortex-stage.is-lamp-shaking .smj-lamp-smoke {
+    animation: smjLampSmokeSwirl 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards;
+  }
+  @keyframes smjLampSmokeSwirl {
+    0%   { opacity: 0; transform: translate(18px, 0px) scale(0.25); filter: blur(1px); }
+    25%  { opacity: 0.95; transform: translate(26px, -24px) scale(2.2); filter: blur(4px); }
+    60%  { opacity: 0.8; transform: translate(-14px, -68px) scale(4.2); filter: blur(8px); }
+    100% { opacity: 0; transform: translate(0px, -110px) scale(6.2); filter: blur(14px); }
+  }
+  /* Act 2: Helical 3D Spiral Emergence out of the Lamp Spout */
+  .smj-cyclone-genie-host.is-emerging {
+    animation: smjGenieSpiralEmerge 1.05s cubic-bezier(0.2, 0.9, 0.25, 1) 0.42s both;
+  }
+  @keyframes smjGenieSpiralEmerge {
+    0%   { opacity: 0; transform: translate(22px, 66px) scale(0.06) rotateY(0deg) rotateZ(-18deg); filter: brightness(2) drop-shadow(0 0 28px #38BDF8); }
+    22%  { opacity: 0.92; transform: translate(28px, 38px) scale(0.38) rotateY(190deg) rotateZ(12deg); filter: brightness(1.5) drop-shadow(0 0 24px #FBBF24); }
+    48%  { opacity: 1; transform: translate(-20px, 12px) scale(0.72) rotateY(380deg) rotateZ(-10deg); }
+    74%  { opacity: 1; transform: translate(12px, -10px) scale(1.1) rotateY(560deg) rotateZ(6deg); }
+    90%  { opacity: 1; transform: translate(-3px, -4px) scale(1.04) rotateY(705deg) rotateZ(-2deg); }
+    100% { opacity: 1; transform: translate(0px, 0px) scale(1) rotateY(720deg) rotateZ(0deg); filter: brightness(1) drop-shadow(0 14px 26px rgba(251, 191, 36, 0.45)); }
+  }
+  /* Act 3: Royal Levitation + True SVG Arm Clapping + Golden Star Bursts */
+  .smj-cyclone-genie-host.is-emerged {
+    animation: smjGenieLevitate 2.4s ease-in-out infinite;
+  }
+  .smj-cyclone-genie-host.is-clapping .gn-arm-l {
+    transform-origin: 26px 46px;
+    animation: smjGenieClapL 0.42s ease-in-out infinite alternate;
+  }
+  .smj-cyclone-genie-host.is-clapping .gn-arm-r {
+    transform-origin: 50px 46px;
+    animation: smjGenieClapR 0.42s ease-in-out infinite alternate;
+  }
+  .smj-cyclone-genie-host.is-clapping .gn-clap-sparks,
+  .smj-cyclone-genie-host.is-clapping .gn-clap-ring {
+    transform-origin: 38px 46px;
+    animation: smjGenieClapBurst 0.42s ease-out infinite alternate;
+  }
+  .smj-cyclone-genie-host.is-clapping .gn-tail-wisp {
+    transform-origin: 38px 60px;
+    animation: smjGenieTailSway 1.5s ease-in-out infinite alternate;
+  }
+  @keyframes smjGenieClapL {
+    0%   { transform: rotate(-16deg) translateX(-2px); }
+    100% { transform: rotate(14deg) translateX(4px); }
+  }
+  @keyframes smjGenieClapR {
+    0%   { transform: rotate(16deg) translateX(2px); }
+    100% { transform: rotate(-14deg) translateX(-4px); }
+  }
+  @keyframes smjGenieClapBurst {
+    0%   { opacity: 0.15; transform: scale(0.65); }
+    100% { opacity: 1; transform: scale(1.25); }
+  }
+  @keyframes smjGenieTailSway {
+    0%   { transform: skewX(-6deg) rotate(-3deg); }
+    100% { transform: skewX(6deg) rotate(4deg); }
+  }
+
+  /* ---- CINEMATIC SAFARI SPRINT LAUNCH CURTAIN (Pro Mode Entry — ZERO Trophy!) ---- */
+  #smj-safari-launch-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: radial-gradient(ellipse at 50% 42%, rgba(15, 23, 42, 0.92) 0%, rgba(5, 9, 20, 0.98) 100%);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    opacity: 0;
+    transition: opacity 0.28s ease;
+    cursor: pointer;
+  }
+  #smj-safari-launch-curtain.open {
+    display: flex;
+    opacity: 1;
+  }
+  #smj-safari-launch-curtain.fade-out {
+    opacity: 0;
+  }
+  .smj-safari-launch-card {
+    width: min(440px, 100%);
+    padding: 24px 22px 22px;
+    border-radius: 26px;
+    background: linear-gradient(160deg, rgba(17, 24, 39, 0.95), rgba(10, 15, 30, 0.98));
+    border: 1px solid rgba(56, 189, 248, 0.24);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    text-align: center;
+    color: #F8FAFC;
+    overflow: hidden;
+  }
+  .smj-sl-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 13px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 850;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7DD3FC;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.34);
+    margin-bottom: 12px;
+  }
+  .smj-sl-title {
+    margin: 0 0 14px;
+    font-size: 1.24rem;
+    font-weight: 850;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+  }
+  .smj-sl-track {
+    position: relative;
+    height: 108px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #091326 0%, #102542 58%, #0F2E28 60%, #091B18 100%);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    margin-bottom: 14px;
+  }
+  /* Distant golden horizon glow (shows goal is still FAR ahead — NO trophy yet!) */
+  .smj-sl-horizon {
+    position: absolute;
+    right: -14px;
+    top: 22px;
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.55) 0%, rgba(245, 158, 11, 0.16) 48%, transparent 72%);
+    animation: smjHorizonPulse 1.3s ease-in-out infinite alternate;
+  }
+  @keyframes smjHorizonPulse {
+    0%   { transform: scale(0.92); opacity: 0.65; }
+    100% { transform: scale(1.12); opacity: 1; }
+  }
+  /* Parallax speed lines */
+  .smj-sl-speed {
+    position: absolute;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.65), transparent);
+    animation: smjSpeedLine 0.55s linear infinite;
+  }
+  @keyframes smjSpeedLine {
+    from { transform: translateX(420px); opacity: 0; }
+    25%  { opacity: 0.9; }
+    to   { transform: translateX(-140px); opacity: 0; }
+  }
+  /* 5-Question Milestone Stepping Stones on the Road Ahead */
+  .smj-sl-stones {
+    position: absolute;
+    left: 24px;
+    right: 22px;
+    bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 2;
+  }
+  .smj-sl-stones::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, rgba(148, 163, 184, 0.35) 0 8px, transparent 8px 16px);
+    transform: translateY(-50%);
+  }
+  .smj-sl-stone {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1.5px solid rgba(148, 163, 184, 0.45);
+    font-size: 0.62rem;
+    font-weight: 800;
+    color: #94A3B8;
+    display: grid;
+    place-items: center;
+  }
+  .smj-sl-stone.is-distant {
+    border-color: rgba(251, 191, 36, 0.72);
+    color: #FDE047;
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.45);
+  }
+  /* Sprinting Safari Companion (Forward Lean, Running Gallop, Dust Puffs — NO dance!) */
+  .smj-sl-runner {
+    position: absolute;
+    left: -54px;
+    bottom: 24px;
+    width: 68px;
+    height: 60px;
+    z-index: 4;
+    display: grid;
+    place-items: center;
+    animation: smjSafariSprintAcross 1.38s cubic-bezier(0.22, 0.75, 0.35, 1) forwards;
+  }
+  .smj-sl-runner-inner {
+    width: 64px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    animation: smjSafariGallop 0.24s ease-in-out infinite alternate;
+    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.55));
+  }
+  .smj-sl-runner-inner svg {
+    width: 62px;
+    height: 54px;
+    overflow: visible;
+  }
+  @keyframes smjSafariSprintAcross {
+    0%   { transform: translate3d(0px, 0, 0); }
+    100% { transform: translate3d(var(--sl-dist, 275px), 0, 0); }
+  }
+  @keyframes smjSafariGallop {
+    0%   { transform: translateY(0px) rotate(-4deg) scaleY(0.97); }
+    100% { transform: translateY(-7px) rotate(5deg) scaleY(1.03); }
+  }
+  .smj-sl-dust {
+    position: absolute;
+    left: -10px;
+    bottom: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(226, 232, 240, 0.45);
+    filter: blur(2px);
+    animation: smjDustPuff 0.32s ease-out infinite;
+  }
+  @keyframes smjDustPuff {
+    0%   { transform: translate(0, 0) scale(0.5); opacity: 0.75; }
+    100% { transform: translate(-26px, -8px) scale(1.7); opacity: 0; }
+  }
+  .smj-sl-sub {
+    margin: 0;
+    font-size: 0.82rem;
+    color: #94A3B8;
+    font-weight: 600;
+  }
+
   @keyframes smjGenieLevitate {
     0%, 100% { transform: translateY(0) scale(1); }
     50% { transform: translateY(-10px) scale(1.03); }
@@ -55739,9 +56035,8 @@ ${docStyles}
     .smj-landmark { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .smj-kicker-icon, .smj-ambient-orb, .smj-progress-sheen, .smj-node-halo,
-    .smj-start-tag, .smj-cord-pulse, .smj-vortex-rays, .smj-vortex-ring,
-    .smj-cyclone-genie-host { animation: none !important; }
+    /* Only pause passive background ambient orbs on Battery Saver; keep hero Genie & Safari transitions 60fps! */
+    .smj-ambient-orb, .smj-progress-sheen { animation: none !important; }
   }
 
   /* ---- Restored Back-to-Journey Button inside Pro Mode Batch Bar ---- */
@@ -55841,6 +56136,33 @@ ${docStyles}
 </div>
 
 <!-- 3D Cyclone Vortex Genie Celebration Modal -->
+
+<!-- Cinematic Safari Sprint Launch Curtain (Pro Mode Entry — Distant Horizon, Zero Trophy) -->
+<div id="smj-safari-launch-curtain" role="status" aria-live="polite">
+  <div class="smj-safari-launch-card">
+    <div class="smj-sl-badge" id="smj-sl-badge">PRO LEVEL 1 · 5 QUESTIONS</div>
+    <h3 class="smj-sl-title" id="smj-sl-title">5 Questions to the Summit</h3>
+    <div class="smj-sl-track">
+      <div class="smj-sl-horizon" aria-hidden="true"></div>
+      <span class="smj-sl-speed" style="top:18px;width:54px;animation-delay:0s;"></span>
+      <span class="smj-sl-speed" style="top:38px;width:78px;animation-delay:0.18s;"></span>
+      <span class="smj-sl-speed" style="top:54px;width:44px;animation-delay:0.34s;"></span>
+      <div class="smj-sl-runner" id="smj-sl-runner">
+        <span class="smj-sl-dust" aria-hidden="true"></span>
+        <div class="smj-sl-runner-inner" id="smj-sl-runner-host"></div>
+      </div>
+      <div class="smj-sl-stones" aria-hidden="true">
+        <span class="smj-sl-stone">1</span>
+        <span class="smj-sl-stone">2</span>
+        <span class="smj-sl-stone">3</span>
+        <span class="smj-sl-stone">4</span>
+        <span class="smj-sl-stone is-distant">5</span>
+      </div>
+    </div>
+    <p class="smj-sl-sub" id="smj-sl-sub">The sprint begins — your target awaits ahead</p>
+  </div>
+</div>
+
 <div id="smj-cyclone-modal" role="dialog" aria-modal="true" aria-label="Level Complete Celebration">
   <canvas id="smj-vortex-canvas" aria-hidden="true"></canvas>
   <div class="smj-cyclone-card">
@@ -55850,7 +56172,8 @@ ${docStyles}
       <div class="smj-vortex-ring r2"></div>
       <div class="smj-vortex-ring r3"></div>
       <div class="smj-vortex-ring r4"></div>
-      <div class="smj-cyclone-genie-host is-clapping" id="smj-cyclone-genie-host"></div>
+      <div class="smj-lamp-smoke" aria-hidden="true"></div>
+      <div class="smj-cyclone-genie-host" id="smj-cyclone-genie-host"></div>
       <svg class="smj-lamp-pedestal" width="76" height="30" viewBox="0 0 76 30" fill="none" aria-hidden="true">
         <defs>
           <linearGradient id="smjLampGold" x1="0" y1="0" x2="1" y2="1">
@@ -56547,7 +56870,92 @@ ${docStyles}
     }
   }
 
-  /* ---- Enter Pro Mode (Fixed: syncs currentBatchIndex + renderAll + updateSafariAndStats) ---- */
+  function prefixSvgIds(svgEl, prefix) {
+    if (!svgEl) return svgEl;
+    const idMap = {};
+    svgEl.querySelectorAll('[id]').forEach(el => {
+      const oldId = el.getAttribute('id');
+      if (!oldId) return;
+      const newId = prefix + oldId;
+      idMap[oldId] = newId;
+      el.setAttribute('id', newId);
+    });
+    const keys = Object.keys(idMap);
+    if (!keys.length) return svgEl;
+    const allEls = [svgEl, ...svgEl.querySelectorAll('*')];
+    allEls.forEach(el => {
+      Array.from(el.attributes || []).forEach(attr => {
+        let val = attr.value;
+        if (!val || (val.indexOf('url(#') === -1 && val.indexOf('#') === -1)) return;
+        let changed = false;
+        keys.forEach(k => {
+          if (val.includes('url(#' + k + ')')) {
+            val = val.split('url(#' + k + ')').join('url(#' + idMap[k] + ')');
+            changed = true;
+          } else if ((attr.name === 'href' || attr.name === 'xlink:href') && val === '#' + k) {
+            val = '#' + idMap[k];
+            changed = true;
+          }
+        });
+        if (changed) el.setAttribute(attr.name, val);
+      });
+    });
+    return svgEl;
+  }
+
+  function playSafariProLaunchCurtain(levelNum, onDone) {
+    const curtain = document.getElementById('smj-safari-launch-curtain');
+    const host = document.getElementById('smj-sl-runner-host');
+    const runner = document.getElementById('smj-sl-runner');
+    const badge = document.getElementById('smj-sl-badge');
+    const title = document.getElementById('smj-sl-title');
+    const sub = document.getElementById('smj-sl-sub');
+    if (!curtain || !host || !runner) { if (onDone) onDone(); return; }
+
+    const isHi = getLearnLang() === 'hi';
+    if (badge) badge.textContent = `PRO LEVEL ${levelNum} · 5 QUESTIONS`;
+    if (title) title.textContent = '5 Questions to the Summit';
+    if (sub) sub.textContent = 'The sprint begins — conquer 5 questions ahead';
+
+    /* Clone the user's real active Safari companion creature in pure running pose (NO dance/trophy!) */
+    const liveSvg = document.querySelector('#living-creature svg');
+    host.innerHTML = '';
+    if (liveSvg) {
+      const cloned = prefixSvgIds(liveSvg.cloneNode(true), 'smjSaf_');
+      cloned.classList.remove('is-celebrating', 'is-dancing', 'is-victory', 'victory');
+      host.appendChild(cloned);
+    } else {
+      host.innerHTML = '<svg viewBox="0 0 64 50" fill="none"><ellipse cx="32" cy="28" rx="18" ry="10" fill="#F59E0B"/><circle cx="48" cy="20" r="8" fill="#FBBF24"/><path d="M16 32 L10 44 M24 34 L22 45 M38 34 L44 45 M44 32 L52 43" stroke="#D97706" stroke-width="3.2" stroke-linecap="round"/></svg>';
+    }
+
+    /* Restart sprint animation cleanly */
+    curtain.classList.remove('fade-out', 'open');
+    runner.style.animation = 'none';
+    void runner.offsetWidth;
+    runner.style.animation = '';
+    curtain.classList.add('open');
+    const trackEl = curtain.querySelector('.smj-sl-track');
+    if (trackEl && trackEl.clientWidth > 120) {
+      runner.style.setProperty('--sl-dist', Math.max(180, trackEl.clientWidth - 26) + 'px');
+    }
+
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      if (curtain._t1) clearTimeout(curtain._t1);
+      if (curtain._t2) clearTimeout(curtain._t2);
+      curtain.classList.add('fade-out');
+      curtain._t2 = setTimeout(() => {
+        curtain.classList.remove('open', 'fade-out');
+        if (onDone) onDone();
+      }, 240);
+    };
+    curtain.onclick = finish;
+    curtain._t1 = setTimeout(finish, 1320);
+  }
+
+  /* ---- Enter Pro Mode (Fixed: syncs currentBatchIndex + renderAll + Safari Sprint Launch!) ---- */
   function enterProLevel(levelNum) {
     const plan = cachedPlan || buildJourneyPlan();
     const lv = plan.levels.find(x => x.level === levelNum);
@@ -56577,7 +56985,8 @@ ${docStyles}
       }
     } catch (_) {}
 
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    playSafariProLaunchCurtain(levelNum);
   }
 
   function showJourneyHome(unlockAnimLevel) {
@@ -56714,10 +57123,10 @@ ${docStyles}
             <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
           <div class="smj-drill-badge is-teach" style="margin-bottom:12px;">LEARN COMPLETE</div>
-          <h2 class="smj-drill-title">${doneHi ? `Level ${sess.level} के सभी Concepts Lock हो गए!` : `Level ${sess.level} Concepts Locked!`}</h2>
-          <p class="smj-teach-body" style="color:var(--muted);">${doneHi ? 'हर Concept, Fill-in-the-Blank, Family Match और Sequence बिना किसी SRS clutter के पक्का हो गया है। अब 4-option Pro Mode के लिए तैयार हैं?' : 'Every core concept, fill-in-the-blank, family match & sequence is locked cleanly—with zero SRS clutter. Ready for 4-option Pro mode?'}</p>
-          <button type="button" class="smj-primary-cta green" id="smj-learn-go-pro">${doneHi ? `Pro Level ${sess.level} शुरू करें ➔` : `Enter Pro Level ${sess.level} ➔`}</button>
-          <button type="button" class="smj-pop-jump-link" id="smj-learn-go-map" style="margin-top:12px;">${doneHi ? 'Journey Map पर वापस जाएँ' : 'Back to Journey Map'}</button>
+          <h2 class="smj-drill-title">Level ${sess.level} Ready!</h2>
+          <p class="smj-teach-body" style="color:var(--muted);margin-bottom:20px;">All concepts locked. Ready for Pro Mode?</p>
+          <button type="button" class="smj-primary-cta green" id="smj-learn-go-pro">Enter Pro Level ${sess.level} ➔</button>
+          <button type="button" class="smj-pop-jump-link" id="smj-learn-go-map" style="margin-top:12px;">Back to Journey Map</button>
         </div>`;
       document.getElementById('smj-learn-go-pro').addEventListener('click', () => {
         playUiTap();
@@ -56772,8 +57181,8 @@ ${docStyles}
       }).join('');
       const badgeLabel = bTot > 1 ? `CONCEPT ${bIdx + 1} / ${bTot}` : 'CONCEPT';
       const ctaLabel = isLastBite
-        ? (isHi ? 'समझ आ गया · Quick Recall ➔' : 'Got it · Quick Recall ➔')
-        : (isHi ? `आगे पढ़ें (${bIdx + 2}/${bTot}) ➔` : `Continue (${bIdx + 2}/${bTot}) ➔`);
+        ? 'Got it · Quick Recall ➔'
+        : `Continue (${bIdx + 2}/${bTot}) ➔`;
       body.innerHTML = `
         <div class="smj-drill-card">
           <div class="smj-card-top-row">
@@ -56822,7 +57231,7 @@ ${docStyles}
             </div>
           </div>
           <div class="smj-feedback-bar" id="smj-fb"></div>
-          <button type="button" class="smj-primary-cta green" id="smj-next-btn" style="display:none;">${isHi ? 'आगे बढ़ें ➔' : 'Continue ➔'}</button>
+          <button type="button" class="smj-primary-cta green" id="smj-next-btn" style="display:none;">Continue ➔</button>
         </div>`;
 
       let selL = null, selR = null, matchedCount = 0;
@@ -56860,7 +57269,7 @@ ${docStyles}
             if (cardEl) cardEl.classList.add('is-flash-ok');
             const fb = document.getElementById('smj-fb');
             fb.className = 'smj-feedback-bar show ok';
-            fb.innerHTML = renderSmjMath(cardInsight || (isHi ? 'सभी समान concepts साफ़-साफ़ अलग होकर lock हो गए!' : 'All sibling concepts separated & locked cleanly!'));
+            fb.innerHTML = renderSmjMath(cardInsight || 'All sibling concepts separated & locked cleanly!');
             document.getElementById('smj-next-btn').style.display = 'block';
           }
         } else {
@@ -56929,8 +57338,8 @@ ${docStyles}
               }).join('')}
             </div>
             <div class="smj-feedback-bar" id="smj-fb"></div>
-            <button type="button" class="smj-primary-cta" id="smj-check-order">${isHi ? 'क्रम जाँचें · Verify Sequence' : 'Verify Sequence'}</button>
-            <button type="button" class="smj-primary-cta green" id="smj-next-btn" style="display:none;">${isHi ? 'आगे बढ़ें ➔' : 'Continue ➔'}</button>
+            <button type="button" class="smj-primary-cta" id="smj-check-order">Verify Sequence</button>
+            <button type="button" class="smj-primary-cta green" id="smj-next-btn" style="display:none;">Continue ➔</button>
           </div>`;
 
         let dragFrom = null;
@@ -57001,7 +57410,7 @@ ${docStyles}
             if (cardEl) cardEl.classList.add('is-flash-ok');
             const fb = document.getElementById('smj-fb');
             fb.className = 'smj-feedback-bar show ok';
-            fb.innerHTML = renderSmjMath(cardInsight || (isHi ? 'बिल्कुल सटीक क्रम!' : 'Exact sequence nailed!'));
+            fb.innerHTML = renderSmjMath(cardInsight || 'Exact sequence nailed!');
             document.getElementById('smj-check-order').style.display = 'none';
             document.getElementById('smj-next-btn').style.display = 'block';
           } else {
@@ -57012,7 +57421,7 @@ ${docStyles}
             if (cardEl) cardEl.classList.add('is-flash-bad');
             const fb = document.getElementById('smj-fb');
             fb.className = 'smj-feedback-bar show bad';
-            fb.textContent = isHi ? 'हरे slots सही जगह पर हैं — amber वाले steps को ठीक करके फिर जाँचें।' : 'Green slots are locked — adjust the amber steps and verify again.';
+            fb.textContent = 'Green slots are locked — adjust the amber steps and verify again.';
           }
         });
         document.getElementById('smj-next-btn').addEventListener('click', () => { playUiTap(); sess.index++; renderLearnStep(); });
@@ -57031,7 +57440,7 @@ ${docStyles}
             <span class="smj-drill-badge is-trap">TRUE / FALSE TRAP</span>
             <span class="smj-phase-dots">${(() => { const n = Number(card._biteTotal || 1) + 1; return Array.from({ length: n }, (_, d) => `<span class="smj-phase-dot ${d < n - 1 ? 'done' : 'active'}"></span>`).join(''); })()}</span>
           </div>
-          ${card._retry ? `<div class="smj-retry-badge">${isHi ? '🔁 फिर से पक्का करें · Reinforce' : '🔁 Reinforce Memory'}</div>` : ''}
+          ${card._retry ? `<div class="smj-retry-badge">🔁 Reinforce Memory</div>` : ''}
           <h3 class="smj-drill-title">${renderSmjMath(cardTitle)}</h3>
           <div class="smj-drill-prompt">${renderSmjMath(stmtText)}</div>
           <div class="smj-tf-grid">
@@ -57045,7 +57454,7 @@ ${docStyles}
             </button>
           </div>
           <div class="smj-feedback-bar" id="smj-fb"></div>
-          <button type="button" class="smj-primary-cta green" id="smj-next-btn" style="display:none;">${isHi ? 'आगे बढ़ें ➔' : 'Continue ➔'}</button>
+          <button type="button" class="smj-primary-cta green" id="smj-next-btn" style="display:none;">Continue ➔</button>
         </div>`;
 
       body.querySelectorAll('.smj-tf-btn').forEach(btn => {
@@ -57068,13 +57477,13 @@ ${docStyles}
           const fb = document.getElementById('smj-fb');
           if (ok) {
             fb.className = 'smj-feedback-bar show ok';
-            fb.innerHTML = `${isHi ? 'Exam trap से बच गए!' : 'Trap dodged!'} ${cardInsight ? renderSmjMath(cardInsight) : ''}`;
+            fb.innerHTML = `Trap dodged! ${cardInsight ? renderSmjMath(cardInsight) : ''}`;
           } else {
             btn.classList.add('is-wrong');
             sess.mistakes++;
             if (!card._retry) sess.queue.push({ ...card, _phase: 'test', _retry: true });
             fb.className = 'smj-feedback-bar show bad';
-            fb.innerHTML = `${isHi ? 'सही उत्तर:' : 'Answer:'} <strong>${correctAns}</strong>${cardInsight ? ' — ' + renderSmjMath(cardInsight) : ''}${!card._retry ? (isHi ? ' (यहीं एक बार फिर दोहराया जाएगा)' : ' (Will revisit once locally)') : ''}`;
+            fb.innerHTML = `Answer: <strong>${correctAns}</strong>${cardInsight ? ' — ' + renderSmjMath(cardInsight) : ''}${!card._retry ? ' (Will revisit once locally)' : ''}`;
           }
           document.getElementById('smj-next-btn').style.display = 'block';
         });
@@ -57095,15 +57504,15 @@ ${docStyles}
           <span class="smj-drill-badge">${card._retry ? 'QUICK RETRY' : 'FILL IN THE BLANK'}</span>
           <span class="smj-phase-dots">${(() => { const n = Number(card._biteTotal || 1) + 1; return Array.from({ length: n }, (_, d) => `<span class="smj-phase-dot ${d < n - 1 ? 'done' : 'active'}"></span>`).join(''); })()}</span>
         </div>
-        ${card._retry ? `<div class="smj-retry-badge">${isHi ? '🔁 फिर से पक्का करें · Reinforce' : '🔁 Reinforce Memory'}</div>` : ''}
+        ${card._retry ? `<div class="smj-retry-badge">🔁 Reinforce Memory</div>` : ''}
         <h3 class="smj-drill-title">${renderSmjMath(cardTitle)}</h3>
         <div class="smj-drill-prompt">${promptHtml}</div>
-        <div class="smj-chip-tray-label">${isHi ? 'सटीक विकल्प पर tap करें और blank में lock करें' : 'Tap the exact answer to snap into the blank'}</div>
+        <div class="smj-chip-tray-label">Tap the exact answer to snap into the blank</div>
         <div class="smj-chip-tray">
           ${opts.map(o => `<button type="button" class="smj-chip-btn" data-val="${escHtml(o)}">${renderSmjMath(o)}</button>`).join('')}
         </div>
         <div class="smj-feedback-bar" id="smj-fb"></div>
-        <button type="button" class="smj-primary-cta green" id="smj-next-btn" style="display:none;">${isHi ? 'आगे बढ़ें ➔' : 'Continue ➔'}</button>
+        <button type="button" class="smj-primary-cta green" id="smj-next-btn" style="display:none;">Continue ➔</button>
       </div>`;
 
     body.querySelectorAll('.smj-chip-btn').forEach(btn => {
@@ -57136,7 +57545,7 @@ ${docStyles}
         const fb = document.getElementById('smj-fb');
         if (ok) {
           fb.className = 'smj-feedback-bar show ok';
-          fb.innerHTML = `${cardInsight ? renderSmjMath(cardInsight) : (isHi ? 'सटीक उत्तर lock हो गया!' : 'Locked in cleanly!')}`;
+          fb.innerHTML = `${cardInsight ? renderSmjMath(cardInsight) : 'Locked in cleanly!'}`;
         } else {
           btn.classList.add('is-wrong');
           if (blankSlot) {
@@ -57149,7 +57558,7 @@ ${docStyles}
           sess.mistakes++;
           if (!card._retry) sess.queue.push({ ...card, _phase: 'test', _retry: true });
           fb.className = 'smj-feedback-bar show bad';
-          fb.innerHTML = `${isHi ? 'सही उत्तर:' : 'Correct:'} <strong>${renderSmjMath(correctAns)}</strong>${cardInsight ? ' — ' + renderSmjMath(cardInsight) : ''}${!card._retry ? (isHi ? ' (यहीं एक बार फिर दोहराया जाएगा)' : ' (Will revisit once locally)') : ''}`;
+          fb.innerHTML = `Correct: <strong>${renderSmjMath(correctAns)}</strong>${cardInsight ? ' — ' + renderSmjMath(cardInsight) : ''}${!card._retry ? ' (Will revisit once locally)' : ''}`;
         }
         document.getElementById('smj-next-btn').style.display = 'block';
       });
@@ -57233,8 +57642,38 @@ ${docStyles}
     }
   }
 
+  let lastGeniePraiseIdx = -1;
+  const GENIE_PRAISE_POOL = [
+    'Spectacular, Master!',
+    'Bravo, Master!',
+    'Pure Genius, Master!',
+    'Flawless Victory, Master!',
+    'Unstoppable, Master!',
+    'Brilliant Work, Master!',
+    'Legendary Focus, Master!',
+    'Top-Tier Mastery!',
+    'Absolute Champion!',
+    'Supreme Mastery, Master!',
+    'Gold-Standard Mastery!',
+    'Remarkable Precision!',
+    'You Crushed It, Master!',
+    'Awe-Inspiring, Master!',
+    'Nothing Can Stop You!',
+    'Masterclass Execution!',
+    'Royal Perfection, Master!',
+    'Next-Level Brilliance!'
+  ];
+
+  function pickFreshGeniePraise() {
+    let idx = Math.floor(Math.random() * GENIE_PRAISE_POOL.length);
+    if (idx === lastGeniePraiseIdx) idx = (idx + 1) % GENIE_PRAISE_POOL.length;
+    lastGeniePraiseIdx = idx;
+    return GENIE_PRAISE_POOL[idx];
+  }
+
   function triggerCycloneGenie(completedLevelNum, nextLevelNum) {
     const modal = document.getElementById('smj-cyclone-modal');
+    const stage = modal && modal.querySelector('.smj-vortex-stage');
     const host = document.getElementById('smj-cyclone-genie-host');
     const kicker = document.getElementById('smj-cyclone-kicker');
     const title = document.getElementById('smj-cyclone-title');
@@ -57242,29 +57681,54 @@ ${docStyles}
     const cta = document.getElementById('smj-cyclone-cta');
     if (!modal || !host) return;
 
+    /* Suppress bottom dock Genie toast so there is ZERO double-clapping */
+    try {
+      const dockToast = document.getElementById('genie-spirit-toast');
+      if (dockToast) dockToast.classList.remove('is-open', 'is-visible', 'is-clapping', 'show');
+    } catch (_) {}
+
     const origSvg = document.querySelector('#genie-spirit-toast .genie-char-svg');
     if (origSvg) {
       host.innerHTML = '';
-      host.appendChild(origSvg.cloneNode(true));
+      host.appendChild(prefixSvgIds(origSvg.cloneNode(true), 'smjCyc_'));
     } else {
       host.innerHTML = '<div style="font-size:4.2rem;">🧞‍♂️</div>';
     }
 
+    const isHi = getLearnLang() === 'hi';
     const hasNext = !!nextLevelNum;
     kicker.textContent = hasNext ? `LEVEL ${completedLevelNum} MASTERED` : 'ALL LEVELS MASTERED';
-    title.textContent = hasNext ? `Level ${completedLevelNum} Complete!` : 'Journey Conquered!';
+    title.textContent = hasNext ? pickFreshGeniePraise() : 'Journey Conquered, Master!';
     sub.textContent = hasNext
-      ? `Shabaash! Golden energy cord is weaving to Level ${nextLevelNum}.`
+      ? `Golden path to Level ${nextLevelNum} is now unlocked!`
       : 'Every single level in this pack is 100% mastered!';
-    cta.textContent = hasNext ? `Unlock Level ${nextLevelNum} on Journey ➔` : 'View Completed Journey ➔';
+    cta.textContent = hasNext
+      ? `Unlock Level ${nextLevelNum} on Journey ➔`
+      : 'View Completed Journey ➔';
 
+    /* Reset & fire 4-Act Cinematic Choreography:
+       Act 1 (0–0.65s): Golden Lamp Shakes & Spout Smokes
+       Act 2 (0.42–1.47s): 3D Helical Spiral Emergence out of Spout
+       Act 3 (1.48s+): Royal Levitation + Real SVG Clapping Arms & Golden Sparks */
+    host.classList.remove('is-emerging', 'is-emerged', 'is-clapping');
+    if (stage) stage.classList.remove('is-lamp-shaking');
     modal.classList.add('open');
+    void modal.offsetWidth;
+    if (stage) stage.classList.add('is-lamp-shaking');
+    host.classList.add('is-emerging');
+    if (host._clapTimer) clearTimeout(host._clapTimer);
+    host._clapTimer = setTimeout(() => {
+      host.classList.remove('is-emerging');
+      host.classList.add('is-emerged', 'is-clapping');
+    }, 1480);
+
     startVortexCanvas();
     playCycloneFanfare();
     try { if (typeof triggerConfetti === 'function') triggerConfetti(); } catch (_) {}
 
     cta.onclick = () => {
       playUiTap();
+      if (host._clapTimer) clearTimeout(host._clapTimer);
       modal.classList.remove('open');
       stopVortexCanvas();
       showJourneyHome(nextLevelNum || null);
