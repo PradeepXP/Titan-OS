@@ -54967,6 +54967,12 @@ ${docStyles}
     0% { opacity: 0; transform: translateY(22px) scale(0.965); }
     100% { opacity: 1; transform: translateY(0) scale(1); }
   }
+  .smj-drill-card.smj-no-enter {
+    animation: none;
+  }
+  .smj-drill-card button, .smj-order-item, .smj-match-tile, .smj-chip-btn, .smj-tf-btn {
+    -webkit-tap-highlight-color: transparent;
+  }
   .smj-drill-card.is-flash-ok {
     animation: smjCardOkPulse 0.48s ease;
   }
@@ -56845,7 +56851,7 @@ ${docStyles}
           sess.streak++;
           playLearnChime(true, sess.streak);
           selL.classList.remove('selected'); selR.classList.remove('selected');
-          selL.classList.add('matched'); selR.classList.add('matched');
+          selL.classList.add('matched'); selR.classList.add('matched'); selL.disabled = true; selR.disabled = true;
           drawMatchTether(selL, selR);
           matchedCount++;
           selL = null; selR = null;
@@ -56868,6 +56874,7 @@ ${docStyles}
       };
       body.querySelectorAll('.smj-match-tile').forEach(tile => {
         tile.addEventListener('click', () => {
+          if (tile.classList.contains('matched') || tile.disabled) return;
           playUiTap();
           if (tile.dataset.side === 'L') {
             body.querySelectorAll('#smj-m-left .smj-match-tile').forEach(x => x.classList.remove('selected'));
@@ -56888,11 +56895,18 @@ ${docStyles}
       const activeSteps = (isHi && Array.isArray(card.steps_hi) && card.steps_hi.length === card.steps.length) ? card.steps_hi : card.steps;
       const orderBody = getCardField(card, 'body') || (isHi ? 'सही क्रम (पहले से आखिरी) में लगाने के लिए drag करें या arrows दबाएँ:' : 'Drag or tap arrows to place steps from first to last.');
       let currentOrder = activeSteps.map((s, idx) => ({ idx, text: s })).sort(() => Math.random() - 0.5);
+      if (currentOrder.length >= 2 && currentOrder.every((it, p) => it.idx === p)) {
+        [currentOrder[0], currentOrder[1]] = [currentOrder[1], currentOrder[0]];
+      }
+      let orderLocked = false;
       const gripSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="18" r="1.8"/><circle cx="15" cy="18" r="1.8"/></svg>';
 
+      let orderInitialMounted = false;
       const renderOrderDom = (liftedIdx, verifiedState) => {
+        const noEnterCls = orderInitialMounted ? ' smj-no-enter' : '';
+        orderInitialMounted = true;
         body.innerHTML = `
-          <div class="smj-drill-card" id="smj-active-card">
+          <div class="smj-drill-card${noEnterCls}" id="smj-active-card">
             <div class="smj-card-top-row">
               <span class="smj-drill-badge">3D SEQUENCE ORDER</span>
               <span class="smj-phase-dots">${currentOrder.length} Steps</span>
@@ -56903,13 +56917,13 @@ ${docStyles}
               ${currentOrder.map((it, pos) => {
                 const slotCls = verifiedState ? (it.idx === pos ? 'is-slot-ok' : 'is-slot-bad') : '';
                 return `
-                  <div class="smj-order-item ${liftedIdx === pos ? 'is-lifted' : ''} ${slotCls}" draggable="true" data-pos="${pos}">
+                  <div class="smj-order-item ${liftedIdx === pos ? 'is-lifted' : ''} ${slotCls}" draggable="${orderLocked ? 'false' : 'true'}" data-pos="${pos}">
                     <span class="smj-order-grip" aria-hidden="true">${gripSvg}</span>
                     <span class="smj-order-idx">${pos + 1}</span>
                     <span class="smj-order-text">${renderSmjMath(it.text)}</span>
                     <div class="smj-order-arrows">
-                      <button type="button" class="smj-order-mv" data-pos="${pos}" data-dir="-1" ${pos === 0 ? 'disabled' : ''} aria-label="Move up">↑</button>
-                      <button type="button" class="smj-order-mv" data-pos="${pos}" data-dir="1" ${pos === currentOrder.length - 1 ? 'disabled' : ''} aria-label="Move down">↓</button>
+                      <button type="button" class="smj-order-mv" data-pos="${pos}" data-dir="-1" ${(orderLocked || pos === 0) ? 'disabled' : ''} aria-label="Move up">↑</button>
+                      <button type="button" class="smj-order-mv" data-pos="${pos}" data-dir="1" ${(orderLocked || pos === currentOrder.length - 1) ? 'disabled' : ''} aria-label="Move down">↓</button>
                     </div>
                   </div>`;
               }).join('')}
@@ -56921,7 +56935,7 @@ ${docStyles}
 
         let dragFrom = null;
         body.querySelectorAll('.smj-order-item').forEach(el => {
-          el.addEventListener('dragstart', () => { dragFrom = Number(el.dataset.pos); el.classList.add('is-lifted'); });
+          el.addEventListener('dragstart', () => { if (orderLocked) return; dragFrom = Number(el.dataset.pos); el.classList.add('is-lifted'); });
           el.addEventListener('dragend', () => el.classList.remove('is-lifted'));
           el.addEventListener('dragover', (e) => e.preventDefault());
           el.addEventListener('drop', (e) => {
@@ -56936,7 +56950,7 @@ ${docStyles}
 
           /* Touch-friendly pointer drag reorder */
           el.addEventListener('pointerdown', (e) => {
-            if (e.target.closest('.smj-order-mv') || e.pointerType === 'mouse') return;
+            if (orderLocked || e.target.closest('.smj-order-mv') || e.pointerType === 'mouse') return;
             const fromPos = Number(el.dataset.pos);
             el.classList.add('is-lifted');
             const onMove = (ev) => {
@@ -56965,6 +56979,7 @@ ${docStyles}
 
         body.querySelectorAll('.smj-order-mv').forEach(btn => {
           btn.addEventListener('click', () => {
+            if (orderLocked) return;
             playUiTap();
             const p = Number(btn.dataset.pos);
             const d = Number(btn.dataset.dir);
@@ -56978,6 +56993,7 @@ ${docStyles}
         document.getElementById('smj-check-order').addEventListener('click', () => {
           const ok = currentOrder.every((it, pos) => it.idx === pos);
           if (ok) {
+            orderLocked = true;
             sess.streak++;
             playLearnChime(true, sess.streak);
             renderOrderDom(-1, true);
