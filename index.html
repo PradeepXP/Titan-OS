@@ -18468,19 +18468,14 @@ body[data-universe="chat"] .shastrya-creator-footer {
       <div class="smj-ambient-orb smj-orb-1"></div>
       <div class="smj-ambient-orb smj-orb-2"></div>
       <div class="smj-aurora-ribbon"></div>
-      <svg class="smj-topo-svg" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice">
+      <svg class="smj-topo-svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice">
         <g class="smj-topo-lines" fill="none" stroke="currentColor" stroke-width="1">
-          <path d="M-40 120 Q 150 60, 310 140 T 640 110"/>
-          <path d="M-40 155 Q 160 95, 320 175 T 640 145"/>
-          <path d="M-40 310 Q 190 250, 340 340 T 640 290"/>
-          <path d="M-40 348 Q 185 290, 350 378 T 640 330"/>
-          <path d="M-40 530 Q 130 470, 290 560 T 640 510"/>
-          <path d="M-40 572 Q 140 510, 300 600 T 640 555"/>
-          <path d="M-40 750 Q 210 680, 370 770 T 640 730"/>
-          <path d="M-40 792 Q 205 725, 380 812 T 640 772"/>
-          <ellipse cx="90" cy="240" rx="78" ry="38" stroke-dasharray="4 7"/>
-          <ellipse cx="515" cy="445" rx="88" ry="44" stroke-dasharray="4 7"/>
-          <ellipse cx="110" cy="675" rx="72" ry="34" stroke-dasharray="3 6"/>
+          <path d="M-80 140 C 240 40, 480 220, 780 120 S 1120 190, 1280 100"/>
+          <path d="M-80 185 C 250 88, 490 262, 790 165 S 1130 232, 1280 145"/>
+          <path d="M-80 410 C 280 310, 560 490, 860 390 S 1140 450, 1280 370"/>
+          <path d="M-80 456 C 290 358, 570 535, 870 436 S 1150 495, 1280 416"/>
+          <path d="M-80 710 C 260 615, 520 790, 840 690 S 1110 760, 1280 675"/>
+          <path d="M-80 758 C 270 662, 530 835, 850 738 S 1120 806, 1280 722"/>
         </g>
         <g class="smj-topo-stars" fill="currentColor">
           <circle cx="62" cy="84" r="1.6"/><circle cx="524" cy="126" r="2.0"/>
@@ -56595,6 +56590,391 @@ ${docStyles}
     .smj-landmark.is-right { right: 6px !important; }
   }
 
+
+  /* ==========================================================================
+     iPAD & DESKTOP FULL-BLEED LUXURY + ARM'S-LENGTH READABILITY + MILE-MARKERS
+     ========================================================================== */
+
+  /* Whisper-soft architectural blueprint contours (no loud distraction) */
+  .smj-topo-svg {
+    color: rgba(148, 163, 184, 0.10) !important;
+  }
+  body.theme-night .smj-topo-svg {
+    color: rgba(125, 211, 252, 0.095) !important;
+  }
+
+  /* Ultra-Minimal Frosted Glass Exam-Distance Mile-Markers (Every 5 Levels — Zero Cartoons!) */
+  .smj-mile-marker {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.42);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+    opacity: 0.78;
+    transition: opacity 0.3s ease;
+  }
+  body:not(.theme-night) .smj-mile-marker {
+    background: rgba(255, 255, 255, 0.68);
+    border-color: rgba(15, 23, 42, 0.10);
+  }
+  .smj-mile-marker.is-reached {
+    border-color: rgba(251, 191, 36, 0.36);
+    background: rgba(251, 191, 36, 0.09);
+    opacity: 0.94;
+  }
+  .smj-mile-marker.is-left { left: 12px; }
+  .smj-mile-marker.is-right { right: 12px; }
+  .smj-mile-star {
+    font-size: 0.92rem;
+    color: #94A3B8;
+    line-height: 1;
+  }
+  .smj-mile-marker.is-reached .smj-mile-star {
+    color: #FBBF24;
+    text-shadow: 0 0 12px rgba(251, 191, 36, 0.75);
+  }
+  .smj-mile-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.12;
+  }
+  .smj-mile-val {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .smj-mile-lbl {
+    font-size: 0.56rem;
+    font-weight: 750;
+    letter-spacing: 0.11em;
+    color: #94A3B8;
+    margin-top: 2px;
+  }
+  .smj-mile-marker.is-reached .smj-mile-lbl {
+    color: #FDE68A;
+  }
+  @media (max-width: 440px) {
+    .smj-mile-marker { padding: 6px 9px; gap: 6px; }
+    .smj-mile-marker.is-left { left: 4px; }
+    .smj-mile-marker.is-right { right: 4px; }
+    .smj-mile-val { font-size: 0.7rem; }
+  }
+
+  /* ---- iPAD & TABLET / DESKTOP (>= 768px): FULL-STAGE READABILITY & FULL-BLEED MAP ---- */
+  @media (min-width: 768px) {
+    /* 1. Full-Bleed Journey Map (Removes vertical side border slicing through Aurora on iPad!) */
+    body.smj-journey-active #smj-home-stage {
+      max-width: none !important;
+      width: 100% !important;
+      margin: 0 !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      background: transparent !important;
+    }
+    .smj-hero-bar {
+      max-width: 920px;
+      margin: 14px auto 8px;
+      border-radius: 24px;
+      border: 1px solid var(--smj-glass-border);
+      padding: 22px 28px 20px;
+    }
+    .smj-hero-title {
+      font-size: 1.48rem !important;
+    }
+    .smj-chapter-banner {
+      width: min(92vw, 780px) !important;
+      padding: 20px 26px !important;
+      border-radius: 24px !important;
+    }
+    .smj-ch-name {
+      font-size: 1.24rem !important;
+    }
+    .smj-node-row {
+      width: min(92vw, 780px) !important;
+      padding: 8px 0 !important;
+    }
+    .smj-map-nodes {
+      gap: 36px !important;
+    }
+    .smj-node-ring-wrap,
+    .smj-ring-svg {
+      width: 118px !important;
+      height: 118px !important;
+    }
+    .smj-node-btn {
+      width: 94px !important;
+      height: 94px !important;
+    }
+    .smj-node-num {
+      font-size: 1.32rem !important;
+    }
+    .smj-node-label {
+      font-size: 0.98rem !important;
+      padding: 8px 18px !important;
+      max-width: 340px !important;
+    }
+    .smj-mile-marker {
+      padding: 11px 18px !important;
+      border-radius: 18px !important;
+      gap: 10px !important;
+    }
+    .smj-mile-val { font-size: 0.98rem !important; }
+    .smj-mile-lbl { font-size: 0.66rem !important; }
+    .smj-mile-star { font-size: 1.15rem !important; }
+    .smj-mile-marker.is-left { left: 28px !important; }
+    .smj-mile-marker.is-right { right: 28px !important; }
+
+    /* 2. Learn Mode Card — Fills iPad Screen Gracefully for Arm's-Length Reading! */
+    .smj-learn-top {
+      width: min(92vw, 900px) !important;
+      padding: 22px 24px 14px !important;
+      gap: 18px !important;
+    }
+    .smj-learn-close {
+      padding: 10px 18px !important;
+      font-size: 0.95rem !important;
+    }
+    .smj-learn-step-txt {
+      font-size: 0.96rem !important;
+    }
+    .smj-lang-btn {
+      padding: 8px 14px !important;
+      font-size: 0.88rem !important;
+    }
+    .smj-learn-body {
+      width: min(92vw, 900px) !important;
+      padding: 14px 24px 44px !important;
+    }
+    .smj-drill-card {
+      padding: 36px 42px 34px !important;
+      border-radius: 30px !important;
+    }
+    .smj-drill-badge {
+      font-size: 0.88rem !important;
+      padding: 6px 16px !important;
+    }
+    .smj-drill-title {
+      font-size: 1.72rem !important;
+      line-height: 1.32 !important;
+      margin-bottom: 18px !important;
+    }
+    .smj-formula-pill {
+      font-size: 1.30rem !important;
+      padding: 18px 24px !important;
+      border-radius: 18px !important;
+      margin-bottom: 20px !important;
+    }
+    .smj-svg-stage {
+      padding: 18px !important;
+      margin-bottom: 20px !important;
+    }
+    .smj-svg-stage svg {
+      max-height: 250px !important;
+      width: auto !important;
+      max-width: 100% !important;
+    }
+    .smj-teach-body {
+      font-size: 1.28rem !important;
+      line-height: 1.76 !important;
+      margin-bottom: 20px !important;
+    }
+    .smj-link-pill,
+    .smj-insight-box {
+      font-size: 1.12rem !important;
+      line-height: 1.62 !important;
+      padding: 16px 22px !important;
+      border-radius: 18px !important;
+      margin-bottom: 16px !important;
+    }
+    .smj-primary-cta,
+    .smj-teach-next,
+    .smj-next-btn {
+      font-size: 1.16rem !important;
+      padding: 18px 28px !important;
+      border-radius: 18px !important;
+      margin-top: 10px !important;
+    }
+    /* Quiz Drills inside Learn Mode (Blank / TF / Match / Order) */
+    .smj-blank-sentence,
+    .smj-tf-statement,
+    .smj-order-prompt,
+    .smj-match-prompt {
+      font-size: 1.28rem !important;
+      line-height: 1.68 !important;
+    }
+    .smj-blank-opt,
+    .smj-tf-btn,
+    .smj-match-tile,
+    .smj-order-item {
+      font-size: 1.14rem !important;
+      padding: 16px 22px !important;
+      min-height: 58px !important;
+      border-radius: 16px !important;
+    }
+    .smj-feedback-bar {
+      font-size: 1.08rem !important;
+      padding: 15px 20px !important;
+      line-height: 1.55 !important;
+    }
+    /* Safari Launch & Cyclone Genie Hero Modals on iPad */
+    .smj-safari-launch-card {
+      width: min(88vw, 640px) !important;
+      padding: 32px 32px 28px !important;
+    }
+    .smj-sl-track {
+      height: 248px !important;
+    }
+    .smj-sl-title {
+      font-size: 1.55rem !important;
+    }
+    .smj-cyclone-card {
+      width: min(88vw, 560px) !important;
+      padding: 34px 32px 30px !important;
+    }
+    .smj-cyclone-title {
+      font-size: 1.75rem !important;
+    }
+    .smj-cyclone-sub {
+      font-size: 1.08rem !important;
+    }
+  }
+
+  /* Extra-large Desktop (>= 1200px) */
+  @media (min-width: 1200px) {
+    .smj-learn-top,
+    .smj-learn-body {
+      width: min(88vw, 980px) !important;
+    }
+    .smj-drill-title {
+      font-size: 1.88rem !important;
+    }
+    .smj-teach-body {
+      font-size: 1.34rem !important;
+    }
+  }
+
+
+  /* ==========================================================================
+     360-DEGREE STACKING FIX (TOP HEADER ABOVE AMBIENT BG) + FLAGSHIP iPAD SUITE
+     ========================================================================== */
+
+  /* 1. CRITICAL STACKING FIX: Top Header & Banners ALWAYS float ABOVE Living Map Aurora/Contours!
+     Fixes "submerged underwater buttons" caused by #smj-home-stage isolation + fixed .smj-ambient-bg */
+  body.smj-journey-active #smj-home-stage {
+    isolation: auto !important;
+  }
+  body.smj-journey-active:not([data-universe="pdf"]):not([data-universe="chat"]) .top-header,
+  body.smj-journey-active .due-banner,
+  body.smj-journey-active .cbt-bar {
+    position: relative;
+    z-index: 20;
+  }
+  #smj-home-stage .smj-ambient-bg {
+    z-index: 0 !important;
+  }
+  #smj-home-stage .smj-hero-bar {
+    position: relative;
+    z-index: 8 !important;
+  }
+  #smj-home-stage .smj-map-viewport {
+    position: relative;
+    z-index: 5 !important;
+  }
+  #smj-home-stage .smj-resume-dock {
+    z-index: 25 !important;
+  }
+
+  /* 2. FLAGSHIP iPAD & DESKTOP FULL-APP STUDY SUITE (>= 768px) — Mobile (<768px) 100% Untouched */
+  @media (min-width: 768px) {
+    /* Expand main app wrapper so Header, Journey, Safari & Pro Quiz fill iPad edge-to-edge cleanly */
+    .app-wrap {
+      max-width: min(94vw, 960px) !important;
+      padding: 16px 20px 36px !important;
+    }
+    /* Align Journey Hero Bar pixel-perfectly with .top-header above it */
+    .smj-hero-bar {
+      max-width: none !important;
+      width: 100% !important;
+      margin: 0 0 10px !important;
+      border-radius: 22px !important;
+    }
+    .smj-chapter-banner,
+    .smj-node-row {
+      width: min(100%, 840px) !important;
+    }
+
+    /* Pro Quiz Mode — Arm's-Length iPad Readability */
+    #safari-dashboard {
+      padding: 20px 24px !important;
+      border-radius: 22px !important;
+    }
+    #safari-dashboard #nature-stage {
+      height: 142px !important;
+      border-radius: 18px !important;
+    }
+    .bnav-pill {
+      font-size: 0.90rem !important;
+      padding: 7px 14px !important;
+    }
+    .q-card {
+      padding: 24px 28px !important;
+      border-radius: 22px !important;
+      margin-bottom: 20px !important;
+    }
+    .q-text,
+    .q-stem {
+      font-size: 1.22rem !important;
+      line-height: 1.62 !important;
+    }
+    .opt-btn {
+      font-size: 1.08rem !important;
+      padding: 14px 18px !important;
+      border-radius: 14px !important;
+      line-height: 1.52 !important;
+    }
+    .exp-box,
+    .explanation-box,
+    .flow-box,
+    .hook-box,
+    .anki-box {
+      font-size: 1.05rem !important;
+      line-height: 1.64 !important;
+    }
+
+    /* Level Action Popover on iPad */
+    .smj-popover-card {
+      width: min(90vw, 460px) !important;
+      padding: 28px 28px 24px !important;
+      border-radius: 26px !important;
+    }
+    .smj-pop-title {
+      font-size: 1.38rem !important;
+    }
+    .smj-pop-btn {
+      font-size: 1.05rem !important;
+      padding: 15px 20px !important;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .app-wrap {
+      max-width: min(92vw, 1080px) !important;
+    }
+  }
+
 </style>
 
 <!-- Node Action Popover -->
@@ -57062,20 +57442,7 @@ ${docStyles}
     '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>'
   ];
 
-  const LANDMARK_SVGS = [
-    /* 1. Emerald Crystal Summit */
-    '<svg width="86" height="86" viewBox="0 0 96 96" fill="none"><ellipse cx="48" cy="78" rx="34" ry="8" fill="rgba(16,185,129,0.18)"/><polygon points="48,14 78,74 48,74" fill="rgba(16,185,129,0.22)" stroke="rgba(52,211,153,0.55)" stroke-width="1.4"/><polygon points="48,14 18,74 48,74" fill="rgba(56,189,248,0.18)" stroke="rgba(125,211,252,0.52)" stroke-width="1.4"/><polygon points="48,14 57,34 48,30 39,34" fill="rgba(255,255,255,0.45)"/><circle cx="48" cy="10" r="3" fill="#FDE047"/><circle cx="48" cy="10" r="8" fill="rgba(253,224,71,0.22)"/></svg>',
-    /* 2. Floating 3D Golden Compass Island */
-    '<svg width="86" height="86" viewBox="0 0 96 96" fill="none"><ellipse cx="48" cy="52" rx="36" ry="15" stroke="rgba(251,191,36,0.42)" stroke-width="1.5" stroke-dasharray="5 5"/><ellipse cx="48" cy="52" rx="24" ry="10" stroke="rgba(56,189,248,0.38)" stroke-width="1.2"/><circle cx="48" cy="48" r="18" fill="rgba(15,23,42,0.32)" stroke="rgba(251,191,36,0.55)" stroke-width="1.4"/><polygon points="48,26 53,46 48,51 43,46" fill="#FBBF24" opacity="0.88"/><polygon points="48,70 53,50 48,45 43,50" fill="#38BDF8" opacity="0.72"/><circle cx="48" cy="48" r="3.5" fill="#FFFBEB"/></svg>',
-    /* 3. Golden Arch Viaduct (Civil Engineering Tribute) */
-    '<svg width="90" height="86" viewBox="0 0 100 90" fill="none"><ellipse cx="50" cy="74" rx="40" ry="7" fill="rgba(56,189,248,0.18)"/><path d="M12 44 H88" stroke="rgba(251,191,36,0.62)" stroke-width="2.5" stroke-linecap="round"/><path d="M18 44 V70 M50 44 V70 M82 44 V70" stroke="rgba(251,191,36,0.48)" stroke-width="2"/><path d="M18 68 Q34 45 50 68 Q66 45 82 68" fill="rgba(251,191,36,0.14)" stroke="rgba(253,224,71,0.65)" stroke-width="1.8"/><path d="M22 76 Q36 72 50 76 T78 76" stroke="rgba(125,211,252,0.55)" stroke-width="1.4" stroke-linecap="round"/><circle cx="50" cy="30" r="4" fill="rgba(253,224,71,0.75)"/></svg>',
-    /* 4. Cosmic Constellation Observatory */
-    '<svg width="86" height="86" viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="32" stroke="rgba(139,92,246,0.32)" stroke-width="1.2" stroke-dasharray="3 6"/><path d="M24 58 L40 34 L60 42 L74 24" stroke="rgba(125,211,252,0.55)" stroke-width="1.4"/><path d="M40 34 L50 66 L60 42" stroke="rgba(167,139,250,0.45)" stroke-width="1.2"/><circle cx="24" cy="58" r="3.2" fill="#38BDF8"/><circle cx="40" cy="34" r="4.2" fill="#FDE047"/><circle cx="60" cy="42" r="3.5" fill="#A78BFA"/><circle cx="74" cy="24" r="3.8" fill="#34D399"/><circle cx="50" cy="66" r="2.8" fill="#7DD3FC"/></svg>',
-    /* 5. Mystic Pine & Glowing Lantern Ridge */
-    '<svg width="86" height="86" viewBox="0 0 96 96" fill="none"><ellipse cx="48" cy="76" rx="34" ry="8" fill="rgba(16,185,129,0.16)"/><polygon points="34,26 48,70 20,70" fill="rgba(16,185,129,0.24)" stroke="rgba(52,211,153,0.5)" stroke-width="1.3"/><polygon points="60,36 72,70 48,70" fill="rgba(20,184,166,0.22)" stroke="rgba(45,212,191,0.48)" stroke-width="1.3"/><circle cx="66" cy="24" r="10" fill="rgba(251,191,36,0.2)"/><circle cx="66" cy="24" r="4.5" fill="#FDE047"/><path d="M66 15 V19 M66 29 V33 M57 24 H61 M71 24 H75" stroke="#FDE047" stroke-width="1.3" stroke-linecap="round"/></svg>',
-    /* 6. Levitating Sanctuary Prism Gem */
-    '<svg width="86" height="86" viewBox="0 0 96 96" fill="none"><ellipse cx="48" cy="76" rx="22" ry="6" fill="rgba(56,189,248,0.22)"/><polygon points="48,14 70,44 48,70 26,44" fill="rgba(56,189,248,0.22)" stroke="rgba(125,211,252,0.68)" stroke-width="1.5"/><polygon points="48,14 70,44 48,48" fill="rgba(16,185,129,0.24)"/><polygon points="48,14 26,44 48,48" fill="rgba(255,255,255,0.22)"/><ellipse cx="48" cy="46" rx="34" ry="11" stroke="rgba(251,191,36,0.44)" stroke-width="1.3" transform="rotate(-14 48 46)"/></svg>'
-  ];
+  const LANDMARK_SVGS = [];
 
   /* ---- Render Winding Journey Map ---- */
   function renderJourneyMap() {
@@ -57114,7 +57481,7 @@ ${docStyles}
     }
 
     const isNarrow = window.innerWidth < 460;
-    const shiftScale = isNarrow ? 0.58 : 1;
+    const shiftScale = window.innerWidth >= 768 ? 1.42 : (isNarrow ? 0.58 : 1);
 
     let htmlOut = '';
     plan.chapters.forEach((ch, cIdx) => {
@@ -57159,10 +57526,17 @@ ${docStyles}
             ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
             : '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>');
 
-        const showLandmark = Math.abs(shift) >= 24 || (lv.level % 3 === 1);
-        const landmarkSide = shift > 0 ? 'is-left' : (shift < 0 ? 'is-right' : (lv.level % 2 === 0 ? 'is-left' : 'is-right'));
-        const landmarkHtml = showLandmark
-          ? `<div class="smj-landmark ${landmarkSide}" aria-hidden="true">${LANDMARK_SVGS[lv.level % LANDMARK_SVGS.length]}</div>`
+        const isMilestoneLv = (lv.level % 5 === 0);
+        const landmarkSide = shift >= 0 ? 'is-left' : 'is-right';
+        const cumQs = lv.level * LEVEL_MAX_Q;
+        const landmarkHtml = isMilestoneLv
+          ? `<div class="smj-mile-marker ${landmarkSide}${proDone ? ' is-reached' : ''}" aria-hidden="true">
+              <span class="smj-mile-star">✦</span>
+              <span class="smj-mile-copy">
+                <span class="smj-mile-val">${cumQs} Qs</span>
+                <span class="smj-mile-lbl">MILESTONE</span>
+              </span>
+            </div>`
           : '';
 
         htmlOut += `
