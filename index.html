@@ -21454,7 +21454,14 @@ const TITAN_LATEX_SYMS = [
   ['\\min', 'min'], ['\\max', 'max'], ['\\sin', 'sin'], ['\\cos', 'cos'], ['\\tan', 'tan'],
   ['\\cot', 'cot'], ['\\sec', 'sec'], ['\\csc', 'csc'], ['\\log', 'log'], ['\\ln', 'ln'],
   ['\\exp', 'exp'], ['\\lim', 'lim'], ['\\deg', '°'], ['\\kappa', 'κ'], ['\\zeta', 'ζ'],
-  ['\\xi', 'ξ'], ['\\chi', 'χ'], ['\\in', '∈'], ['\\notin', '∉'], ['\\subset', '⊂']
+  ['\\xi', 'ξ'], ['\\chi', 'χ'], ['\\in', '∈'], ['\\notin', '∉'], ['\\subset', '⊂'],
+  ['\\uparrow', '↑'], ['\\downarrow', '↓'], ['\\updownarrow', '↕'],
+  ['\\implies', '⇒'], ['\\impliedby', '⇐'], ['\\iff', '⇔'],
+  ['\\longrightarrow', '⟶'], ['\\longleftarrow', '⟵'], ['\\longleftrightarrow', '⟷'],
+  ['\\rightleftarrows', '⇄'], ['\\rightleftharpoons', '⇌'],
+  ['\\dots', '…'], ['\\ldots', '…'], ['\\cdots', '⋯'],
+  ['\\mid', '|'], ['\\parallel', '∥'], ['\\perp', '⊥'],
+  ['\\ll', '≪'], ['\\gg', '≫'], ['\\ni', '∋'], ['\\sim', '∼']
 ];
 
 function replaceLatexSymbols(str) {
@@ -21533,6 +21540,8 @@ function formatMathExpr(raw) {
   s = replaceCmd2(s, '\\dfrac', (a, b) => `<span class="m-frac"><span class="m-num">${a}</span><span class="m-den">${b}</span></span>`);
   s = replaceCmd2(s, '\\tfrac', (a, b) => `<span class="m-frac"><span class="m-num">${a}</span><span class="m-den">${b}</span></span>`);
   s = replaceCmd1(s, '\\sqrt', a => `<span class="m-sqrt-wrap"><span class="m-rad">√</span><span class="m-sqrt">${a}</span></span>`);
+  s = replaceCmd1(s, '\\xrightarrow', a => `<span class="m-xarrow" style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px;line-height:1.05;"><span style="font-size:0.72em;opacity:0.92;">${a}</span><span style="font-size:1.05em;">⟶</span></span>`);
+  s = replaceCmd1(s, '\\xleftarrow', a => `<span class="m-xarrow" style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px;line-height:1.05;"><span style="font-size:0.72em;opacity:0.92;">${a}</span><span style="font-size:1.05em;">⟵</span></span>`);
   s = replaceCmd1(s, '\\bar', a => `<span class="m-bar">${a}</span>`);
   s = replaceCmd1(s, '\\overline', a => `<span class="m-bar">${a}</span>`);
   s = replaceCmd1(s, '\\underline', a => `<span class="m-u">${a}</span>`);
@@ -27353,11 +27362,15 @@ function extractPayloadObject(rawText, fallbackName) {
       hook: q.hook || ''
     };
   });
-  return {
+  const rawLearnCards = (!Array.isArray(obj) && Array.isArray(obj.learnCards) && obj.learnCards.length > 0) ? obj.learnCards : null;
+  const outPayload = {
     chapterTitle: (!Array.isArray(obj) && (obj.chapterTitle || obj.title)) ? (obj.chapterTitle || obj.title) : (fallbackName || `Custom Chapter (${normalized.length} Qs)`),
     targetExam: (!Array.isArray(obj) && obj.targetExam) ? obj.targetExam : 'Competitive Exam PYQ',
+    supportUpi: (!Array.isArray(obj) && typeof obj.supportUpi === 'string') ? obj.supportUpi : '',
     questions: normalized
   };
+  if (rawLearnCards) outPayload.learnCards = rawLearnCards;
+  return outPayload;
 }
 function parseAndLoadJSON(rawText, fallbackName) {
   const errEl = document.getElementById('loader-error');
@@ -27401,12 +27414,17 @@ function mergeIntoCurrentChapter(rawText) {
       }
     });
     if (fresh.length === 0) throw new Error('ये सारे सवाल पहले से इस Chapter में मौजूद हैं!');
+    const mergedLearnCards = [].concat(
+      Array.isArray(currentPayload.learnCards) ? currentPayload.learnCards : [],
+      Array.isArray(incoming.learnCards) ? incoming.learnCards : []
+    );
     currentPayload = {
       chapterTitle: currentPayload.chapterTitle.replace(/\s*—\s*Part\s*\d+.*$/i, '').trim() + ' (Merged)',
       targetExam: currentPayload.targetExam || incoming.targetExam,
       supportUpi: currentPayload.supportUpi || incoming.supportUpi || '',
       questions: QUIZ_DATA.concat(fresh)
     };
+    if (mergedLearnCards.length > 0) currentPayload.learnCards = mergedLearnCards;
     QUIZ_DATA = currentPayload.questions;
     fresh.forEach(q => {
       appState.activeRoundPool.push(q.id);
@@ -56136,7 +56154,7 @@ ${docStyles}
       levelNum++;
     }
 
-    cachedPlan = { chapters: chaptersList, levels, totalQuestions: qs.length };
+    cachedPlan = { packKey: getPackKey(), chapters: chaptersList, levels, totalQuestions: qs.length };
     return cachedPlan;
   }
 
@@ -56617,7 +56635,7 @@ ${docStyles}
   }
 
   function startLearnLevel(levelNum) {
-    let plan = cachedPlan || buildJourneyPlan();
+    let plan = (cachedPlan && cachedPlan.packKey === getPackKey()) ? cachedPlan : buildJourneyPlan();
     let lv = plan.levels.find(x => x.level === levelNum);
     if (!lv) return;
     if (!lv.learnCards.length) {
@@ -56734,8 +56752,8 @@ ${docStyles}
         if (!card.svg || typeof card.svg !== 'string') return '';
         let s = card.svg.trim();
         if (!s.startsWith('<svg') || !s.endsWith('</svg>')) return '';
-        s = s.replace(/<(script|foreignObject|iframe|object|embed)[\s\S]*?<\/>/gi, '');
-        s = s.replace(/<(script|foreignObject|iframe|object|embed)[^>]*\/?>/gi, '');
+        s = s.replace(/<(script|foreignObject|iframe|object|embed)\b[\s\S]*?<\/\1>/gi, '');
+        s = s.replace(/<(script|foreignObject|iframe|object|embed)\b[^>]*\/?>/gi, '');
         s = s.replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
         s = s.replace(/(?:xlink:)?href\s*=\s*(?:"\s*javascript:[^"]*"|'\s*javascript:[^']*')/gi, '');
         return s;
