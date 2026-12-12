@@ -26068,7 +26068,8 @@ function updateSafariAndStats(animateCreature, wasCorrect) {
     if (wasCorrect === true) {
       // Premium Scarcity Reward: Genie emerges ONLY on 5, 10, 15... Streak Milestones (and 100% Batch Complete)!
       const isStreakMilestone = appState.currentStreak >= 5 && appState.currentStreak % 5 === 0;
-      if (isStreakMilestone) {
+      const isBatchJustFinished = (slice.length > 0 && batchAnswered >= slice.length);
+      if (isStreakMilestone && !isBatchJustFinished) {
         summonGenieSpirit(`🔥 ${appState.currentStreak} Streak!`, true);
       }
       if (appState.currentStreak > 0 && appState.currentStreak % 3 === 0 && typeof playCreatureCelebrationSound === 'function') {
@@ -32474,7 +32475,18 @@ document.addEventListener('DOMContentLoaded', () => {
   let __genieAbsorbTimer = null;
   let __genieHideTimer = null;
   let __genieGlowTimer = null;
+  window.cancelGenieSpirit = function() {
+    clearTimeout(__genieAbsorbTimer);
+    clearTimeout(__genieHideTimer);
+    clearTimeout(__genieGlowTimer);
+    const t = document.getElementById('genie-spirit-toast');
+    const b = document.getElementById('btn-genie-lamp');
+    if (t) t.classList.remove('is-emerging', 'is-clapping', 'is-absorbing', 'is-open', 'is-visible', 'show');
+    if (b) b.classList.remove('is-summoning', 'is-glowing');
+  };
   window.summonGenieSpirit = function(msg, withClapSound = false) {
+    const cyc = document.getElementById('smj-cyclone-modal');
+    if (cyc && cyc.classList.contains('open')) return;
     // Never overlap the clapping cheer Genie on top of the active Live Voice Assistant Genie!
     const liveVoiceStage = document.getElementById('genie-voice-stage');
     if (liveVoiceStage && liveVoiceStage.classList.contains('is-active')) return;
@@ -55835,12 +55847,31 @@ ${docStyles}
   }
   .smj-sl-track {
     position: relative;
-    height: 108px;
+    height: 118px;
     border-radius: 18px;
     overflow: hidden;
-    background: linear-gradient(180deg, #091326 0%, #102542 58%, #0F2E28 60%, #091B18 100%);
-    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: linear-gradient(180deg, var(--sky-top, #091326) 0%, var(--sky-bot, #102542) 62%, var(--ground-top, #0F2E28) 64%, var(--ground-bot, #091B18) 100%);
+    border: 1px solid rgba(148, 163, 184, 0.24);
     margin-bottom: 14px;
+  }
+  .smj-sl-scenery-host {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.92;
+  }
+  .smj-sl-scenery-host svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  /* Ensure real multi-joint creature CSS inside .smj-sl-runner-inner renders at crisp scale */
+  .smj-sl-runner-inner > div {
+    width: 72px;
+    height: 56px;
+    display: grid;
+    place-items: center;
   }
   /* Distant golden horizon glow (shows goal is still FAR ahead — NO trophy yet!) */
   .smj-sl-horizon {
@@ -55965,18 +55996,30 @@ ${docStyles}
   }
 
   @keyframes smjGenieLevitate {
-    0%, 100% { transform: translateY(0) scale(1); }
-    50% { transform: translateY(-10px) scale(1.03); }
+    0%   { transform: translateY(0px) rotate(-3deg) scale(1); }
+    25%  { transform: translateY(-9px) rotate(3.5deg) scale(1.04); }
+    50%  { transform: translateY(-3px) rotate(-2.5deg) scale(1.01); }
+    75%  { transform: translateY(-11px) rotate(4deg) scale(1.05); }
+    100% { transform: translateY(0px) rotate(-3deg) scale(1); }
   }
 
   .smj-lamp-pedestal {
     position: absolute;
-    bottom: 2px;
+    bottom: -6px;
     left: 50%;
     transform: translateX(-50%);
+    width: 108px;
+    height: 74px;
+    display: grid;
+    place-items: center;
     z-index: 2;
-    opacity: 0.92;
-    filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.65));
+    opacity: 1;
+    filter: drop-shadow(0 6px 18px rgba(251, 191, 36, 0.72));
+  }
+  .smj-lamp-pedestal svg {
+    width: 108px;
+    height: 74px;
+    overflow: visible;
   }
 
   .smj-cyclone-kicker {
@@ -56142,7 +56185,8 @@ ${docStyles}
   <div class="smj-safari-launch-card">
     <div class="smj-sl-badge" id="smj-sl-badge">PRO LEVEL 1 · 5 QUESTIONS</div>
     <h3 class="smj-sl-title" id="smj-sl-title">5 Questions to the Summit</h3>
-    <div class="smj-sl-track">
+    <div class="smj-sl-track nature-stage" id="smj-sl-track" data-biome="forest">
+      <div class="smj-sl-scenery-host" id="smj-sl-scenery-host" aria-hidden="true"></div>
       <div class="smj-sl-horizon" aria-hidden="true"></div>
       <span class="smj-sl-speed" style="top:18px;width:54px;animation-delay:0s;"></span>
       <span class="smj-sl-speed" style="top:38px;width:78px;animation-delay:0.18s;"></span>
@@ -56174,20 +56218,7 @@ ${docStyles}
       <div class="smj-vortex-ring r4"></div>
       <div class="smj-lamp-smoke" aria-hidden="true"></div>
       <div class="smj-cyclone-genie-host" id="smj-cyclone-genie-host"></div>
-      <svg class="smj-lamp-pedestal" width="76" height="30" viewBox="0 0 76 30" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="smjLampGold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#FEF08A"/>
-            <stop offset="55%" stop-color="#F59E0B"/>
-            <stop offset="100%" stop-color="#92400E"/>
-          </linearGradient>
-        </defs>
-        <ellipse cx="38" cy="24" rx="22" ry="4" fill="rgba(251,191,36,0.28)"/>
-        <path d="M18 16 C22 10, 54 10, 58 16 C55 21, 21 21, 18 16 Z" fill="url(#smjLampGold)"/>
-        <path d="M56 15 C64 12, 68 8, 72 9 C69 13, 63 17, 56 17 Z" fill="url(#smjLampGold)"/>
-        <path d="M20 15 C12 13, 10 19, 17 20" stroke="#FBBF24" stroke-width="2.4" stroke-linecap="round"/>
-        <ellipse cx="38" cy="22" rx="12" ry="3.2" fill="#B45309"/>
-      </svg>
+      <div class="smj-lamp-pedestal" id="smj-cyclone-lamp-host" aria-hidden="true"></div>
     </div>
     <div class="smj-cyclone-kicker" id="smj-cyclone-kicker">LEVEL MASTERED</div>
     <h2 class="smj-cyclone-title" id="smj-cyclone-title">Level 1 Complete!</h2>
@@ -56913,19 +56944,49 @@ ${docStyles}
     if (!curtain || !host || !runner) { if (onDone) onDone(); return; }
 
     const isHi = getLearnLang() === 'hi';
-    if (badge) badge.textContent = `PRO LEVEL ${levelNum} · 5 QUESTIONS`;
+    /* Pull the EXACT rotating Safari companion for this 5-question level (changes every 5 Qs!) */
+    const batchIdxForLv = Math.max(0, Number(levelNum || 1) - 1);
+    const comp = (typeof getCurrentCompanion === 'function') ? getCurrentCompanion(batchIdxForLv) : null;
+    const compBiome = (() => {
+      const cid = comp && comp.id ? comp.id : '';
+      if (['turtle', 'frog', 'penguin', 'octopus', 'dolphin'].includes(cid)) return 'ocean';
+      if (['panda', 'chick', 'dino', 'elephant', 'lion'].includes(cid)) return 'jungle';
+      if (['owl', 'unicorn'].includes(cid)) return 'starry';
+      return 'forest';
+    })();
+
+    const trackBox = document.getElementById('smj-sl-track');
+    if (trackBox) trackBox.setAttribute('data-biome', compBiome);
+
+    /* Clone the REAL matching biome scenery from #nature-stage so Forest/Ocean/Jungle/Starry comes alive! */
+    const sceneryHost = document.getElementById('smj-sl-scenery-host');
+    const liveScenery = document.querySelector('#nature-stage .nature-scenery');
+    if (sceneryHost && liveScenery) {
+      sceneryHost.innerHTML = '';
+      sceneryHost.appendChild(prefixSvgIds(liveScenery.cloneNode(true), 'smjScn_'));
+    }
+
+    if (badge) badge.textContent = comp && comp.label ? `${comp.label} · PRO LEVEL ${levelNum}` : `PRO LEVEL ${levelNum} · 5 QUESTIONS`;
     if (title) title.textContent = '5 Questions to the Summit';
     if (sub) sub.textContent = 'The sprint begins — conquer 5 questions ahead';
 
-    /* Clone the user's real active Safari companion creature in pure running pose (NO dance/trophy!) */
-    const liveSvg = document.querySelector('#living-creature svg');
+    /* Inject the REAL multi-joint animated companion WITH its physics cssClass (cr-lion, cr-dolphin, etc.)! */
     host.innerHTML = '';
-    if (liveSvg) {
-      const cloned = prefixSvgIds(liveSvg.cloneNode(true), 'smjSaf_');
-      cloned.classList.remove('is-celebrating', 'is-dancing', 'is-victory', 'victory');
-      host.appendChild(cloned);
+    if (comp && comp.svg) {
+      const wrap = document.createElement('div');
+      wrap.className = (comp.cssClass || '') + ' is-running';
+      wrap.innerHTML = comp.svg;
+      const svgEl = wrap.querySelector('svg');
+      if (svgEl) prefixSvgIds(svgEl, 'smjSaf_');
+      host.appendChild(wrap);
     } else {
-      host.innerHTML = '<svg viewBox="0 0 64 50" fill="none"><ellipse cx="32" cy="28" rx="18" ry="10" fill="#F59E0B"/><circle cx="48" cy="20" r="8" fill="#FBBF24"/><path d="M16 32 L10 44 M24 34 L22 45 M38 34 L44 45 M44 32 L52 43" stroke="#D97706" stroke-width="3.2" stroke-linecap="round"/></svg>';
+      const liveWrap = document.querySelector('#living-creature > div');
+      if (liveWrap) {
+        const clonedWrap = liveWrap.cloneNode(true);
+        const svgEl = clonedWrap.querySelector('svg');
+        if (svgEl) prefixSvgIds(svgEl, 'smjSaf_');
+        host.appendChild(clonedWrap);
+      }
     }
 
     /* Restart sprint animation cleanly */
@@ -57681,11 +57742,18 @@ ${docStyles}
     const cta = document.getElementById('smj-cyclone-cta');
     if (!modal || !host) return;
 
-    /* Suppress bottom dock Genie toast so there is ZERO double-clapping */
+    /* Completely cancel any bottom-right dock Genie so there is ZERO double-emergence */
     try {
-      const dockToast = document.getElementById('genie-spirit-toast');
-      if (dockToast) dockToast.classList.remove('is-open', 'is-visible', 'is-clapping', 'show');
+      if (typeof window.cancelGenieSpirit === 'function') window.cancelGenieSpirit();
     } catch (_) {}
+
+    /* Clone the REAL ornate 3D Aladdin Lamp SVG from the bottom-right dock! */
+    const lampHost = document.getElementById('smj-cyclone-lamp-host');
+    const origLampSvg = document.querySelector('#btn-genie-lamp .genie-lamp-svg');
+    if (lampHost && origLampSvg) {
+      lampHost.innerHTML = '';
+      lampHost.appendChild(prefixSvgIds(origLampSvg.cloneNode(true), 'smjLmp_'));
+    }
 
     const origSvg = document.querySelector('#genie-spirit-toast .genie-char-svg');
     if (origSvg) {
