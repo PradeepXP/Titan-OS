@@ -29029,9 +29029,21 @@ function initCloudSyncUI() {
 
 
 /* === PWA OFFLINE SERVICE WORKER REGISTRATION (HTTPS ONLY) === */
+window.__BRAHMASTRA_ENGINE_VERSION__ = 'v18.1-gizmo-hardened';
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    try {
+      const prevVer = localStorage.getItem('brahmastra_engine_ver');
+      if (prevVer !== 'v18.1') {
+        localStorage.setItem('brahmastra_engine_ver', 'v18.1');
+        if (window.caches && typeof caches.keys === 'function') {
+          caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))).catch(() => {});
+        }
+      }
+    } catch (_) {}
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+      .then(reg => { try { reg.update(); } catch (_) {} })
+      .catch(() => {});
   });
 }
 
@@ -58070,8 +58082,11 @@ ${docStyles}
      2-PHASE GLASSY LEARN ARENA (Magnetic Snap · SVG Tethers · Pointer Drag)
      ============================================================================ */
   function pickThreeSmartOptions(card) {
-    const ans = String(card.answer || '').trim();
-    const raw = Array.isArray(card.options) ? card.options.map(x => String(x).trim()).filter(Boolean) : [];
+    const hiMode = (typeof getLearnLang === 'function' && getLearnLang() === 'hi');
+    const useHiOpts = hiMode && Array.isArray(card.options_hi) && card.options_hi.length >= 2 && card.answer_hi;
+    const ans = String((useHiOpts ? card.answer_hi : card.answer) || '').trim();
+    const srcOpts = useHiOpts ? card.options_hi : card.options;
+    const raw = Array.isArray(srcOpts) ? srcOpts.map(x => String(x == null ? '' : x).trim()).filter(Boolean) : [];
     const distractors = raw.filter(o => o.toLowerCase() !== ans.toLowerCase());
     for (let i = distractors.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -58187,7 +58202,18 @@ ${docStyles}
   }
 
   function renderSmjMath(str) {
-    const raw = String(str == null ? '' : str);
+    let val = str;
+    if (val && typeof val === 'object') {
+      const hiPref = (typeof getLearnLang === 'function' && getLearnLang() === 'hi');
+      if (Array.isArray(val)) {
+        val = val.map(x => (x && typeof x === 'object') ? (hiPref ? (x.text_hi || x.text || x.body_hi || x.body || x.title_hi || x.title || '') : (x.text || x.body || x.title || '')) : String(x == null ? '' : x)).filter(Boolean).join(' · ');
+      } else {
+        val = hiPref
+          ? (val.text_hi || val.text || val.body_hi || val.body || val.title_hi || val.title || val.prompt_hi || val.prompt || '')
+          : (val.text || val.body || val.title || val.prompt || '');
+      }
+    }
+    const raw = String(val == null ? '' : val);
     if (!raw) return '';
     let out = '';
     if (typeof renderRichMath === 'function') {
@@ -58635,7 +58661,8 @@ ${docStyles}
 
     /* ---- PHASE 2: FILL-IN-THE-BLANK WITH 3 GLASSY SMART CHIPS + MAGNETIC SNAP ---- */
     const opts = pickThreeSmartOptions(card);
-    const correctAns = String(card.answer || opts[0] || '');
+    const useHiBlankAns = isHi && Array.isArray(card.options_hi) && card.options_hi.length >= 2 && card.answer_hi;
+    const correctAns = String((useHiBlankAns ? card.answer_hi : card.answer) || opts[0] || '');
     const blankPromptRaw = getCardField(card, 'prompt') || getCardField(card, 'body') || '';
     const promptHtml = renderSmjMath(blankPromptRaw.replace(/___+/g, '@@SMJ_BLANK@@')).replace(/@@SMJ_BLANK@@/g, '<span class="smj-blank-slot" id="smj-blank-slot">_____</span>');
 
