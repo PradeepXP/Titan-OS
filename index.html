@@ -18747,7 +18747,7 @@ body[data-universe="chat"] .shastrya-creator-footer {
   <!-- Active Question Cards Container -->
   <main id="questions-container" class="mcq-only-el"></main>
 
-  <!-- 10-Question Batch Complete Celebration Card -->
+  <!-- 5-Question Batch Complete Celebration Card -->
   <section class="mcq-only-el batch-complete-card no-print" id="batch-complete-card">
     <div class="confetti-layer" id="confetti-layer"></div>
     <h2 style="margin:0 0 6px; font-size:1.15rem;" id="batch-done-title">🎉 Level 1 Complete!</h2>
@@ -36850,7 +36850,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
       if (!api || typeof api.callText !== 'function' || !Array.isArray(qsArr) || !qsArr.length) return [];
       const isHiEng = (session.learnLang || 'Hindi+Eng') !== 'English';
       const langDirective = isHiEng
-        ? 'Write ALL explanations, titles, prompts, statements, steps, and memory hooks in BOTH clean English ("title", "body", "prompt", "insight") AND pure Devanagari Hindi + English technical terms in Latin script ("title_hi", "body_hi", "prompt_hi", "insight_hi", "statement_hi", "steps_hi", "pairs_hi"). HARD BAN on Roman Hinglish and HARD BAN on Devanagari transliteration of English technical terms (write "RCC", "M20", "IS 456", "Flash Set" in English script!).'
+        ? 'Write ALL explanations, titles, bites, links, prompts, statements, steps, and insights in BOTH clean English ("title", "body", "bites", "link", "prompt", "insight") AND pure Devanagari Hindi + English technical terms in Latin script ("title_hi", "body_hi", "bites_hi", "link_hi", "prompt_hi", "insight_hi", "statement_hi", "steps_hi", "pairs_hi"). HARD BAN on Roman Hinglish and HARD BAN on Devanagari transliteration of English technical terms (write "RCC", "M20", "IS 456", "Flash Set" in English script!).'
         : 'Write ALL fields in crisp, scholarly exam-hall English ("title", "body", "prompt", "insight", "statement", "steps", "pairs").';
       const compactQs = qsArr.slice(0, 5).map((q, i) => ({
         n: i + 1,
@@ -36858,23 +36858,28 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
         ans: Array.isArray(q.opts) ? (q.opts[Number(q.ans) || 0] || '') : '',
         opts: Array.isArray(q.opts) ? q.opts.slice(0, 4) : []
       }));
-      const lcPrompt = `You are the Shastrya Mastery Journey Learn-Mode Architect.
-From the ${compactQs.length} exam MCQs below for Chapter "${chapterTitle || session.subject}" (Topic: "${topicTitle}", Level ${targetLevel}), generate 5 high-yield interactive Learn Cards (5x5 Micro-Mastery):
-- 2 to 3 "blank" cards (3-Second Mental Movie Bite Concept + 3 concise <=38 char chips with "___" in prompt)
-- 1 "tf" card (Exam Trap-Buster with boolean "answer": true or false)
-- 1 "match" card (4 unique {left, right} pairs) + optional 1 "order" card (4-step sequence when blank=2)
+      const lcPrompt = `You are the Shastrya Mastery Journey v17.5 Peak Mastery Learn-Mode Architect.
+From the ${compactQs.length} exam MCQs below for Chapter "${chapterTitle || session.subject}" (Topic: "${topicTitle}", Level ${targetLevel}), generate EXACTLY 5 high-yield interactive Learn Cards (5x5 Micro-Mastery):
+- 2 to 3 "blank" cards + 1 "tf" card (boolean true/false) + 1 "match" card (4 unique {left, right} pairs) + optional 1 "order" card (4-step sequence when blank=2).
+- EVERY "blank" & "tf" card MUST include:
+  1. "formula": crisp 1-line LaTeX/exam anchor pill (e.g., "$\\text{Na}_2\\text{O}_{\\text{eq}} = \\text{Na}_2\\text{O} + 0.658\\,\\text{K}_2\\text{O}$").
+  2. Visual highlights inside "body"/"body_hi" (or 2-3 micro-bites in "bites"/"bites_hi" for deep concepts) using **key term** and ==exact value==. NEVER copy the MCQ question into body!
+  3. "link" & "link_hi": crisp arrow chain connecting 1-2 related exam concepts (NO "Concept Link:" prefix!).
+  4. "insight" & "insight_hi": 1 sharp clutter-free recall line (NO "Memory Hook:" prefix!).
+  5. "svg": MERIT-FIRST animated inline <svg viewBox="0 0 360 115" xmlns="http://www.w3.org/2000/svg">...</svg> (compact <=1600 chars, native SMIL <animate> where helpful, ZERO <script> tags, readable on both light & dark themes) wherever a visual diagram/graph/apparatus/scale deepens understanding; otherwise "".
+- For "blank": 3 concise distinct options (<=38 visible chars each) that snap cleanly into "___" in both "prompt" & "prompt_hi".
 
 LANGUAGE RULE: ${langDirective}
 
 SOURCE MCQS:
 ${JSON.stringify(compactQs)}
 
-Return STRICT JSON array ONLY (zero markdown fences, zero prose). Every card MUST have "level": ${targetLevel} and "chapter": "${(chapterTitle || session.subject || 'Core Mastery').replace(/"/g, '\"')}".`;
+Return STRICT JSON array ONLY (zero markdown fences, zero prose). Every card MUST have "level": ${targetLevel} and "chapter": "${(chapterTitle || session.subject || 'Core Mastery').replace(/"/g, '\\"')}".`;
       const rawLc = await api.callText(
         [{ text: lcPrompt }],
-        'Return ONLY a valid RFC 8259 JSON array of 5 learnCards objects (blank, tf, match, order) matching the schema. Zero markdown fences, zero prose.',
+        'Return ONLY a valid RFC 8259 JSON array of 5 v17.5 Peak Mastery learnCards objects (blank, tf, match, order) with formula, highlights, link, insight, and merit-first animated svg. Zero markdown fences, zero prose.',
         null,
-        { maxOutputTokens: 4096, temperature: 0.3, thinkingLevel: 'low' }
+        { maxOutputTokens: 8192, temperature: 0.3, thinkingLevel: 'low' }
       );
       const parsed = parseJsonRobust(rawLc, true);
       if (!Array.isArray(parsed)) return [];
@@ -37673,7 +37678,13 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
 
       const bSizeTs = (typeof BATCH_SIZE !== 'undefined' && Number(BATCH_SIZE) > 0) ? Number(BATCH_SIZE) : 5;
       const nextLevelNum = Math.floor(Number(session.generatedCount || 0) / bSizeTs) + 1;
-      const minedLearnCards = await generateLearnCardsForSprint(api, session, arr, chapter.title, tp.title, nextLevelNum);
+      const minedLearnCards = [];
+      for (let cOff = 0; cOff < arr.length; cOff += bSizeTs) {
+        const chunkQs = arr.slice(cOff, cOff + bSizeTs);
+        const chunkLv = nextLevelNum + Math.floor(cOff / bSizeTs);
+        const chunkCards = await generateLearnCardsForSprint(api, session, chunkQs, chapter.title, tp.title, chunkLv);
+        if (Array.isArray(chunkCards) && chunkCards.length) minedLearnCards.push(...chunkCards);
+      }
       const saved = await saveSprintQuestionsToVault(session, arr, `${chapter.title} · ${tp.title}`, minedLearnCards);
       tp.status = 'done';
       tp.qCount = prevQCount + saved.added;
@@ -55026,6 +55037,34 @@ ${docStyles}
     border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
   }
+  body.theme-night .smj-formula-pill {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(16, 185, 129, 0.12));
+    border-color: rgba(96, 165, 250, 0.30);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+  .smj-svg-stage {
+    margin: 0 0 14px;
+    padding: 10px 10px 8px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  body.theme-night .smj-svg-stage {
+    background: rgba(15, 23, 42, 0.62);
+    border-color: rgba(96, 165, 250, 0.24);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  .smj-svg-stage svg {
+    width: 100%;
+    height: auto;
+    max-height: 165px;
+    display: block;
+  }
   .smj-teach-body {
     margin: 0 0 16px;
     font-size: 0.99rem;
@@ -56000,8 +56039,10 @@ ${docStyles}
     pendingUnlockAnimLevel = null;
     activeLearnSession = null;
     try {
-      const pop = document.getElementById('smj-popover');
+      const pop = document.getElementById('smj-popover-backdrop');
       if (pop) pop.classList.remove('open');
+      const ov = document.getElementById('smj-learn-overlay');
+      if (ov) ov.classList.remove('open');
     } catch (_) {}
     renderJourneyMap();
   }
@@ -56683,12 +56724,22 @@ ${docStyles}
       const bTot = Number(card._biteTotal || 1);
       const isLastBite = (bIdx >= bTot - 1);
       let teachText = '';
-      if (bTot > 1 && Array.isArray(card.bites)) {
+      if (Array.isArray(card.bites) && card.bites.length > 0) {
         const activeBites = (isHi && Array.isArray(card.bites_hi) && card.bites_hi.length === card.bites.length) ? card.bites_hi : card.bites;
-        teachText = activeBites[bIdx] || card.bites[bIdx] || '';
+        teachText = activeBites[bIdx] || card.bites[bIdx] || getCardField(card, 'body') || getCardField(card, 'concept') || '';
       } else {
         teachText = getCardField(card, 'body') || getCardField(card, 'concept') || '';
       }
+      const safeCardSvg = (() => {
+        if (!card.svg || typeof card.svg !== 'string') return '';
+        let s = card.svg.trim();
+        if (!s.startsWith('<svg') || !s.endsWith('</svg>')) return '';
+        s = s.replace(/<(script|foreignObject|iframe|object|embed)[\s\S]*?<\/>/gi, '');
+        s = s.replace(/<(script|foreignObject|iframe|object|embed)[^>]*\/?>/gi, '');
+        s = s.replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+        s = s.replace(/(?:xlink:)?href\s*=\s*(?:"\s*javascript:[^"]*"|'\s*javascript:[^']*')/gi, '');
+        return s;
+      })();
       const cardLink = getCardField(card, 'link') || '';
       const linkSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
       const dotsHtml = Array.from({ length: bTot + 1 }, (_, d) => {
@@ -56707,6 +56758,7 @@ ${docStyles}
           </div>
           <h3 class="smj-drill-title">${renderSmjMath(cardTitle)}</h3>
           ${card.formula ? `<div class="smj-formula-pill">${renderSmjMath(card.formula)}</div>` : ''}
+          ${safeCardSvg ? `<div class="smj-svg-stage" aria-label="Concept Visual Diagram">${safeCardSvg}</div>` : ''}
           <p class="smj-teach-body">${renderSmjMath(teachText)}</p>
           ${(isLastBite && cardLink) ? `<div class="smj-link-pill">${linkSvg}<div>${renderSmjMath(cardLink)}</div></div>` : ''}
           ${(isLastBite && cardInsight) ? `<div class="smj-insight-box">${bulbSvg}<div>${renderSmjMath(cardInsight)}</div></div>` : ''}
@@ -56986,9 +57038,9 @@ ${docStyles}
           } else {
             btn.classList.add('is-wrong');
             sess.mistakes++;
-            sess.queue.push({ ...card, _phase: 'test', _retry: true });
+            if (!card._retry) sess.queue.push({ ...card, _phase: 'test', _retry: true });
             fb.className = 'smj-feedback-bar show bad';
-            fb.innerHTML = `${isHi ? 'सही उत्तर:' : 'Answer:'} <strong>${correctAns}</strong>${cardInsight ? ' — ' + renderSmjMath(cardInsight) : ''} ${isHi ? '(यहीं एक बार फिर दोहराया जाएगा)' : '(Will revisit once locally)'}`;
+            fb.innerHTML = `${isHi ? 'सही उत्तर:' : 'Answer:'} <strong>${correctAns}</strong>${cardInsight ? ' — ' + renderSmjMath(cardInsight) : ''}${!card._retry ? (isHi ? ' (यहीं एक बार फिर दोहराया जाएगा)' : ' (Will revisit once locally)') : ''}`;
           }
           document.getElementById('smj-next-btn').style.display = 'block';
         });
@@ -57061,9 +57113,9 @@ ${docStyles}
             }, 520);
           }
           sess.mistakes++;
-          sess.queue.push({ ...card, _phase: 'test', _retry: true });
+          if (!card._retry) sess.queue.push({ ...card, _phase: 'test', _retry: true });
           fb.className = 'smj-feedback-bar show bad';
-          fb.innerHTML = `${isHi ? 'सही उत्तर:' : 'Correct:'} <strong>${renderSmjMath(correctAns)}</strong>${cardInsight ? ' — ' + renderSmjMath(cardInsight) : ''} ${isHi ? '(यहीं एक बार फिर दोहराया जाएगा)' : '(Will revisit once locally)'}`;
+          fb.innerHTML = `${isHi ? 'सही उत्तर:' : 'Correct:'} <strong>${renderSmjMath(correctAns)}</strong>${cardInsight ? ' — ' + renderSmjMath(cardInsight) : ''}${!card._retry ? (isHi ? ' (यहीं एक बार फिर दोहराया जाएगा)' : ' (Will revisit once locally)') : ''}`;
         }
         document.getElementById('smj-next-btn').style.display = 'block';
       });
