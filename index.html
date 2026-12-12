@@ -18467,6 +18467,41 @@ body[data-universe="chat"] .shastrya-creator-footer {
     <div class="smj-ambient-bg" aria-hidden="true">
       <div class="smj-ambient-orb smj-orb-1"></div>
       <div class="smj-ambient-orb smj-orb-2"></div>
+      <div class="smj-aurora-ribbon"></div>
+      <svg class="smj-topo-svg" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice">
+        <g class="smj-topo-lines" fill="none" stroke="currentColor" stroke-width="1">
+          <path d="M-40 120 Q 150 60, 310 140 T 640 110"/>
+          <path d="M-40 155 Q 160 95, 320 175 T 640 145"/>
+          <path d="M-40 310 Q 190 250, 340 340 T 640 290"/>
+          <path d="M-40 348 Q 185 290, 350 378 T 640 330"/>
+          <path d="M-40 530 Q 130 470, 290 560 T 640 510"/>
+          <path d="M-40 572 Q 140 510, 300 600 T 640 555"/>
+          <path d="M-40 750 Q 210 680, 370 770 T 640 730"/>
+          <path d="M-40 792 Q 205 725, 380 812 T 640 772"/>
+          <ellipse cx="90" cy="240" rx="78" ry="38" stroke-dasharray="4 7"/>
+          <ellipse cx="515" cy="445" rx="88" ry="44" stroke-dasharray="4 7"/>
+          <ellipse cx="110" cy="675" rx="72" ry="34" stroke-dasharray="3 6"/>
+        </g>
+        <g class="smj-topo-stars" fill="currentColor">
+          <circle cx="62" cy="84" r="1.6"/><circle cx="524" cy="126" r="2.0"/>
+          <circle cx="148" cy="215" r="1.4"/><circle cx="486" cy="272" r="1.8"/>
+          <circle cx="74" cy="398" r="2.1"/><circle cx="540" cy="410" r="1.5"/>
+          <circle cx="118" cy="528" r="1.7"/><circle cx="498" cy="614" r="2.0"/>
+          <circle cx="82" cy="742" r="1.5"/><circle cx="532" cy="818" r="1.8"/>
+        </g>
+      </svg>
+      <div class="smj-fireflies">
+        <span class="smj-firefly" style="left:11%;--d:11s;--dl:0s;--sz:4px;"></span>
+        <span class="smj-firefly" style="left:24%;--d:14s;--dl:-3s;--sz:3px;"></span>
+        <span class="smj-firefly" style="left:39%;--d:12s;--dl:-6s;--sz:4.5px;"></span>
+        <span class="smj-firefly" style="left:58%;--d:15s;--dl:-2s;--sz:3.5px;"></span>
+        <span class="smj-firefly" style="left:74%;--d:10.5s;--dl:-5s;--sz:4px;"></span>
+        <span class="smj-firefly" style="left:87%;--d:13.5s;--dl:-8s;--sz:3px;"></span>
+        <span class="smj-firefly is-gold" style="left:16%;--d:16s;--dl:-4s;--sz:5px;"></span>
+        <span class="smj-firefly is-gold" style="left:81%;--d:12.5s;--dl:-1s;--sz:4.5px;"></span>
+        <span class="smj-firefly is-cyan" style="left:48%;--d:13s;--dl:-7s;--sz:4px;"></span>
+        <span class="smj-firefly is-cyan" style="left:67%;--d:15.5s;--dl:-9s;--sz:3.5px;"></span>
+      </div>
       <div class="smj-ambient-grid"></div>
     </div>
 
@@ -56153,6 +56188,344 @@ ${docStyles}
       gap: 8px;
     }
   }
+
+  /* ==========================================================================
+     PEAK 3D HERO CINEMA (Safari Launch + Cyclone Genie + Living Journey Map)
+     ========================================================================== */
+
+  /* --- 1. HERO-SCALE 3D SAFARI LAUNCH CURTAIN --- */
+  .smj-safari-launch-card {
+    width: min(468px, 100%) !important;
+    padding: 24px 20px 20px !important;
+    border-radius: 28px !important;
+    border: 1px solid rgba(56, 189, 248, 0.34) !important;
+    box-shadow: 0 34px 90px rgba(0, 0, 0, 0.78), 0 0 55px rgba(56, 189, 248, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  }
+  .smj-sl-track {
+    height: 214px !important;
+    border-radius: 22px !important;
+    perspective: 920px !important;
+    transform-style: preserve-3d !important;
+    border: 1px solid rgba(148, 163, 184, 0.32) !important;
+    box-shadow: inset 0 -24px 40px rgba(0, 0, 0, 0.45), 0 14px 32px rgba(0, 0, 0, 0.42) !important;
+    margin-bottom: 16px !important;
+  }
+  .smj-sl-scenery-host {
+    transform: translateZ(-50px) scale(1.08);
+    transform-origin: center center;
+    opacity: 0.96 !important;
+  }
+  .smj-sl-horizon {
+    right: -18px !important;
+    top: 26px !important;
+    width: 128px !important;
+    height: 128px !important;
+    background: radial-gradient(circle, rgba(254, 240, 138, 0.65) 0%, rgba(251, 191, 36, 0.24) 44%, transparent 72%) !important;
+    z-index: 2;
+  }
+  /* 3D Perspective Runway Plane */
+  .smj-sl-3d-road {
+    position: absolute;
+    left: -18%;
+    right: -18%;
+    bottom: -14px;
+    height: 92px;
+    z-index: 2;
+    transform: rotateX(64deg);
+    transform-origin: bottom center;
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.12) 0%, rgba(15, 23, 42, 0.62) 45%, rgba(6, 12, 24, 0.92) 100%);
+    border-top: 1.5px solid rgba(125, 211, 252, 0.32);
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .smj-sl-road-stripes {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent 0 42px,
+      rgba(125, 211, 252, 0.26) 42px 58px
+    );
+    animation: smjRoadScroll 0.55s linear infinite;
+  }
+  @keyframes smjRoadScroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-58px); }
+  }
+  /* Clean Unnumbered Glowing Energy Beacons (ZERO 1-2-3-4-5 clutter!) */
+  .smj-sl-beacons {
+    position: absolute;
+    left: 26px;
+    right: 26px;
+    bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .smj-sl-beacons::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(56, 189, 248, 0.55), rgba(251, 191, 36, 0.85));
+    transform: translateY(-50%);
+  }
+  .smj-sl-beacon {
+    position: relative;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #E0F2FE 0%, #38BDF8 62%, rgba(56, 189, 248, 0.1) 100%);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+    animation: smjBeaconPulse 1.1s ease-in-out var(--bd, 0s) infinite alternate;
+  }
+  .smj-sl-beacon.is-portal {
+    width: 15px;
+    height: 15px;
+    background: radial-gradient(circle, #FEF9C3 0%, #FBBF24 62%, rgba(251, 191, 36, 0.15) 100%);
+    box-shadow: 0 0 18px rgba(251, 191, 36, 0.95), 0 0 32px rgba(251, 191, 36, 0.55);
+  }
+  @keyframes smjBeaconPulse {
+    0%   { transform: scale(0.8); opacity: 0.65; }
+    100% { transform: scale(1.25); opacity: 1; }
+  }
+  /* GIANT HERO-SCALE 3D SPRINTING COMPANION (Nearly 2x larger + 3D Depth Zoom!) */
+  .smj-sl-runner {
+    left: -62px !important;
+    bottom: 28px !important;
+    width: 126px !important;
+    height: 108px !important;
+    z-index: 5 !important;
+    transform-style: preserve-3d !important;
+    will-change: transform;
+    animation: smjSafariSprint3D 2.02s cubic-bezier(0.22, 0.8, 0.32, 1) forwards;
+  }
+  .smj-sl-runner-inner {
+    width: 122px !important;
+    height: 102px !important;
+    display: grid !important;
+    place-items: center !important;
+    filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.62)) drop-shadow(0 0 16px rgba(56, 189, 248, 0.25)) !important;
+    animation: smjSafariGallop3D 0.28s ease-in-out infinite alternate !important;
+  }
+  .smj-sl-runner-inner > div {
+    width: 118px !important;
+    height: 98px !important;
+    display: grid !important;
+    place-items: center !important;
+  }
+  .smj-sl-runner-inner svg {
+    width: 116px !important;
+    height: 96px !important;
+    overflow: visible !important;
+  }
+  .smj-sl-shadow {
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    width: 78px;
+    height: 16px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(0, 0, 0, 0.68) 0%, transparent 72%);
+    animation: smjShadowBounce 0.28s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  .smj-sl-dust {
+    left: -8px !important;
+    bottom: 8px !important;
+    width: 16px !important;
+    height: 16px !important;
+    background: radial-gradient(circle, rgba(254, 240, 138, 0.72) 0%, rgba(125, 211, 252, 0.42) 55%, transparent 78%) !important;
+    filter: blur(2.5px) !important;
+  }
+  .smj-sl-dust-2 {
+    bottom: 18px !important;
+    left: -18px !important;
+    width: 12px !important;
+    height: 12px !important;
+    animation-delay: 0.14s !important;
+  }
+  @keyframes smjSafariSprint3D {
+    0%   { transform: translate3d(0px, 8px, -140px) scale(0.62) rotateY(-18deg); opacity: 0.7; }
+    24%  { transform: translate3d(calc(var(--sl-dist, 300px) * 0.34), -4px, 35px) scale(1.12) rotateY(6deg); opacity: 1; }
+    62%  { transform: translate3d(calc(var(--sl-dist, 300px) * 0.66), -6px, 48px) scale(1.16) rotateY(4deg); opacity: 1; }
+    100% { transform: translate3d(var(--sl-dist, 300px), 2px, 12px) scale(0.96) rotateY(12deg); opacity: 0.96; }
+  }
+  @keyframes smjSafariGallop3D {
+    0%   { transform: translateY(2px) rotateZ(-4.5deg) scaleY(0.95) scaleX(1.03); }
+    100% { transform: translateY(-13px) rotateZ(5.5deg) scaleY(1.05) scaleX(0.97); }
+  }
+  @keyframes smjShadowBounce {
+    0%   { transform: translateX(-50%) scale(1.08); opacity: 0.75; }
+    100% { transform: translateX(-50%) scale(0.66); opacity: 0.38; }
+  }
+
+  /* --- 2. HERO-SCALE 3D CYCLONE GENIE & ORNATE LAMP --- */
+  .smj-cyclone-card {
+    width: min(100%, 440px) !important;
+    padding: 26px 22px 24px !important;
+  }
+  .smj-vortex-stage {
+    width: 280px !important;
+    height: 274px !important;
+    perspective: 960px !important;
+    transform-style: preserve-3d !important;
+    margin: 0 auto 12px !important;
+  }
+  .smj-vortex-pillar {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    width: 118px;
+    height: 230px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, transparent 0%, rgba(56, 189, 248, 0.16) 42%, rgba(251, 191, 36, 0.28) 85%, rgba(254, 240, 138, 0.42) 100%);
+    filter: blur(16px);
+    border-radius: 50% 50% 24% 24%;
+    pointer-events: none;
+    z-index: 1;
+    animation: smjPillarBreath 2.2s ease-in-out infinite alternate;
+  }
+  @keyframes smjPillarBreath {
+    0%   { transform: translateX(-50%) scaleX(0.88); opacity: 0.65; }
+    100% { transform: translateX(-50%) scaleX(1.12); opacity: 1; }
+  }
+  .smj-vortex-ring.r1 { width: 244px !important; height: 244px !important; }
+  .smj-vortex-ring.r2 { width: 198px !important; height: 198px !important; }
+  .smj-vortex-ring.r3 { width: 152px !important; height: 152px !important; }
+  .smj-vortex-ring.r4 { width: 212px !important; height: 64px !important; bottom: 4px !important; }
+
+  .smj-cyclone-genie-host {
+    width: 174px !important;
+    height: 174px !important;
+    margin-bottom: 52px !important;
+    filter: drop-shadow(0 20px 34px rgba(251, 191, 36, 0.48)) drop-shadow(0 0 24px rgba(56, 189, 248, 0.35)) !important;
+  }
+  .smj-cyclone-genie-host svg {
+    width: 170px !important;
+    height: 170px !important;
+  }
+  .smj-vortex-stage .smj-lamp-pedestal {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 116px;
+    height: 82px;
+    display: grid;
+    place-items: center;
+    z-index: 4;
+    filter: drop-shadow(0 12px 24px rgba(251, 191, 36, 0.58));
+  }
+  .smj-vortex-stage.is-lamp-shaking .smj-lamp-pedestal {
+    animation: smjLampRumble 0.68s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    filter: drop-shadow(0 0 28px rgba(251, 191, 36, 0.98)) drop-shadow(0 0 12px rgba(254, 240, 138, 0.9));
+  }
+  .smj-vortex-stage .smj-lamp-pedestal svg {
+    width: 112px;
+    height: 78px;
+    overflow: visible;
+  }
+
+  /* --- 3. LIVING SUPER-APP JOURNEY MAP BACKDROP --- */
+  .smj-aurora-ribbon {
+    position: absolute;
+    top: -10%;
+    left: -25%;
+    width: 150%;
+    height: 360px;
+    background: linear-gradient(
+      112deg,
+      transparent 10%,
+      rgba(56, 189, 248, 0.10) 32%,
+      rgba(16, 185, 129, 0.12) 52%,
+      rgba(251, 191, 36, 0.08) 72%,
+      transparent 90%
+    );
+    filter: blur(42px);
+    transform: rotate(-8deg);
+    animation: smjAuroraSweep 16s ease-in-out infinite alternate;
+    will-change: transform, opacity;
+  }
+  @keyframes smjAuroraSweep {
+    0%   { transform: translate3d(-4%, 0, 0) rotate(-8deg) scaleY(0.92); opacity: 0.65; }
+    100% { transform: translate3d(5%, 24px, 0) rotate(-4deg) scaleY(1.12); opacity: 1; }
+  }
+  .smj-topo-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: rgba(148, 163, 184, 0.16);
+    pointer-events: none;
+  }
+  body.theme-night .smj-topo-svg {
+    color: rgba(125, 211, 252, 0.14);
+  }
+  .smj-topo-stars circle {
+    animation: smjStarTwinkle 4.2s ease-in-out infinite alternate;
+  }
+  .smj-topo-stars circle:nth-child(odd) { animation-delay: -1.8s; animation-duration: 5.4s; }
+  @keyframes smjStarTwinkle {
+    0%   { opacity: 0.25; }
+    100% { opacity: 0.95; }
+  }
+  .smj-fireflies {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .smj-firefly {
+    position: absolute;
+    bottom: -16px;
+    width: var(--sz, 4px);
+    height: var(--sz, 4px);
+    border-radius: 50%;
+    background: rgba(52, 211, 153, 0.85);
+    box-shadow: 0 0 10px rgba(52, 211, 153, 0.9);
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: smjFireflyRise var(--d, 12s) linear var(--dl, 0s) infinite;
+  }
+  .smj-firefly.is-gold {
+    background: rgba(253, 224, 71, 0.92);
+    box-shadow: 0 0 12px rgba(251, 191, 36, 0.95);
+  }
+  .smj-firefly.is-cyan {
+    background: rgba(125, 211, 252, 0.9);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.9);
+  }
+  @keyframes smjFireflyRise {
+    0%   { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+    14%  { opacity: 0.78; }
+    50%  { transform: translate3d(18px, -42vh, 0) scale(1.1); opacity: 0.55; }
+    85%  { opacity: 0.72; }
+    100% { transform: translate3d(-12px, -92vh, 0) scale(0.5); opacity: 0; }
+  }
+  /* Enhanced 3D Illustrated Landmarks in Empty Side Pockets */
+  .smj-landmark {
+    opacity: 0.94 !important;
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.24));
+    animation: smjLandmarkFloat3D 6.4s ease-in-out infinite alternate !important;
+  }
+  .smj-landmark.is-left { left: 8px !important; }
+  .smj-landmark.is-right { right: 8px !important; }
+  @keyframes smjLandmarkFloat3D {
+    0%   { transform: translateY(-55%) rotate(-2deg) scale(0.98); }
+    100% { transform: translateY(-44%) rotate(2.5deg) scale(1.04); }
+  }
+  @media (max-width: 420px) {
+    .smj-landmark svg { width: 70px; height: 70px; }
+    .smj-landmark.is-left { left: 2px !important; }
+    .smj-landmark.is-right { right: 2px !important; }
+  }
+
 </style>
 
 <!-- Node Action Popover -->
@@ -56191,16 +56564,21 @@ ${docStyles}
       <span class="smj-sl-speed" style="top:18px;width:54px;animation-delay:0s;"></span>
       <span class="smj-sl-speed" style="top:38px;width:78px;animation-delay:0.18s;"></span>
       <span class="smj-sl-speed" style="top:54px;width:44px;animation-delay:0.34s;"></span>
+      <div class="smj-sl-3d-road" aria-hidden="true">
+        <div class="smj-sl-road-stripes"></div>
+      </div>
       <div class="smj-sl-runner" id="smj-sl-runner">
         <span class="smj-sl-dust" aria-hidden="true"></span>
+        <span class="smj-sl-dust smj-sl-dust-2" aria-hidden="true"></span>
+        <span class="smj-sl-shadow" aria-hidden="true"></span>
         <div class="smj-sl-runner-inner" id="smj-sl-runner-host"></div>
       </div>
-      <div class="smj-sl-stones" aria-hidden="true">
-        <span class="smj-sl-stone">1</span>
-        <span class="smj-sl-stone">2</span>
-        <span class="smj-sl-stone">3</span>
-        <span class="smj-sl-stone">4</span>
-        <span class="smj-sl-stone is-distant">5</span>
+      <div class="smj-sl-beacons" aria-hidden="true">
+        <span class="smj-sl-beacon" style="--bd:0.15s"></span>
+        <span class="smj-sl-beacon" style="--bd:0.35s"></span>
+        <span class="smj-sl-beacon" style="--bd:0.55s"></span>
+        <span class="smj-sl-beacon" style="--bd:0.75s"></span>
+        <span class="smj-sl-beacon is-portal" style="--bd:0.95s"></span>
       </div>
     </div>
     <p class="smj-sl-sub" id="smj-sl-sub">The sprint begins — your target awaits ahead</p>
@@ -56212,6 +56590,7 @@ ${docStyles}
   <div class="smj-cyclone-card">
     <div class="smj-vortex-stage">
       <div class="smj-vortex-rays"></div>
+      <div class="smj-vortex-pillar" aria-hidden="true"></div>
       <div class="smj-vortex-ring r1"></div>
       <div class="smj-vortex-ring r2"></div>
       <div class="smj-vortex-ring r3"></div>
@@ -56615,9 +56994,18 @@ ${docStyles}
   ];
 
   const LANDMARK_SVGS = [
-    '<svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="24" cy="24" r="18" stroke-dasharray="3 5"/><circle cx="24" cy="24" r="8"/><path d="M24 2v8M24 38v8M2 24h8M38 24h8"/></svg>',
-    '<svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3"><polygon points="24 6 40 36 8 36"/><circle cx="24" cy="25" r="5"/></svg>',
-    '<svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M24 4l3.5 14.5L42 22l-14.5 3.5L24 40l-3.5-14.5L6 22l14.5-3.5L24 4z"/></svg>'
+    /* 1. Emerald Crystal Summit */
+    '<svg width="86" height="86" viewBox="0 0 96 96" fill="none"><ellipse cx="48" cy="78" rx="34" ry="8" fill="rgba(16,185,129,0.18)"/><polygon points="48,14 78,74 48,74" fill="rgba(16,185,129,0.22)" stroke="rgba(52,211,153,0.55)" stroke-width="1.4"/><polygon points="48,14 18,74 48,74" fill="rgba(56,189,248,0.18)" stroke="rgba(125,211,252,0.52)" stroke-width="1.4"/><polygon points="48,14 57,34 48,30 39,34" fill="rgba(255,255,255,0.45)"/><circle cx="48" cy="10" r="3" fill="#FDE047"/><circle cx="48" cy="10" r="8" fill="rgba(253,224,71,0.22)"/></svg>',
+    /* 2. Floating 3D Golden Compass Island */
+    '<svg width="86" height="86" viewBox="0 0 96 96" fill="none"><ellipse cx="48" cy="52" rx="36" ry="15" stroke="rgba(251,191,36,0.42)" stroke-width="1.5" stroke-dasharray="5 5"/><ellipse cx="48" cy="52" rx="24" ry="10" stroke="rgba(56,189,248,0.38)" stroke-width="1.2"/><circle cx="48" cy="48" r="18" fill="rgba(15,23,42,0.32)" stroke="rgba(251,191,36,0.55)" stroke-width="1.4"/><polygon points="48,26 53,46 48,51 43,46" fill="#FBBF24" opacity="0.88"/><polygon points="48,70 53,50 48,45 43,50" fill="#38BDF8" opacity="0.72"/><circle cx="48" cy="48" r="3.5" fill="#FFFBEB"/></svg>',
+    /* 3. Golden Arch Viaduct (Civil Engineering Tribute) */
+    '<svg width="90" height="86" viewBox="0 0 100 90" fill="none"><ellipse cx="50" cy="74" rx="40" ry="7" fill="rgba(56,189,248,0.18)"/><path d="M12 44 H88" stroke="rgba(251,191,36,0.62)" stroke-width="2.5" stroke-linecap="round"/><path d="M18 44 V70 M50 44 V70 M82 44 V70" stroke="rgba(251,191,36,0.48)" stroke-width="2"/><path d="M18 68 Q34 45 50 68 Q66 45 82 68" fill="rgba(251,191,36,0.14)" stroke="rgba(253,224,71,0.65)" stroke-width="1.8"/><path d="M22 76 Q36 72 50 76 T78 76" stroke="rgba(125,211,252,0.55)" stroke-width="1.4" stroke-linecap="round"/><circle cx="50" cy="30" r="4" fill="rgba(253,224,71,0.75)"/></svg>',
+    /* 4. Cosmic Constellation Observatory */
+    '<svg width="86" height="86" viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="32" stroke="rgba(139,92,246,0.32)" stroke-width="1.2" stroke-dasharray="3 6"/><path d="M24 58 L40 34 L60 42 L74 24" stroke="rgba(125,211,252,0.55)" stroke-width="1.4"/><path d="M40 34 L50 66 L60 42" stroke="rgba(167,139,250,0.45)" stroke-width="1.2"/><circle cx="24" cy="58" r="3.2" fill="#38BDF8"/><circle cx="40" cy="34" r="4.2" fill="#FDE047"/><circle cx="60" cy="42" r="3.5" fill="#A78BFA"/><circle cx="74" cy="24" r="3.8" fill="#34D399"/><circle cx="50" cy="66" r="2.8" fill="#7DD3FC"/></svg>',
+    /* 5. Mystic Pine & Glowing Lantern Ridge */
+    '<svg width="86" height="86" viewBox="0 0 96 96" fill="none"><ellipse cx="48" cy="76" rx="34" ry="8" fill="rgba(16,185,129,0.16)"/><polygon points="34,26 48,70 20,70" fill="rgba(16,185,129,0.24)" stroke="rgba(52,211,153,0.5)" stroke-width="1.3"/><polygon points="60,36 72,70 48,70" fill="rgba(20,184,166,0.22)" stroke="rgba(45,212,191,0.48)" stroke-width="1.3"/><circle cx="66" cy="24" r="10" fill="rgba(251,191,36,0.2)"/><circle cx="66" cy="24" r="4.5" fill="#FDE047"/><path d="M66 15 V19 M66 29 V33 M57 24 H61 M71 24 H75" stroke="#FDE047" stroke-width="1.3" stroke-linecap="round"/></svg>',
+    /* 6. Levitating Sanctuary Prism Gem */
+    '<svg width="86" height="86" viewBox="0 0 96 96" fill="none"><ellipse cx="48" cy="76" rx="22" ry="6" fill="rgba(56,189,248,0.22)"/><polygon points="48,14 70,44 48,70 26,44" fill="rgba(56,189,248,0.22)" stroke="rgba(125,211,252,0.68)" stroke-width="1.5"/><polygon points="48,14 70,44 48,48" fill="rgba(16,185,129,0.24)"/><polygon points="48,14 26,44 48,48" fill="rgba(255,255,255,0.22)"/><ellipse cx="48" cy="46" rx="34" ry="11" stroke="rgba(251,191,36,0.44)" stroke-width="1.3" transform="rotate(-14 48 46)"/></svg>'
   ];
 
   /* ---- Render Winding Journey Map ---- */
@@ -56966,9 +57354,9 @@ ${docStyles}
       sceneryHost.appendChild(prefixSvgIds(liveScenery.cloneNode(true), 'smjScn_'));
     }
 
-    if (badge) badge.textContent = comp && comp.label ? `${comp.label} · PRO LEVEL ${levelNum}` : `PRO LEVEL ${levelNum} · 5 QUESTIONS`;
-    if (title) title.textContent = '5 Questions to the Summit';
-    if (sub) sub.textContent = 'The sprint begins — conquer 5 questions ahead';
+    if (badge) badge.textContent = comp && comp.label ? `${comp.label} · PRO LEVEL ${levelNum}` : `PRO LEVEL ${levelNum}`;
+    if (title) title.textContent = `Level ${levelNum} · Pro Sprint`;
+    if (sub) sub.textContent = 'Tap anywhere to skip · Entering arena...';
 
     /* Inject the REAL multi-joint animated companion WITH its physics cssClass (cr-lion, cr-dolphin, etc.)! */
     host.innerHTML = '';
@@ -56997,7 +57385,7 @@ ${docStyles}
     curtain.classList.add('open');
     const trackEl = curtain.querySelector('.smj-sl-track');
     if (trackEl && trackEl.clientWidth > 120) {
-      runner.style.setProperty('--sl-dist', Math.max(180, trackEl.clientWidth - 26) + 'px');
+      runner.style.setProperty('--sl-dist', Math.max(220, trackEl.clientWidth - 32) + 'px');
     }
 
     let finished = false;
@@ -57013,7 +57401,7 @@ ${docStyles}
       }, 240);
     };
     curtain.onclick = finish;
-    curtain._t1 = setTimeout(finish, 1320);
+    curtain._t1 = setTimeout(finish, 2050);
   }
 
   /* ---- Enter Pro Mode (Fixed: syncs currentBatchIndex + renderAll + Safari Sprint Launch!) ---- */
