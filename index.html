@@ -23489,7 +23489,7 @@ function startPrevBatchWrongRetry() {
   renderQuestions(true);
   updateSpecialRetryCard();
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  showToast(`🔁 Previous Batch Retry Pass ${retestRetryPass} शुरू! (${retestSubPool.length} गलत सवाल · Shuffled)`);
+  showToast(`🔁 Previous Level Retry Pass ${retestRetryPass} शुरू! (${retestSubPool.length} गलत सवाल · Shuffled)`);
 }
 
 function updateSpecialRetryCard() {
@@ -23516,14 +23516,14 @@ function updateSpecialRetryCard() {
 
   card.style.display = 'block';
   card.classList.remove('gate-mode', 'progress-mode');
-  contBtn.textContent = `🚀 Continue to Current Batch (B${curBatchNum})`;
+  contBtn.textContent = `🚀 Continue to Level L${curBatchNum}`;
   contBtn.style.display = 'inline-flex';
 
   if (unattIds.length > 0) {
     card.classList.add('progress-mode');
     titleEl.textContent = inSrs
       ? `🔥 Titan SRS Progress: ${rightIds.length + wrongIds.length} / ${slice.length} Attempted`
-      : `🔁 Previous Batch Retest: ${rightIds.length + wrongIds.length} / ${slice.length} Attempted`;
+      : `🔁 Previous Level Retest: ${rightIds.length + wrongIds.length} / ${slice.length} Attempted`;
     subEl.textContent = `✅ ${rightIds.length} Right · ❌ ${wrongIds.length} Wrong · ⏳ ${unattIds.length} बाकी हैं`;
     priBtn.style.display = 'inline-flex';
     priBtn.className = 'big-cta progress-cta';
@@ -23550,8 +23550,8 @@ function updateSpecialRetryCard() {
   // 0 Unattempted & 0 Wrong -> 100% MASTERED!
   titleEl.textContent = inSrs
     ? `🏆 आज का Titan SRS 100% MASTERED! (${slice.length}/${slice.length} Right)`
-    : `🏆 Previous Batch Retest 100% MASTERED! (${slice.length}/${slice.length} Right)`;
-  subEl.textContent = `एक भी गलत नहीं बचा! अब सीधे अपने Current Batch (B${curBatchNum}) पर आगे बढ़ो।`;
+    : `🏆 Previous Level Retest 100% MASTERED! (${slice.length}/${slice.length} Right)`;
+  subEl.textContent = `एक भी गलत नहीं बचा! अब सीधे अपने Current Level (L${curBatchNum}) पर आगे बढ़ो।`;
   priBtn.style.display = 'none';
 }
 
@@ -28126,10 +28126,10 @@ function renderBatchNavAndBanner() {
   let html = '';
   for (let i = 0; i < appState.currentBatchIndex; i++) {
     const isSel = viewingPrevBatchIdx === i;
-    html += `<button type="button" class="bnav-pill is-done ${isSel ? 'is-viewing' : ''}" data-bnav="${i}">✅ B${i + 1}</button>`;
+    html += `<button type="button" class="bnav-pill is-done ${isSel ? 'is-viewing' : ''}" data-bnav="${i}">✅ L${i + 1}</button>`;
   }
   const activeIdx = appState.currentBatchIndex;
-  html += `<button type="button" class="bnav-pill is-active-frontier ${viewingPrevBatchIdx === null ? 'is-viewing' : ''}" data-bnav="active">🎯 B${activeIdx + 1} (Active)</button>`;
+  html += `<button type="button" class="bnav-pill is-active-frontier ${viewingPrevBatchIdx === null ? 'is-viewing' : ''}" data-bnav="active">🎯 L${activeIdx + 1} (Active)</button>`;
   const completedCount = Math.min(appState.activeRoundPool.length, activeIdx * BATCH_SIZE);
   html += `<button type="button" class="bnav-pill is-retest-all ${viewingPrevBatchIdx === 'ALL_COMPLETED' ? 'is-viewing' : ''}" data-bnav="all_completed">🔁 Retest Q1–Q${completedCount}</button>`;
   strip.innerHTML = html;
@@ -28151,7 +28151,7 @@ function renderBatchNavAndBanner() {
   document.getElementById('prev-banner-sub').textContent = prevBatchMode === 'retest'
     ? 'Fresh Shuffled Retest Active — कोई भी सवाल गलत या Star होने पर सीधे Main Universe (All-Time Vault & Special Revision) में जुड़ जाएगा!'
     : 'Review History Mode — आपका पुराना attempt, सही/गलत जवाब और Memory Hook सुरक्षित दिख रहा है।';
-  document.getElementById('btn-return-active-batch').textContent = `↩️ Back to Active B${activeIdx + 1}`;
+  document.getElementById('btn-return-active-batch').textContent = `↩️ Back to Active L${activeIdx + 1}`;
 
   const revBtn = document.getElementById('btn-prev-mode-review');
   const retBtn = document.getElementById('btn-prev-mode-retest');
@@ -56110,7 +56110,7 @@ ${docStyles}
     .smj-ring-svg { width: 92px; height: 92px; }
     .smj-match-grid { gap: 12px; }
     .smj-drill-card { padding: 20px 16px 18px; border-radius: 22px; }
-    .smj-landmark { display: none; }
+    .smj-landmark { display: block; }
   }
   @media (prefers-reduced-motion: reduce) {
     /* Only pause passive background ambient orbs on Battery Saver; keep hero Genie & Safari transitions 60fps! */
@@ -56524,6 +56524,75 @@ ${docStyles}
     .smj-landmark svg { width: 70px; height: 70px; }
     .smj-landmark.is-left { left: 2px !important; }
     .smj-landmark.is-right { right: 2px !important; }
+  }
+
+
+  /* ==========================================================================
+     VIEWPORT-LOCKED LIVING MAP + JOURNEY-MODE GENIE/GURU ISOLATION + 3D TILT
+     ========================================================================== */
+  /* Hide ALL Pro-Quiz floating docks (Genie Lamp, Genie Toast, Royal Scroll Rod, Titan Guru, Floating Pill) on Journey Map & Learn Mode */
+  body.smj-journey-active:not(.academic-mode):not(.titan-univ-academic):not(.cbt-active):not([data-universe="pdf"]):not([data-universe="chat"]) #genie-lamp-dock,
+  body.smj-journey-active:not(.academic-mode):not(.titan-univ-academic):not(.cbt-active):not([data-universe="pdf"]):not([data-universe="chat"]) #genie-spirit-toast,
+  body.smj-journey-active:not(.academic-mode):not(.titan-univ-academic):not(.cbt-active):not([data-universe="pdf"]):not([data-universe="chat"]) #btn-royal-scroll,
+  body.smj-journey-active:not(.academic-mode):not(.titan-univ-academic):not(.cbt-active):not([data-universe="pdf"]):not([data-universe="chat"]) .royal-scroll-rod-btn,
+  body.smj-journey-active:not(.academic-mode):not(.titan-univ-academic):not(.cbt-active):not([data-universe="pdf"]):not([data-universe="chat"]) .guru-live-dock,
+  body.smj-journey-active:not(.academic-mode):not(.titan-univ-academic):not(.cbt-active):not([data-universe="pdf"]):not([data-universe="chat"]) .floating-pill {
+    display: none !important;
+  }
+
+  /* Remove redundant Warmup button in Pro Mode (Learn Mode already covers concept mastery) */
+  #btn-bsn-warmup {
+    display: none !important;
+  }
+
+  /* Lock Living Expedition Backdrop to live phone viewport (so Fireflies, Topo & Aurora
+     stay visible across all 179 levels instead of being stretched over 25,000px!) */
+  #smj-home-stage .smj-ambient-bg {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+    overflow: hidden !important;
+  }
+  .smj-aurora-ribbon {
+    top: -4% !important;
+    height: 380px !important;
+    background: linear-gradient(
+      112deg,
+      transparent 6%,
+      rgba(56, 189, 248, 0.16) 28%,
+      rgba(16, 185, 129, 0.18) 52%,
+      rgba(251, 191, 36, 0.14) 76%,
+      transparent 94%
+    ) !important;
+  }
+  body.theme-night .smj-topo-svg {
+    color: rgba(125, 211, 252, 0.22) !important;
+  }
+  .smj-firefly {
+    width: calc(var(--sz, 4px) + 1px) !important;
+    height: calc(var(--sz, 4px) + 1px) !important;
+  }
+  /* True 3D perspective float for illustrated side-pocket landmarks */
+  .smj-landmark {
+    display: block !important;
+    perspective: 520px;
+    transform-style: preserve-3d;
+    opacity: 0.96 !important;
+    z-index: 1;
+    animation: smjLandmarkFloat3D 5.8s ease-in-out infinite alternate !important;
+  }
+  @keyframes smjLandmarkFloat3D {
+    0%   { transform: translateY(-56%) perspective(520px) rotateY(-14deg) rotateX(6deg) scale(0.96); }
+    100% { transform: translateY(-44%) perspective(520px) rotateY(14deg) rotateX(-5deg) scale(1.06); }
+  }
+  @media (max-width: 440px) {
+    .smj-landmark svg { width: 68px !important; height: 68px !important; }
+    .smj-landmark.is-left { left: 6px !important; }
+    .smj-landmark.is-right { right: 6px !important; }
   }
 
 </style>
@@ -57090,8 +57159,8 @@ ${docStyles}
             ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
             : '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>');
 
-        const showLandmark = Math.abs(shift) >= 34;
-        const landmarkSide = shift > 0 ? 'is-left' : 'is-right';
+        const showLandmark = Math.abs(shift) >= 24 || (lv.level % 3 === 1);
+        const landmarkSide = shift > 0 ? 'is-left' : (shift < 0 ? 'is-right' : (lv.level % 2 === 0 ? 'is-left' : 'is-right'));
         const landmarkHtml = showLandmark
           ? `<div class="smj-landmark ${landmarkSide}" aria-hidden="true">${LANDMARK_SVGS[lv.level % LANDMARK_SVGS.length]}</div>`
           : '';
@@ -57440,6 +57509,7 @@ ${docStyles}
 
   function showJourneyHome(unlockAnimLevel) {
     if (unlockAnimLevel) pendingUnlockAnimLevel = unlockAnimLevel;
+    if (typeof window.cancelGenieSpirit === 'function') window.cancelGenieSpirit();
     document.body.classList.add('smj-journey-active');
     renderJourneyMap();
     if (!unlockAnimLevel) window.scrollTo({ top: 0, behavior: 'smooth' });
