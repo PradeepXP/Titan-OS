@@ -18408,7 +18408,7 @@ body[data-universe="chat"] .shastrya-creator-footer {
           <button type="button" class="ctrl-btn" data-filter="starred">⭐ Starred</button>
           <button type="button" class="ctrl-btn" data-filter="pyq">🏛️ PYQs</button>
           <button type="button" class="ctrl-btn" data-filter="expected">✨ Expected</button>
-          <button type="button" class="ctrl-btn" id="btn-toggle-viewmode">📦 10-Q Batches</button>
+          <button type="button" class="ctrl-btn" id="btn-toggle-viewmode">📦 5-Q Batches</button>
           <button type="button" class="ctrl-btn" id="btn-font-dec">A-</button>
           <button type="button" class="ctrl-btn" id="btn-font-inc">A+</button>
           <input type="text" class="search-input" id="keyword-search" placeholder="🔍 Search questions or topics...">
@@ -19571,7 +19571,7 @@ body[data-universe="chat"] .shastrya-creator-footer {
       <h3>🔄 Reset Current Chapter Progress?</h3>
       <button type="button" class="ctrl-btn" id="btn-close-reset">✕</button>
     </div>
-    <p style="font-size:0.88rem; margin:0 0 14px;">Reset all Round 1 progress, scores, and revision history for this Pack?</p>
+    <p style="font-size:0.88rem; margin:0 0 14px;">Reset all Round 1 progress, Journey Map levels, scores, and SRS revision history for this Pack?</p>
     <div style="display:flex; gap:8px; justify-content:flex-end;">
       <button type="button" class="ctrl-btn" id="btn-cancel-reset">Cancel</button>
       <button type="button" class="ctrl-btn btn-warn" id="btn-confirm-reset">Yes, Reset Round 1</button>
@@ -25452,7 +25452,7 @@ function applyVisualPrefs() {
   sndBtn.classList.toggle('active', appState.soundOn);
 
   const vmBtn = document.getElementById('btn-toggle-viewmode');
-  vmBtn.textContent = appState.viewMode === 'batch' ? '📦 10-Q Batches' : '📜 Show All';
+  vmBtn.textContent = appState.viewMode === 'batch' ? '📦 5-Q Batches' : '📜 Show All';
 }
 
 /* =====================================================================
@@ -27960,8 +27960,11 @@ function bindEvents() {
     appState = Object.assign(getDefaultState(), keepPrefs);
     appState._resetAt = Date.now();
     forceShowDock = false; saveState(); rModal.classList.remove('open'); renderAll(true);
+    if (window.__shastryaMasteryJourney && typeof window.__shastryaMasteryJourney.resetCurrentPack === 'function') {
+      window.__shastryaMasteryJourney.resetCurrentPack(appState._resetAt);
+    }
     if (typeof scanGlobalSrsAcrossAllVaults === 'function') scanGlobalSrsAcrossAllVaults();
-    showToast('🔄 Pack & SRS completely reset to Round 1!');
+    showToast('🔄 Pack, Journey Map & SRS completely reset to Level 1!');
   });
 
   document.getElementById('btn-backup-json').addEventListener('click', () => {
@@ -27978,7 +27981,7 @@ function bindEvents() {
     r.onload = ev => {
       try {
         appState = Object.assign(getDefaultState(), JSON.parse(ev.target.result));
-        saveState(); renderAll(false); showToast('📥 Progress restored cleanly!');
+        saveState(); renderAll(false); if (window.__shastryaMasteryJourney && typeof window.__shastryaMasteryJourney.syncFromAppState === 'function') window.__shastryaMasteryJourney.syncFromAppState(); showToast('📥 Progress restored cleanly!');
       } catch (err) { showToast('❌ Invalid Backup JSON'); }
     };
     r.readAsText(f);
@@ -55042,6 +55045,65 @@ ${docStyles}
     color: var(--ink);
     margin-bottom: 18px;
   }
+  .smj-hl, .smj-teach-body strong, .smj-link-pill strong, .smj-insight-box strong {
+    font-weight: 800;
+    color: var(--ink);
+    background: linear-gradient(180deg, transparent 58%, rgba(59, 130, 246, 0.22) 58%);
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  body.theme-night .smj-hl, body.theme-night .smj-teach-body strong, body.theme-night .smj-link-pill strong, body.theme-night .smj-insight-box strong {
+    color: #F8FAFC;
+    background: linear-gradient(180deg, transparent 58%, rgba(96, 165, 250, 0.30) 58%);
+  }
+  .smj-mark {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 7px;
+    font-weight: 800;
+    color: #065F46;
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(16, 185, 129, 0.30);
+  }
+  body.theme-night .smj-mark {
+    color: #6EE7B7;
+    background: rgba(16, 185, 129, 0.18);
+    border-color: rgba(52, 211, 153, 0.34);
+  }
+  .smj-link-pill {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 10px 14px;
+    margin: -4px 0 14px;
+    border-radius: 14px;
+    background: rgba(37, 99, 235, 0.08);
+    border: 1px solid rgba(59, 130, 246, 0.24);
+    font-size: 0.83rem;
+    line-height: 1.48;
+    color: var(--ink);
+  }
+  body.theme-night .smj-link-pill {
+    background: rgba(59, 130, 246, 0.13);
+    border-color: rgba(96, 165, 250, 0.28);
+  }
+  .smj-retry-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #B45309;
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.32);
+    margin-bottom: 10px;
+  }
+  body.theme-night .smj-retry-badge {
+    color: #FCD34D;
+    background: rgba(245, 158, 11, 0.18);
+  }
 
   /* Prompt & Magnetic Blank Slot */
   .smj-drill-prompt {
@@ -55894,12 +55956,62 @@ ${docStyles}
     } catch (_) {}
     return 'default_pack';
   }
+  function getAllPackKeysForCurrent() {
+    const keys = new Set([getPackKey()]);
+    try {
+      if (typeof currentPayload !== 'undefined' && currentPayload) {
+        if (currentPayload.chapterId) keys.add(String(currentPayload.chapterId));
+        if (currentPayload.id) keys.add(String(currentPayload.id));
+        if (currentPayload.chapterTitle) keys.add(String(currentPayload.chapterTitle));
+      }
+      if (typeof getCurrentPackTitle === 'function') {
+        const t = String(getCurrentPackTitle() || '').trim();
+        if (t) keys.add(t);
+      }
+    } catch (_) {}
+    return Array.from(keys);
+  }
   function getPackProgress() {
     const key = getPackKey();
     if (!smjState.packs[key]) {
-      smjState.packs[key] = { learnDone: {}, proDone: {}, synthCards: [] };
+      smjState.packs[key] = { learnDone: {}, proDone: {}, synthCards: [], syncedResetAt: 0 };
     }
-    return smjState.packs[key];
+    const prog = smjState.packs[key];
+    try {
+      const appResetAt = (typeof appState !== 'undefined' && appState) ? Number(appState._resetAt || 0) : 0;
+      if (appResetAt > Number(prog.syncedResetAt || 0)) {
+        prog.learnDone = {};
+        prog.proDone = {};
+        prog.syncedResetAt = appResetAt;
+        saveJourneyState();
+      }
+    } catch (_) {}
+    return prog;
+  }
+  function resetCurrentPack(resetTs) {
+    const ts = Number(resetTs || Date.now());
+    const keys = getAllPackKeysForCurrent();
+    keys.forEach(k => {
+      smjState.packs[k] = { learnDone: {}, proDone: {}, synthCards: [], syncedResetAt: ts };
+    });
+    saveJourneyState();
+    cachedPlan = null;
+    currentProLevelNum = null;
+    pendingUnlockAnimLevel = null;
+    activeLearnSession = null;
+    try {
+      const pop = document.getElementById('smj-popover');
+      if (pop) pop.classList.remove('open');
+    } catch (_) {}
+    renderJourneyMap();
+  }
+  function syncFromAppState() {
+    const key = getPackKey();
+    const prog = getPackProgress();
+    prog.proDone = {};
+    saveJourneyState();
+    cachedPlan = null;
+    renderJourneyMap();
   }
 
   function getActiveQuestions() {
@@ -56049,16 +56161,20 @@ ${docStyles}
         const ansTxt = opts[ansIdx] || 'Key Concept';
         const qTextEn = (q.en || q.q || q.hi || 'Concept check').replace(/\s+/g, ' ').trim();
         const qTextHi = (q.hi || q.en || q.q || 'Concept check').replace(/\s+/g, ' ').trim();
-        const insightRaw = (q.hook || q.exp || 'Lock this exact fact before entering Pro mode.').replace(/<[^>]+>/g, '').slice(0, 180);
+        const flowClean = String(q.ankiFact || q.flowHtml || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        const bodyTeach = flowClean || `==${ansTxt}== — ${qTextEn.replace(/\?+$/, '.')}`;
+        const insightRaw = String(q.hook || q.exp || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        const topicClean = String(q.topic || lv.chapterName || 'Core Concept').trim();
         cards.push({
           level: lv.level,
           type: 'blank',
-          title: `${lv.chapterName} · Concept ${idx + 1}`,
-          title_hi: `${lv.chapterName} · मुख्य Concept ${idx + 1}`,
-          concept: qTextEn,
-          concept_hi: qTextHi,
-          prompt: `${qTextEn.slice(0, 140)} → ___`,
-          prompt_hi: `${qTextHi.slice(0, 140)} → ___`,
+          title: `${topicClean} · Concept ${idx + 1}`,
+          title_hi: `${topicClean} · Concept ${idx + 1}`,
+          formula: ansTxt,
+          body: bodyTeach,
+          body_hi: bodyTeach,
+          prompt: `${qTextEn.slice(0, 150)} → ___`,
+          prompt_hi: `${qTextHi.slice(0, 150)} → ___`,
           answer: ansTxt,
           options: opts.length >= 2 ? opts.slice(0, 4) : [ansTxt, 'None of the above'],
           insight: insightRaw,
@@ -56471,12 +56587,19 @@ ${docStyles}
 
     const expandedQueue = [];
     lv.learnCards.forEach((c, idx) => {
-      const hasTeachContent = !!(c.body || c.concept || c.formula);
+      const hasBites = Array.isArray(c.bites) && c.bites.length > 0;
+      const hasTeachContent = !!(hasBites || c.body || c.concept || c.formula);
       if ((c.type === 'blank' || c.type === 'tf') && hasTeachContent) {
-        expandedQueue.push({ ...c, _id: idx, _phase: 'teach' });
-        expandedQueue.push({ ...c, _id: idx, _phase: 'test' });
+        if (hasBites) {
+          c.bites.forEach((_, bIdx) => {
+            expandedQueue.push({ ...c, _id: idx, _phase: 'teach', _biteIdx: bIdx, _biteTotal: c.bites.length });
+          });
+        } else {
+          expandedQueue.push({ ...c, _id: idx, _phase: 'teach', _biteIdx: 0, _biteTotal: 1 });
+        }
+        expandedQueue.push({ ...c, _id: idx, _phase: 'test', _biteTotal: hasBites ? c.bites.length : 1 });
       } else {
-        expandedQueue.push({ ...c, _id: idx, _phase: 'test' });
+        expandedQueue.push({ ...c, _id: idx, _phase: 'test', _biteTotal: 0 });
       }
     });
 
@@ -56495,10 +56618,15 @@ ${docStyles}
   function renderSmjMath(str) {
     const raw = String(str == null ? '' : str);
     if (!raw) return '';
+    let out = '';
     if (typeof renderRichMath === 'function') {
-      try { return renderRichMath(raw); } catch (_) {}
+      try { out = renderRichMath(raw); } catch (_) { out = escHtml(raw); }
+    } else {
+      out = escHtml(raw);
     }
-    return escHtml(raw);
+    out = out.replace(/==((?:(?!==)[^\n])+?)==/g, '<mark class="smj-mark">$1</mark>');
+    out = out.replace(/\*\*([^*\n]+?)\*\*/g, '<strong class="smj-hl">$1</strong>');
+    return out;
   }
 
   function renderLearnStep() {
@@ -56520,7 +56648,7 @@ ${docStyles}
           <div class="smj-done-laurel" aria-hidden="true">
             <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
-          <div class="smj-drill-badge is-teach" style="margin-bottom:12px;">LEARN COMPLETE · ZERO SRS</div>
+          <div class="smj-drill-badge is-teach" style="margin-bottom:12px;">LEARN COMPLETE</div>
           <h2 class="smj-drill-title">${doneHi ? `Level ${sess.level} के सभी Concepts Lock हो गए!` : `Level ${sess.level} Concepts Locked!`}</h2>
           <p class="smj-teach-body" style="color:var(--muted);">${doneHi ? 'हर Bite Concept, Fill-in-the-Blank, Family Match और Sequence बिना किसी SRS clutter के पक्का हो गया है। अब 4-option Pro Mode के लिए तैयार हैं?' : 'Every bite-sized concept, fill-in-the-blank, family match & sequence is locked cleanly—with zero SRS clutter. Ready for 4-option Pro mode?'}</p>
           <button type="button" class="smj-primary-cta green" id="smj-learn-go-pro">${doneHi ? `Pro Level ${sess.level} शुरू करें ➔` : `Enter Pro Level ${sess.level} ➔`}</button>
@@ -56549,23 +56677,40 @@ ${docStyles}
     const cardTitle = getCardField(card, 'title') || 'Core Concept';
     const cardInsight = getCardField(card, 'insight') || '';
 
-    /* ---- PHASE 1: BITE-SIZED MICRO-CONCEPT TEACHING CARD ---- */
+    /* ---- PHASE 1: BITE-SIZED MICRO-CONCEPT TEACHING CARD (SINGLE OR MULTI-BITE + CONCEPT LINK) ---- */
     if (card._phase === 'teach') {
-      const teachText = getCardField(card, 'body') || getCardField(card, 'concept') || '';
+      const bIdx = Number(card._biteIdx || 0);
+      const bTot = Number(card._biteTotal || 1);
+      const isLastBite = (bIdx >= bTot - 1);
+      let teachText = '';
+      if (bTot > 1 && Array.isArray(card.bites)) {
+        const activeBites = (isHi && Array.isArray(card.bites_hi) && card.bites_hi.length === card.bites.length) ? card.bites_hi : card.bites;
+        teachText = activeBites[bIdx] || card.bites[bIdx] || '';
+      } else {
+        teachText = getCardField(card, 'body') || getCardField(card, 'concept') || '';
+      }
+      const cardLink = getCardField(card, 'link') || '';
+      const linkSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+      const dotsHtml = Array.from({ length: bTot + 1 }, (_, d) => {
+        const cls = d < bIdx ? 'done' : (d === bIdx ? 'active' : '');
+        return `<span class="smj-phase-dot ${cls}"></span>`;
+      }).join('');
+      const badgeLabel = bTot > 1 ? `BITE ${bIdx + 1} / ${bTot}` : 'BITE CONCEPT';
+      const ctaLabel = isLastBite
+        ? (isHi ? 'समझ आ गया · Quick Recall ➔' : 'Got it · Quick Recall ➔')
+        : (isHi ? `अगला Bite (${bIdx + 2}/${bTot}) ➔` : `Next Bite (${bIdx + 2}/${bTot}) ➔`);
       body.innerHTML = `
         <div class="smj-drill-card">
           <div class="smj-card-top-row">
-            <span class="smj-drill-badge is-teach">${isHi ? 'BITE CONCEPT · हिन्दी + Eng' : 'BITE CONCEPT'}</span>
-            <span class="smj-phase-dots" aria-label="Step 1 of 2: Learn then Recall">
-              <span class="smj-phase-dot active"></span>
-              <span class="smj-phase-dot"></span>
-            </span>
+            <span class="smj-drill-badge is-teach">${badgeLabel}</span>
+            <span class="smj-phase-dots" aria-label="Learn Step ${bIdx + 1} of ${bTot + 1}">${dotsHtml}</span>
           </div>
           <h3 class="smj-drill-title">${renderSmjMath(cardTitle)}</h3>
           ${card.formula ? `<div class="smj-formula-pill">${renderSmjMath(card.formula)}</div>` : ''}
           <p class="smj-teach-body">${renderSmjMath(teachText)}</p>
-          ${cardInsight ? `<div class="smj-insight-box">${bulbSvg}<div><strong>${isHi ? 'Memory Hook:' : 'Memory Hook:'}</strong> ${renderSmjMath(cardInsight)}</div></div>` : ''}
-          <button type="button" class="smj-primary-cta green" id="smj-teach-next">${isHi ? 'समझ आ गया · Quick Recall ➔' : 'Got it · Quick Recall ➔'}</button>
+          ${(isLastBite && cardLink) ? `<div class="smj-link-pill">${linkSvg}<div>${renderSmjMath(cardLink)}</div></div>` : ''}
+          ${(isLastBite && cardInsight) ? `<div class="smj-insight-box">${bulbSvg}<div>${renderSmjMath(cardInsight)}</div></div>` : ''}
+          <button type="button" class="smj-primary-cta green" id="smj-teach-next">${ctaLabel}</button>
         </div>`;
       document.getElementById('smj-teach-next').addEventListener('click', () => {
         playUiTap();
@@ -56798,11 +56943,9 @@ ${docStyles}
         <div class="smj-drill-card" id="smj-active-card">
           <div class="smj-card-top-row">
             <span class="smj-drill-badge is-trap">TRUE / FALSE TRAP</span>
-            <span class="smj-phase-dots">
-              <span class="smj-phase-dot done"></span>
-              <span class="smj-phase-dot active"></span>
-            </span>
+            <span class="smj-phase-dots">${Array.from({ length: Number(card._biteTotal || 1) + 1 }, (_, d, arr) => `<span class="smj-phase-dot ${d < arr.length - 1 ? 'done' : 'active'}"></span>`).join('')}</span>
           </div>
+          ${card._retry ? `<div class="smj-retry-badge">${isHi ? '🔁 फिर से पक्का करें · Reinforce' : '🔁 Reinforce Memory'}</div>` : ''}
           <h3 class="smj-drill-title">${renderSmjMath(cardTitle)}</h3>
           <div class="smj-drill-prompt">${renderSmjMath(stmtText)}</div>
           <div class="smj-tf-grid">
@@ -56864,11 +57007,9 @@ ${docStyles}
       <div class="smj-drill-card" id="smj-active-card">
         <div class="smj-card-top-row">
           <span class="smj-drill-badge">${card._retry ? 'QUICK RETRY' : 'FILL IN THE BLANK'}</span>
-          <span class="smj-phase-dots">
-            <span class="smj-phase-dot done"></span>
-            <span class="smj-phase-dot active"></span>
-          </span>
+          <span class="smj-phase-dots">${Array.from({ length: Number(card._biteTotal || 1) + 1 }, (_, d, arr) => `<span class="smj-phase-dot ${d < arr.length - 1 ? 'done' : 'active'}"></span>`).join('')}</span>
         </div>
+        ${card._retry ? `<div class="smj-retry-badge">${isHi ? '🔁 फिर से पक्का करें · Reinforce' : '🔁 Reinforce Memory'}</div>` : ''}
         <h3 class="smj-drill-title">${renderSmjMath(cardTitle)}</h3>
         <div class="smj-drill-prompt">${promptHtml}</div>
         <div class="smj-chip-tray-label">${isHi ? 'सटीक विकल्प पर tap करें और blank में lock करें' : 'Tap the exact answer to snap into the blank'}</div>
@@ -57153,6 +57294,8 @@ ${docStyles}
   window.__shastryaMasteryJourney = {
     open: showJourneyHome,
     refresh: renderJourneyMap,
+    resetCurrentPack,
+    syncFromAppState,
     enterProLevel,
     startLearnLevel,
     onProLevelMastered,
