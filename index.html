@@ -21811,7 +21811,7 @@ function unlockIosAudioOnce() {
 function getAudioCtx() {
   if (!audioCtx) {
     const AC = window.AudioContext || window.webkitAudioContext;
-    if (AC) audioCtx = new AC();
+    if (AC) { audioCtx = new AC(); if (window.__titanTrackAudioCtx) window.__titanTrackAudioCtx(audioCtx); }
   }
   if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
   return audioCtx;
@@ -25717,7 +25717,9 @@ function updateBatchCompleteCard() {
         ? `🏆 Level ${batchIdx + 1} 100% MASTERED!`
         : `🏆 PERFECT ${slice.length}/${slice.length}! Level ${batchIdx + 1} Mastered!`;
       document.getElementById('batch-done-stats').textContent = `🔥 सभी सवाल 100% पक्के हो गए! Next Companion: ${nextComp.label}`;
-      ctaBtn.textContent = `🚀 Unlock Level ${batchIdx + 2} (${nextComp.label} • Q${nextStart}–Q${nextEnd}) ➔`;
+      ctaBtn.textContent = (window.__shastryaMasteryJourney && typeof window.__shastryaMasteryJourney.onProLevelMastered === 'function')
+        ? `🗺️ Unlock Level ${batchIdx + 2} on Mastery Journey ➔`
+        : `🚀 Unlock Level ${batchIdx + 2} (${nextComp.label} • Q${nextStart}–Q${nextEnd}) ➔`;
     } else {
       ctaBtn.className = 'big-cta';
       ctaBtn.dataset.action = 'claim_victory';
@@ -26642,6 +26644,9 @@ function handleAnswerClick(qid, origIdx) {
     if (allDone && wrongLeft === 0) {
       playFeedbackSound('fanfare');
       if (typeof triggerConfetti === 'function') triggerConfetti();
+      if (window.__shastryaMasteryJourney && typeof window.__shastryaMasteryJourney.onProLevelMastered === 'function') {
+        setTimeout(() => window.__shastryaMasteryJourney.onProLevelMastered(), 280);
+      }
     }
   }
   updateSafariAndStats(true, isCorrect);
@@ -27650,7 +27655,13 @@ function bindEvents() {
     updateBatchCompleteCard();
     const act = document.getElementById('btn-unlock-next-batch').dataset.action || 'jump_unatt';
     const pendingNow = getPendingInCurrentSlice().length;
-    if (act === 'next_batch' && pendingNow === 0) unlockNextBatchWithAnimation();
+    if (act === 'next_batch' && pendingNow === 0) {
+      if (window.__shastryaMasteryJourney && typeof window.__shastryaMasteryJourney.onProLevelMastered === 'function') {
+        window.__shastryaMasteryJourney.onProLevelMastered();
+      } else {
+        unlockNextBatchWithAnimation();
+      }
+    }
     else if (act === 'claim_victory' && pendingNow === 0) triggerGrandVictoryCutscene();
     else if (act === 'retry_batch') startBatchMasteryRetry();
     else if (act === 'jump_unatt') jumpToNextUnanswered(null);
@@ -51922,7 +51933,7 @@ ${docStyles}
   function playTone(freq, dur, type, vol, slideTo) {
     if (muted) return;
     try {
-      if (!sfxCtx) sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (!sfxCtx) { sfxCtx = new (window.AudioContext || window.webkitAudioContext)(); if (window.__titanTrackAudioCtx) window.__titanTrackAudioCtx(sfxCtx); }
       if (sfxCtx.state === 'suspended') sfxCtx.resume();
       const o = sfxCtx.createOscillator();
       const g = sfxCtx.createGain();
@@ -57434,7 +57445,7 @@ ${docStyles}
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
-      if (!sharedAudioCtx) sharedAudioCtx = new AC();
+      if (!sharedAudioCtx) { sharedAudioCtx = new AC(); if (window.__titanTrackAudioCtx) window.__titanTrackAudioCtx(sharedAudioCtx); }
       if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
       return sharedAudioCtx;
     } catch (_) {
@@ -58203,6 +58214,11 @@ ${docStyles}
   function showJourneyHome(unlockAnimLevel) {
     if (unlockAnimLevel) pendingUnlockAnimLevel = unlockAnimLevel;
     if (typeof window.cancelGenieSpirit === 'function') window.cancelGenieSpirit();
+    try {
+      if (typeof viewingPrevBatchIdx !== 'undefined' && viewingPrevBatchIdx !== null && typeof exitPrevBatchView === 'function') {
+        exitPrevBatchView();
+      }
+    } catch (_) {}
     document.body.classList.add('smj-journey-active');
     renderJourneyMap();
     if (!unlockAnimLevel) window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -59117,6 +59133,9 @@ ${docStyles}
       modal.classList.remove('open');
       stopVortexCanvas();
       showJourneyHome(nextLevelNum || null);
+      if (window.ShastryaStreak && typeof window.ShastryaStreak.flushPendingCelebration === 'function') {
+        setTimeout(() => window.ShastryaStreak.flushPendingCelebration(), 500);
+      }
     };
   }
 
@@ -60192,7 +60211,7 @@ ${docStyles}
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       if (!replayAudioCtx || replayAudioCtx.state === 'closed') {
-        replayAudioCtx = new AC();
+        replayAudioCtx = new AC(); if (window.__titanTrackAudioCtx) window.__titanTrackAudioCtx(replayAudioCtx);
       }
       if (replayAudioCtx.state === 'suspended' && typeof replayAudioCtx.resume === 'function') {
         replayAudioCtx.resume().catch(() => {});
@@ -60487,16 +60506,27 @@ ${docStyles}
     // First-time Daily Ignition Celebration (once per day, deferred cleanly if mid-Learn drill!)
     if (!wasMet && prevRec.goalMet && st.celebratedDate !== todayK) {
       const learnOv = document.getElementById('smj-learn-overlay');
-      if (learnOv && learnOv.classList.contains('open')) {
+      const cycOv = document.getElementById('smj-cyclone-modal');
+      if ((learnOv && learnOv.classList.contains('open')) || (cycOv && cycOv.classList.contains('open'))) {
         st.pendingCelebrationDate = todayK;
         saveStreakState(st);
       } else {
-        st.celebratedDate = todayK;
-        st.pendingCelebrationDate = '';
-        saveStreakState(st);
         setTimeout(() => {
+          const cycNow = document.getElementById('smj-cyclone-modal');
+          const learnNow = document.getElementById('smj-learn-overlay');
+          if ((cycNow && cycNow.classList.contains('open')) || (learnNow && learnNow.classList.contains('open'))) {
+            const st2 = loadStreakState();
+            st2.pendingCelebrationDate = todayK;
+            saveStreakState(st2);
+            return;
+          }
+          const st2 = loadStreakState();
+          if (st2.celebratedDate === todayK) return;
+          st2.celebratedDate = todayK;
+          st2.pendingCelebrationDate = '';
+          saveStreakState(st2);
           openStreakStudio();
-        }, 450);
+        }, 650);
       }
     }
   }
@@ -60641,26 +60671,11 @@ ${docStyles}
   if (window.__titanBatteryGovernorInstalled) return;
   window.__titanBatteryGovernorInstalled = true;
 
-  // A. Track AudioContext instances so iPad/Android audio DSP hardware sleeps immediately when tab is hidden
+  // A. Safe iOS/Android AudioContext suspend registry (ZERO monkey-patching of native window.AudioContext!)
   const trackedAudioCtxs = new Set();
-  const NativeAC = window.AudioContext || window.webkitAudioContext;
-  if (NativeAC && typeof NativeAC === 'function') {
-    const WrappedAC = function(...args) {
-      const inst = new NativeAC(...args);
-      trackedAudioCtxs.add(inst);
-      if (trackedAudioCtxs.size > 12) {
-        for (const old of trackedAudioCtxs) {
-          if (old.state === 'closed') trackedAudioCtxs.delete(old);
-        }
-      }
-      return inst;
-    };
-    WrappedAC.prototype = NativeAC.prototype;
-    try {
-      if (window.AudioContext) window.AudioContext = WrappedAC;
-      if (window.webkitAudioContext) window.webkitAudioContext = WrappedAC;
-    } catch (_) {}
-  }
+  window.__titanTrackAudioCtx = function(ctx) {
+    if (ctx && typeof ctx.suspend === 'function') trackedAudioCtxs.add(ctx);
+  };
 
   // B. Pause/Resume inline SMIL <svg> animations cleanly
   let svgsPaused = false;
@@ -60682,8 +60697,8 @@ ${docStyles}
       document.querySelector('#smj-streak-backdrop.open') ||
       document.querySelector('#smj-cyclone-modal.open') ||
       document.querySelector('#podcast-mehfil-modal.open') ||
-      document.querySelector('#arcade-overlay.open') ||
-      document.querySelector('#guru-voice-modal.open') ||
+      document.querySelector('#shastrya-arcade-overlay.open') ||
+      (document.getElementById('voice-modal-backdrop') && document.getElementById('voice-modal-backdrop').style.display === 'flex') ||
       document.querySelector('#acad-live-dock.active') ||
       document.querySelector('#pm-state-connecting:not(.hidden)')
     );
