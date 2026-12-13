@@ -27895,6 +27895,7 @@ function bindEvents() {
     }
   });
   setInterval(() => {
+    if (document.hidden) return;
     const nowDate = getLocalDateStr(0);
     if (srsLastLocalDate && nowDate !== srsLastLocalDate) {
       checkDueBanner();
@@ -40367,8 +40368,15 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
     let flashAlpha = 0;
     let nextFlashAt = 420;
 
-    const drawRain = () => {
+    let rainRafId = null;
+    let rainLastTs = 0;
+    const drawRain = (ts) => {
       if (modal && modal.classList.contains('open') && stateConnected && !stateConnected.classList.contains('hidden')) {
+        if (ts && (ts - rainLastTs) < 33) {
+          rainRafId = requestAnimationFrame(drawRain);
+          return;
+        }
+        if (ts) rainLastTs = ts;
         tick++;
         const dpr = Math.min(2, window.devicePixelRatio || 1);
         const cw = canvas.clientWidth || 360;
@@ -40532,9 +40540,28 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
           ctx2d.fill();
         }
       }
-      requestAnimationFrame(drawRain);
+      if (!document.hidden && modal && modal.classList.contains('open') && stateConnected && !stateConnected.classList.contains('hidden')) {
+        rainRafId = requestAnimationFrame(drawRain);
+      } else {
+        rainRafId = null;
+      }
     };
-    requestAnimationFrame(drawRain);
+    const syncRainLoop = () => {
+      const shouldRun = !document.hidden && modal && modal.classList.contains('open') && stateConnected && !stateConnected.classList.contains('hidden');
+      if (shouldRun && !rainRafId) {
+        rainRafId = requestAnimationFrame(drawRain);
+      } else if (!shouldRun && rainRafId) {
+        cancelAnimationFrame(rainRafId);
+        rainRafId = null;
+      }
+    };
+    if (typeof MutationObserver !== 'undefined') {
+      const rainObs = new MutationObserver(syncRainLoop);
+      if (modal) rainObs.observe(modal, { attributes: true, attributeFilter: ['class'] });
+      if (stateConnected) rainObs.observe(stateConnected, { attributes: true, attributeFilter: ['class'] });
+    }
+    document.addEventListener('visibilitychange', syncRainLoop);
+    syncRainLoop();
   })();
 
   function renderColorfulNotes(targetEl) {
@@ -46854,11 +46881,34 @@ ${closingNote}
   let cachedCreature = null;
   let frameCounter = 0;
 
-  // Smooth, zero-GC, battery-safe 60fps VSync loop (immune to Android Animator Duration Scale = Off)
+  // Battery-optimized 20fps VSync loop with 12s idle sleep (saves ~83% iPad 120Hz GPU/CPU wakeups!)
   let rafId = null;
   let startTs = 0;
+  let lastFrameTs = 0;
+  let lastInteractionTs = Date.now();
+  const FRAME_INTERVAL_MS = 50; // 20fps silky ambient motion
+  const IDLE_SLEEP_MS = 12000;  // pause ambient SVG re-tessellation when user is quietly reading
+
+  function wakeMotionEngine() {
+    lastInteractionTs = Date.now();
+    if (rafId == null && !document.hidden) startLoop();
+  }
+  ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach(evt => {
+    window.addEventListener(evt, wakeMotionEngine, { passive: true });
+  });
 
   function tick(ts) {
+    if (document.hidden) { rafId = null; return; }
+    const pmOpen = !!(pmModalEl && pmModalEl.classList.contains('open'));
+    if (!pmOpen && (Date.now() - lastInteractionTs) > IDLE_SLEEP_MS) {
+      rafId = null;
+      return;
+    }
+    if (ts - lastFrameTs < FRAME_INTERVAL_MS) {
+      rafId = requestAnimationFrame(tick);
+      return;
+    }
+    lastFrameTs = ts;
     if (!startTs) startTs = ts;
     const t = (ts - startTs) * 0.001;
     frameCounter++;
@@ -59241,19 +59291,23 @@ ${docStyles}
     inset: 0;
     z-index: 10040;
     background: rgba(8, 13, 26, 0.62);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 14px;
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
-    transition: opacity 0.28s ease;
+    transition: opacity 0.28s ease, visibility 0.28s ease;
   }
   #smj-streak-backdrop.open {
     opacity: 1;
+    visibility: visible;
     pointer-events: auto;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
   }
   .smj-streak-sheet {
     position: relative;
@@ -60079,28 +60133,28 @@ ${docStyles}
 
     if (info.todayMet) {
       head.textContent = info.streak >= 30
-        ? `⚡ ${info.streak}-Day Brahmastra Flame!`
-        : `🔥 ${info.streak}-Day Agni Streak Ignited!`;
-      sub.textContent = 'आज की लौ जल चुकी है — आपकी सुनहरी चेन सुरक्षित है। कल फिर मिलेंगे!';
+        ? `⚡ ${info.streak}-Day Mastery Streak`
+        : `🔥 ${info.streak}-Day Streak Active`;
+      sub.textContent = 'Daily target achieved. Your streak is locked in for today.';
     } else if (info.pct > 0) {
       const left = Math.max(1, DAILY_GOAL_TARGET - Number(info.todayRec.total || 0));
-      head.textContent = `Agni Rising · ${info.streak} Day Streak`;
-      sub.textContent = `बस ${left} और Learn / Pro / SRS स्टेप — आज की अग्नि पूरी तरह भड़क उठेगी!`;
+      head.textContent = info.streak > 0 ? `${info.streak}-Day Streak · In Progress` : 'Daily Target in Progress';
+      sub.textContent = `${left} more ${left === 1 ? 'step' : 'steps'} (Learn, Pro, or SRS) to lock in today's streak.`;
     } else {
       const yestRec = st.days[offsetDateKey(now, -1)];
       const wasYestFrozen = !!(yestRec && yestRec.frozen && !yestRec.goalMet);
       if (isBrokenSad) {
-        head.textContent = 'Agni Phoenix आपको मिस कर रहा है!';
-        sub.textContent = 'कल की लौ बुझ गई थी — आज सिर्फ 5 स्टेप्स पूरा करके नई सुनहरी चेन शुरू करें!';
+        head.textContent = 'Start a Fresh Streak';
+        sub.textContent = 'Yesterday was missed. Complete 5 steps today to rebuild your momentum.';
       } else {
         head.textContent = info.streak > 0
-          ? (wasYestFrozen ? `❄️ Shield Saved Your ${info.streak}-Day Chain!` : `${info.streak}-Day Chain Waiting!`)
-          : 'Ignite Your Agni Phoenix';
+          ? (wasYestFrozen ? `❄️ ${info.streak}-Day Streak Protected` : `${info.streak}-Day Streak Active`)
+          : 'Build Your Daily Streak';
         sub.textContent = wasYestFrozen && info.streak > 0
-          ? `कल Freeze Shield ने आपकी ${info.streak}-day streak बचाई! आज 5 स्टेप्स पूरा करके चेन आगे बढ़ाएँ।`
+          ? `Freeze Shield covered yesterday. Complete 5 steps today to keep your run alive.`
           : (info.streak > 0
-            ? 'आज 1 Learn लेवल या 5 Pro/SRS सवाल हल करें और अपनी सुनहरी चेन बचाएँ।'
-            : 'रोज़ सिर्फ 5 स्टेप्स (Learn, Pro या SRS) — 12:00 AM पर नया दिन, हर 7 दिन पर 1 Freeze Shield!');
+            ? 'Complete 1 Learn level or 5 Pro/SRS questions to lock in today.'
+            : 'Complete 5 steps daily (Learn, Pro, or SRS). Resets at 12:00 AM · 1 Freeze Shield every 7 days.');
       }
     }
 
@@ -60123,6 +60177,15 @@ ${docStyles}
   }
 
   let replayAudioCtx = null;
+  let replaySuspendTimer = null;
+  function scheduleReplayAudioSuspend() {
+    if (replaySuspendTimer) clearTimeout(replaySuspendTimer);
+    replaySuspendTimer = setTimeout(() => {
+      try {
+        if (replayAudioCtx && replayAudioCtx.state === 'running') replayAudioCtx.suspend().catch(() => {});
+      } catch (_) {}
+    }, 2500);
+  }
 
   function playReplayTone(kind, stepIdx) {
     try {
@@ -60135,6 +60198,7 @@ ${docStyles}
         replayAudioCtx.resume().catch(() => {});
       }
       const ctx = replayAudioCtx;
+      scheduleReplayAudioSuspend();
       const now = ctx.currentTime;
       const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51];
       if (kind === 'lit') {
@@ -60200,21 +60264,21 @@ ${docStyles}
     }
 
     if (rec && rec.goalMet) {
-      insp.textContent = `${label} · 🔥 Ignited · Learn: ${rec.learn || 0} · Pro: ${rec.pro || 0} · SRS: ${rec.srs || 0}`;
+      insp.textContent = `${label} · Completed · Learn: ${rec.learn || 0} · Pro: ${rec.pro || 0} · SRS: ${rec.srs || 0}`;
     } else if (rec && rec.frozen) {
-      insp.textContent = `${label} · ❄️ Streak Freeze Shield ने आपकी चेन बचाई!`;
+      insp.textContent = `${label} · ❄️ Protected by Freeze Shield`;
     } else if (dayKey === info.todayKey) {
       const done = rec ? Number(rec.total || 0) : 0;
       const left = Math.max(0, DAILY_GOAL_TARGET - done);
       insp.textContent = left > 0
-        ? `${label} (Today) · ${done}/${DAILY_GOAL_TARGET} steps — बस ${left} और पूरे करें!`
-        : `${label} (Today) · 🔥 Daily Goal 100% Complete!`;
+        ? `${label} (Today) · ${done}/${DAILY_GOAL_TARGET} steps completed · ${left} remaining`
+        : `${label} (Today) · Daily target achieved (100%)`;
     } else if (firstActiveKey && dayKey > firstActiveKey && dayKey < info.todayKey) {
-      insp.textContent = `${label} · Agni Phoenix इस दिन आपका इंतज़ार कर रहा था — आज की लौ जलाएँ!`;
+      insp.textContent = `${label} · Daily target missed`;
     } else if (dayKey > info.todayKey) {
-      insp.textContent = `${label} · आने वाला दिन — अपनी सुनहरी चेन यहाँ तक ले जाएँ!`;
+      insp.textContent = `${label} · Upcoming session`;
     } else {
-      insp.textContent = `${label} · आपकी Agni Journey शुरू होने से पहले का दिन`;
+      insp.textContent = `${label} · Prior to streak start`;
     }
     insp.classList.add('is-open');
   }
@@ -60526,8 +60590,8 @@ ${docStyles}
       }
     } catch (_) {}
 
-    // Auto-refresh at local midnight if app stays open overnight
-    setInterval(updateHeaderPill, 60000);
+    // Auto-refresh at local midnight if app stays open overnight (zero wakeups when hidden)
+    setInterval(() => { if (!document.hidden) updateHeaderPill(); }, 60000);
   }
 
   window.ShastryaStreak = {
@@ -60549,5 +60613,127 @@ ${docStyles}
   }
 })();
 </script>
+
+<style id="titan-battery-governor-css">
+  /* 1. Release full-screen GPU Gaussian blur buffers when overlays are closed (massive iPad Metal + Android Vulkan battery saver) */
+  #smj-learn-overlay:not(.open),
+  #smj-cyclone-modal:not(.open),
+  #smj-popover-backdrop:not(.open),
+  .titan-drawer-backdrop:not(.open),
+  .toast:not(.show):not(.open) {
+    visibility: hidden !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  /* 2. Reading-Idle & Background-Tab Deep Freeze: lets iPad ProMotion / Android LTPO drop to 10Hz/1Hz while reading quietly */
+  body.titan-reading-idle *,
+  body.titan-reading-idle *::before,
+  body.titan-reading-idle *::after,
+  body.titan-bg-sleep *,
+  body.titan-bg-sleep *::before,
+  body.titan-bg-sleep *::after {
+    animation-play-state: paused !important;
+  }
+</style>
+<script id="titan-battery-governor-js">
+(function() {
+  'use strict';
+  if (window.__titanBatteryGovernorInstalled) return;
+  window.__titanBatteryGovernorInstalled = true;
+
+  // A. Track AudioContext instances so iPad/Android audio DSP hardware sleeps immediately when tab is hidden
+  const trackedAudioCtxs = new Set();
+  const NativeAC = window.AudioContext || window.webkitAudioContext;
+  if (NativeAC && typeof NativeAC === 'function') {
+    const WrappedAC = function(...args) {
+      const inst = new NativeAC(...args);
+      trackedAudioCtxs.add(inst);
+      if (trackedAudioCtxs.size > 12) {
+        for (const old of trackedAudioCtxs) {
+          if (old.state === 'closed') trackedAudioCtxs.delete(old);
+        }
+      }
+      return inst;
+    };
+    WrappedAC.prototype = NativeAC.prototype;
+    try {
+      if (window.AudioContext) window.AudioContext = WrappedAC;
+      if (window.webkitAudioContext) window.webkitAudioContext = WrappedAC;
+    } catch (_) {}
+  }
+
+  // B. Pause/Resume inline SMIL <svg> animations cleanly
+  let svgsPaused = false;
+  function setSvgAnimationsPaused(shouldPause) {
+    if (svgsPaused === shouldPause) return;
+    svgsPaused = shouldPause;
+    try {
+      const svgs = document.querySelectorAll('svg');
+      for (let i = 0; i < svgs.length; i++) {
+        const s = svgs[i];
+        if (shouldPause && typeof s.pauseAnimations === 'function') s.pauseAnimations();
+        else if (!shouldPause && typeof s.unpauseAnimations === 'function') s.unpauseAnimations();
+      }
+    } catch (_) {}
+  }
+
+  function hasActiveCinemaOrAudioModal() {
+    return !!(
+      document.querySelector('#smj-streak-backdrop.open') ||
+      document.querySelector('#smj-cyclone-modal.open') ||
+      document.querySelector('#podcast-mehfil-modal.open') ||
+      document.querySelector('#arcade-overlay.open') ||
+      document.querySelector('#guru-voice-modal.open') ||
+      document.querySelector('#acad-live-dock.active') ||
+      document.querySelector('#pm-state-connecting:not(.hidden)')
+    );
+  }
+
+  // C. Smart 10-Second Reading-Idle Governor (zero visual loss during interaction, maximum battery while reading)
+  const IDLE_FREEZE_MS = 10000;
+  let idleTimer = null;
+
+  function enterReadingIdle() {
+    if (document.hidden || hasActiveCinemaOrAudioModal()) return;
+    document.body.classList.add('titan-reading-idle');
+    setSvgAnimationsPaused(true);
+  }
+
+  function wakeFromIdle() {
+    if (document.body.classList.contains('titan-reading-idle')) {
+      document.body.classList.remove('titan-reading-idle');
+      setSvgAnimationsPaused(false);
+    }
+    if (idleTimer) clearTimeout(idleTimer);
+    idleTimer = setTimeout(enterReadingIdle, IDLE_FREEZE_MS);
+  }
+
+  ['pointerdown', 'touchstart', 'click', 'scroll', 'keydown'].forEach(evt => {
+    window.addEventListener(evt, wakeFromIdle, { passive: true });
+  });
+
+  // D. Tab-Hidden / Screen-Lock Deep Freeze
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (idleTimer) clearTimeout(idleTimer);
+      document.body.classList.add('titan-bg-sleep');
+      setSvgAnimationsPaused(true);
+      trackedAudioCtxs.forEach(ctx => {
+        try {
+          if (ctx && ctx.state === 'running' && typeof ctx.suspend === 'function') {
+            ctx.suspend().catch(() => {});
+          }
+        } catch (_) {}
+      });
+    } else {
+      document.body.classList.remove('titan-bg-sleep');
+      wakeFromIdle();
+    }
+  });
+
+  wakeFromIdle();
+})();
+</script>
+
 </body>
 </html>
