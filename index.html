@@ -29029,13 +29029,13 @@ function initCloudSyncUI() {
 
 
 /* === PWA OFFLINE SERVICE WORKER REGISTRATION (HTTPS ONLY) === */
-window.__BRAHMASTRA_ENGINE_VERSION__ = 'v18.1-gizmo-hardened';
+window.__BRAHMASTRA_ENGINE_VERSION__ = 'v18.2-frameless-resume';
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => {
     try {
       const prevVer = localStorage.getItem('brahmastra_engine_ver');
-      if (prevVer !== 'v18.1') {
-        localStorage.setItem('brahmastra_engine_ver', 'v18.1');
+      if (prevVer !== 'v18.2') {
+        localStorage.setItem('brahmastra_engine_ver', 'v18.2');
         if (window.caches && typeof caches.keys === 'function') {
           caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))).catch(() => {});
         }
@@ -56119,6 +56119,27 @@ ${docStyles}
     .smj-drill-card { padding: 20px 16px 18px; border-radius: 22px; }
     .smj-landmark { display: block; }
   }
+  @media (max-width: 640px) {
+    .smj-learn-body {
+      padding: 6px 14px 32px !important;
+    }
+    .smj-drill-card {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      padding: 6px 2px 12px !important;
+      overflow: visible !important;
+    }
+    .smj-drill-card::before {
+      display: none !important;
+    }
+    .smj-drill-prompt {
+      background: var(--smj-glass-card);
+      border: 1px solid var(--smj-glass-border);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     /* Only pause passive background ambient orbs on Battery Saver; keep hero Genie & Safari transitions 60fps! */
     .smj-ambient-orb, .smj-progress-sheen { animation: none !important; }
@@ -57408,14 +57429,16 @@ ${docStyles}
   function getPackProgress() {
     const key = getPackKey();
     if (!smjState.packs[key]) {
-      smjState.packs[key] = { learnDone: {}, proDone: {}, synthCards: [], syncedResetAt: 0 };
+      smjState.packs[key] = { learnDone: {}, proDone: {}, learnResume: {}, synthCards: [], syncedResetAt: 0 };
     }
     const prog = smjState.packs[key];
+    if (!prog.learnResume || typeof prog.learnResume !== 'object') prog.learnResume = {};
     try {
       const appResetAt = (typeof appState !== 'undefined' && appState) ? Number(appState._resetAt || 0) : 0;
       if (appResetAt > Number(prog.syncedResetAt || 0)) {
         prog.learnDone = {};
         prog.proDone = {};
+        prog.learnResume = {};
         prog.syncedResetAt = appResetAt;
         saveJourneyState();
       }
@@ -57426,7 +57449,7 @@ ${docStyles}
     const ts = Number(resetTs || Date.now());
     const keys = getAllPackKeysForCurrent();
     keys.forEach(k => {
-      smjState.packs[k] = { learnDone: {}, proDone: {}, synthCards: [], syncedResetAt: ts };
+      smjState.packs[k] = { learnDone: {}, proDone: {}, learnResume: {}, synthCards: [], syncedResetAt: ts };
     });
     saveJourneyState();
     cachedPlan = null;
@@ -57863,17 +57886,21 @@ ${docStyles}
     const learnSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
     const proSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>';
 
+    const resumeInfo = (prog.learnResume && prog.learnResume[lv.level] && Number(prog.learnResume[lv.level].idx) > 0)
+      ? prog.learnResume[lv.level]
+      : null;
     const renderActionsHtml = (suffix) => `
       <div class="smj-pop-actions">
         <button type="button" class="smj-pop-btn smj-pop-btn-learn" id="smj-pop-learn${suffix}">
-          <span class="smj-pop-btn-head">${learnSvg}<span>Learn</span></span>
-          <small>${learnDone ? 'Completed ✓' : 'Zero SRS · Guided'}</small>
+          <span class="smj-pop-btn-head">${learnSvg}<span>${resumeInfo ? 'Resume' : 'Learn'}</span></span>
+          <small>${resumeInfo ? `Step ${Number(resumeInfo.idx) + 1} / ${Number(resumeInfo.total || 1)}` : (learnDone ? 'Completed ✓' : 'Zero SRS · Guided')}</small>
         </button>
         <button type="button" class="smj-pop-btn smj-pop-btn-pro" id="smj-pop-pro${suffix}">
           <span class="smj-pop-btn-head">${proSvg}<span>Pro</span></span>
           <small>${proDone ? 'Mastered ✓' : '4-Option Exam'}</small>
         </button>
-      </div>`;
+      </div>
+      ${resumeInfo ? `<button type="button" class="smj-pop-jump-link" id="smj-pop-learn-restart${suffix}" style="margin-top:8px;">↺ Restart Learn from Step 1</button>` : ''}`;
 
     card.innerHTML = `
       <button type="button" class="smj-pop-close" id="smj-pop-x" aria-label="Close">✕</button>
@@ -57906,7 +57933,9 @@ ${docStyles}
     const bindActionBtns = (suffix) => {
       const lBtn = document.getElementById(`smj-pop-learn${suffix}`);
       const pBtn = document.getElementById(`smj-pop-pro${suffix}`);
-      if (lBtn) lBtn.addEventListener('click', () => { playUiTap(); closePop(); startLearnLevel(lv.level); });
+      const rBtn = document.getElementById(`smj-pop-learn-restart${suffix}`);
+      if (lBtn) lBtn.addEventListener('click', () => { playUiTap(); closePop(); startLearnLevel(lv.level, false); });
+      if (rBtn) rBtn.addEventListener('click', () => { playUiTap(); closePop(); startLearnLevel(lv.level, true); });
       if (pBtn) pBtn.addEventListener('click', () => { playUiTap(); closePop(); enterProLevel(lv.level); });
     };
     bindActionBtns('');
@@ -58134,7 +58163,7 @@ ${docStyles}
     } catch (_) {}
   }
 
-  function startLearnLevel(levelNum) {
+  function startLearnLevel(levelNum, forceRestart = false) {
     let plan = (cachedPlan && cachedPlan.packKey === getPackKey()) ? cachedPlan : buildJourneyPlan();
     let lv = plan.levels.find(x => x.level === levelNum);
     if (!lv) return;
@@ -58189,11 +58218,23 @@ ${docStyles}
       }
     });
 
+    const progResume = getPackProgress();
+    let startIdx = 0;
+    if (forceRestart) {
+      if (progResume.learnResume && progResume.learnResume[lv.level]) {
+        delete progResume.learnResume[lv.level];
+        saveJourneyState();
+      }
+    } else if (progResume.learnResume && progResume.learnResume[lv.level]) {
+      const savedIdx = Number(progResume.learnResume[lv.level].idx || 0);
+      if (savedIdx > 0 && savedIdx < expandedQueue.length) startIdx = savedIdx;
+    }
+
     activeLearnSession = {
       level: lv.level,
       title: lv.title,
       queue: expandedQueue,
-      index: 0,
+      index: startIdx,
       mistakes: 0,
       streak: 0
     };
@@ -58235,6 +58276,7 @@ ${docStyles}
     if (sess.index >= sess.queue.length) {
       const prog = getPackProgress();
       prog.learnDone[sess.level] = true;
+      if (prog.learnResume && prog.learnResume[sess.level]) delete prog.learnResume[sess.level];
       saveJourneyState();
       renderSegmentedProgress(sess.queue.length, sess.queue.length);
       stepTxt.textContent = 'Done';
@@ -58264,6 +58306,12 @@ ${docStyles}
       return;
     }
 
+    if (sess.index > 0 && sess.index < sess.queue.length) {
+      const progMid = getPackProgress();
+      if (!progMid.learnResume || typeof progMid.learnResume !== 'object') progMid.learnResume = {};
+      progMid.learnResume[sess.level] = { idx: sess.index, total: sess.queue.length };
+      saveJourneyState();
+    }
     const card = sess.queue[sess.index];
     renderSegmentedProgress(sess.queue.length, sess.index);
     stepTxt.textContent = `${sess.index + 1} / ${sess.queue.length}`;
@@ -58650,7 +58698,7 @@ ${docStyles}
             sess.mistakes++;
             if (!card._retry) sess.queue.push({ ...card, _phase: 'test', _retry: true });
             fb.className = 'smj-feedback-bar show bad';
-            fb.innerHTML = `Answer: <strong>${correctAns}</strong>${cardInsight ? ' — ' + renderSmjMath(cardInsight) : ''}${!card._retry ? ' (Will revisit once locally)' : ''}`;
+            fb.innerHTML = `Answer: <strong>${correctAns}</strong>${cardInsight ? ' — ' + renderSmjMath(cardInsight) : ''}`;
           }
           document.getElementById('smj-next-btn').style.display = 'block';
         });
@@ -58675,7 +58723,6 @@ ${docStyles}
         ${card._retry ? `<div class="smj-retry-badge">🔁 Reinforce Memory</div>` : ''}
         <h3 class="smj-drill-title">${renderSmjMath(cardTitle)}</h3>
         <div class="smj-drill-prompt">${promptHtml}</div>
-        <div class="smj-chip-tray-label">Tap the exact answer to snap into the blank</div>
         <div class="smj-chip-tray">
           ${opts.map(o => `<button type="button" class="smj-chip-btn" data-val="${escHtml(o)}">${renderSmjMath(o)}</button>`).join('')}
         </div>
@@ -58726,7 +58773,7 @@ ${docStyles}
           sess.mistakes++;
           if (!card._retry) sess.queue.push({ ...card, _phase: 'test', _retry: true });
           fb.className = 'smj-feedback-bar show bad';
-          fb.innerHTML = `Correct: <strong>${renderSmjMath(correctAns)}</strong>${cardInsight ? ' — ' + renderSmjMath(cardInsight) : ''}${!card._retry ? ' (Will revisit once locally)' : ''}`;
+          fb.innerHTML = `Correct: <strong>${renderSmjMath(correctAns)}</strong>${cardInsight ? ' — ' + renderSmjMath(cardInsight) : ''}`;
         }
         document.getElementById('smj-next-btn').style.display = 'block';
       });
