@@ -28706,6 +28706,21 @@ function mergeSingleChapterState(localSt, remoteSt) {
       base.roundHistory[rk] = Object.assign({}, other.roundHistory[rk] || {}, base.roundHistory[rk] || {});
     });
   }
+  // Strict Frontier Guard: never allow synced currentBatchIndex to skip past an unattempted batch
+  try {
+    const _pool = Array.isArray(base.activeRoundPool) && base.activeRoundPool.length ? base.activeRoundPool : [];
+    const _rh = (base.roundHistory && base.roundHistory[Number(base.currentRound || 1)]) || {};
+    const _bSz = (typeof BATCH_SIZE !== 'undefined' && BATCH_SIZE > 0) ? BATCH_SIZE : 5;
+    if (_pool.length > 0 && Number(base.currentBatchIndex || 0) > 0) {
+      const _totB = Math.max(1, Math.ceil(_pool.length / _bSz));
+      let _trueFront = _totB - 1;
+      for (let _b = 0; _b < _totB; _b++) {
+        const _sl = _pool.slice(_b * _bSz, (_b + 1) * _bSz);
+        if (!_sl.length || !_sl.every(id => !!_rh[id])) { _trueFront = _b; break; }
+      }
+      if (Number(base.currentBatchIndex || 0) > _trueFront) base.currentBatchIndex = _trueFront;
+    }
+  } catch (_) {}
   if (Number(base.currentBatchIndex || 0) === Number(other.currentBatchIndex || 0) &&
       Number(base.batchRetryAttempt || 0) === Number(other.batchRetryAttempt || 0) &&
       other.batchRetryHistory) {
@@ -58150,16 +58165,27 @@ ${docStyles}
       }
     }
 
-    /* Restart sprint animation cleanly */
-    curtain.classList.remove('fade-out', 'open');
+    /* Restart sprint animation cleanly (iPadOS/iOS WebKit-proof: open -> measure -> double-rAF explicit keyframe) */
+    if (typeof window.__titanWakeFromIdle === 'function') window.__titanWakeFromIdle();
+    curtain.classList.remove('fade-out');
     runner.style.animation = 'none';
-    void runner.offsetWidth;
-    runner.style.animation = '';
+    runner.style.webkitAnimation = 'none';
     curtain.classList.add('open');
     const trackEl = curtain.querySelector('.smj-sl-track');
-    if (trackEl && trackEl.clientWidth > 120) {
-      runner.style.setProperty('--sl-dist', Math.max(220, trackEl.clientWidth - 32) + 'px');
-    }
+    const distPx = (trackEl && trackEl.clientWidth > 120) ? Math.max(220, trackEl.clientWidth - 32) : 275;
+    runner.style.setProperty('--sl-dist', distPx + 'px');
+    try {
+      curtain.querySelectorAll('svg').forEach(s => { if (typeof s.unpauseAnimations === 'function') s.unpauseAnimations(); });
+    } catch (_) {}
+    void runner.offsetWidth;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (!curtain.classList.contains('open')) return;
+        const animVal = 'smjSafariSprintAcross 1.38s cubic-bezier(0.22, 0.75, 0.35, 1) forwards';
+        runner.style.webkitAnimation = animVal;
+        runner.style.animation = animVal;
+      });
+    });
 
     let finished = false;
     const finish = () => {
@@ -58177,12 +58203,67 @@ ${docStyles}
     curtain._t1 = setTimeout(finish, 2050);
   }
 
-  /* ---- Enter Pro Mode (Fixed: syncs currentBatchIndex + renderAll + Safari Sprint Launch!) ---- */
+  /* ---- Strict Frontier Lock: Never allow currentBatchIndex to jump ahead of an uncompleted level ---- */
+  function computeStrictFrontierBatchIdx() {
+    try {
+      if (typeof appState === 'undefined' || !appState) return 0;
+      const pool = Array.isArray(appState.activeRoundPool) && appState.activeRoundPool.length
+        ? appState.activeRoundPool
+        : (typeof QUIZ_DATA !== 'undefined' && Array.isArray(QUIZ_DATA) ? QUIZ_DATA.map(q => q.id) : []);
+      const bSize = (typeof BATCH_SIZE !== 'undefined' && BATCH_SIZE > 0) ? BATCH_SIZE : 5;
+      const totalB = Math.max(1, Math.ceil(pool.length / bSize));
+      const curRound = Number(appState.currentRound || 1);
+      const rh = (appState.roundHistory && appState.roundHistory[curRound]) || appState.history || {};
+      const starred = appState.starredInCurrentRound || {};
+      const curSaved = typeof appState.currentBatchIndex === 'number' ? appState.currentBatchIndex : (appState.currentBatchIdx || 0);
+      for (let b = 0; b < totalB; b++) {
+        const slice = pool.slice(b * bSize, (b + 1) * bSize);
+        if (!slice.length) return b;
+        /* A batch is genuinely completed only if EVERY question in it has been attempted in roundHistory;
+           for the current/future frontier, also require zero wrong & zero starred pending! */
+        const allAttempted = slice.every(id => !!rh[id]);
+        if (!allAttempted) return b;
+        if (b >= curSaved) {
+          const allClean = slice.every(id => rh[id] && (rh[id].status === 'correct' || rh[id].status === 'right') && !starred[id]);
+          if (!allClean) return b;
+        }
+      }
+      return totalB - 1;
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  function syncStrictFrontierBatchIndex(refreshDom) {
+    try {
+      if (typeof appState === 'undefined' || !appState) return 0;
+      const frontier = computeStrictFrontierBatchIdx();
+      const cur = typeof appState.currentBatchIndex === 'number' ? appState.currentBatchIndex : (appState.currentBatchIdx || 0);
+      if (cur > frontier) {
+        appState.currentBatchIndex = frontier;
+        appState.currentBatchIdx = frontier;
+        appState.batchRetryPool = null;
+        appState.batchRetryAttempt = 0;
+        appState.batchRetryHistory = {};
+        if (typeof viewingPrevBatchIdx !== 'undefined' && viewingPrevBatchIdx !== null && typeof exitPrevBatchView === 'function') {
+          exitPrevBatchView();
+        }
+        if (typeof saveState === 'function') saveState();
+        if (refreshDom && typeof renderAll === 'function') renderAll(false);
+      }
+      return frontier;
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  /* ---- Enter Pro Mode (Strict Frontier Lock + Safari Sprint Launch!) ---- */
   function enterProLevel(levelNum) {
     const plan = cachedPlan || buildJourneyPlan();
     const lv = plan.levels.find(x => x.level === levelNum);
     if (!lv) return;
 
+    if (typeof window.__titanWakeFromIdle === 'function') window.__titanWakeFromIdle();
     currentProLevelNum = levelNum;
     document.body.classList.remove('smj-journey-active');
 
@@ -58192,10 +58273,12 @@ ${docStyles}
         if (typeof viewingPrevBatchIdx !== 'undefined' && viewingPrevBatchIdx !== null && typeof exitPrevBatchView === 'function') {
           exitPrevBatchView();
         }
-        const curIdx = typeof appState.currentBatchIndex === 'number' ? appState.currentBatchIndex : (appState.currentBatchIdx || 0);
-        if (targetBatchIdx < curIdx && typeof enterPrevBatchView === 'function') {
+        const frontierIdx = syncStrictFrontierBatchIndex();
+        if (targetBatchIdx < frontierIdx && typeof enterPrevBatchView === 'function') {
+          /* Genuinely 100% mastered earlier level -> clean retest */
           enterPrevBatchView(targetBatchIdx, 'retest');
         } else {
+          /* Active frontier (or unmastered) level -> NEVER show Previous Level Retest or Continue to L+1! */
           appState.currentBatchIndex = targetBatchIdx;
           appState.currentBatchIdx = targetBatchIdx;
           if (typeof saveState === 'function') saveState();
@@ -59155,6 +59238,7 @@ ${docStyles}
 
   /* ---- Wire All Events & Boot Journey-First ---- */
   function initJourneyEngine() {
+    syncStrictFrontierBatchIndex(true);
     syncLangToggleUI();
     document.querySelectorAll('.smj-lang-btn[data-smj-lang]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -60664,6 +60748,15 @@ ${docStyles}
   body.titan-bg-sleep *::after {
     animation-play-state: paused !important;
   }
+  /* Never freeze the active Pro Launch Safari Sprint Curtain or Cyclone Celebration */
+  #smj-safari-launch-curtain.open,
+  #smj-safari-launch-curtain.open *,
+  #smj-safari-launch-curtain.open *::before,
+  #smj-safari-launch-curtain.open *::after,
+  #smj-cyclone-modal.open,
+  #smj-cyclone-modal.open * {
+    animation-play-state: running !important;
+  }
 </style>
 <script id="titan-battery-governor-js">
 (function() {
@@ -60686,6 +60779,7 @@ ${docStyles}
       const svgs = document.querySelectorAll('svg');
       for (let i = 0; i < svgs.length; i++) {
         const s = svgs[i];
+        if (shouldPause && s.closest && s.closest('#smj-safari-launch-curtain, #smj-cyclone-modal')) continue;
         if (shouldPause && typeof s.pauseAnimations === 'function') s.pauseAnimations();
         else if (!shouldPause && typeof s.unpauseAnimations === 'function') s.unpauseAnimations();
       }
@@ -60694,6 +60788,7 @@ ${docStyles}
 
   function hasActiveCinemaOrAudioModal() {
     return !!(
+      document.querySelector('#smj-safari-launch-curtain.open') ||
       document.querySelector('#smj-streak-backdrop.open') ||
       document.querySelector('#smj-cyclone-modal.open') ||
       document.querySelector('#podcast-mehfil-modal.open') ||
@@ -60723,6 +60818,7 @@ ${docStyles}
     idleTimer = setTimeout(enterReadingIdle, IDLE_FREEZE_MS);
   }
 
+  window.__titanWakeFromIdle = wakeFromIdle;
   ['pointerdown', 'touchstart', 'click', 'scroll', 'keydown'].forEach(evt => {
     window.addEventListener(evt, wakeFromIdle, { passive: true });
   });
