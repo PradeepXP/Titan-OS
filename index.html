@@ -21477,37 +21477,57 @@ function escapeHtml(s) {
 const TITAN_LATEX_SYMS = [
   ['\\alpha', 'α'], ['\\beta', 'β'], ['\\gamma', 'γ'], ['\\Gamma', 'Γ'],
   ['\\delta', 'δ'], ['\\Delta', 'Δ'], ['\\varepsilon', 'ε'], ['\\epsilon', 'ε'],
-  ['\\eta', 'η'], ['\\theta', 'θ'], ['\\Theta', 'Θ'], ['\\lambda', 'λ'],
-  ['\\mu', 'μ'], ['\\nu', 'ν'], ['\\pi', 'π'], ['\\Pi', 'Π'],
-  ['\\rho', 'ρ'], ['\\sigma', 'σ'], ['\\Sigma', 'Σ'], ['\\tau', 'τ'],
-  ['\\phi', 'φ'], ['\\Phi', 'Φ'], ['\\psi', 'ψ'], ['\\omega', 'ω'], ['\\Omega', 'Ω'],
+  ['\\eta', 'η'], ['\\vartheta', 'ϑ'], ['\\theta', 'θ'], ['\\Theta', 'Θ'],
+  ['\\iota', 'ι'], ['\\lambda', 'λ'], ['\\Lambda', 'Λ'],
+  ['\\mu', 'μ'], ['\\nu', 'ν'], ['\\varpi', 'ϖ'], ['\\pi', 'π'], ['\\Pi', 'Π'],
+  ['\\varrho', 'ϱ'], ['\\rho', 'ρ'], ['\\varsigma', 'ς'], ['\\sigma', 'σ'], ['\\Sigma', 'Σ'],
+  ['\\tau', 'τ'], ['\\upsilon', 'υ'], ['\\Upsilon', 'Υ'],
+  ['\\varphi', 'φ'], ['\\phi', 'φ'], ['\\Phi', 'Φ'], ['\\psi', 'ψ'], ['\\Psi', 'Ψ'],
+  ['\\omega', 'ω'], ['\\Omega', 'Ω'], ['\\kappa', 'κ'], ['\\zeta', 'ζ'],
+  ['\\xi', 'ξ'], ['\\Xi', 'Ξ'], ['\\chi', 'χ'],
   ['\\angle', '∠'], ['\\measuredangle', '∡'], ['\\triangle', '△'], ['\\perp', '⊥'], ['\\parallel', '∥'],
-  ['\\therefore', '∴'], ['\\because', '∵'], ['\\sim', '∼'], ['\\cong', '≅'],
-  ['\\sum', '∑'], ['\\int', '∫'],
+  ['\\therefore', '∴'], ['\\because', '∵'], ['\\simeq', '≃'], ['\\sim', '∼'], ['\\cong', '≅'],
+  ['\\sum', '∑'], ['\\prod', '∏'], ['\\iiint', '∭'], ['\\iint', '∬'], ['\\oint', '∮'], ['\\int', '∫'],
   ['\\times', '×'], ['\\cdot', '·'], ['\\pm', '±'], ['\\mp', '∓'], ['\\div', '÷'],
-  ['\\leq', '≤'], ['\\le', '≤'], ['\\geq', '≥'], ['\\ge', '≥'],
-  ['\\neq', '≠'], ['\\ne', '≠'], ['\\approx', '≈'], ['\\equiv', '≡'],
-  ['\\infty', '∞'], ['\\propto', '∝'],
+  ['\\ast', '∗'], ['\\star', '★'], ['\\bullet', '•'], ['\\oplus', '⊕'], ['\\otimes', '⊗'],
+  ['\\leq', '≤'], ['\\le', '≤'], ['\\geq', '≥'], ['\\ge', '≥'], ['\\nleq', '≰'], ['\\ngeq', '≱'],
+  ['\\neq', '≠'], ['\\ne', '≠'], ['\\approx', '≈'], ['\\equiv', '≡'], ['\\doteq', '≐'],
+  ['\\infty', '∞'], ['\\propto', '∝'], ['\\prime', '′'],
   ['\\Leftrightarrow', '⇔'], ['\\Rightarrow', '⇒'], ['\\Leftarrow', '⇐'],
-  ['\\leftrightarrow', '↔'], ['\\rightarrow', '→'], ['\\leftarrow', '←'], ['\\to', '→'],
+  ['\\leftrightarrow', '↔'], ['\\rightarrow', '→'], ['\\leftarrow', '←'], ['\\to', '→'], ['\\mapsto', '↦'],
+  ['\\nearrow', '↗'], ['\\searrow', '↘'], ['\\swarrow', '↙'], ['\\nwarrow', '↖'],
   ['\\degree', '°'], ['\\circ', '°'], ['\\partial', '∂'], ['\\nabla', '∇'],
+  ['\\bmod', ' mod '], ['\\mod', ' mod '], ['\\gcd', 'gcd'], ['\\lcm', 'lcm'], ['\\det', 'det'],
+  ['\\arg', 'arg'], ['\\sup', 'sup'], ['\\inf', 'inf'], ['\\Pr', 'Pr'],
+  ['\\arcsin', 'arcsin'], ['\\arccos', 'arccos'], ['\\arctan', 'arctan'],
+  ['\\sinh', 'sinh'], ['\\cosh', 'cosh'], ['\\tanh', 'tanh'],
   ['\\min', 'min'], ['\\max', 'max'], ['\\sin', 'sin'], ['\\cos', 'cos'], ['\\tan', 'tan'],
   ['\\cot', 'cot'], ['\\sec', 'sec'], ['\\csc', 'csc'], ['\\log', 'log'], ['\\ln', 'ln'],
-  ['\\exp', 'exp'], ['\\lim', 'lim'], ['\\deg', '°'], ['\\kappa', 'κ'], ['\\zeta', 'ζ'],
-  ['\\xi', 'ξ'], ['\\chi', 'χ'], ['\\in', '∈'], ['\\notin', '∉'], ['\\subset', '⊂'],
+  ['\\exp', 'exp'], ['\\lim', 'lim'], ['\\deg', '°'],
+  ['\\forall', '∀'], ['\\nexists', '∄'], ['\\exists', '∃'], ['\\neg', '¬'], ['\\lnot', '¬'],
+  ['\\land', '∧'], ['\\wedge', '∧'], ['\\lor', '∨'], ['\\vee', '∨'],
+  ['\\subseteq', '⊆'], ['\\supseteq', '⊇'], ['\\nsubseteq', '⊈'], ['\\subset', '⊂'], ['\\supset', '⊃'],
+  ['\\cup', '∪'], ['\\cap', '∩'], ['\\emptyset', '∅'], ['\\varnothing', '∅'], ['\\setminus', '∖'],
+  ['\\in', '∈'], ['\\notin', '∉'], ['\\ni', '∋'],
+  ['\\lfloor', '⌊'], ['\\rfloor', '⌋'], ['\\lceil', '⌈'], ['\\rceil', '⌉'],
+  ['\\langle', '⟨'], ['\\rangle', '⟩'],
   ['\\uparrow', '↑'], ['\\downarrow', '↓'], ['\\updownarrow', '↕'],
   ['\\implies', '⇒'], ['\\impliedby', '⇐'], ['\\iff', '⇔'],
   ['\\longrightarrow', '⟶'], ['\\longleftarrow', '⟵'], ['\\longleftrightarrow', '⟷'],
   ['\\rightleftarrows', '⇄'], ['\\rightleftharpoons', '⇌'],
-  ['\\dots', '…'], ['\\ldots', '…'], ['\\cdots', '⋯'],
-  ['\\mid', '|'], ['\\parallel', '∥'], ['\\perp', '⊥'],
-  ['\\ll', '≪'], ['\\gg', '≫'], ['\\ni', '∋'], ['\\sim', '∼']
+  ['\\dots', '…'], ['\\ldots', '…'], ['\\cdots', '⋯'], ['\\vdots', '⋮'], ['\\ddots', '⋱'],
+  ['\\mid', '|'], ['\\ll', '≪'], ['\\gg', '≫'], ['\\prec', '≺'], ['\\succ', '≻']
 ];
 
 function replaceLatexSymbols(str) {
   let s = String(str || '');
   if (s.indexOf('\\') === -1) return s;
-  s = s.replace(/\\angle(?![a-zA-Z])\s*/g, '∠');
+  s = s.replace(/\\not\s*=/g, '≠')
+       .replace(/\\not\s*\\in(?![a-zA-Z])/g, '∉')
+       .replace(/\\not\s*\\equiv(?![a-zA-Z])/g, '≢')
+       .replace(/\\not\s*\\subseteq(?![a-zA-Z])/g, '⊈')
+       .replace(/\\not\s*\\subset(?![a-zA-Z])/g, '⊄')
+       .replace(/\\angle(?![a-zA-Z])\s*/g, '∠');
   for (let i = 0; i < TITAN_LATEX_SYMS.length; i++) {
     const cmd = TITAN_LATEX_SYMS[i][0];
     const sym = TITAN_LATEX_SYMS[i][1];
@@ -21521,12 +21541,18 @@ function formatMathExpr(raw) {
   let s = String(raw || '');
   // 1. Replace LaTeX escaped punctuation & spacing commands first
   s = s.replace(/\\%/g, '%').replace(/\\&amp;/g, '&amp;').replace(/\\&/g, '&amp;').replace(/\\#/g, '#').replace(/\\\$/g, '$');
-  s = s.replace(/\\(,|;|!|quad|qquad|\s)/g, ' ');
+  s = s.replace(/\\(?:displaystyle|textstyle|scriptstyle|scriptscriptstyle|limits|nolimits)(?![a-zA-Z])/g, '');
+  s = s.replace(/\\(,|;|:|>|!|quad|qquad|\s)/g, ' ');
   // 2. Replace LaTeX symbols & Greek letters BEFORE unwrapping \text{...} (fixes \mu\text{m} & \circ\text{C}!)
   s = replaceLatexSymbols(s);
-  s = s.replace(/\\left\s*([\(\[\{|])/g, '$1').replace(/\\right\s*([\)\]\}\|])/g, '$1');
+  s = s.replace(/\\left\s*\./g, '').replace(/\\right\s*\./g, '');
+  s = s.replace(/\\left\s*([\(\[\{|⌊⌈⟨])/g, '$1').replace(/\\right\s*([\)\]\}\|⌋⌉⟩])/g, '$1');
+  // 2b. Handle nth-root \sqrt[n]{x} and \mathbb{R/N/Z/Q/C}
+  s = s.replace(/\\sqrt\[([^\]]+)\]\{([^{}]+)\}/g, (_, n, x) => `<sup>${formatMathExpr(n)}</sup><span class="m-sqrt-wrap"><span class="m-rad">√</span><span class="m-sqrt">${formatMathExpr(x)}</span></span>`);
+  const bbMap = { R: 'ℝ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', C: 'ℂ', P: 'ℙ', E: '𝔼' };
+  s = s.replace(/\\mathbb\{([A-Z])\}/g, (_, ch) => bbMap[ch] || ch);
   // 3. Now safely unwrap \text{...}, \mathrm{...}, \mathbf{...} and normalize degree ^° -> °
-  s = s.replace(/\\(?:text|mathrm|mathbf|mathit|operatorname)\{([^{}]*)\}/g, '$1');
+  s = s.replace(/\\(?:text|mathrm|mathbf|mathit|mathsf|mathtt|mathcal|mathfrak|boldsymbol|bm|operatorname)\{([^{}]*)\}/g, '$1');
   s = s.replace(/\^\{?°\}?/g, '°');
 
   // 4. Balanced-brace parser for \frac{num}{den} and \sqrt{expr} (supports nesting!)
@@ -21597,6 +21623,13 @@ function formatMathExpr(raw) {
   s = replaceCmd1(s, '\\textbf', a => `<strong>${a}</strong>`);
   s = replaceCmd1(s, '\\textit', a => `<em>${a}</em>`);
   s = replaceCmd1(s, '\\operatorname', a => a);
+  s = replaceCmd1(s, '\\pmod', a => ` (mod ${a})`);
+  s = replaceCmd1(s, '\\pod', a => ` (${a})`);
+  s = replaceCmd1(s, '\\boldsymbol', a => `<strong>${a}</strong>`);
+  s = replaceCmd1(s, '\\bm', a => `<strong>${a}</strong>`);
+  s = replaceCmd2(s, '\\binom', (a, b) => `C(${a}, ${b})`);
+  s = replaceCmd2(s, '\\overset', (a, b) => `${b}<sup>${a}</sup>`);
+  s = replaceCmd2(s, '\\underset', (a, b) => `${b}<sub>${a}</sub>`);
   s = replaceCmd1(s, '\\ce', a => a.replace(/([A-Za-z\)\]])(\d+)/g, '$1<sub>$2</sub>'));
 
   // 5. Superscripts & Subscripts (supports ^{...}, _{...}, ^2, _2, H_2O, f_{ck}, 10^{-4})
@@ -21605,7 +21638,7 @@ function formatMathExpr(raw) {
   s = s.replace(/_\{([^{}]+)\}/g, (_, inner) => `<sub>${formatMathExpr(inner)}</sub>`);
   s = s.replace(/_([a-zA-Z0-9])/g, '<sub>$1</sub>');
 
-  return s.trim();
+  return s.replace(/ {2,}/g, ' ').trim();
 }
 
 function restoreSafeInlineTags(str) {
@@ -21629,7 +21662,7 @@ function renderRichMath(rawText) {
     .replace(/\$\$([\s\S]+?)\$\$/g, (_, m) => `<span class="m-math">${formatMathExpr(m)}</span>`)
     .replace(/\$([^\$\n]+?)\$/g, (_, m) => `<span class="m-math">${formatMathExpr(m)}</span>`)
     .replace(/\\\((.+?)\\\)/g, (_, m) => `<span class="m-math">${formatMathExpr(m)}</span>`);
-  if (/\\(?:frac|dfrac|tfrac|sqrt|bar|overline|underline|boxed|hat|vec|tilde|dot|ddot|text|mathrm|mathbf|textbf|textit|ce)\{/.test(out)) {
+  if (/\\(?:frac|dfrac|tfrac|sqrt|pmod|pod|binom|overset|underset|mathbb|bar|overline|underline|boxed|hat|vec|tilde|dot|ddot|text|mathrm|mathbf|textbf|textit|boldsymbol|bm|operatorname|ce)\{/.test(out)) {
     out = formatMathExpr(out);
   }
   out = replaceLatexSymbols(out);
@@ -21641,7 +21674,7 @@ function renderRichFlowHtml(flowStr) {
   s = s.replace(/\$\$([\s\S]+?)\$\$/g, (_, m) => `<span class="m-math">${formatMathExpr(m)}</span>`)
        .replace(/\$([^\$\n]+?)\$/g, (_, m) => `<span class="m-math">${formatMathExpr(m)}</span>`)
        .replace(/\\\((.+?)\\\)/g, (_, m) => `<span class="m-math">${formatMathExpr(m)}</span>`);
-  if (/\\(?:frac|dfrac|tfrac|sqrt|bar|overline|underline|boxed|hat|vec|tilde|dot|ddot|text|mathrm|mathbf|textbf|textit|ce)\{/.test(s)) s = formatMathExpr(s);
+  if (/\\(?:frac|dfrac|tfrac|sqrt|pmod|pod|binom|overset|underset|mathbb|bar|overline|underline|boxed|hat|vec|tilde|dot|ddot|text|mathrm|mathbf|textbf|textit|boldsymbol|bm|operatorname|ce)\{/.test(s)) s = formatMathExpr(s);
   s = replaceLatexSymbols(s);
   return s.replace(/\\%/g, '%').replace(/\*\*([^\*\n]+?)\*\*/g, '<strong>$1</strong>');
 }
@@ -28638,16 +28671,22 @@ function saveCloudSyncConfig(cfg) {
   updateCloudSyncBadge();
 }
 
+const CS_EXTRA_JSON_KEYS = ['shastrya_mastery_journey_v2', 'shastrya_agni_streak_v1'];
+const CS_EXTRA_STR_KEYS = ['shastrya_smj_learn_lang_v1'];
+
 function collectAllLocalProgress() {
   const map = {};
   try {
     for (let i = 0; i < window.localStorage.length; i++) {
       const k = window.localStorage.key(i);
-      if (k && k.startsWith('brahmastra_titan_v10_')) {
+      if (k && (k.startsWith('brahmastra_titan_v10_') || CS_EXTRA_JSON_KEYS.includes(k))) {
         const val = window.localStorage.getItem(k);
         if (val) {
           try { map[k] = JSON.parse(val); } catch (e) {}
         }
+      } else if (k && CS_EXTRA_STR_KEYS.includes(k)) {
+        const val = window.localStorage.getItem(k);
+        if (val) map[k] = val;
       }
     }
   } catch (e) {}
@@ -28655,6 +28694,67 @@ function collectAllLocalProgress() {
     map[STORAGE_KEY] = appState;
   }
   return map;
+}
+
+function mergeJourneyMapState(localJ, remoteJ) {
+  if (!localJ || typeof localJ !== 'object') return remoteJ || { packs: {} };
+  if (!remoteJ || typeof remoteJ !== 'object') return localJ;
+  const out = { packs: {} };
+  const lp = (localJ.packs && typeof localJ.packs === 'object') ? localJ.packs : {};
+  const rp = (remoteJ.packs && typeof remoteJ.packs === 'object') ? remoteJ.packs : {};
+  new Set([...Object.keys(lp), ...Object.keys(rp)]).forEach(pk => {
+    const a = lp[pk];
+    const b = rp[pk];
+    if (!a) { out.packs[pk] = JSON.parse(JSON.stringify(b)); return; }
+    if (!b) { out.packs[pk] = JSON.parse(JSON.stringify(a)); return; }
+    const aRes = Number(a.syncedResetAt || 0), bRes = Number(b.syncedResetAt || 0);
+    const aUpd = Number(a._updatedAt || 0), bUpd = Number(b._updatedAt || 0);
+    if (aRes > bRes && aRes >= bUpd) { out.packs[pk] = JSON.parse(JSON.stringify(a)); return; }
+    if (bRes > aRes && bRes >= aUpd) { out.packs[pk] = JSON.parse(JSON.stringify(b)); return; }
+    const mergedPack = Object.assign({}, b, a);
+    mergedPack.proDone = Object.assign({}, b.proDone || {}, a.proDone || {});
+    mergedPack.learnDone = Object.assign({}, b.learnDone || {}, a.learnDone || {});
+    Object.keys(b.proDone || {}).forEach(lv => { if (b.proDone[lv]) mergedPack.proDone[lv] = true; });
+    Object.keys(a.proDone || {}).forEach(lv => { if (a.proDone[lv]) mergedPack.proDone[lv] = true; });
+    Object.keys(b.learnDone || {}).forEach(lv => { if (b.learnDone[lv]) mergedPack.learnDone[lv] = true; });
+    Object.keys(a.learnDone || {}).forEach(lv => { if (a.learnDone[lv]) mergedPack.learnDone[lv] = true; });
+    mergedPack.syncedResetAt = Math.max(aRes, bRes);
+    mergedPack._updatedAt = Math.max(aUpd, bUpd, Date.now());
+    out.packs[pk] = mergedPack;
+  });
+  return out;
+}
+
+function mergeAgniStreakState(localS, remoteS) {
+  if (!localS || typeof localS !== 'object') return remoteS || { days: {}, shields: 1, bestStreak: 0, lastShieldAwardAt: 0 };
+  if (!remoteS || typeof remoteS !== 'object') return localS;
+  const days = {};
+  const ld = (localS.days && typeof localS.days === 'object') ? localS.days : {};
+  const rd = (remoteS.days && typeof remoteS.days === 'object') ? remoteS.days : {};
+  new Set([...Object.keys(ld), ...Object.keys(rd)]).forEach(dk => {
+    const a = ld[dk];
+    const b = rd[dk];
+    if (!a) { days[dk] = JSON.parse(JSON.stringify(b)); return; }
+    if (!b) { days[dk] = JSON.parse(JSON.stringify(a)); return; }
+    const rec = Object.assign({}, b, a);
+    ['total', 'count', 'learn', 'pro', 'srs', 'xp', 'qs'].forEach(f => {
+      if (typeof a[f] === 'number' || typeof b[f] === 'number') {
+        rec[f] = Math.max(Number(a[f] || 0), Number(b[f] || 0));
+      }
+    });
+    rec.goalMet = !!(a.goalMet || b.goalMet);
+    rec.frozen = !!(a.frozen || b.frozen);
+    days[dk] = rec;
+  });
+  const cA = String(localS.celebratedDate || '');
+  const cB = String(remoteS.celebratedDate || '');
+  return Object.assign({}, remoteS, localS, {
+    days,
+    shields: Math.max(Number(localS.shields || 0), Number(remoteS.shields || 0)),
+    bestStreak: Math.max(Number(localS.bestStreak || 0), Number(remoteS.bestStreak || 0)),
+    lastShieldAwardAt: Math.max(Number(localS.lastShieldAwardAt || 0), Number(remoteS.lastShieldAwardAt || 0)),
+    celebratedDate: cA >= cB ? cA : cB
+  });
 }
 
 function unionNumArray(a, b) {
@@ -28767,6 +28867,12 @@ function mergeAllProgressMaps(localMap, remoteMap) {
         out[d] = Math.max(Number(a[d] || 0), Number(b[d] || 0));
       });
       merged[k] = out;
+    } else if (k === 'shastrya_mastery_journey_v2') {
+      merged[k] = mergeJourneyMapState(localMap ? localMap[k] : null, remoteMap ? remoteMap[k] : null);
+    } else if (k === 'shastrya_agni_streak_v1') {
+      merged[k] = mergeAgniStreakState(localMap ? localMap[k] : null, remoteMap ? remoteMap[k] : null);
+    } else if (CS_EXTRA_STR_KEYS.includes(k)) {
+      merged[k] = (localMap && localMap[k]) || (remoteMap && remoteMap[k]) || 'hi';
     } else {
       merged[k] = mergeSingleChapterState(localMap ? localMap[k] : null, remoteMap ? remoteMap[k] : null);
     }
@@ -28776,10 +28882,17 @@ function mergeAllProgressMaps(localMap, remoteMap) {
 
 function applyMergedProgressToLocal(mergedMap) {
   let count = 0;
+  let journeyOrStreakSynced = false;
   Object.keys(mergedMap || {}).forEach(k => {
     if (k.startsWith('brahmastra_titan_v10_')) {
       safeSetStorage(k, JSON.stringify(mergedMap[k]));
       count++;
+    } else if (CS_EXTRA_JSON_KEYS.includes(k) && mergedMap[k] && typeof mergedMap[k] === 'object') {
+      safeSetStorage(k, JSON.stringify(mergedMap[k]));
+      journeyOrStreakSynced = true;
+      count++;
+    } else if (CS_EXTRA_STR_KEYS.includes(k) && typeof mergedMap[k] === 'string') {
+      safeSetStorage(k, mergedMap[k]);
     }
   });
   if (STORAGE_KEY && mergedMap[STORAGE_KEY]) {
@@ -28801,6 +28914,16 @@ function applyMergedProgressToLocal(mergedMap) {
     }
   }
   renderChapterLibraryPills();
+  try {
+    if (window.__shastryaMasteryJourney && typeof window.__shastryaMasteryJourney.reloadFromStorage === 'function') {
+      window.__shastryaMasteryJourney.reloadFromStorage();
+    } else if (journeyOrStreakSynced && window.__shastryaMasteryJourney && typeof window.__shastryaMasteryJourney.refresh === 'function') {
+      window.__shastryaMasteryJourney.refresh();
+    }
+    if (window.ShastryaStreak && typeof window.ShastryaStreak.refresh === 'function') {
+      window.ShastryaStreak.refresh();
+    }
+  } catch (_) {}
   return count;
 }
 
@@ -57524,8 +57647,17 @@ ${docStyles}
     } catch (_) {}
     return { packs: {} };
   }
-  function saveJourneyState() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(smjState)); } catch (_) {}
+  function saveJourneyState(skipCloud) {
+    try {
+      if (!skipCloud && smjState && smjState.packs) {
+        const pk = getPackKey();
+        if (smjState.packs[pk]) smjState.packs[pk]._updatedAt = Date.now();
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(smjState));
+    } catch (_) {}
+    if (!skipCloud && typeof scheduleAutoCloudSync === 'function') {
+      try { scheduleAutoCloudSync(); } catch (_) {}
+    }
   }
   function getPackKey() {
     try {
@@ -57704,7 +57836,20 @@ ${docStyles}
     try {
       if (lv.qIds.length > 0 && lv.qIds.every(isQuestionCorrectInMainApp)) {
         prog.proDone[lv.level] = true;
-        saveJourneyState();
+        saveJourneyState(true);
+        return true;
+      }
+      /* Cross-device retry-cleared parity: if currentBatchIndex has already progressed past this batch
+         AND every question in this batch was attempted in roundHistory, this level was mastered via Retry Loop! */
+      const bIdx = typeof lv.batchIdx === 'number' ? lv.batchIdx : Math.max(0, lv.level - 1);
+      const curB = (typeof appState !== 'undefined' && appState)
+        ? (typeof appState.currentBatchIndex === 'number' ? appState.currentBatchIndex : (appState.currentBatchIdx || 0))
+        : 0;
+      const curR = (typeof appState !== 'undefined' && appState) ? Number(appState.currentRound || 1) : 1;
+      const rh = (typeof appState !== 'undefined' && appState && appState.roundHistory && appState.roundHistory[curR]) || {};
+      if (bIdx < curB && lv.qIds.length > 0 && lv.qIds.every(id => !!rh[id])) {
+        prog.proDone[lv.level] = true;
+        saveJourneyState(true);
         return true;
       }
     } catch (_) {}
@@ -59329,9 +59474,16 @@ ${docStyles}
     }
   }
 
+  function reloadJourneyFromStorage() {
+    smjState = loadJourneyState();
+    syncStrictFrontierBatchIndex(false);
+    renderJourneyMap();
+  }
+
   window.__shastryaMasteryJourney = {
     open: showJourneyHome,
     refresh: renderJourneyMap,
+    reloadFromStorage: reloadJourneyFromStorage,
     resetCurrentPack,
     syncFromAppState,
     enterProLevel,
@@ -59997,8 +60149,11 @@ ${docStyles}
     return { days: {}, shields: 1, bestStreak: 0, celebratedDate: '', lastShieldAwardAt: 0 };
   }
 
-  function saveStreakState(st) {
+  function saveStreakState(st, triggerCloud) {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (_) {}
+    if (triggerCloud && typeof scheduleAutoCloudSync === 'function') {
+      try { scheduleAutoCloudSync(); } catch (_) {}
+    }
   }
 
   function reconcileFreezeAndStreak(st, nowDate) {
@@ -60563,7 +60718,7 @@ ${docStyles}
       prevRec.frozen = false;
     }
     st.days[todayK] = prevRec;
-    saveStreakState(st);
+    saveStreakState(st, true);
     reconcileFreezeAndStreak(st, now);
     // Upgrade Mistake DNA top-bar chip with 3D Crystal DNA emblem
     const dnaBtn = document.getElementById('smj-btn-dna');
@@ -60593,7 +60748,7 @@ ${docStyles}
       const cycOv = document.getElementById('smj-cyclone-modal');
       if ((learnOv && learnOv.classList.contains('open')) || (cycOv && cycOv.classList.contains('open'))) {
         st.pendingCelebrationDate = todayK;
-        saveStreakState(st);
+        saveStreakState(st, true);
       } else {
         setTimeout(() => {
           const cycNow = document.getElementById('smj-cyclone-modal');
