@@ -26654,11 +26654,8 @@ function handleAnswerClick(qid, origIdx) {
   if (gateStatus.mastered) {
     playFeedbackSound('fanfare');
     triggerConfetti();
-    if (window.__shastryaMasteryJourney && typeof window.__shastryaMasteryJourney.onProLevelMastered === 'function') {
-      setTimeout(() => window.__shastryaMasteryJourney.onProLevelMastered(), 280);
-    } else if (typeof window.summonGenieSpirit === 'function') {
-      setTimeout(() => window.summonGenieSpirit('👑 Level Mastered!', true), 220);
-    }
+    /* User-paced mastery: stay on Q5 so user can read explanation, tap 1D/3D/7D/15D/Mastered,
+       scroll up to review Q1-Q5, and tap the bottom Level Complete CTA to summon Cyclone Genie! */
   } else {
     playFeedbackSound(isCorrect ? 'correct' : 'wrong');
   }
@@ -26677,9 +26674,6 @@ function handleAnswerClick(qid, origIdx) {
     if (allDone && wrongLeft === 0) {
       playFeedbackSound('fanfare');
       if (typeof triggerConfetti === 'function') triggerConfetti();
-      if (window.__shastryaMasteryJourney && typeof window.__shastryaMasteryJourney.onProLevelMastered === 'function') {
-        setTimeout(() => window.__shastryaMasteryJourney.onProLevelMastered(), 280);
-      }
     }
   }
   updateSafariAndStats(true, isCorrect);
