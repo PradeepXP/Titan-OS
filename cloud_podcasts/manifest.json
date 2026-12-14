@@ -30,5 +30,17 @@
     "durationSec": 1676.9,
     "sizeBytes": 20123840,
     "completedAt": "2026-12-11T06:17:13.659881+00:00"
+  },
+  "acad_acad_mxd4tfk0_2_29c236f4": {
+    "unitKey": "acad_acad_mxd4tfk0_2_29c236f4",
+    "title": "Foundations of Sociological Thought — Unit 2: Auguste Comte",
+    "artist": "Pradeep Prajapati",
+    "album": "DDU Gorakhpur University M.A. Semester 1",
+    "domain": "humanities",
+    "mp3Url": "cloud_podcasts/acad_acad_mxd4tfk0_2_29c236f4.mp3",
+    "scriptUrl": "cloud_podcasts/acad_acad_mxd4tfk0_2_29c236f4.json",
+    "durationSec": 2239.6,
+    "sizeBytes": 26877141,
+    "completedAt": "2026-12-14T09:56:13.302753+00:00"
   }
 }
