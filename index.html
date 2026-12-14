@@ -24404,6 +24404,7 @@ function stopActiveVoicePlayback() {
   guruPendingKickoff = null;
   const dock = document.getElementById('guru-live-dock');
   if (dock) dock.style.display = 'none';
+  updateGuruLiveContextPill('');
   setGuruCaption('');
   updateGuruMicBtn();
   document.querySelectorAll('.btn-speak-q').forEach(b => {
@@ -24425,13 +24426,16 @@ function stopActiveVoicePlayback() {
 function updateGuruLiveContextPill(label, pulse) {
   const pill = document.getElementById('guru-live-ctx-pill');
   const txt = document.getElementById('guru-live-ctx-text');
+  const dock = document.getElementById('guru-live-dock');
   if (!pill || !txt) return;
   if (!label) {
     pill.style.display = 'none';
+    if (dock) dock.classList.remove('has-ctx-pill');
     return;
   }
   txt.textContent = label;
   pill.style.display = 'inline-flex';
+  if (dock) dock.classList.add('has-ctx-pill');
   if (pulse) {
     pill.classList.remove('is-ctx-sync-pulse');
     void pill.offsetWidth;
@@ -24643,6 +24647,7 @@ function executeGuruGoNextQuestion() {
   guruActiveQ = nextQ;
   const titleEl = document.getElementById('guru-dock-title');
   if (titleEl && nextQ) titleEl.textContent = `${guruSessionMode === 'quiz' ? '🎯 Voice Quiz' : 'Titan Guru'} · Q#${nextQ.id}`;
+  if (nextQ) updateGuruLiveContextPill(`${guruSessionMode === 'quiz' ? '🎯 Voice Quiz' : '🎯 Pro Mode'} · Q#${nextQ.id}`, true);
   guruChatHistory = [];
   return { ok: true, nextQuestionId: nextQid, context: formatQuestionContextSnippet(nextQ) };
 }
@@ -24687,6 +24692,8 @@ window.syncGuruToOmniContext = function(ctxObj, reason) {
     updateGuruLiveContextPill(`🧠 Learn L${ctxObj.learnLevel || 1} · ${ctxObj.stepNo || 1}/${ctxObj.stepTotal || 1}`, true);
   } else if (ctxObj.__isJourneyMap) {
     updateGuruLiveContextPill(`🗺️ Journey Map · L${ctxObj.activeLevel || 1} Active`, true);
+  } else if (ctxObj.__isAcademicNote) {
+    updateGuruLiveContextPill(`🎓 Academic · U${ctxObj.acadUnitNo} Q${ctxObj.acadQNo}`, true);
   } else if (ctxObj.id != null) {
     updateGuruLiveContextPill(`🎯 Pro Mode · Q#${ctxObj.id}`, true);
   }
@@ -61488,6 +61495,61 @@ ${docStyles}
   #smj-cyclone-modal.open,
   #smj-cyclone-modal.open * {
     animation-play-state: running !important;
+  }
+  /* Premium Zero-Clutter Genie Live Dock: hide redundant title when top green context pill is active */
+  #guru-live-dock.has-ctx-pill #guru-dock-title {
+    display: none !important;
+  }
+  #guru-live-dock.has-ctx-pill #guru-dock-status {
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+    color: #e2e8f0 !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* Prevent right-edge clipping of Hindi+Eng | English toggle pills on compact mobile screens (<= 520px) */
+  @media (max-width: 520px) {
+    .smj-learn-top {
+      flex-wrap: wrap !important;
+      row-gap: 7px !important;
+      column-gap: 6px !important;
+      padding: 10px 10px 8px !important;
+    }
+    .smj-learn-close {
+      order: 1 !important;
+      padding: 6px 10px !important;
+      font-size: 0.72rem !important;
+    }
+    .smj-learn-step-txt {
+      order: 2 !important;
+      margin-left: auto !important;
+      font-size: 0.72rem !important;
+      white-space: nowrap !important;
+    }
+    .smj-learn-top .smj-lang-switch {
+      order: 3 !important;
+      flex-shrink: 0 !important;
+      max-width: 100% !important;
+    }
+    .smj-learn-top .smj-lang-btn {
+      padding: 4px 7px !important;
+      font-size: 0.67rem !important;
+      white-space: nowrap !important;
+    }
+    .smj-learn-prog-track {
+      order: 4 !important;
+      flex: 1 0 100% !important;
+      min-width: 0 !important;
+      gap: 2px !important;
+      height: 6px !important;
+    }
+    .smj-seg-pill {
+      height: 5px !important;
+    }
+    .smj-seg-pill.is-now {
+      height: 6px !important;
+    }
   }
 </style>
 <script id="titan-battery-governor-js">
