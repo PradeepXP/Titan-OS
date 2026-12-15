@@ -58672,7 +58672,7 @@ body.srs-review-active #smj-home-stage,
     position: fixed !important;
     inset: 0 !important;
     width: 100vw !important;
-    height: 100vh !important;
+    height: 100dvh !important;
     height: 100dvh !important;
     z-index: 0 !important;
     pointer-events: none !important;
@@ -63510,7 +63510,17 @@ body.srs-review-active #smj-home-stage,
       });
     } else {
       document.body.classList.remove('titan-bg-sleep');
-      wakeFromIdle();
+      window.__titanResumeAllAudioCtxs = function() {
+    trackedAudioCtxs.forEach(ctx => {
+      try {
+        if (ctx && ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+          ctx.resume().catch(() => {});
+        }
+      } catch (_) {}
+    });
+  };
+
+  wakeFromIdle();
     }
   });
 
@@ -64141,6 +64151,122 @@ body.srs-review-active #smj-home-stage,
   mo.observe(modal, { attributes: true, attributeFilter: ['class'] });
 
   renderCloudPanel();
+})();
+</script>
+
+<style id="titan-ios-titanium-shield-css">
+/* ═══ TITAN iOS / iPadOS SAFARI TITANIUM SHIELD v1.0 ═══ */
+/* 1. Zero 300ms Tap Delay & Ghost Highlight Removal */
+button, .btn, .opt, .j-node, .j-pill, .smj-node, .bnav-btn, .pill-btn, [role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+/* 2. Prevent iOS Safari <16px Input Auto-Zoom */
+@supports (-webkit-touch-callout: none) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select {
+    font-size: max(16px, 1em) !important;
+  }
+}
+/* 3. Modal Rubber-Band Overscroll Containment */
+.modal-body, .smj-modal-body, .drawer-body, .panel-scroll, [class*="modal"] {
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+/* 4. GPU-Accelerated Safari Runner & Companion (Zero WebKit Freeze) */
+.smj-sl-runner, #smj-sl-runner, #living-creature {
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: translateZ(0);
+}
+/* 5. Metal GPU Thermal & Battery Shield on iOS/iPadOS (Eliminate Scrolling backdrop-filter Stutter) */
+body.titan-ios-device .card,
+body.titan-ios-device .q-card,
+body.titan-ios-device .opt,
+body.titan-ios-device .top-bar,
+body.titan-ios-device .bnav-strip,
+body.titan-ios-device .smj-card,
+body.titan-ios-device .smj-pill,
+body.titan-ios-device .lc-card,
+body.titan-ios-device .stat-pill,
+body.titan-ios-device .floating-pill,
+body.titan-ios-device .mini-player-pill {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+</style>
+<script id="titan-ios-titanium-shield-js">
+(function initTitanIosTitaniumShield() {
+  if (window.__titanIosShieldReady) return;
+  window.__titanIosShieldReady = true;
+
+  const ua = navigator.userAgent || '';
+  const isIOS = /iPad|iPhone|iPod/.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  window.__titanIsIOS = isIOS;
+
+  if (isIOS && document.body) {
+    document.body.classList.add('titan-ios-device');
+  }
+
+  // 1. iOS AudioContext Auto-Unlock & Resume on First Gesture + Visibility + bfcache
+  const unlockAudio = () => {
+    try {
+      if (typeof window.__titanResumeAllAudioCtxs === 'function') {
+        window.__titanResumeAllAudioCtxs();
+      }
+    } catch (_) {}
+  };
+  ['touchstart', 'touchend', 'pointerdown', 'click'].forEach(evt => {
+    window.addEventListener(evt, unlockAudio, { passive: true, capture: true });
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) unlockAudio();
+  });
+  window.addEventListener('pageshow', (e) => {
+    if (e && e.persisted) {
+      if (typeof window.__titanWakeFromIdle === 'function') window.__titanWakeFromIdle();
+      unlockAudio();
+    }
+  });
+
+  // 2. iOS 7-Day ITP Storage Eviction Protection
+  try {
+    if (navigator.storage && typeof navigator.storage.persist === 'function') {
+      navigator.storage.persist().catch(() => {});
+    }
+  } catch (_) {}
+
+  // 3. iOS WebKit speechSynthesis 11-Second Anti-Freeze Watchdog (0% Idle CPU)
+  if (isIOS && typeof window.speechSynthesis !== 'undefined') {
+    let ttsWatchdog = null;
+    const stopWatchdog = () => {
+      if (ttsWatchdog) { clearInterval(ttsWatchdog); ttsWatchdog = null; }
+    };
+    const origSpeak = window.speechSynthesis.speak.bind(window.speechSynthesis);
+    window.speechSynthesis.speak = function(utterance) {
+      stopWatchdog();
+      if (utterance) {
+        const prevEnd = utterance.onend;
+        const prevErr = utterance.onerror;
+        utterance.onend = function(e) { stopWatchdog(); if (typeof prevEnd === 'function') prevEnd.call(this, e); };
+        utterance.onerror = function(e) { stopWatchdog(); if (typeof prevErr === 'function') prevErr.call(this, e); };
+      }
+      ttsWatchdog = setInterval(() => {
+        try {
+          if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+            window.speechSynthesis.pause();
+            window.speechSynthesis.resume();
+          } else {
+            stopWatchdog();
+          }
+        } catch (_) { stopWatchdog(); }
+      }, 11000);
+      return origSpeak(utterance);
+    };
+  }
 })();
 </script>
 </body>
