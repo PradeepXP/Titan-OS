@@ -42,5 +42,17 @@
     "durationSec": 2239.6,
     "sizeBytes": 26877141,
     "completedAt": "2026-12-14T09:56:13.302753+00:00"
+  },
+  "acad_acad_mxd4tfk0_3_2ac23887": {
+    "unitKey": "acad_acad_mxd4tfk0_3_2ac23887",
+    "title": "Foundations of Sociological Thought — Unit 3: Herbert Spencer",
+    "artist": "Pradeep Prajapati",
+    "album": "DDU Gorakhpur University M.A. Semester 1",
+    "domain": "humanities",
+    "mp3Url": "cloud_podcasts/acad_acad_mxd4tfk0_3_2ac23887.mp3",
+    "scriptUrl": "cloud_podcasts/acad_acad_mxd4tfk0_3_2ac23887.json",
+    "durationSec": 2138.1,
+    "sizeBytes": 25659193,
+    "completedAt": "2026-12-15T19:11:02.393049+00:00"
   }
 }
