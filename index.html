@@ -65259,5 +65259,471 @@ body:not(.theme-night) .smj-learn-top {
   box-sizing: border-box !important;
 }
 </style>
+
+<style id="titan-v5-flagship-eye-comfort-css">
+/* ============================================================================
+   BRAHMASTRA TITAN OS v5.0 FINAL — APPLE BOOKS × BRILLIANT.ORG × LINEAR
+   100% Static GPU-Light CSS · Zero backdrop-filter · Zero wildcard · 60fps
+   State-Safe Hardened Edition (Preserves All Pro & Learn Answer Feedback)
+   ============================================================================ */
+
+/* 1. SCIENTIFIC 6-HOUR EYE-COMFORT OPTICAL TOKENS (ALL 4 THEMES) */
+:root {
+  --v5-canvas: #F5F1E8;          /* Warm Kindle / Apple Books Parchment */
+  --v5-surface: #FCFBF7;         /* Soft Ivory Elevated Card */
+  --v5-surface-2: #EEE9DC;       /* Subtle Recessed Control Surface */
+  --v5-hairline: rgba(28, 36, 48, 0.10);
+  --v5-hairline-strong: rgba(28, 36, 48, 0.18);
+  --v5-ink: #1C2430;             /* Deep Soft Charcoal (never harsh #000) */
+  --v5-ink-body: #2D3748;        /* Optimal Reading Contrast (~11.5:1) */
+  --v5-muted: #5F6C80;
+  --v5-cta-bg: linear-gradient(180deg, #1E56D9 0%, #1945B5 100%);
+  --v5-cta-green: linear-gradient(180deg, #158063 0%, #0F6B52 100%);
+  --v5-cta-lip: #0B4F3D;
+  --v5-mark-bg: rgba(15, 118, 110, 0.10);
+  --v5-mark-bd: rgba(15, 118, 110, 0.25);
+  --v5-mark-ink: #0F5E56;
+  --v5-hl-underline: rgba(37, 99, 235, 0.22);
+  --v5-shadow-svg: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+body.theme-sage {
+  --v5-canvas: #EAF2EC;          /* Low-Strain Botanical Sage */
+  --v5-surface: #F6FAF7;
+  --v5-surface-2: #DFECE3;
+  --v5-hairline: rgba(24, 40, 32, 0.11);
+  --v5-hairline-strong: rgba(24, 40, 32, 0.18);
+  --v5-ink: #16261F;
+  --v5-ink-body: #253D32;
+  --v5-muted: #4C695A;
+  --v5-cta-bg: linear-gradient(180deg, #157A42 0%, #116436 100%);
+  --v5-cta-green: linear-gradient(180deg, #157A42 0%, #116436 100%);
+  --v5-cta-lip: #0C4B28;
+  --v5-mark-bg: rgba(21, 128, 61, 0.11);
+  --v5-mark-bd: rgba(21, 128, 61, 0.25);
+  --v5-mark-ink: #14532D;
+  --v5-hl-underline: rgba(21, 128, 61, 0.22);
+  --v5-shadow-svg: 0 8px 24px rgba(15, 42, 28, 0.08);
+}
+
+body.theme-stage {
+  --v5-canvas: #F2F4E4;          /* Warm Heirloom Wheat */
+  --v5-surface: #FAFBF0;
+  --v5-surface-2: #E6EAD0;
+  --v5-hairline: rgba(30, 38, 18, 0.11);
+  --v5-hairline-strong: rgba(30, 38, 18, 0.18);
+  --v5-ink: #1E2612;
+  --v5-ink-body: #323E1E;
+  --v5-muted: #58663A;
+  --v5-cta-bg: linear-gradient(180deg, #5F7720 0%, #4E6319 100%);
+  --v5-cta-green: linear-gradient(180deg, #4D7C0F 0%, #3F6212 100%);
+  --v5-cta-lip: #2E480D;
+  --v5-mark-bg: rgba(77, 124, 15, 0.11);
+  --v5-mark-bd: rgba(77, 124, 15, 0.26);
+  --v5-mark-ink: #365314;
+  --v5-hl-underline: rgba(101, 163, 13, 0.24);
+  --v5-shadow-svg: 0 8px 24px rgba(30, 38, 18, 0.08);
+}
+
+body.theme-night {
+  --v5-canvas: #0D131F;          /* Deep Calm Midnight Slate (Zero OLED Smear) */
+  --v5-surface: #141D2E;         /* Subtle Elevated Surface */
+  --v5-surface-2: #1B263B;
+  --v5-hairline: rgba(148, 163, 184, 0.14);
+  --v5-hairline-strong: rgba(148, 163, 184, 0.24);
+  --v5-ink: #E6EDF7;             /* Soft Alabaster (Eliminates Halation!) */
+  --v5-ink-body: #CBD7E8;        /* Ultra-Comfortable Long-Read Prose */
+  --v5-muted: #8FA3BF;
+  --v5-cta-bg: linear-gradient(180deg, #2B6CEB 0%, #2054C4 100%);
+  --v5-cta-green: linear-gradient(180deg, #169873 0%, #10785B 100%);
+  --v5-cta-lip: #0A533F;
+  --v5-mark-bg: rgba(45, 212, 191, 0.12);
+  --v5-mark-bd: rgba(45, 212, 191, 0.28);
+  --v5-mark-ink: #7CEAD9;
+  --v5-hl-underline: rgba(96, 165, 250, 0.26);
+  --v5-shadow-svg: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+/* Global Native-App Tap Polish */
+button, .opt-btn, .smj-chip-btn, .smj-tf-btn, .smj-match-tile, .smj-order-item {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Unify Base App Canvas to Eliminate Brightness Jumps Across Modes */
+body {
+  background-color: var(--v5-canvas) !important;
+  color: var(--v5-ink) !important;
+}
+
+/* 2. SEAMLESS FULL-CANVAS LEARN ARENA (ZERO "BOX-IN-BOX" CLUTTER) */
+#smj-learn-overlay {
+  background: var(--v5-canvas) !important;
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  overscroll-behavior-y: contain !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+#smj-learn-overlay .smj-learn-ambient {
+  opacity: 0.30 !important;
+}
+
+/* Edge-to-Edge Breathing Header with Generous iPadOS Status Bar Safe-Area */
+#smj-learn-overlay .smj-learn-top {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  background: var(--v5-canvas) !important;
+  border-bottom: 1px solid var(--v5-hairline) !important;
+  padding: max(20px, calc(env(safe-area-inset-top, 0px) + 12px)) max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px)) !important;
+  gap: 12px !important;
+  box-shadow: none !important;
+}
+
+#smj-learn-overlay .smj-learn-close {
+  min-height: 38px !important;
+  background: var(--v5-surface-2) !important;
+  border: 1px solid var(--v5-hairline) !important;
+  color: var(--v5-ink) !important;
+  box-shadow: none !important;
+}
+
+#smj-learn-overlay .smj-learn-prog-track {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  gap: 4px !important;
+}
+#smj-learn-overlay .smj-seg-pill {
+  height: 6px !important;
+  background: rgba(148, 163, 184, 0.22) !important;
+}
+#smj-learn-overlay .smj-seg-pill.is-done {
+  background: #10B981 !important;
+  box-shadow: none !important;
+}
+#smj-learn-overlay .smj-seg-pill.is-now {
+  height: 7px !important;
+  background: #F59E0B !important;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.40) !important;
+}
+
+/* Full-Canvas Editorial Body — Zero Top Clipping, Balanced Breathing Room */
+#smj-learn-overlay #smj-learn-body.smj-learn-body {
+  width: 100% !important;
+  max-width: 920px !important;
+  margin: 0 auto !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+  padding: 18px max(16px, env(safe-area-inset-right, 0px)) max(128px, calc(104px + env(safe-area-inset-bottom, 0px))) max(16px, env(safe-area-inset-left, 0px)) !important;
+  background: transparent !important;
+}
+
+/* BORDERLESS SEAMLESS STAGE (Brilliant.org Signature Look!) */
+#smj-learn-overlay .smj-drill-card {
+  width: 100% !important;
+  margin: auto 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 2px 2px 8px !important;
+  overflow: visible !important;
+  color: var(--v5-ink) !important;
+}
+#smj-learn-overlay .smj-drill-card::before {
+  display: none !important;
+}
+
+/* 3. EXECUTIVE TYPOGRAPHY, BILINGUAL DEVANAGARI TUNING & ZERO-NOISE HIGHLIGHTS */
+#smj-learn-overlay .smj-card-top-row {
+  margin-bottom: 10px !important;
+}
+#smj-learn-overlay .smj-drill-badge {
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.07em !important;
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+}
+#smj-learn-overlay .smj-drill-title {
+  color: var(--v5-ink) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.28 !important;
+  margin: 0 0 16px !important;
+}
+
+/* Single Clean Frame for SVG Simulations — Above-the-Fold Adaptive Height */
+#smj-learn-overlay .smj-svg-stage {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 0 18px !important;
+  display: flex !important;
+  justify-content: center !important;
+}
+#smj-learn-overlay .smj-svg-stage svg {
+  width: 100% !important;
+  max-width: 720px !important;
+  height: auto !important;
+  max-height: clamp(190px, 34dvh, 290px) !important;
+  border-radius: 18px !important;
+  border: 1px solid var(--v5-hairline) !important;
+  box-shadow: var(--v5-shadow-svg) !important;
+  display: block !important;
+}
+
+/* Editorial Prose — Soft Contrast, Optimal Measure & Bilingual Hindi/Eng Rhythm */
+#smj-learn-overlay .smj-teach-body {
+  color: var(--v5-ink-body) !important;
+  font-weight: 500 !important;
+  line-height: 1.80 !important;
+  letter-spacing: 0.004em !important;
+  max-width: 68ch !important;
+  margin: 0 0 18px !important;
+}
+
+/* Calm, Refined Inline Highlights */
+#smj-learn-overlay .smj-hl,
+#smj-learn-overlay .smj-teach-body strong,
+#smj-learn-overlay .smj-link-pill strong,
+#smj-learn-overlay .smj-insight-box strong {
+  color: var(--v5-ink) !important;
+  font-weight: 750 !important;
+  background: linear-gradient(180deg, transparent 74%, var(--v5-hl-underline) 74%) !important;
+  padding: 0 2px !important;
+  border-radius: 2px !important;
+}
+
+#smj-learn-overlay .smj-mark {
+  display: inline-block;
+  padding: 1px 8px !important;
+  margin: 0 1px;
+  border-radius: 7px !important;
+  font-weight: 750 !important;
+  background: var(--v5-mark-bg) !important;
+  border: 1px solid var(--v5-mark-bd) !important;
+  color: var(--v5-mark-ink) !important;
+  line-height: 1.48 !important;
+}
+
+/* Elevated Executive Sub-Blocks */
+#smj-learn-overlay .smj-formula-pill,
+#smj-learn-overlay .smj-analogy-pill,
+#smj-learn-overlay .smj-compare-card,
+#smj-learn-overlay .smj-link-pill,
+#smj-learn-overlay .smj-insight-box,
+#smj-learn-overlay .smj-drill-prompt {
+  border-radius: 16px !important;
+  border: 1px solid var(--v5-hairline) !important;
+  box-shadow: none !important;
+}
+#smj-learn-overlay .smj-drill-prompt {
+  background: var(--v5-surface) !important;
+  color: var(--v5-ink) !important;
+  padding: 18px 20px !important;
+  line-height: 1.68 !important;
+}
+#smj-learn-overlay .smj-compare-card {
+  background: var(--v5-surface) !important;
+  overflow: hidden !important;
+}
+#smj-learn-overlay .smj-compare-scroll {
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100% !important;
+}
+
+/* 4. CALM EXECUTIVE SATIN CTA BUTTON + ZERO GENIE LAMP OVERLAP */
+#smj-learn-overlay .smj-primary-cta,
+#smj-learn-overlay .smj-teach-next,
+#smj-learn-overlay .smj-next-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 460px !important;
+  min-height: 50px !important;
+  margin: 20px auto 0 !important;
+  padding: 14px 26px !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background: var(--v5-cta-bg) !important;
+  color: #F8FAFC !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.005em !important;
+  box-shadow: 0 4px 0 rgba(15, 23, 42, 0.28), 0 10px 24px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+  transition: transform 0.12s ease !important;
+}
+#smj-learn-overlay .smj-primary-cta.green {
+  background: var(--v5-cta-green) !important;
+  box-shadow: 0 4px 0 var(--v5-cta-lip), 0 10px 24px rgba(15, 118, 110, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+}
+#smj-learn-overlay .smj-primary-cta:active,
+#smj-learn-overlay .smj-teach-next:active,
+#smj-learn-overlay .smj-next-btn:active {
+  transform: translateY(2px) scale(0.99) !important;
+}
+
+/* Tactile Option Chips, True/False, Match & Order Cards (State-Safe Guards!) */
+#smj-learn-overlay .smj-chip-btn,
+#smj-learn-overlay .smj-tf-btn,
+#smj-learn-overlay .smj-match-tile,
+#smj-learn-overlay .smj-order-item {
+  min-height: 46px !important;
+  border-radius: 14px !important;
+  transition: transform 0.10s ease, border-color 0.12s ease !important;
+}
+#smj-learn-overlay .smj-chip-btn:not(.is-correct):not(.is-wrong),
+#smj-learn-overlay .smj-tf-btn:not(.is-correct):not(.is-wrong),
+#smj-learn-overlay .smj-match-tile:not(.matched):not(.selected):not(.wrong-flash),
+#smj-learn-overlay .smj-order-item:not(.is-lifted):not(.is-slot-ok):not(.is-slot-bad) {
+  background: var(--v5-surface) !important;
+  border: 1.5px solid var(--v5-hairline) !important;
+  color: var(--v5-ink) !important;
+}
+#smj-learn-overlay .smj-chip-btn:active,
+#smj-learn-overlay .smj-tf-btn:active,
+#smj-learn-overlay .smj-match-tile:active {
+  transform: scale(0.985) !important;
+}
+#smj-learn-overlay .smj-chip-btn.is-correct,
+#smj-learn-overlay .smj-tf-btn.is-correct {
+  background: var(--v5-cta-green) !important;
+  border-color: #10B981 !important;
+  color: #FFFFFF !important;
+}
+
+/* Keep Genie Lamp Calmly Tucked in Bottom-Right Corner inside Learn Mode */
+body.smj-learn-open #genie-lamp-dock {
+  right: max(12px, env(safe-area-inset-right, 0px)) !important;
+  bottom: max(12px, env(safe-area-inset-bottom, 0px)) !important;
+}
+body.smj-learn-open #genie-lamp-dock .genie-lamp-btn {
+  opacity: 0.68 !important;
+  transform: scale(0.90);
+}
+body.smj-learn-open #genie-lamp-dock .genie-lamp-btn:active,
+body.smj-learn-open #genie-lamp-dock .genie-lamp-btn:hover {
+  opacity: 1 !important;
+  transform: scale(1.00);
+}
+
+/* 5. UNIFIED PRO MODE & JOURNEY MAP EYE-COMFORT HARMONY (STATE-SAFE) */
+.q-card {
+  background: var(--v5-surface) !important;
+  border: 1px solid var(--v5-hairline) !important;
+  border-radius: 20px !important;
+  box-shadow: none !important;
+}
+.q-en {
+  color: var(--v5-ink) !important;
+  line-height: 1.60 !important;
+}
+.q-hi {
+  color: var(--v5-ink-body) !important;
+  line-height: 1.76 !important;
+}
+.opt-btn {
+  min-height: 48px !important;
+  border-radius: 14px !important;
+}
+.opt-btn:not(.correct):not(.wrong):not(.opt-correct):not(.opt-wrong):not(.opt-cbt-selected):not(.opt-eliminated) {
+  background: var(--v5-surface-2) !important;
+  border: 1.5px solid var(--v5-hairline) !important;
+  color: var(--v5-ink) !important;
+}
+.exp-box {
+  background: var(--v5-surface-2) !important;
+  border: 1px solid var(--v5-hairline) !important;
+  color: var(--v5-ink-body) !important;
+  line-height: 1.76 !important;
+  border-radius: 16px !important;
+}
+
+/* 6. iPAD & DESKTOP FULL-CANVAS PROPORTIONS (>= 768px — Portrait, Landscape & Split-Screen) */
+@media (min-width: 768px) {
+  .app-wrap {
+    max-width: min(96vw, 1120px) !important;
+    padding: 14px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)) !important;
+  }
+  #smj-learn-overlay .smj-learn-top {
+    padding: max(22px, calc(env(safe-area-inset-top, 0px) + 14px)) max(28px, env(safe-area-inset-right, 0px)) 14px max(28px, env(safe-area-inset-left, 0px)) !important;
+  }
+  #smj-learn-overlay #smj-learn-body.smj-learn-body {
+    max-width: min(92vw, 940px) !important;
+    padding: 22px 28px max(96px, calc(76px + env(safe-area-inset-bottom, 0px))) !important;
+  }
+  #smj-learn-overlay .smj-drill-title {
+    font-size: 1.72rem !important;
+    margin-bottom: 18px !important;
+  }
+  #smj-learn-overlay .smj-teach-body {
+    font-size: 1.20rem !important;
+    line-height: 1.80 !important;
+  }
+  #smj-learn-overlay .smj-svg-stage svg {
+    max-width: 760px !important;
+    max-height: clamp(200px, 35dvh, 300px) !important;
+  }
+  #smj-learn-overlay .smj-primary-cta,
+  #smj-learn-overlay .smj-teach-next,
+  #smj-learn-overlay .smj-next-btn {
+    font-size: 1.06rem !important;
+    padding: 15px 32px !important;
+  }
+  .q-card {
+    padding: 24px 28px !important;
+  }
+  .q-en {
+    font-size: 1.18rem !important;
+  }
+  .q-hi {
+    font-size: 1.08rem !important;
+  }
+}
+
+/* 7. MOBILE PHONE PRECISION (< 640px — Clean Edge-to-Edge Study Comfort) */
+@media (max-width: 639px) {
+  #smj-learn-overlay .smj-learn-prog-track {
+    gap: 2px !important;
+  }
+  #smj-learn-overlay #smj-learn-body.smj-learn-body {
+    padding: 14px 14px max(132px, calc(112px + env(safe-area-inset-bottom, 0px))) !important;
+  }
+  #smj-learn-overlay .smj-drill-title {
+    font-size: 1.24rem !important;
+    margin-bottom: 14px !important;
+  }
+  #smj-learn-overlay .smj-teach-body {
+    font-size: 1.02rem !important;
+    line-height: 1.74 !important;
+  }
+  #smj-learn-overlay .smj-primary-cta,
+  #smj-learn-overlay .smj-teach-next,
+  #smj-learn-overlay .smj-next-btn {
+    max-width: 100% !important;
+    padding: 14px 20px !important;
+    font-size: 0.98rem !important;
+  }
+}
+
+/* 8. ZERO HORIZONTAL OVERFLOW GUARANTEE */
+#smj-learn-overlay .smj-drill-title,
+#smj-learn-overlay .smj-teach-body,
+#smj-learn-overlay .smj-drill-prompt,
+#smj-learn-overlay .smj-formula-pill,
+#smj-learn-overlay .smj-analogy-pill,
+#smj-learn-overlay .smj-link-pill,
+#smj-learn-overlay .smj-insight-box {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+</style>
+
 </body>
 </html>
