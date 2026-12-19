@@ -66,5 +66,17 @@
     "durationSec": 2171.9,
     "sizeBytes": 26064695,
     "completedAt": "2026-12-19T09:27:39.482827+00:00"
+  },
+  "acad_acad_mxd4tfk0_5_28c23561": {
+    "unitKey": "acad_acad_mxd4tfk0_5_28c23561",
+    "title": "Foundations of Sociological Thought — Unit 5: Vilfredo Pareto",
+    "artist": "Pradeep Prajapati",
+    "album": "DDU Gorakhpur University M.A. Semester 1",
+    "domain": "humanities",
+    "mp3Url": "cloud_podcasts/acad_acad_mxd4tfk0_5_28c23561.mp3",
+    "scriptUrl": "cloud_podcasts/acad_acad_mxd4tfk0_5_28c23561.json",
+    "durationSec": 2298.1,
+    "sizeBytes": 27578713,
+    "completedAt": "2026-12-19T10:23:48.059777+00:00"
   }
 }
