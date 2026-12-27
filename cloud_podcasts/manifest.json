@@ -78,5 +78,17 @@
     "durationSec": 2298.1,
     "sizeBytes": 27578713,
     "completedAt": "2026-12-19T10:23:48.059777+00:00"
+  },
+  "acad_ddu_ma_sociology_sem1_soc501n_u1_76cd414a": {
+    "unitKey": "acad_ddu_ma_sociology_sem1_soc501n_u1_76cd414a",
+    "title": "SOC-501N: समाजशास्त्रीय चिंतन के आधार — Unit 1: समाजशास्त्र का उद्भव: प्रबोधन काल, फ्रांसीसी एवं औद्योगिक क्रा",
+    "artist": "Pradeep Prajapati",
+    "album": "SOC-501N: समाजशास्त्रीय चिंतन के आधार",
+    "domain": "humanities",
+    "mp3Url": "cloud_podcasts/acad_ddu_ma_sociology_sem1_soc501n_u1_76cd414a.mp3",
+    "scriptUrl": "cloud_podcasts/acad_ddu_ma_sociology_sem1_soc501n_u1_76cd414a.json",
+    "durationSec": 1755.7,
+    "sizeBytes": 21069760,
+    "completedAt": "2026-12-27T11:49:08.179527+00:00"
   }
 }
