@@ -90,5 +90,17 @@
     "durationSec": 1755.7,
     "sizeBytes": 21069760,
     "completedAt": "2026-12-27T11:49:08.179527+00:00"
+  },
+  "acad_ddu_ma_sociology_sem1_soc501n_u2_75cd3fb7": {
+    "unitKey": "acad_ddu_ma_sociology_sem1_soc501n_u2_75cd3fb7",
+    "title": "SOC-501N: समाजशास्त्रीय चिंतन के आधार — Unit 2: ऑगस्ट कॉम्ट: प्रत्यक्षवाद, तीन स्तरों का नियम और विज्ञानों का",
+    "artist": "Pradeep Prajapati",
+    "album": "SOC-501N: समाजशास्त्रीय चिंतन के आधार",
+    "domain": "humanities",
+    "mp3Url": "cloud_podcasts/acad_ddu_ma_sociology_sem1_soc501n_u2_75cd3fb7.mp3",
+    "scriptUrl": "cloud_podcasts/acad_ddu_ma_sociology_sem1_soc501n_u2_75cd3fb7.json",
+    "durationSec": 1870.0,
+    "sizeBytes": 22441502,
+    "completedAt": "2026-12-27T12:53:42.711653+00:00"
   }
 }
