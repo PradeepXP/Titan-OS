@@ -114,5 +114,17 @@
     "durationSec": 2366.1,
     "sizeBytes": 28395332,
     "completedAt": "2026-12-29T13:36:17.766818+00:00"
+  },
+  "acad_ddu_ma_sociology_sem1_soc501n_u4_73cd3c91": {
+    "unitKey": "acad_ddu_ma_sociology_sem1_soc501n_u4_73cd3c91",
+    "title": "SOC-501N: Sociology के मूल विचार और नींव — Unit 4: Emile Durkheim: Social Facts, Methodology, Sociologism और T",
+    "artist": "Pradeep Prajapati",
+    "album": "SOC-501N: Sociology के मूल विचार और नींव",
+    "domain": "humanities",
+    "mp3Url": "cloud_podcasts/acad_ddu_ma_sociology_sem1_soc501n_u4_73cd3c91.mp3",
+    "scriptUrl": "cloud_podcasts/acad_ddu_ma_sociology_sem1_soc501n_u4_73cd3c91.json",
+    "durationSec": 2808.6,
+    "sizeBytes": 33704326,
+    "completedAt": "2026-12-29T15:02:16.746657+00:00"
   }
 }
