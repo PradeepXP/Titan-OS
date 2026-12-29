@@ -102,5 +102,17 @@
     "durationSec": 2336.3,
     "sizeBytes": 28037062,
     "completedAt": "2026-12-29T13:10:34.601832+00:00"
+  },
+  "acad_ddu_ma_sociology_sem1_soc501n_u3_74cd3e24": {
+    "unitKey": "acad_ddu_ma_sociology_sem1_soc501n_u3_74cd3e24",
+    "title": "SOC-501N: Sociology के मूल विचार और नींव — Unit 3: Herbert Spencer: Evolutionary Doctrine, Organic Analogy और",
+    "artist": "Pradeep Prajapati",
+    "album": "SOC-501N: Sociology के मूल विचार और नींव",
+    "domain": "humanities",
+    "mp3Url": "cloud_podcasts/acad_ddu_ma_sociology_sem1_soc501n_u3_74cd3e24.mp3",
+    "scriptUrl": "cloud_podcasts/acad_ddu_ma_sociology_sem1_soc501n_u3_74cd3e24.json",
+    "durationSec": 2366.1,
+    "sizeBytes": 28395332,
+    "completedAt": "2026-12-29T13:36:17.766818+00:00"
   }
 }
